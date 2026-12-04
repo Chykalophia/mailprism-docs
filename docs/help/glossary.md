@@ -98,8 +98,9 @@ See **[Account & security](../account/account-security.md#passkeys)**.
 
 **2FA** — Two-factor authentication: a one-time code in addition to your password.
 
-**Lifetime code** — A one-time code that unlocks permanent access. See
-**[Billing](../account/billing.md#redeem-a-lifetime-code)**.
+**Gift code** (called a *lifetime code* in the app) — A private code from the
+MailPrism team that gives your account a plan that never renews. Lifetime access isn't
+sold. See **[Billing](../account/billing.md#redeem-a-gift-code)**.
 
 **Quiet hours** — A window where rule processing pauses; mail that arrives then is held
 and processed shortly after the window ends (mail held for more than 7 days is dropped).
