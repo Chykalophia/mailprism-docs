@@ -36,8 +36,13 @@ slider runs from **50%** to **100%** in steps of 5.
 
 Two switches in **Rule Defaults & Safety → Safety Settings** decide how much your rules
 do on their own. Dry run mode starts off. Note that the built-in filters and spam
-protection act from the moment you connect Gmail — see
+protection act from the moment you connect Gmail. Two of the filters, cold outreach
+and receipts, act only on a plan that includes AI, with AI processing allowed. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
+Dry run mode holds the built-in filters along with your own rules. It does not hold
+spam protection, which keeps acting on the mail it catches. To stop that, turn it off
+in the **Spam Protection** card on the same settings page.
 
 | Setting | What it does |
 |---------|--------------|

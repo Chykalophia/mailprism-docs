@@ -66,6 +66,8 @@ The last step shows a checklist — *Gmail connected* and *First rule created* �
 you can see what's done. Click **Activate & Go to Dashboard** to finish.
 
 The built-in filters and spam protection have been running since you connected Gmail.
+Two of the filters, cold outreach and receipts, act only on a plan that includes AI,
+with AI processing allowed.
 From here, your own rules run as new mail arrives too. Timing controls such as quiet hours
 live in **Settings → Rule Defaults & Safety** (the **Quiet Hours** and **Execution
 Settings** cards). You can test any rule manually from its **Edit**
