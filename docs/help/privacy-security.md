@@ -40,7 +40,7 @@ outreach, so that mail skips your inbox but stays in Gmail under its label. Cold
 outreach and receipts need AI analysis, so those two act only on a plan that includes
 AI, with AI processing allowed. **Spam
 protection** moves mail it catches to Gmail's Spam, where Gmail deletes it after 30
-days. **Reply tracking** applies MailPrism's tracking labels. All three start switched
+days. **Reply tracking** applies MailPrism's tracking labels. Each starts switched
 on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
 **Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking
 Labels**. Beyond that, MailPrism acts only through things you do in the app, rules you
