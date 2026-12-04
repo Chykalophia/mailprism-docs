@@ -31,8 +31,9 @@ When you connect a key:
 Your key is **encrypted at rest** and never logged.
 
 :::note Plan requirement
-Available on the **Business** and **Enterprise** plans. On other plans, the OpenAI and Anthropic
-integrations show an **Upgrade** prompt. See
+Available on the **Business** and **Enterprise** plans. It goes by the plan on **your own
+account**: being a member of someone else's Business workspace doesn't unlock it. On other
+plans, the OpenAI and Anthropic integrations show an **Upgrade** prompt. See
 **[Billing & Plans](../account/billing.md)**.
 :::
 
