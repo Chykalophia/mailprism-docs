@@ -34,9 +34,16 @@ into Calendar features. Full detail:
 **[What access MailPrism asks for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 :::note What MailPrism does on its own
-MailPrism only acts on your mail through things you do in the app, rules you create,
-and features you turn on. Reply tracking is on by default and applies MailPrism's
-tracking labels — you can change or turn it off in **Settings → Tracking Labels**.
+From the moment you connect Gmail, five **built-in filters** label and archive
+incoming newsletters, promotions, social notifications, receipts and updates, and cold
+outreach, so that mail skips your inbox but stays in Gmail under its label. **Spam
+protection** moves mail it catches to Gmail's Spam, where Gmail deletes it after 30
+days. **Reply tracking** applies MailPrism's tracking labels. All three start switched
+on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
+**Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking
+Labels**. Beyond that, MailPrism acts only through things you do in the app, rules you
+create, and features you turn on. Details:
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
 ## AI consent

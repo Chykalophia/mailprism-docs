@@ -38,9 +38,49 @@ exactly what each one is for:
 | **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism never sends email you didn't write or set up. |
 | **Email & profile** | Identify which Google account you connected and show your display name in account settings. |
 
-MailPrism only acts on your mail through things you do in the app, rules you create,
-and features you turn on. Reply tracking is on by default and applies MailPrism's
-tracking labels — you can change or turn it off in **Settings → Tracking Labels**.
+Beyond what runs by default, described next, MailPrism acts on your mail only
+through things you do in the app, rules you create, and features you turn on.
+
+## What runs from the moment you connect
+
+A few things start working as soon as your first Gmail account is connected, before
+you create any rule:
+
+- **Five built-in filters, switched on.** They label and archive incoming
+  newsletters, promotions, social notifications, receipts and updates, and cold
+  outreach, so that mail skips your inbox. It stays in Gmail under its label
+  (*Newsletters*, *Promotions*, *Social*, *Receipts & Updates*, *Cold Email*).
+  Archiving moves the whole conversation out of the inbox.
+- **Spam protection, on.** It moves mail it catches, such as a fake follow-up from a
+  stranger you never wrote to, to Gmail's **Spam**, where Gmail deletes it after
+  30 days.
+- **Reply tracking, on.** It applies MailPrism's tracking labels.
+
+Which filters can act depends on your plan. Promotions, social notifications and
+newsletters can be recognized from Gmail's own inbox tabs, so they can act on every
+plan, Free included. Cold outreach and receipts need AI analysis: a plan that
+includes AI, with AI processing allowed.
+
+The first check of a newly connected account looks back about two days, so recent
+mail already in your inbox can be sorted too.
+
+Beyond that, MailPrism does not delete or send anything unless you set it up.
+
+### Switching it off
+
+| What | Where to change it |
+|------|--------------------|
+| **Built-in filters** | **Rules → Built-in** tab. Turn each filter off on its own. |
+| **Spam protection** | **Settings → Rule Defaults & Safety**, the **Spam Protection** card. Turn it off, or have it archive or only label instead of moving mail to Spam. |
+| **Reply tracking** | **Settings → Tracking Labels**. |
+
+:::tip Getting mail back
+You can undo a rule run, built-in filters included, from the **Rule Logs** for
+48 hours by default (change the window in **Settings → Rule Defaults & Safety →
+Undo Settings**). Turning a filter off stops it from then on; it doesn't move mail it
+already archived back to your inbox. Archived mail stays in Gmail under its label
+and in **All Mail**.
+:::
 
 :::note Calendar (optional, separate)
 Some features can request **read-only Calendar** access. That's a separate
