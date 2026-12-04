@@ -211,7 +211,7 @@ Deletion is permanent and removes everything tied to your account, including:
 - All your MailPrism data — rules, settings, contacts, and history.
 - Your connected **Gmail accounts** (MailPrism stops watching them).
 - **Workspaces you own**, plus your membership in any other workspaces.
-- Any **lifetime code** you redeemed.
+- Any **gift code** you redeemed.
 - Your **subscription**, which is cancelled automatically.
 
 After deletion you're signed out and can't sign back in with the same account.

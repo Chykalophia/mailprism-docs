@@ -159,7 +159,7 @@ their models. See
 ### Which plans include AI?
 
 AI analysis is included on paid plans (Starter and up). The Free plan runs rule-based
-automation. Bring-your-own-key (BYOK) requires the Business, Enterprise, or Lifetime plan. Free plans can still
+automation. Bring-your-own-key (BYOK) requires the Business or Enterprise plan. Free plans can still
 use the **[AI rule drafter](../rules/building-with-ai.md)** — 10 AI drafts a day.
 
 ### What can the AI detect?
@@ -171,7 +171,7 @@ and **cold outreach** — each usable as a rule condition. See
 ### Can I use my own AI keys?
 
 Yes — **BYOK** (Bring Your Own Key) lets you connect your own **OpenAI** or
-**Anthropic** key on the **Business**, **Enterprise**, or **Lifetime** plan. See **[BYOK](../ai/byok.md)**.
+**Anthropic** key on the **Business** or **Enterprise** plan. See **[BYOK](../ai/byok.md)**.
 
 ### What does AI analysis cost me?
 
@@ -222,10 +222,14 @@ Open the **Stripe customer portal** via **Manage Subscription** on the Billing p
 your invoices are there too. See
 **[Manage your subscription](../account/billing.md#manage-your-subscription-stripe)**.
 
-### I have a lifetime code — where do I enter it?
+### Can I buy lifetime access?
 
-On the Billing page, in the lifetime-code field. See
-**[Redeem a lifetime code](../account/billing.md#redeem-a-lifetime-code)**.
+No. Paid plans are subscriptions; MailPrism doesn't sell one-time or lifetime access. See **[Billing & Plans](../account/billing.md#plans)**.
+
+### I have a gift code — where do I enter it?
+
+On the Billing page, in the **Redeem Lifetime Code** card. See
+**[Redeem a gift code](../account/billing.md#redeem-a-gift-code)**.
 
 ## Feedback & support
 

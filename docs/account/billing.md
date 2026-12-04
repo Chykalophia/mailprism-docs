@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Billing & Plans
-description: Manage your subscription, view usage, update payment, find invoices, add-ons, and redeem lifetime codes.
+description: Manage your subscription, view usage, update payment, find invoices, add-ons, and redeem a gift code.
 ---
 
 # Billing & Plans
@@ -10,7 +10,7 @@ Everything money-related lives under **Settings → Billing**.
 
 :::info Where to find current prices
 Plans, prices, and what's included change over time, so this page never hardcodes
-numbers. For the latest, see the **[pricing page](https://mailprism.ai/pricing)**
+numbers. For the latest, see the **[pricing on our website](https://mailprism.ai/pricing)**
 or the live plan comparison on the in-app Billing page.
 :::
 
@@ -41,9 +41,9 @@ The actions on this card depend on your plan:
 
 - **Free** — an **Upgrade** button to move to a paid plan.
 - **Paid** — **Manage Subscription** (opens the Stripe portal) and **Upgrade**.
-- **Lifetime** — a <span class="mp-pill mp-pill--violet">Lifetime</span> badge next
-  to your plan name, no billing controls, and the line *Lifetime access — no renewal
-  needed*.
+- **Activated with a gift code** — a <span class="mp-pill mp-pill--violet">Lifetime</span>
+  badge next to your plan name, no billing controls, and the line *Lifetime access — no
+  renewal needed*. See [Redeem a gift code](#redeem-a-gift-code).
 
 ---
 
@@ -54,9 +54,10 @@ MailPrism offers a free tier plus paid plans:
 - **Free** — get started at no cost.
 - **Starter**, **Pro**, **Business** — increasing limits and features.
 - **Enterprise** — custom needs and support.
-- **Lifetime** — one-time access, activated with a code (see [Redeem a lifetime
-  code](#redeem-a-lifetime-code)). A lifetime account sits on a real plan (Business by
-  default) that never renews.
+
+Paid plans are subscriptions. MailPrism doesn't sell one-time or lifetime access. If
+the MailPrism team has given you a **gift code**, it puts your account on one of the
+plans above with no renewal — see [Redeem a gift code](#redeem-a-gift-code).
 
 The **plan comparison** on the Billing page highlights your current plan against
 the others. (Unlimited accounts don't see the comparison — there's nothing to
@@ -104,8 +105,8 @@ MailPrism never stores your card details — payment is handled entirely by Stri
 The **Payment Method** card shows the card on file (brand and last four digits,
 plus expiry when available). Use **Update** to change it in the Stripe portal.
 
-If you're on Free or Lifetime, or have no card saved, this card shows an empty
-state instead.
+If you're on Free, activated your account with a gift code, or have no card saved,
+this card shows an empty state instead.
 
 ---
 
@@ -131,7 +132,7 @@ before they reach your assistant. The card adapts to your situation:
 
 - **Free or Starter plan** — upgrade to **Pro or above** to unlock it (this
   applies even if you've added your own AI key).
-- **Business, Enterprise, or Lifetime, with your own Anthropic key (BYOK)** — you're already covered;
+- **Business or Enterprise, with your own Anthropic key (BYOK)** — you're already covered;
   cleanup runs against your key and no add-on is needed.
 - **Pro or above, not yet enabled** — an **Enable** button starts checkout.
 - **Pro or above, already enabled** — shows the renewal date and a **Cancel at
@@ -145,27 +146,43 @@ key.
 
 ---
 
-## Redeem a lifetime code
+## Redeem a gift code
 
-Have a lifetime code? On the Billing page, find the **Redeem Lifetime Code** card:
+Gift codes are given out privately by the MailPrism team; they aren't sold. A gift
+code gives your account a plan with lifetime access, so it never renews and is never
+billed. In the app the code is called a **lifetime code**.
+
+Have one? On the Billing page, find the **Redeem Lifetime Code** card:
 
 1. Enter your code in the field. Codes look like `LTD-MAILPRISM-` followed by
    **8 characters** using only `0–9` and `A–F` (for example, `LTD-MAILPRISM-3F9A0C7E`).
-   The field uppercases your input automatically.
+   The field uppercases your input and ignores spaces, so you can paste it straight
+   from an email.
 2. Click **Redeem**.
 
 You'll see a confirmation once it's applied. Your plan becomes the tier the code
-grants — **Business** unless the code says otherwise — with **lifetime** access.
+grants — **Business** unless the code says otherwise. Some codes also lift your usage
+limits; if yours does, the usage cards show **∞ unlimited**.
 
 After redeeming, the Billing page shows:
 
 - a <span class="mp-pill mp-pill--violet">Lifetime</span> badge on your Current Plan card,
 - *Lifetime access — no renewal needed* instead of a renewal date,
-- no **Redeem Lifetime Code** card (it's hidden once you're on Lifetime).
+- no **Redeem Lifetime Code** card (it's hidden once a code is active on your account).
+
+:::note Before you redeem
+- **Paying for a plan already?** A code can't be redeemed while you have a paid
+  subscription. Cancel it via **Manage Subscription**; the code can be redeemed once
+  the subscription has ended.
+- **One per person.** If a code is already active on your account, another one is
+  refused.
+:::
 
 :::note Code rejected?
 Double-check for typos — the letter **O** isn't used (only the digit **0**), and only
-the letters **A** to **F** appear after the prefix.
+the letters **A** to **F** appear after the prefix. If the app says the code *is not
+valid or can no longer be used*, it may have expired, been used up, or been switched
+off; contact support with the code.
 :::
 
 ---

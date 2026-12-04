@@ -15,7 +15,7 @@ off, nothing is sent for AI analysis.
 Consent is one half; your plan is the other. AI analysis is included on paid plans
 (Starter and up). The Free plan runs rule-based automation, though it can still use
 the **[AI rule drafter](../rules/building-with-ai.md)** — 10 AI drafts a day.
-Bring-your-own-key (BYOK) is available on Business, Enterprise, and Lifetime.
+Bring-your-own-key (BYOK) is available on Business and Enterprise.
 :::
 
 ## How consent works
