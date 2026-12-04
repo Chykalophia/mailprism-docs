@@ -34,8 +34,10 @@ slider runs from **50%** to **100%** in steps of 5.
 
 ## Let the AI act — or just watch
 
-By default MailPrism is cautious. Two switches in **Rule Defaults & Safety → Safety Settings**
-decide how much it does on its own:
+Two switches in **Rule Defaults & Safety → Safety Settings** decide how much your rules
+do on their own. Dry run mode starts off. Note that the built-in filters and spam
+protection act from the moment you connect Gmail — see
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 | Setting | What it does |
 |---------|--------------|

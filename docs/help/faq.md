@@ -62,10 +62,17 @@ prices here because they can change.
 ### Why does MailPrism need access to my email?
 
 To run your rules, it needs to read mail (to check conditions and, if enabled, run AI
-analysis) and organize it (apply labels, archive, star, mark read). MailPrism only acts
-on your mail through things you do in the app, rules you create, and features you turn
-on. Reply tracking is on by default and applies MailPrism's tracking labels — you can
-change or turn it off in **Settings → Tracking Labels**. Every permission and its purpose is listed in
+analysis) and organize it (apply labels, archive, star, mark read).
+
+Some of that starts as soon as you connect: five built-in filters label and archive
+incoming newsletters, promotions, social notifications, receipts and updates, and cold
+outreach; spam protection moves caught mail to Gmail's Spam; and reply tracking applies
+MailPrism's tracking labels. Cold outreach and receipts need AI analysis, so those two
+filters act only on a plan that includes AI, with AI processing allowed. Each starts
+switched on and can be turned off — see
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+Beyond that, MailPrism acts only through things you do in the app, rules you create,
+and features you turn on. Every permission and its purpose is listed in
 **[What access MailPrism asks for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 ### Does MailPrism request "send" access?
