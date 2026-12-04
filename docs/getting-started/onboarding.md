@@ -15,7 +15,7 @@ When you first sign in, MailPrism walks you through a short guided setup. It has
 |------|-------------|
 | **1. Connect Gmail** | Link the Gmail account you want to automate. |
 | **2. Create Rules** | Build your first automation, or start from a template. |
-| **3. Go Live** | Turn automation on and head to your dashboard. |
+| **3. Go Live** | Finish setup and head to your dashboard. |
 
 <Screenshot
   src="/img/screens/getting-started/onboarding.webp"
@@ -30,7 +30,15 @@ you can click back to any step you've finished.
 Click **Connect Gmail** and approve access in Google's own window. MailPrism never
 sees your password.
 
-→ Full detail on access and permissions: **[Connecting Gmail](./connecting-gmail.md)**
+Once Gmail is connected, MailPrism's five built-in filters and spam protection start
+working on new mail, before you create a rule. They label and archive newsletters,
+promotions, social notifications, receipts and updates, and cold outreach, and move
+caught spam to Gmail's Spam. Cold outreach and receipts need AI analysis, so those two
+act only on a plan that includes AI, with AI processing allowed. You can switch each off.
+
+→ What runs by default and where to switch it off:
+**[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)** ·
+Full detail on access and permissions: **[Connecting Gmail](./connecting-gmail.md)**
 
 :::tip Not ready yet?
 **Skip for now** skips the **whole setup** — it marks onboarding done and takes you
@@ -55,9 +63,12 @@ You can also choose **I'll create rules later** and move straight to the final s
 ### Step 3 — Go Live
 
 The last step shows a checklist — *Gmail connected* and *First rule created* — so
-you can see what's done. Click **Activate & Go to Dashboard** to turn automation on.
+you can see what's done. Click **Activate & Go to Dashboard** to finish.
 
-From here, your rules run as new mail arrives. Timing controls such as quiet hours
+The built-in filters and spam protection have been running since you connected Gmail.
+Two of the filters, cold outreach and receipts, act only on a plan that includes AI,
+with AI processing allowed.
+From here, your own rules run as new mail arrives too. Timing controls such as quiet hours
 live in **Settings → Rule Defaults & Safety** (the **Quiet Hours** and **Execution
 Settings** cards). You can test any rule manually from its **Edit**
 page (open it from **Rules**), and review or undo what rules did from the **Rule Logs**.
