@@ -132,7 +132,7 @@ before they reach your assistant. The card adapts to your situation:
 
 - **Free or Starter plan** — upgrade to **Pro or above** to unlock it (this
   applies even if you've added your own AI key).
-- **Business or Enterprise, with your own Anthropic key (BYOK)** — you're already covered;
+- **Business or Enterprise on your own account, with your own Anthropic key (BYOK)** — you're already covered;
   cleanup runs against your key and no add-on is needed.
 - **Pro or above, not yet enabled** — an **Enable** button starts checkout.
 - **Pro or above, already enabled** — shows the renewal date and a **Cancel at
