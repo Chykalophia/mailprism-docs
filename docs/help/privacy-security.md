@@ -36,7 +36,9 @@ into Calendar features. Full detail:
 :::note What MailPrism does on its own
 From the moment you connect Gmail, five **built-in filters** label and archive
 incoming newsletters, promotions, social notifications, receipts and updates, and cold
-outreach, so that mail skips your inbox but stays in Gmail under its label. **Spam
+outreach, so that mail skips your inbox but stays in Gmail under its label. Cold
+outreach and receipts need AI analysis, so those two act only on a plan that includes
+AI, with AI processing allowed. **Spam
 protection** moves mail it catches to Gmail's Spam, where Gmail deletes it after 30
 days. **Reply tracking** applies MailPrism's tracking labels. All three start switched
 on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in

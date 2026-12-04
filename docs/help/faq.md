@@ -67,7 +67,9 @@ analysis) and organize it (apply labels, archive, star, mark read).
 Some of that starts as soon as you connect: five built-in filters label and archive
 incoming newsletters, promotions, social notifications, receipts and updates, and cold
 outreach; spam protection moves caught mail to Gmail's Spam; and reply tracking applies
-MailPrism's tracking labels. Each starts switched on and can be turned off — see
+MailPrism's tracking labels. Cold outreach and receipts need AI analysis, so those two
+filters act only on a plan that includes AI, with AI processing allowed. Each starts
+switched on and can be turned off — see
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 Beyond that, MailPrism acts only through things you do in the app, rules you create,
 and features you turn on. Every permission and its purpose is listed in

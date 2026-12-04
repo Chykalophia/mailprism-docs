@@ -33,7 +33,8 @@ sees your password.
 Once Gmail is connected, MailPrism's five built-in filters and spam protection start
 working on new mail, before you create a rule. They label and archive newsletters,
 promotions, social notifications, receipts and updates, and cold outreach, and move
-caught spam to Gmail's Spam. You can switch each off.
+caught spam to Gmail's Spam. Cold outreach and receipts need AI analysis, so those two
+act only on a plan that includes AI, with AI processing allowed. You can switch each off.
 
 → What runs by default and where to switch it off:
 **[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)** ·
