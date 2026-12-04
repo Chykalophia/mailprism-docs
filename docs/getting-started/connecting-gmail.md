@@ -80,6 +80,8 @@ You can undo a rule run, built-in filters included, from the **Rule Logs** for
 Undo Settings**). Turning a filter off stops it from then on; it doesn't move mail it
 already archived back to your inbox. Archived mail stays in Gmail under its label
 and in **All Mail**.
+Mail moved to Spam can't be undone from the Rule Logs: open Gmail's **Spam** folder
+and mark it **Not spam**.
 :::
 
 :::note Calendar (optional, separate)
