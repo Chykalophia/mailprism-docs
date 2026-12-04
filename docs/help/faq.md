@@ -178,7 +178,8 @@ and **cold outreach** — each usable as a rule condition. See
 ### Can I use my own AI keys?
 
 Yes — **BYOK** (Bring Your Own Key) lets you connect your own **OpenAI** or
-**Anthropic** key on the **Business** or **Enterprise** plan. See **[BYOK](../ai/byok.md)**.
+**Anthropic** key on the **Business** or **Enterprise** plan. It goes by the plan on your own
+account, not a workspace you're a member of. See **[BYOK](../ai/byok.md)**.
 
 ### What does AI analysis cost me?
 
