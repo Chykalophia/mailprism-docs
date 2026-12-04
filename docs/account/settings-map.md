@@ -73,7 +73,7 @@ page in MailPrism, in a new tab.
 
 | Page | What it controls | Docs |
 |------|------------------|------|
-| **Billing** <OpenInApp to="/settings/billing">Open</OpenInApp> | Your plan, usage, payment method, lifetime codes | [Billing & Plans](./billing.md) |
+| **Billing** <OpenInApp to="/settings/billing">Open</OpenInApp> | Your plan, usage, payment method, gift codes | [Billing & Plans](./billing.md) |
 | **Integrations** <OpenInApp to="/settings/integrations">Open</OpenInApp> | AI keys (BYOK), ClickUp, chat destinations, webhooks, Zapier | [Integrations overview](../integrations/overview.md) |
 | **Privacy** <OpenInApp to="/settings/privacy">Open</OpenInApp> | Pattern learning, AI consent, classification feedback, your data | [Privacy & Data](./privacy-and-data.md) |
 

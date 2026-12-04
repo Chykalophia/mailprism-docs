@@ -20,7 +20,7 @@ off, nothing is sent for AI analysis. See **[AI privacy & consent](./privacy-and
 
 :::note Which plans include AI
 AI analysis is included on paid plans (Starter and up). The Free plan runs rule-based
-automation. Bring-your-own-key (BYOK) is available on Business, Enterprise, and Lifetime.
+automation. Bring-your-own-key (BYOK) is available on Business and Enterprise.
 
 The one exception: the **[AI rule drafter](../rules/building-with-ai.md)** works on
 every plan — Free plans get 10 AI drafts a day.

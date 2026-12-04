@@ -56,7 +56,7 @@ prompt's instructions.
 :::note Premium feature
 AI templates are a premium feature — the section shows a
 <span class="mp-pill mp-pill--violet">Pro</span> badge. Check **Settings → Billing**
-or the [pricing page](https://mailprism.ai/pricing) for what your plan includes.
+or the [pricing on our website](https://mailprism.ai/pricing) for what your plan includes.
 :::
 
 ### System vs. custom templates

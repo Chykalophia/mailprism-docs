@@ -9,7 +9,8 @@
 1. **Verify in code first.** Each implementer reads the listed source files before writing.
 2. **No fabricated specifics.** Never hardcode prices or quota numbers — link to the live
    pricing page / in-app Billing. Tier *names* are OK (Free, Starter, Pro, Business,
-   Enterprise, Lifetime).
+   Enterprise). Lifetime is not a plan for sale (retired 2026-12-02): describe it only
+   as a private gift code.
 3. **Only document what ships.** Flag/skip anything `coming_soon`, feature-flagged off,
    admin-only, or TODO. Admin routes (`/admin/*`) are NOT user-facing — exclude.
 4. **Resolve these known conflicts by reading code:**
@@ -149,7 +150,7 @@
 - `gmail-connection` — exists; expand: accounts, labels, sync, permissions, per-account
 - `workspaces-and-teams` — NEW: members, roles, invitations, switching, deletion
   - src: `app/(wa)/(settings)/settings/workspace/*`
-- `billing` — exists; expand: tiers, monthly/annual, Stripe portal, payment, invoices, usage, add-ons, lifetime codes (NO prices)
+- `billing` — exists; expand: tiers, monthly/annual, Stripe portal, payment, invoices, usage, add-ons, gift codes (NO prices)
 - `notifications` — NEW: digest, categories, per-category, delivery time
   - src: `app/(wa)/(settings)/settings/notifications/page.tsx`
 - `privacy-and-data` — NEW: pattern learning, reading behavior, image blocking, activity log, export, deletion, GDPR

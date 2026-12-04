@@ -12,8 +12,9 @@ the built-in ones, and train the AI to match how *you* think about email.
 
 :::info Pro+ feature
 Creating custom categories and editing the built-in (system) ones requires a **Pro,
-Business, Enterprise, or Lifetime** plan. Everyone can view their definitions and
-accuracy metrics. For current plans, see the in-app pricing page.
+Business, or Enterprise** plan. Everyone can view their definitions and
+accuracy metrics. For current plans, see **Settings → Billing** or the
+[pricing on our website](https://mailprism.ai/pricing).
 :::
 
 The manager is organized into tabs:
