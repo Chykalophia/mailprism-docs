@@ -166,8 +166,9 @@ their models. See
 ### Which plans include AI?
 
 AI analysis is included on paid plans (Starter and up). The Free plan runs rule-based
-automation. Bring-your-own-key (BYOK) requires the Business or Enterprise plan. Free plans can still
-use the **[AI rule drafter](../rules/building-with-ai.md)** — 10 AI drafts a day.
+automation. Bring-your-own-key (BYOK) requires the Business or Enterprise plan on your own
+account. Free plans can still use the **[AI rule drafter](../rules/building-with-ai.md)** — 10 AI
+drafts a day.
 
 ### What can the AI detect?
 
@@ -178,7 +179,8 @@ and **cold outreach** — each usable as a rule condition. See
 ### Can I use my own AI keys?
 
 Yes — **BYOK** (Bring Your Own Key) lets you connect your own **OpenAI** or
-**Anthropic** key on the **Business** or **Enterprise** plan. See **[BYOK](../ai/byok.md)**.
+**Anthropic** key on the **Business** or **Enterprise** plan. It goes by the plan on your own
+account, not a workspace you're a member of. See **[BYOK](../ai/byok.md)**.
 
 ### What does AI analysis cost me?
 
