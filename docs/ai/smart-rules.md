@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Smart Rules
-description: Use AI signals — urgency, category, sentiment — as conditions in your rules.
+title: "Smart Rules: Automate Email Actions with AI"
+sidebar_label: Smart Rules
+description: "Automate email actions with smart rules: use AI urgency, category and sentiment as conditions, then star, label, archive or notify. With examples to copy."
 ---
 
 # Smart Rules
