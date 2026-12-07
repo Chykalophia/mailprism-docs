@@ -2,7 +2,7 @@
 sidebar_position: 6
 title: "Nudge Emails: Automatic Follow-Ups for Gmail"
 sidebar_label: Nudges & Reminders
-description: "How to send a nudge email automatically: follow up with people who haven't replied, or remind yourself about a thread. Each stops once the conversation moves."
+description: "How to send a nudge email automatically: follow up with people who haven't replied, or remind yourself about a thread. Follow-ups stop once they reply."
 ---
 
 # Nudges & Reminders
