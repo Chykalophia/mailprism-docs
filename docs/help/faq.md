@@ -150,7 +150,7 @@ Yes — **export your rules to JSON** and re-import them later. See
 
 ### Is AI on by default?
 
-Yes. When you sign up, you agree to let MailPrism use AI providers (Google Gemini as the
+Yes, on paid plans. When you sign up, you agree to let MailPrism use AI providers (Google Gemini as the
 primary provider, with OpenAI as the fallback) to analyze your email. You can
 turn AI off at any time in **Settings → Privacy → AI Data Processing**. While it's off,
 nothing is sent for AI analysis, and your rules use the non-AI conditions. On the Free
