@@ -51,7 +51,7 @@ The actions on this card depend on your plan:
 
 MailPrism offers a free tier plus paid plans:
 
-- **Free** — get started at no cost.
+- **Free** — get started at no cost. Free runs rule-based automation and has no AI.
 - **Starter**, **Pro**, **Business** — increasing limits and features.
 - **Enterprise** — custom needs and support.
 

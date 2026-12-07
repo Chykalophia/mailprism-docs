@@ -45,8 +45,8 @@ condition **From contains `newsletter`**, add the actions **Apply label** and
 ## Open the rule builder
 
 Go to **Rules → Create rule**. The page opens on the
-**[AI drafter](../rules/building-with-ai.md)**, which is handy later. For this
-guide, choose **Rule builder** at the top right, or **Build it manually instead**.
+**[AI drafter](../rules/building-with-ai.md)**, which needs a paid plan and is handy
+later. For this guide, choose **Rule builder** at the top right, or **Build it manually instead**.
 
 </Step>
 <Step

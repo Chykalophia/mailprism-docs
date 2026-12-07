@@ -12,13 +12,13 @@ want in plain language, and it builds a complete rule — conditions, actions, a
 that you review before it's created.
 
 **Create Rule** opens on the AI drafter. Describe what you want, review the draft, then
-create it — or switch to **Rule builder** to set conditions yourself. Free plans get 10
-AI drafts a day.
+create it — or switch to **Rule builder** to set conditions yourself.
 
 :::info Plans and AI
-Drafting works on every plan. The Free plan's daily count resets at midnight UTC; paid
-plans have no daily cap. The drafter uses AI, so it needs AI turned
-on in **Settings → Privacy → AI Data Processing**.
+The drafter uses AI, so it needs a paid plan (Starter and up) and AI turned on in
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI: on Free, the
+drafter shows an upgrade prompt, and **Rule builder** works as usual. A Free member
+of a team workspace whose owner is on a paid plan uses that team's AI.
 :::
 
 ## How it works
