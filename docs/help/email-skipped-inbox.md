@@ -79,9 +79,11 @@ Expand the entry. For each rule that ran you'll see:
   alt="Rule Logs: summary stats, filters, and execution history entries with Undo buttons"
 />
 
-Out of the box, MailPrism's built-in filters label and archive newsletters,
-promotions and social notifications, and, on plans that include AI, receipts and
-updates and cold outreach. See
+Out of the box, MailPrism's built-in filters label and archive bulk mail. On
+plans that include AI, they sort newsletters, promotions, social notifications,
+receipts and updates, and cold outreach. Without AI, they go by Gmail's own tabs:
+mail Gmail filed under Promotions, Social or Forums, unless Gmail marked it
+important or it comes from someone you already write to. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 </Step>

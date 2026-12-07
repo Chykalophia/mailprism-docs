@@ -4,6 +4,7 @@ sidebar_label: Several Gmail accounts in one inbox
 description: "Check work and personal Gmail in one place: connect several accounts, read them in one list, reply from the right address, and run rules on one or all."
 glance:
   time: 5 minutes, plus Google's sign-in for each account
+  plan: Pro and above, for more than one account
   where: [Settings, Gmail Accounts]
   app: /settings/gmail
   appLabel: Open Gmail Accounts
@@ -30,9 +31,9 @@ inbox's account picker to see everything together, pick the sending address in
 </InShort>
 <BeforeYouStart>
 
-- A plan that allows more than one Gmail account. **Settings → Gmail Accounts**
-  shows how many you've used and your plan's limit; see
-  **[Billing](./billing.md)**.
+- **Pro or above**, to connect more than one Gmail account: Free and Starter
+  allow one. **Settings → Gmail Accounts** shows how many you've used and your
+  plan's limit; see **[Billing](./billing.md)**.
 - The password, or a signed-in browser, for each Google account you add.
 - For a Google Workspace address, your admin may need to approve MailPrism
   first. See **[Connect Gmail](../getting-started/connecting-gmail.md)**.
