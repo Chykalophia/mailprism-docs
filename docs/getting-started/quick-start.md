@@ -67,8 +67,8 @@ A rule is a simple **"when this email arrives, do that"** instruction. You can
 build one from scratch or start from the **Rule Library** of ready-made templates.
 
 **Create Rule** opens on the AI drafter: describe what you want (*"label newsletters and
-archive them"*), review the draft, then create it. The drafter needs a paid plan; on
-Free, or to build it yourself instead:
+archive them"*), review the draft, then create it. The drafter needs a paid plan, or
+membership of a team workspace whose owner is on one. On Free, or to build it yourself:
 
 1. Open **Rules → Create Rule** and choose **Rule builder**.
 2. Add a condition — for example, **From** *contains* `newsletter`.
