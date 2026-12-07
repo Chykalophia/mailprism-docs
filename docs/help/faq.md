@@ -150,11 +150,13 @@ Yes — **export your rules to JSON** and re-import them later. See
 
 ### Is AI on by default?
 
-Yes. When you sign up, you agree to let MailPrism use AI providers (Google Gemini as the
+Yes, on paid plans. When you sign up, you agree to let MailPrism use AI providers (Google Gemini as the
 primary provider, with OpenAI as the fallback) to analyze your email. You can
 turn AI off at any time in **Settings → Privacy → AI Data Processing**. While it's off,
-nothing is sent for AI analysis, and your rules use the non-AI conditions. See
-**[AI privacy & consent](../ai/privacy-and-consent.md)**.
+nothing is sent for AI analysis, and your rules use the non-AI conditions. On the Free
+plan no AI runs, whatever this setting says, unless you're a member of a paid team's
+workspace — see [Which plans include AI?](#which-plans-include-ai).
+See **[AI privacy & consent](../ai/privacy-and-consent.md)**.
 
 ### What's sent to the AI providers?
 
@@ -165,10 +167,13 @@ their models. See
 
 ### Which plans include AI?
 
-AI analysis is included on paid plans (Starter and up). The Free plan runs rule-based
-automation. Bring-your-own-key (BYOK) requires the Business or Enterprise plan on your own
-account. Free plans can still use the **[AI rule drafter](../rules/building-with-ai.md)** — 10 AI
-drafts a day.
+AI is included on paid plans (Starter and up). The Free plan has no AI: it runs
+rule-based automation, and the **[AI rule drafter](../rules/building-with-ai.md)** needs a
+paid plan too. Bring-your-own-key (BYOK) requires the Business or Enterprise plan on your own
+account.
+
+If you're a member of a team workspace whose owner is on a paid plan, you use that
+team's AI, even if your own plan is Free.
 
 ### What can the AI detect?
 
