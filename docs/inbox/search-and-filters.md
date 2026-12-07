@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Search & Filters
-description: Find any email fast with search and the inbox view, account, and label filters.
+title: Search and Filter Your Gmail Inbox
+sidebar_label: Search & Filters
+description: "Find any email fast: search sender, subject and text across your real Gmail mailbox, use Gmail's search operators, and filter by view, account or label."
 ---
 
 # Search & Filters

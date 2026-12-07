@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Email Templates
-description: Save reusable replies — canned quick replies, AI-powered templates, and template variables that fill in from each email.
+title: "Email Templates for Gmail: Canned Replies and AI"
+sidebar_label: Email Templates
+description: "Save the replies you type again and again as templates for Gmail: canned quick replies with /shortcuts, and AI templates that draft a reply to fit each email."
 ---
 
 # Email Templates
