@@ -32,9 +32,13 @@ The **Current Plan** card at the top shows:
 - A **Cancels at period end** badge if you've scheduled a cancellation.
 
 :::note While a payment is past due
-While your plan shows **Past Due**, paid features switch off and you have Free
-features, but your usage limits stay at your paid plan's level while Stripe retries the
-payment. If the subscription ends up unpaid or canceled, Free limits apply too.
+While your plan shows **Past Due**, Stripe retries the payment. Until it goes through
+or the retries run out, your plan's usage limits and AI keep working, so your mail is
+still sorted and AI replies still spend your AI credits. Features that need a specific
+plan, such as AI contact categories and AI Instant Nudge on Business, switch off until
+the payment goes through. If the retries run out and the subscription ends up unpaid or
+canceled, you're on Free: Free limits apply and AI stops, unless you're a member of a
+team workspace whose owner is on a paid plan.
 :::
 
 The actions on this card depend on your plan:
