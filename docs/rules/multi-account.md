@@ -45,9 +45,11 @@ Leave a rule on **All connected accounts** when it's a habit you want everywhere
 archiving promotions, flagging email from your manager, filing receipts.
 
 :::tip Match labels to the account
-Labels live inside a specific Gmail account. If a rule applies a label, make sure that
-label exists in the account(s) the rule runs on — otherwise the action can't complete.
-A specific-account scope keeps this simple.
+Labels live inside a specific Gmail account. If an account doesn't have the label a
+rule's **Apply Label** names, MailPrism creates it there the first time the rule acts.
+If you turn off sync for an account or disconnect it, a rule that adds or removes a
+label found only in that account is switched off, and you get a notification. Turn it
+back on in **Rules** once the account is back.
 :::
 
 ## How scope affects testing

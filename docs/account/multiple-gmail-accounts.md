@@ -97,9 +97,9 @@ Choose **All connected accounts** for habits you want everywhere, such as
 filing receipts, or one address for rules that belong to it, such as labeling
 a client's project mail in your work inbox.
 
-Labels live inside each Gmail account, so a rule that applies a label needs
-that label in every account it runs on. See
-**[Rules across multiple accounts](../rules/multi-account.md)**.
+Labels live inside each Gmail account. If an account doesn't have the label a
+rule's **Apply Label** names, MailPrism creates it there the first time the rule
+acts. See **[Rules across multiple accounts](../rules/multi-account.md)**.
 
 </Step>
 <Step hint="Turn Sync off to pause one account without disconnecting it.">
@@ -107,9 +107,11 @@ that label in every account it runs on. See
 ## Pause one account when you need to
 
 To stop MailPrism working on one account for a while, turn off its **Sync**
-switch under **Sync Settings** in **Settings → Gmail Accounts**. Its rules are
-kept and start again when you switch sync back on. See
-**[Per-account sync](./gmail-connection.md#per-account-sync)**.
+switch under **Sync Settings** in **Settings → Gmail Accounts**. Your rules are
+kept, but a rule that adds or removes a label found only in that mailbox is
+switched off, and MailPrism sends you a notification naming it. Switching sync
+back on doesn't switch those rules on again: turn them back on in **Rules**.
+See **[Per-account sync](./gmail-connection.md#per-account-sync)**.
 
 </Step>
 </Steps>

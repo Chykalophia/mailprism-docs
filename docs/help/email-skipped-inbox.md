@@ -22,11 +22,11 @@ happening again.
 <Intro>
 <InShort>
 
-Search Gmail with `in:anywhere` to find the email. Then open it in MailPrism and
-click **Rule history**, or search **Analytics → Rule Logs** by subject or sender:
-it names the rule that moved the email and why. Click **Undo** to put it back,
-then change or switch off that rule. If MailPrism shows nothing, check your
-Gmail filters.
+Search Gmail with `in:anywhere` to find the email. Then search **Analytics →
+Rule Logs** in MailPrism by subject or sender: it names the rule that moved the
+email and why. Click **Undo** to put it back, then change or switch off that
+rule. Mail sent to Spam may instead be a **Spam Protection** catch, listed on
+its own card. If MailPrism shows nothing, check your Gmail filters.
 
 </InShort>
 <BeforeYouStart>
@@ -63,15 +63,15 @@ Where you find it tells you what happened:
 
 ## See which MailPrism rule moved it
 
-MailPrism records every rule run, its own built-in filters included. Open the
-email in MailPrism's inbox and click **Rule history** under its labels. Or open
-**Analytics → Rule Logs** and search by the email's subject or sender.
+MailPrism records every rule run, its own built-in filters included. Open
+**Analytics → Rule Logs** and search by the email's subject or sender. How far
+back the log goes depends on your plan.
 
 Expand the entry. For each rule that ran you'll see:
 
 - the rule's **name**, and whether it **matched**;
 - the **conditions** that passed, and those that didn't;
-- the **actions** it took, such as **Apply label** and **Archive**;
+- the **actions** it took, such as **Apply Label** and **Archive**;
 - for a rule that used AI, the **reasoning** behind the decision, in plain words.
 
 <Screenshot
@@ -81,8 +81,27 @@ Expand the entry. For each rule that ran you'll see:
 
 Out of the box, MailPrism's built-in filters label and archive newsletters,
 promotions and social notifications, and, on plans that include AI, receipts and
-updates and cold outreach. Spam protection moves fake follow-ups from strangers to **Spam**. See
+updates and cold outreach. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
+</Step>
+<Step hint="Spam Protection's catches are on its own card, not in Rule Logs.">
+
+## In Spam? Check Spam Protection's catches
+
+MailPrism's **Spam Protection** checks new mail before any rule runs, and it
+doesn't write to the Rule Logs. Open **Settings → Rule Defaults & Safety** and
+look at the **Spam Protection** card, under **Caught in the last 30 days**. Each
+catch shows the subject, the sender, the date and the reason, such as:
+
+- a sender you reported as spam;
+- a fake follow-up from a stranger;
+- bulk mail sent to undisclosed recipients;
+- repeat cold outreach;
+- one of your rules.
+
+By default a catch goes to **Spam**. If the card is set to **Archive** or
+**Label only**, its catches are archived or only labeled instead.
 
 </Step>
 <Step hint="Undo reverses labels, archive, read state and stars.">
@@ -101,7 +120,8 @@ No **Undo** button? Then put it back in Gmail yourself:
 
 - **Archived:** open the email in Gmail and click **Move to Inbox**.
 - **In Spam:** open it and click **Not spam**. A move to Spam can't be undone
-  from the Rule Logs.
+  from the Rule Logs. For a Spam Protection catch, moving it out of Spam tells
+  MailPrism that the sender is fine, while learning from your spam marks is on.
 - **In Trash:** open it and click **Move to Inbox**.
 
 </Step>
@@ -119,16 +139,18 @@ Fix the rule that moved it, rather than moving each email back by hand:
 - **A built-in filter:** turn it off on its own in the **Rules → Built-in** tab.
   Turning a filter off stops it from then on; it doesn't bring back mail it
   already archived.
-- **Spam protection:** in **Settings → Rule Defaults & Safety**, the **Spam
+- **Spam Protection:** in **Settings → Rule Defaults & Safety**, the **Spam
   Protection** card can be turned off, or set to archive or only label instead
-  of moving mail to Spam.
+  of moving mail to Spam. Its **Treat repeat cold outreach as spam** switch
+  can be turned off on its own.
 
 </Step>
 <Step hint="Look for filters with Skip the Inbox.">
 
 ## Nothing in MailPrism? Check Gmail's own filters
 
-If the Rule Logs show nothing for the email, something outside MailPrism moved it.
+If neither the Rule Logs nor Spam Protection's list shows the email, something
+outside MailPrism moved it.
 
 1. In Gmail on the web, click the gear icon, then **See all settings**.
 2. Open **Filters and Blocked Addresses**.

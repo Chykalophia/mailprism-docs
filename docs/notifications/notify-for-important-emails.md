@@ -74,12 +74,12 @@ any one of them is enough. See
 **[Combining conditions](../rules/conditions.md#combining-conditions)**.
 
 </Step>
-<Step hint="Send Me a Notification Email is under the notification actions.">
+<Step hint="Pick Send Me a Notification Email from the action list.">
 
 ## Add the alert
 
 Under **Actions**, add **Send Me a Notification Email**. You can add more
-actions to the same rule, for example **Add Star** or **Apply label**, so the
+actions to the same rule, for example **Add Star** or **Apply Label**, so the
 email also stands out in Gmail.
 
 </Step>
