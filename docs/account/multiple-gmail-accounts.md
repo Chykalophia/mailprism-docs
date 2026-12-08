@@ -126,7 +126,10 @@ See **[Per-account sync](./gmail-connection.md#per-account-sync)**.
 
 :::tip What runs on a new account
 MailPrism's built-in filters aren't tied to one account, so they act on the
-mail of each account you add too. Check what they do, and how to switch them
+mail of each account you add too. Newsletters, promotions and social
+notifications can act on every plan. Cold outreach and receipts need a plan that
+includes AI, with AI processing allowed; a Free member of a team whose owner is
+on a paid plan uses that team's AI. Check what they do, and how to switch them
 off, in
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::

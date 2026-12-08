@@ -45,13 +45,19 @@ Pick the condition that describes the emails you don't want to miss:
 | You want an alert for | Condition |
 |-----------------------|-----------|
 | One person | **From (Email)** · *equals* · `priya@lumenhealth.io` |
-| Anyone at a client's company | **From (Email)** · *contains* · `@lumenhealth.io` |
+| Anyone at a client's company | **From (Email)** · *matches regex* · `@lumenhealth\.io$` |
 | A kind of email, by its subject | **Subject** · *contains* · `contract` |
 | Anything the AI rates as urgent | **AI Urgency** · *equals* · **High** |
 
-**AI Urgency** needs a plan that includes AI. The Free plan has no AI, unless
-you're a member of a team workspace whose owner is on a paid plan. The other
-three conditions work on every plan. Every field is in the
+For a whole company, use *matches regex* with the `$` at the end, rather than
+*contains*: *contains* `@lumenhealth.io` would also match an address such as
+`sales@lumenhealth.io.example.com`. The pattern above doesn't match subdomains
+such as `staff.lumenhealth.io`; to include them, use `[@.]lumenhealth\.io$`.
+
+**AI Urgency** needs a plan that includes AI, with AI processing allowed in
+**Settings → Privacy → AI Data Processing**. Without both, it never matches. The
+Free plan has no AI, unless you're a member of a team workspace whose owner is
+on a paid plan. The other three conditions work on every plan. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
 
 </Step>
@@ -92,6 +98,12 @@ and in the **Test Rule** card choose **Test Against Last 10 Emails**. You see
 which of your recent emails it would match. A test never runs the actions, so
 it sends no alert. See **[Testing rules](../rules/testing.md)**.
 
+A test checks this rule on its own. If a rule with a higher priority matches the
+same email and has **Stop processing more rules** on, this rule never runs for
+that email, and no alert is sent. Give the alert rule the higher priority (a
+lower number), or turn off **Stop processing more rules** on the other rule. See
+**[How rules work](../rules/overview.md#stop-processing)**.
+
 </Step>
 </Steps>
 
@@ -112,8 +124,8 @@ matched and has a **View rule** button. See
 
 ## Good to know
 
-- **Where alerts go.** To the email address you sign in to MailPrism with. Each
-  match sends one alert, even if MailPrism retries the rule.
+- **Where alerts go.** To the email address you sign in to MailPrism with. A
+  match sends at most one alert from that rule, even if MailPrism retries it.
 - **When.** Rules run as mail arrives. During **quiet hours**, if you set them,
   the rule waits until the window ends, and so does the alert. See
   **[How rules work](../rules/overview.md#how-often-rules-run)**.

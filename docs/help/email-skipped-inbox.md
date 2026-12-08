@@ -24,9 +24,9 @@ happening again.
 
 Search Gmail with `in:anywhere` to find the email. Then search **Analytics →
 Rule Logs** in MailPrism by subject or sender: it names the rule that moved the
-email and why. Click **Undo** to put it back, then change or switch off that
-rule. Mail sent to Spam may instead be a **Spam Protection** catch, listed on
-its own card. If MailPrism shows nothing, check your Gmail filters.
+email and why. Click **Undo**, if the entry offers it, or move the email back
+in Gmail, then change or switch off that rule. Mail sent to Spam may instead be
+a **Spam Protection** catch, listed on its own card. If MailPrism shows nothing, check your Gmail filters.
 
 </InShort>
 <BeforeYouStart>
@@ -52,7 +52,7 @@ Where you find it tells you what happened:
 | Where it is | What happened |
 |-------------|---------------|
 | Under a label, but not in **Inbox** | It was **archived**: moved out of the inbox and kept. |
-| In **Spam** | Gmail's spam check, a blocked address, or a filter sent it there. |
+| In **Spam** | Gmail's spam check or a blocked address sent it there, or, if you use it, MailPrism's **Spam Protection**. |
 | In **Trash** | Something deleted it. Gmail keeps Trash for 30 days. |
 | In the **Promotions**, **Social** or **Updates** tab | It didn't skip the inbox. Gmail's tabs sorted it out of **Primary**. |
 
@@ -79,9 +79,12 @@ Expand the entry. For each rule that ran you'll see:
   alt="Rule Logs: summary stats, filters, and execution history entries with Undo buttons"
 />
 
-Out of the box, MailPrism's built-in filters label and archive bulk mail. On
-plans that include AI, they sort newsletters, promotions, social notifications,
-receipts and updates, and cold outreach. Without AI, they go by Gmail's own tabs:
+Out of the box, MailPrism's built-in filters label and archive bulk mail. On a
+plan that includes AI, with AI processing allowed, they sort newsletters,
+promotions, social notifications, receipts and updates, and cold outreach. A Free
+member of a team whose owner is on a paid plan uses that team's AI. Without AI,
+the cold outreach and receipts filters don't act, and the others go by Gmail's
+own tabs:
 mail Gmail filed under Promotions, Social or Forums, unless Gmail marked it
 important or it comes from someone you already write to. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
@@ -106,15 +109,17 @@ By default a catch goes to **Spam**. If the card is set to **Archive** or
 **Label only**, its catches are archived or only labeled instead.
 
 </Step>
-<Step hint="Undo reverses labels, archive, read state and stars.">
+<Step hint="Undo reverses labels, archive, read state, stars and importance.">
 
 ## Put it back
 
 If a rule archived or relabeled the email, click **Undo** on its entry in the
-Rule Logs. MailPrism reverses the label, archive, read and star changes that
-rule made, and the email returns to your inbox.
+Rule Logs. MailPrism reverses the label, archive, read, star and importance
+changes that rule made, and only those. If that rule archived the email, it
+returns to your inbox. If another rule, or you, archived it, it stays archived:
+undo the other rule's entry too, or click **Move to Inbox** in Gmail.
 
-Undo is offered for **48 hours** after the rule ran, by default. A workspace
+Undo works for **48 hours** after the rule ran, by default. A workspace
 owner or admin can change the window in **Settings → Rule Defaults & Safety →
 Undo Settings**. See **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md#undo)**.
 
@@ -151,14 +156,19 @@ Fix the rule that moved it, rather than moving each email back by hand:
 
 ## Nothing in MailPrism? Check Gmail's own filters
 
-If neither the Rule Logs nor Spam Protection's list shows the email, something
-outside MailPrism moved it.
+If neither the Rule Logs nor Spam Protection's list shows the email, MailPrism
+has no record of moving it, and something outside MailPrism may have. But
+these records don't go back forever: Spam Protection keeps its catches for 30
+days, and how far the Rule Logs go back depends on your plan. For an older
+email, look for Spam Protection's label on it, **MailPrism/Spam** unless you
+renamed it, and check the card's settings above. Otherwise, check Gmail:
 
 1. In Gmail on the web, click the gear icon, then **See all settings**.
 2. Open **Filters and Blocked Addresses**.
-3. Look for a filter whose actions include **Skip the Inbox (Archive it)**,
-   **Delete it** or **Apply the label**, and that would match the sender. Edit
-   or delete it.
+3. Look for a filter that would match the sender and whose actions take mail
+   out of the inbox: **Skip the Inbox (Archive it)** or **Delete it**. A filter
+   that only applies a label leaves the email in the inbox. Edit or delete the
+   filter.
 4. Check the **blocked addresses** on the same page: Gmail sends their mail to
    Spam.
 
