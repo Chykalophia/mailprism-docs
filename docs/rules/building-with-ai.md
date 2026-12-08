@@ -15,7 +15,7 @@ that you review before it's created.
 create it — or switch to **Rule builder** to set conditions yourself.
 
 :::info Plans and AI
-The drafter uses AI, so it needs a paid plan (Starter and up) and AI turned on in
+The drafter uses AI, so it needs a paid plan (Personal and up) and AI turned on in
 **Settings → Privacy → AI Data Processing**. The Free plan has no AI: on Free, the
 drafter shows an upgrade prompt, and **Rule builder** works as usual. A Free member
 of a team workspace whose owner is on a paid plan uses that team's AI.

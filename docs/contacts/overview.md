@@ -82,8 +82,8 @@ For email contacts, the detail page offers:
 - **Edit** — change name, status, category, or notes.
 - **Delete** — remove the contact (this can't be undone).
 
-:::note AI Fix is a Business feature
-The **AI Fix** button appears only on Business-tier workspaces, and only when
+:::note AI Fix is a Team feature
+The **AI Fix** button appears only on Team-plan workspaces, and only when
 [AI features are turned on](../ai/overview.md). Plain **Refresh** is always available.
 :::
 
@@ -106,7 +106,7 @@ Choose **Add Contact** and fill in the form:
 
 ### AI category detection
 
-On Business-tier workspaces with [AI enabled](../ai/overview.md), an **AI Assist** badge
+On Team-plan workspaces with [AI enabled](../ai/overview.md), an **AI Assist** badge
 appears next to the Category field and a **Detect** button suggests the best category
 from the email or domain you entered. Pick it or override it — you're always in control.
 
@@ -140,7 +140,7 @@ page.
 From the **More** menu on the Contacts page:
 
 - **Refresh** — reload the list.
-- **Re-analyze All** *(Business + AI)* — re-reads names for every auto-detected contact
+- **Re-analyze All** *(Team + AI)* — re-reads names for every auto-detected contact
   from Gmail headers in a batch.
 - **Export Contacts** — download the whole list as a CSV file.
 - **Import Contacts** — jump to the Gmail import screen.

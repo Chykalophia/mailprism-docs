@@ -13,11 +13,11 @@ off, nothing is sent for AI analysis.
 
 :::note AI and your plan
 Consent is one half; your plan is the other. AI is included on paid plans
-(Starter and up). The Free plan has no AI: it runs rule-based automation, and the
+(Personal and up). The Free plan has no AI: it runs rule-based automation, and the
 **[AI rule drafter](../rules/building-with-ai.md)** needs a paid plan too.
 If you're a member of a team workspace whose owner is on a paid plan, you use that
 team's AI, even if your own plan is Free.
-Bring-your-own-key (BYOK) is available on Business and Enterprise.
+Bring-your-own-key (BYOK) is available on Team and Enterprise.
 :::
 
 ## How consent works

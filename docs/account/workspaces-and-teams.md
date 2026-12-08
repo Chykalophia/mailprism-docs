@@ -107,8 +107,8 @@ role — to give a new member a custom role, assign it from this menu after they
   narrows a built-in role — it can never grant more. Assign one from the **⋯** menu
   next to a member (see above).
 
-:::note Custom roles need Business
-Custom roles are included in the **Business** plan. On other plans, the Custom roles
+:::note Custom roles need the Team plan
+Custom roles are included in the **Team** plan. On other plans, the Custom roles
 area shows an upgrade panel with a **See plans** link. A role that's still assigned
 to someone can't be deleted.
 :::
@@ -187,6 +187,9 @@ Unlimited items show as **Unlimited**.
 The exact numbers come from your current plan. To see or change them, see
 **[Billing & Plans](./billing.md)** or the in-app Billing page — this page never
 hardcodes plan limits.
+
+On the **Team** plan you pay per seat, and the number of team members you can have is
+the number of seats your subscription pays for.
 :::
 
 ---

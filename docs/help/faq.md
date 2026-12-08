@@ -33,6 +33,13 @@ Each code works once and is tied to the email you sign up with. If you sign up w
 Google, enter the address of the Google account you'll choose. See
 **[Quick Start](../getting-started/quick-start.md)**.
 
+### What comes with a private beta invite?
+
+**2 months of Pro free.** You add a card when you start, and nothing is charged if you
+cancel before the 2 months end. Some invites carry the **founder price** instead:
+40% off Pro or Team for life, billed yearly, for the first 100 accounts. See
+**[Private beta and founder price](../account/billing.md#private-beta-and-founder-price)**.
+
 ### Is MailPrism verified by Google?
 
 Yes. Google has verified MailPrism's access to Gmail. When you connect Gmail, Google
@@ -167,9 +174,9 @@ their models. See
 
 ### Which plans include AI?
 
-AI is included on paid plans (Starter and up). The Free plan has no AI: it runs
+AI is included on paid plans (Personal and up). The Free plan has no AI: it runs
 rule-based automation, and the **[AI rule drafter](../rules/building-with-ai.md)** needs a
-paid plan too. Bring-your-own-key (BYOK) requires the Business or Enterprise plan on your own
+paid plan too. Bring-your-own-key (BYOK) requires the Team or Enterprise plan on your own
 account.
 
 If you're a member of a team workspace whose owner is on a paid plan, you use that
@@ -184,7 +191,7 @@ and **cold outreach** — each usable as a rule condition. See
 ### Can I use my own AI keys?
 
 Yes — **BYOK** (Bring Your Own Key) lets you connect your own **OpenAI** or
-**Anthropic** key on the **Business** or **Enterprise** plan. It goes by the plan on your own
+**Anthropic** key on the **Team** or **Enterprise** plan. It goes by the plan on your own
 account, not a workspace you're a member of. See **[BYOK](../ai/byok.md)**.
 
 ### What does AI analysis cost me?
@@ -238,7 +245,14 @@ your invoices are there too. See
 
 ### Can I buy lifetime access?
 
-No. Paid plans are subscriptions; MailPrism doesn't sell one-time or lifetime access. See **[Billing & Plans](../account/billing.md#plans)**.
+No. Paid plans are subscriptions; MailPrism doesn't sell one-time or lifetime access.
+The founder price is a discount on a yearly subscription that lasts as long as the
+subscription does. See **[Billing & Plans](../account/billing.md#plans)**.
+
+### Do you offer refunds?
+
+No. Paid plans aren't refunded. You can cancel any time and keep your plan until the
+end of the period you've paid for. See **[Refunds](../account/billing.md#refunds)**.
 
 ### I have a gift code — where do I enter it?
 

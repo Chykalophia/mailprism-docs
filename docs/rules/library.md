@@ -82,7 +82,7 @@ Some templates are available on higher plans and show a small badge:
 
 - A <span class="mp-pill mp-pill--violet">Pro</span> badge — needs the Pro plan or higher.
 - An <span class="mp-pill mp-pill--blue">Enterprise</span> badge — needs the
-  Business plan or higher.
+  Team plan or higher.
 
 These badges are **enforced**: if your plan is below the badge, **Use Template** won't
 install it and you'll see a message saying which plan it needs. Templates with no tier

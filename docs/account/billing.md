@@ -35,7 +35,7 @@ The **Current Plan** card at the top shows:
 While your plan shows **Past Due**, Stripe retries the payment. Until it goes through
 or the retries run out, your plan's usage limits and AI keep working, so your mail is
 still sorted and AI replies still spend your AI credits. Features that need a specific
-plan, such as AI contact categories and AI Instant Nudge on Business, switch off until
+plan, such as AI contact categories and AI Instant Nudge on the Team plan, switch off until
 the payment goes through. If the retries run out and the subscription ends up unpaid or
 canceled, you're on Free: Free limits apply and AI stops, unless you're a member of a
 team workspace whose owner is on a paid plan.
@@ -57,8 +57,16 @@ MailPrism offers a free tier plus paid plans:
 
 - **Free** — get started at no cost. Free runs rule-based automation and has no AI,
   unless you're a member of a team workspace whose owner is on a paid plan.
-- **Starter**, **Pro**, **Business** — increasing limits and features.
+- **Personal** (formerly Starter), **Pro**, **Team** — increasing limits and features.
+  **Team** replaces Business and is priced **per seat**: you pay for each person in
+  the workspace.
 - **Enterprise** — custom needs and support.
+
+Paid plans can be billed **monthly** or **yearly**; yearly costs less per month.
+
+Each AI-written reply uses one **AI credit** from your plan's monthly allowance. Pro
+includes far more AI credits than Personal; the exact numbers are on the
+**[pricing page](https://mailprism.ai/pricing)**.
 
 Paid plans are subscriptions. MailPrism doesn't sell one-time or lifetime access. If
 the MailPrism team has given you a **gift code**, it puts your account on one of the
@@ -71,6 +79,38 @@ upgrade to.)
 To change plans, use **Upgrade** on the Current Plan card. Billing — including
 switching between **monthly** and **annual** — is handled in the secure Stripe
 portal.
+
+---
+
+## Private beta and founder price
+
+Both come with an invite code. The code decides which offer you get.
+
+### Private beta: 2 months of Pro free
+
+- After you sign up with a private beta invite, you start **Pro** with a card on file.
+  The first **2 months are free**.
+- Your Billing page shows a **Trial** badge until then.
+- **Nothing is charged if you cancel before the 2 months end.** Cancel through
+  **Manage Subscription**.
+- If you keep it, your subscription continues on Pro. On **yearly** billing your first
+  year is discounted; on monthly billing it continues at the monthly price. The
+  checkout shows the exact amount before you confirm.
+
+### Founder price
+
+- **40% off for life** on **Pro** or **Team**, as long as your subscription stays active.
+- **Yearly billing only.**
+- Limited to **100 accounts** in all, and offered by invite before the public launch.
+- If you cancel, the founder price ends with your subscription.
+
+---
+
+## Refunds
+
+Paid plans aren't refunded. You can cancel any time through **Manage Subscription**,
+and you keep your plan until the end of the period you've paid for. After that, your
+account moves to the **Free** plan.
 
 ---
 
@@ -135,9 +175,9 @@ The **AI email cleanup** add-on runs an extra AI pass that tidies messy
 forwarded threads — long reply chains, wrapped emails, multi-hop forwards —
 before they reach your assistant. The card adapts to your situation:
 
-- **Free or Starter plan** — upgrade to **Pro or above** to unlock it (this
+- **Free or Personal plan** — upgrade to **Pro or above** to unlock it (this
   applies even if you've added your own AI key).
-- **Business or Enterprise on your own account, with your own Anthropic key (BYOK)** — you're already covered;
+- **Team or Enterprise on your own account, with your own Anthropic key (BYOK)** — you're already covered;
   cleanup runs against your key and no add-on is needed.
 - **Pro or above, not yet enabled** — an **Enable** button starts checkout.
 - **Pro or above, already enabled** — shows the renewal date and a **Cancel at
@@ -166,7 +206,7 @@ Have one? On the Billing page, find the **Redeem Lifetime Code** card:
 2. Click **Redeem**.
 
 You'll see a confirmation once it's applied. Your plan becomes the tier the code
-grants — **Business** unless the code says otherwise. Some codes also lift your usage
+grants — **Team** unless the code says otherwise. Some codes also lift your usage
 limits; if yours does, the usage cards show **∞ unlimited**.
 
 After redeeming, the Billing page shows:
