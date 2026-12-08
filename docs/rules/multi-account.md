@@ -47,9 +47,11 @@ archiving promotions, flagging email from your manager, filing receipts.
 :::tip Match labels to the account
 Labels live inside a specific Gmail account. If an account doesn't have the label a
 rule's **Apply Label** names, MailPrism creates it there the first time the rule acts.
-If you turn off sync for an account or disconnect it, a rule that adds or removes a
-label found only in that account is switched off, and you get a notification. Turn it
-back on in **Rules** once the account is back.
+If you turn off sync for an account or disconnect it in MailPrism, a rule that adds
+or removes a label found only in that account is switched off, and you get a
+notification. It stays off when the account comes back: turn it on again in
+**Rules**. A rule set to an account you disconnected doesn't follow the account if you
+connect it again; choose it again under **Apply to Account**.
 :::
 
 ## How scope affects testing

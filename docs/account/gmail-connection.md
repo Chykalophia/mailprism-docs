@@ -187,7 +187,18 @@ your rules and settings are all kept.
 ## Disconnecting
 
 To stop MailPrism from accessing an account, click **Disconnect** on its row and
-confirm. Any rules tied to that account stop working until it's reconnected.
+confirm. Its rules stop running on it.
+
+**Disconnect** in MailPrism removes the account from MailPrism, so there is no
+**Reconnect** for it afterwards. To use it again, click **Connect Account** and
+add it as new. Rules set to **All connected accounts** then run on it again. A
+rule set to that account alone doesn't follow it back: open the rule in
+**Rules** and choose the account again under **Apply to Account**. A rule that
+adds or removes a label found only in that account may be switched off, with a
+notification; turn it back on in **Rules**.
+
+If you only want to pause an account for a while, turn off its sync instead (see
+above): it stays listed, and **Reactivate** brings it back.
 
 You can also remove access from Google directly at
 **[myaccount.google.com/permissions](https://myaccount.google.com/permissions)**.

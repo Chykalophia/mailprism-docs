@@ -143,7 +143,9 @@ or a long period of inactivity. When that happens, the account shows a
 To restore it, click **Reconnect** on that account and approve access again. You
 must sign in with the **same Google account** — selecting a different one is
 rejected so rules stay tied to the right mailbox. Your rules are kept and resume
-once the connection is restored.
+once the connection is restored. (A rule you switched off, or that MailPrism
+switched off when you turned off the account's sync, stays off until you turn
+it back on in **Rules**.)
 
 ## Disconnecting
 
@@ -157,8 +159,18 @@ account. You'll be asked to confirm.
 find MailPrism, and choose **Remove access**.
 
 :::warning Disconnecting stops automation
-While an account is disconnected, its rules won't run. Your rules are kept — they
-resume once you reconnect.
+While an account is disconnected, its rules won't run. What happens next depends
+on how you disconnected:
+
+- **Removed from Google**, or access expired: the account stays listed as
+  **Disconnected**. Click **Reconnect**, and your rules are kept and resume.
+- **Disconnect in MailPrism**: this removes the account from MailPrism, so there
+  is no **Reconnect** for it afterwards. To use it again, click **Connect
+  Account** and add it as new. Rules set to **All connected accounts** then run on it again. A
+  rule set to that account alone doesn't follow it back: open the rule in
+  **Rules** and choose the account again under **Apply to Account**. A rule that
+  adds or removes a label found only in that account may be switched off, with a
+  notification; turn it back on in **Rules**.
 :::
 
 ## Security & privacy

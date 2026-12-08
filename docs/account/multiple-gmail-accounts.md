@@ -126,8 +126,8 @@ See **[Per-account sync](./gmail-connection.md#per-account-sync)**.
 
 :::tip What runs on a new account
 MailPrism's built-in filters aren't tied to one account, so they act on the
-mail of each account you add too. Check what they do, and how to switch them
-off, in
+mail of each account you add too. Which of them act depends on your plan. Check
+what they do, and how to switch them off, in
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
