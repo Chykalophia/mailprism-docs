@@ -1,0 +1,139 @@
+---
+title: "Manage Multiple Gmail Accounts in One Inbox"
+sidebar_label: Several Gmail accounts in one inbox
+description: "Check work and personal Gmail in one place: connect several accounts, read them in one list, reply from the right address, and run rules on one or all."
+glance:
+  time: 5 minutes, plus Google's sign-in for each account
+  plan: Pro and above, for more than one account
+  where: [Settings, Gmail Accounts]
+  app: /settings/gmail
+  appLabel: Open Gmail Accounts
+---
+
+# Manage Multiple Gmail Accounts in One Inbox
+
+If you juggle a work address, a personal one and maybe a side project, you
+probably switch between Gmail tabs all day. MailPrism lets you connect several
+Gmail accounts and work them from one place: one list of mail, one set of rules,
+and a **From** picker so each reply leaves from the right address.
+
+Nothing is merged or forwarded. Each account stays its own Gmail mailbox, with
+its own labels, and MailPrism acts on each one through its own connection.
+
+<Intro>
+<InShort>
+
+In **Settings → Gmail Accounts**, click **Connect Account** for each extra
+address and approve Google's sign-in. Then choose **All accounts** in the
+inbox's account picker to see everything together, pick the sending address in
+**From** when you write, and set **Apply to Account** on each rule.
+
+</InShort>
+<BeforeYouStart>
+
+- **Pro or above**, to connect more than one Gmail account: Free and Starter
+  allow one. **Settings → Gmail Accounts** shows how many you've used and your
+  plan's limit; see **[Billing](./billing.md)**.
+- The password, or a signed-in browser, for each Google account you add.
+- For a Google Workspace address, your admin may need to approve MailPrism
+  first. See **[Connect Gmail](../getting-started/connecting-gmail.md)**.
+
+</BeforeYouStart>
+</Intro>
+
+<Steps>
+<Step app="/settings/gmail" hint="Connect Account opens Google's sign-in.">
+
+## Connect each account
+
+Open **Settings → Gmail Accounts** and click **Connect Account**. Choose the
+Google account to add and approve the same permissions as your first account.
+Repeat for each address.
+
+Each Gmail mailbox can be active in only one MailPrism workspace at a time. If
+an account is already connected in another workspace, disconnect it there first.
+
+<Screenshot
+  src="/img/screens/getting-started/connecting-gmail.webp"
+  alt="Settings → Gmail Accounts listing a connected account with Sync Labels, Create Label and Disconnect, plus sync and email processing settings"
+/>
+
+</Step>
+<Step app="/settings/gmail" hint="Set Primary on the account you use most.">
+
+## Choose your primary account
+
+One account is your **Primary**: your default for actions that need one. To
+change it, click **Set Primary** on another account in **Settings → Gmail
+Accounts**. See
+**[Managing your Gmail connection](./gmail-connection.md#set-a-primary-account)**.
+
+</Step>
+<Step hint="The account picker appears once two or more accounts are connected.">
+
+## Read them in one list
+
+With two or more accounts connected, an account picker appears above the
+inbox list. Choose **All accounts** to see every account's mail together, or
+one address to focus on it. Your choice stays as you move around, and it
+combines with search and the other filters. See
+**[Search & filters](../inbox/search-and-filters.md#account)**.
+
+</Step>
+<Step hint="From becomes a picker when you have more than one account.">
+
+## Reply from the right address
+
+When you write or reply, the **From** field becomes a picker. Choose which
+account sends the message; verified aliases of that account appear too. See
+**[Choosing the account to send from](../inbox/composing.md#choosing-the-account-to-send-from)**.
+
+</Step>
+<Step app="/rules/new" hint="Apply to Account is in the rule's Basic Information.">
+
+## Run rules on one account or all
+
+Each rule has an **Apply to Account** picker in its **Basic Information**.
+Choose **All connected accounts** for habits you want everywhere, such as
+filing receipts, or one address for rules that belong to it, such as labeling
+a client's project mail in your work inbox.
+
+Labels live inside each Gmail account. If an account doesn't have the label a
+rule's **Apply Label** names, MailPrism creates it there the first time the rule
+acts. See **[Rules across multiple accounts](../rules/multi-account.md)**.
+
+</Step>
+<Step hint="Turn Sync off to pause one account without disconnecting it.">
+
+## Pause one account when you need to
+
+To stop MailPrism working on one account for a while, turn off its **Sync**
+switch under **Sync Settings** in **Settings → Gmail Accounts**. Your rules are
+kept, but a rule that adds or removes a label found only in that mailbox is
+switched off, and MailPrism sends you a notification naming it. Switching sync
+back on doesn't switch those rules on again: turn them back on in **Rules**.
+See **[Per-account sync](./gmail-connection.md#per-account-sync)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+**Settings → Gmail Accounts** lists each address as **Connected**, and choosing
+**All accounts** in the inbox shows mail from all of them.
+
+</DoneWhen>
+
+:::tip What runs on a new account
+MailPrism's built-in filters aren't tied to one account, so they act on the
+mail of each account you add too. Check what they do, and how to switch them
+off, in
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+:::
+
+## Related
+
+- [Connect Gmail](../getting-started/connecting-gmail.md)
+- [Managing your Gmail connection](./gmail-connection.md)
+- [Rules across multiple accounts](../rules/multi-account.md)
+- [Your inbox](../inbox/overview.md)

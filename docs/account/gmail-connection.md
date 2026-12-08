@@ -54,8 +54,10 @@ controls, depending on the account's state:
 - **Reactivate** — if an account is showing **Inactive**, click **Reactivate** on
   its row to switch sync back on.
 
-Your rules are kept either way — they simply don't run on a paused account until
-sync is back on.
+Your rules are kept, and they don't run on a paused account until sync is back on.
+One exception: when you turn sync off, a rule that adds or removes a label found only
+in that account is switched off, and MailPrism sends you a notification naming it.
+Switching sync back on doesn't switch it on again; turn it back on in **Rules**.
 
 ---
 

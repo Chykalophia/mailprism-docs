@@ -1,0 +1,132 @@
+---
+title: "Get Notified Only for Important Emails in Gmail"
+sidebar_label: Alerts for important emails
+description: "Too many Gmail notifications? Get an email alert only when a key client, your boss or a message you care about arrives, with one MailPrism rule."
+glance:
+  time: 5 minutes
+  plan: Every plan
+  where: [Rules, Create rule, Rule builder]
+  app: /rules/new
+  appLabel: Open Create rule
+---
+
+# Get Notified Only for Important Emails
+
+Being told about every email means you stop noticing the ones that matter. With
+one MailPrism rule you get a separate alert email only when a message you care
+about arrives: from a key client, from your manager, from anyone at a company,
+or with a word like *contract* in the subject. Everything else waits in your
+inbox until you get to it.
+
+<Intro>
+<InShort>
+
+Open **Rules → Create rule → Rule builder**. Add a condition such as
+**From (Email)** · *equals* · the person's address, add the action **Send Me a
+Notification Email**, and save with the rule switched on. Each matching email
+now sends you an alert.
+
+</InShort>
+<BeforeYouStart>
+
+- A connected Gmail account. See **[Connect Gmail](../getting-started/connecting-gmail.md)**.
+- The addresses, company domain or words that mark the emails you care about.
+
+</BeforeYouStart>
+</Intro>
+
+<Steps>
+<Step hint="One condition is enough to start.">
+
+## Decide what counts as important
+
+Pick the condition that describes the emails you don't want to miss:
+
+| You want an alert for | Condition |
+|-----------------------|-----------|
+| One person | **From (Email)** · *equals* · `priya@lumenhealth.io` |
+| Anyone at a client's company | **From (Email)** · *contains* · `@lumenhealth.io` |
+| A kind of email, by its subject | **Subject** · *contains* · `contract` |
+| Anything the AI rates as urgent | **AI Urgency** · *equals* · **High** |
+
+**AI Urgency** needs a plan that includes AI. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. The other
+three conditions work on every plan. Every field is in the
+**[Conditions reference](../rules/conditions.md)**.
+
+</Step>
+<Step app="/rules/new" hint="Choose Rule builder at the top right.">
+
+## Start a rule
+
+Go to **Rules → Create rule** and choose **Rule builder** at the top right.
+Give the rule a name you'll recognize in the alert, such as **Lumen Health
+emails**: it appears in the alert's subject.
+
+</Step>
+<Step hint="Set Match to ANY to list several people in one rule.">
+
+## Add your conditions
+
+Add the condition you picked. To be alerted for several people or companies
+with one rule, add a condition for each and set **Match** to **ANY**, so that
+any one of them is enough. See
+**[Combining conditions](../rules/conditions.md#combining-conditions)**.
+
+</Step>
+<Step hint="Pick Send Me a Notification Email from the action list.">
+
+## Add the alert
+
+Under **Actions**, add **Send Me a Notification Email**. You can add more
+actions to the same rule, for example **Add Star** or **Apply Label**, so the
+email also stands out in Gmail.
+
+</Step>
+<Step hint="Save with Enabled on, then test it from the Edit page.">
+
+## Save, then test
+
+Save the rule with **Enabled** on. To check it, open the rule, choose **Edit**,
+and in the **Test Rule** card choose **Test Against Last 10 Emails**. You see
+which of your recent emails it would match. A test never runs the actions, so
+it sends no alert. See **[Testing rules](../rules/testing.md)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next matching email brings an alert from MailPrism with the subject
+*MailPrism: Rule "Lumen Health emails" triggered*. It names the email that
+matched and has a **View rule** button. See
+**[Rule notification emails](./rule-notification-emails.md)**.
+
+</DoneWhen>
+
+<Screenshot
+  src="/img/screens/emails/rule-notification.webp"
+  alt="A rule notification email: Rule Triggered, the rule name, the matched email's subject, the actions taken, a View rule button, and a footer explaining why you got it"
+  width={720}
+/>
+
+## Good to know
+
+- **Where alerts go.** To the email address you sign in to MailPrism with. Each
+  match sends one alert, even if MailPrism retries the rule.
+- **When.** Rules run as mail arrives. During **quiet hours**, if you set them,
+  the rule waits until the window ends, and so does the alert. See
+  **[How rules work](../rules/overview.md#how-often-rules-run)**.
+- **Stopping it.** Remove the action or switch the rule off. Unsubscribing from
+  MailPrism's digest and alert emails doesn't stop rule alerts.
+- **Gmail's own setting.** Gmail's mobile app can notify you for high-priority
+  mail only (in the app's settings, under your account's **Notifications**).
+  Gmail decides what is high priority there; a MailPrism rule alerts you for
+  exactly the senders and words you chose.
+
+## Related
+
+- [Rule notification emails](./rule-notification-emails.md)
+- [Create your first rule](../getting-started/first-rule.md)
+- [Actions reference](../rules/actions.md)
+- [Notification settings](../account/notifications.md)

@@ -45,5 +45,6 @@ If you'd rather get these in Slack, Teams or Google Chat, use a
 
 ## Related
 
+- [Get notified only for important emails](./notify-for-important-emails.md): a step-by-step guide
 - [Actions reference](../rules/actions.md#notify)
 - [Alerts, digests & reports](./alerts-and-digests.md)

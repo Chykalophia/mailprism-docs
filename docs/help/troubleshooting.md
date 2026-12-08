@@ -100,7 +100,8 @@ If a rule matched mail you didn't intend:
 - **Disable** the rule while you adjust it, rather than deleting it.
 - For sending actions, switch **Send reply** to **Draft reply** until you trust it.
 
-See **[Best practices](../rules/best-practices.md)**.
+See **[Best practices](../rules/best-practices.md)**, and, for an email you
+can't find, **[Why did an email skip my inbox?](./email-skipped-inbox.md)**.
 
 ## I can't undo an action
 

@@ -178,6 +178,7 @@ const sidebars: SidebarsConfig = {
         'notifications/in-app',
         'notifications/alerts-and-digests',
         'notifications/rule-notification-emails',
+        'notifications/notify-for-important-emails',
         'notifications/account-emails',
         'notifications/sent-from-your-gmail',
         'notifications/chat-and-webhooks',
@@ -198,6 +199,7 @@ const sidebars: SidebarsConfig = {
         'account/account-security',
         'account/passkeys',
         'account/gmail-connection',
+        'account/multiple-gmail-accounts',
         'account/workspaces-and-teams',
         'account/billing',
         'account/notifications',
@@ -220,6 +222,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'help/faq',
         'help/troubleshooting',
+        'help/email-skipped-inbox',
         'help/privacy-security',
         'help/glossary',
         'help/contact-support',
