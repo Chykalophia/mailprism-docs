@@ -83,7 +83,8 @@ Out of the box, MailPrism's built-in filters label and archive bulk mail. On a
 plan that includes AI, with AI processing allowed, they sort newsletters,
 promotions, social notifications, receipts and updates, and cold outreach. A Free
 member of a team whose owner is on a paid plan uses that team's AI. Without AI,
-they go by Gmail's own tabs:
+the cold outreach and receipts filters don't act, and the others go by Gmail's
+own tabs:
 mail Gmail filed under Promotions, Social or Forums, unless Gmail marked it
 important or it comes from someone you already write to. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.

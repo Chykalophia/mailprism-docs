@@ -59,7 +59,8 @@ you create any rule:
 Which filters can act depends on your plan. Promotions, social notifications and
 newsletters can be recognized from Gmail's own inbox tabs, so they can act on every
 plan, Free included. Cold outreach and receipts need AI analysis: a plan that
-includes AI, with AI processing allowed.
+includes AI, with AI processing allowed. A Free member of a team whose owner is
+on a paid plan uses that team's AI.
 
 The first check of a newly connected account looks back about two days, so recent
 mail already in your inbox can be sorted too.
