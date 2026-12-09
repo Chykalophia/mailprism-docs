@@ -39,8 +39,8 @@ Once you've added a valid key (and AI processing is on), the AI features listed 
 - **You're billed directly** by OpenAI or Anthropic at their rates.
 - MailPrism's platform AI credits are **not consumed** for calls your key handles.
 
-If you've added both keys, your OpenAI key is tried first, then your Anthropic key.
-There's no setting in the app to change this order.
+If you've added both keys, MailPrism picks which one a call uses. If that call fails,
+the work can move to your other key or to MailPrism's own AI.
 
 ### What runs on your key
 
