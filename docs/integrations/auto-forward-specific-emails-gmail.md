@@ -43,7 +43,7 @@ Rules**, then make a rule whose conditions pick the emails and whose action is
 
 ## Way 1: Gmail's own forwarding filter
 
-<Steps>
+<Steps id="gmail">
 <Step hint="Gmail sends a link to the other address; it must be clicked there.">
 
 ## Add and confirm the forwarding address
@@ -56,8 +56,9 @@ Rules**, then make a rule whose conditions pick the emails and whose action is
    and click the link.
 5. Back in Gmail, refresh the settings page.
 
-Leave forwarding set to **Disable forwarding**. The other choice, **Forward a
-copy of incoming mail to**, sends *all* your new mail. Google's own advice for
+Leave forwarding set to **Disable forwarding**. If it's set to **Forward a copy
+of incoming mail to**, choose **Disable forwarding** and click **Save Changes**:
+that choice sends *all* your new mail. Google's own advice for
 forwarding only some messages is to keep automatic forwarding off and use a
 filter instead.
 
@@ -95,7 +96,7 @@ A rule can pick emails by more than words in the subject: by how you know the
 sender, by the time it arrived, or by what MailPrism's AI reads in it. Each
 forward is logged, and you set how many may go per hour and per day.
 
-<Steps>
+<Steps id="mailprism">
 <Step
   app="/settings/forwarding"
   shot="/img/screens/integrations/forwarding.webp"
@@ -126,7 +127,7 @@ that describe the emails to forward:
 |---------------------|-----------|
 | Everything from one sender | **From (Email)** · *equals* · `billing@acme.com` |
 | Anything from a client's company | **From (Email)** · *matches regex* · `@acme\.com$` |
-| Invoices and receipts, by subject | **Subject** · *contains* · `invoice` |
+| Invoices or receipts, by subject | **Subject** · *contains* · `invoice`, and **Subject** · *contains* · `receipt`, with **Match** set to **ANY** |
 | Only emails with files | **Has Attachment** · *is true* |
 | Bills, however they're worded | **AI Category** · *equals* · **Financial/Billing** |
 

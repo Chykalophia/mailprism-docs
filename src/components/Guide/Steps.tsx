@@ -149,7 +149,7 @@ export function Step(props: StepProps) {
  * ticks in this browser. Walkthrough shows the real screen with a spotlight.
  * Deep links: ?view=steps or ?view=walk, and #<step-heading-id>.
  */
-export default function Steps({children}: {children: React.ReactNode}) {
+export default function Steps({children, id}: {children: React.ReactNode; id?: string}) {
   const {pathname, search, hash} = useLocation();
   const steps = useMemo(
     () => Children.toArray(children).filter((c): c is React.ReactElement<StepProps> => isValidElement(c)),
@@ -161,7 +161,8 @@ export default function Steps({children}: {children: React.ReactNode}) {
   const [view, setView] = useState<View>('read');
   const [current, setCurrent] = useState(0);
   const [done, setDone] = useState<Set<number>>(new Set());
-  const doneKey = `mp-done:${pathname}`;
+  // A page with more than one list gives each an id, so their progress is kept apart.
+  const doneKey = id ? `mp-done:${pathname}#${id}` : `mp-done:${pathname}`;
 
   useEffect(() => {
     const q = new URLSearchParams(search).get('view');
