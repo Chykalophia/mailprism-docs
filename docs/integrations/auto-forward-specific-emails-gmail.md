@@ -1,0 +1,203 @@
+---
+title: "How to Auto-Forward Specific Emails in Gmail"
+sidebar_label: Auto-forward specific emails
+description: "Forward only certain Gmail emails, like receipts to your accountant or client mail to an assistant: Gmail's own filter, step by step, or one MailPrism rule."
+glance:
+  time: 10 minutes, plus checking the other inbox
+  plan: Every plan
+  where: [Settings, Forwarding Rules]
+  app: /settings/forwarding
+  appLabel: Open Forwarding Rules
+---
+
+# How to Auto-Forward Specific Emails in Gmail
+
+Gmail can forward every new email to another address, but most people want only
+some of them: receipts and invoices to an accountant, one client's mail to an
+assistant, alerts to a shared inbox. There are two ways to do it. Gmail's own
+way is a **forwarding address plus a filter**. MailPrism's way is a **verified
+address plus a rule**, with limits and a log of what went. This page shows both,
+and what each can't do.
+
+<Intro>
+<InShort>
+
+**In Gmail:** add the address under **Settings → See all settings → Forwarding
+and POP/IMAP**, click the link Gmail sends to it, then create a filter for the
+emails you want and tick **Forward it**.
+
+**In MailPrism:** add and verify the address under **Settings → Forwarding
+Rules**, then make a rule whose conditions pick the emails and whose action is
+**Forward Email**.
+
+</InShort>
+<BeforeYouStart>
+
+- Access to the other inbox, to confirm it's yours to send to.
+- Permission to share that mail: a forward passes on what the sender wrote.
+- Gmail on a computer. Google's steps for forwarding are written for Gmail on
+  the web, not the phone app.
+
+</BeforeYouStart>
+</Intro>
+
+## Way 1: Gmail's own forwarding filter
+
+<Steps>
+<Step hint="Gmail sends a link to the other address; it must be clicked there.">
+
+## Add and confirm the forwarding address
+
+1. In Gmail on your computer, click the gear, then **See all settings**.
+2. Open the **Forwarding and POP/IMAP** tab and click **Add a forwarding
+   address**.
+3. Enter the other address, then click **Next**, **Proceed** and **OK**.
+4. Gmail sends a verification email to that address. Open it in the other inbox
+   and click the link.
+5. Back in Gmail, refresh the settings page.
+
+Leave forwarding set to **Disable forwarding**. The other choice, **Forward a
+copy of incoming mail to**, sends *all* your new mail. Google's own advice for
+forwarding only some messages is to keep automatic forwarding off and use a
+filter instead.
+
+</Step>
+<Step hint="Test the search first, then turn it into a filter.">
+
+## Make a filter for the emails you want
+
+1. Click **Show search options** at the right of Gmail's search box.
+2. Describe the emails. For example: **From** `billing@acme.com`, or **Subject**
+   `invoice OR receipt`, and tick **Has attachment** if you only want ones with
+   files.
+3. Click **Search** and check that the right emails show up, and nothing else.
+4. Open **Show search options** again and click **Create filter**.
+5. Tick **Forward it** and choose the address you confirmed.
+6. Click **Create filter**.
+
+</Step>
+</Steps>
+
+**Good to know about Gmail's way:**
+
+- **One address per filter.** To send the same emails to two people, Google says
+  to make a filter for each forwarding address.
+- **New mail only.** A forwarding filter acts on email as it arrives. Emails you
+  already have aren't forwarded, even if they match: forward those by hand.
+- **Spam isn't forwarded.** Google says it forwards all new messages except spam.
+- **You'll see a notice.** For about a week, Gmail shows a banner that you are
+  forwarding your email, as a safety check. If you ever see one you didn't set
+  up, Google advises changing your password and turning forwarding off.
+
+## Way 2: A MailPrism forwarding rule
+
+A rule can pick emails by more than words in the subject: by how you know the
+sender, by the time it arrived, or by what MailPrism's AI reads in it. Each
+forward is logged, and you set how many may go per hour and per day.
+
+<Steps>
+<Step
+  app="/settings/forwarding"
+  shot="/img/screens/integrations/forwarding.webp"
+  shotAlt="Forwarding Rules settings, with the Add Address button at the top right"
+  spot={{x: 85.8, y: 5.8, w: 10.6, h: 5.4}}
+  hint="MailPrism emails a 6-digit code to the new address.">
+
+## Add and verify the address
+
+Open **Settings → Forwarding Rules** and click **Add Address**. Enter the
+**Email Address**, and a **Nickname** such as *Accountant* if you like.
+
+MailPrism emails a **6-digit code** to that address. Next to the address, click
+**Enter code** and type it in. The code expires after 60 minutes; click **Resend
+code** for a new one. Rules can forward only to verified addresses.
+Step by step, with your limits: **[Forward email to another
+address](./forwarding.md)**.
+
+</Step>
+<Step app="/rules/new" hint="Choose Rule builder at the top right.">
+
+## Pick the emails with conditions
+
+Go to **Rules → Create rule** and choose **Rule builder**. Add the conditions
+that describe the emails to forward:
+
+| You want to forward | Condition |
+|---------------------|-----------|
+| Everything from one sender | **From (Email)** · *equals* · `billing@acme.com` |
+| Anything from a client's company | **From (Email)** · *matches regex* · `@acme\.com$` |
+| Invoices and receipts, by subject | **Subject** · *contains* · `invoice` |
+| Only emails with files | **Has Attachment** · *is true* |
+| Bills, however they're worded | **AI Category** · *equals* · **Financial/Billing** |
+
+To forward when any one of several conditions matches, set **Match** to
+**ANY**. See **[Combining conditions](../rules/conditions.md#combining-conditions)**.
+
+**AI Category** needs a plan that includes AI, with AI processing allowed in
+**Settings → Privacy → AI Data Processing**; without both, it never matches. The
+Free plan has no AI, unless you're a member of a team workspace whose owner is
+on a paid plan. The other conditions work on every plan. Every field is in the
+**[Conditions reference](../rules/conditions.md)**.
+
+</Step>
+<Step hint="Only verified addresses appear in the dropdown.">
+
+## Add the Forward Email action
+
+Under **Actions**, add **Forward Email** and choose the verified address from
+the dropdown. You can add other actions to the same rule, such as **Apply
+Label**, so you can see in Gmail which emails went out.
+
+</Step>
+<Step hint="A test never runs the actions, so nothing is forwarded.">
+
+## Save, then test
+
+Save the rule with **Enabled** on. To check it, open the rule, choose **Edit**,
+and in the **Test Rule** card choose **Test Against Last 10 Emails**. You see
+which of your recent emails it would match. A test never runs the actions, so
+nothing is forwarded. See **[Testing rules](../rules/testing.md)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next matching email arrives in the other inbox, and it is listed under
+**Forwarding Activity** on the **Forwarding Rules** page, which also shows how
+much of your limit is used.
+
+</DoneWhen>
+
+**Good to know about MailPrism's way:**
+
+- **Text, not attachments.** MailPrism's **Forward Email** action sends the
+  email's text. It doesn't include the attachments. If the other person needs
+  the files, such as PDF receipts for your accountant, use Gmail's own filter
+  for that mail.
+- **It goes from your Gmail.** The forward is sent from the Gmail account the
+  email arrived in, so the other person sees your address.
+- **New mail only.** Rules run as mail arrives. Emails you already have aren't
+  forwarded; forward those by hand.
+- **Limits.** Under **Forwarding Settings** on the same page, click **Edit** to
+  set **Max forwards per day** (1 to 2,000) and **Max forwards per hour** (1 to
+  500). MailPrism also applies its own caps; the lower one wins.
+- **No undo.** A forward can't be taken back, and **Undo** in the
+  **[Rule logs](../analytics/rule-logs-and-undo.md)** doesn't reverse it. Only
+  forward to people you trust.
+
+## Which way to use
+
+| | Gmail filter | MailPrism rule |
+|---|---|---|
+| Attachments | Forwarded with the email | Not included |
+| Picks emails by | Sender, recipient, words, size, attachments | Sender, recipient, words, attachments, plus how you know the sender, when it arrived, and the AI's reading of it |
+| Limits you set | None | Forwards per hour and per day |
+
+## Related
+
+- [Forward email to another address](./forwarding.md): every MailPrism
+  forwarding setting.
+- [Actions reference: Forward options](../rules/actions.md#forward-options)
+- [Create your first rule](../getting-started/first-rule.md)
+- [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.
