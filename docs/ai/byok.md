@@ -10,6 +10,9 @@ By default, AI analysis runs through MailPrism. **Bring Your Own Key (BYOK)** le
 connect your own provider account instead, so analysis is billed to you directly and
 runs against your own rate limits.
 
+New to BYOK, or deciding whether you need it? Start with
+**[What is BYOK?](./what-is-byok.md)**
+
 ## Supported providers
 
 | Provider | Status |
