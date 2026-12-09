@@ -53,9 +53,10 @@ this table: on the Team and Enterprise plans, an Anthropic key covers it
 directly — cleanup runs against your key, so you don't need the add-on.
 
 :::info When MailPrism's AI steps in
-If your key fails (for example, it hits its own limit or is revoked), MailPrism tries
-your other key if you've saved one, then falls back to its own AI so nothing stops working. Of those fallback calls, only an
-AI-written reply spends credits: one of your plan's AI credits per reply. If you're
+If your key fails (for example, it hits its own limit or is revoked), MailPrism moves
+the work to another provider it can use, which may be your other saved key or
+MailPrism's own AI, so nothing stops working. Of the calls that run on MailPrism's
+own AI, only an AI-written reply spends credits: one of your plan's AI credits per reply. If you're
 out of credits, that reply isn't written; everything else keeps running.
 :::
 
