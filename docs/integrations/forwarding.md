@@ -26,7 +26,8 @@ action to a rule and pick the address.
 <BeforeYouStart>
 
 - Access to the other inbox, to read the verification code.
-- Permission to share that mail. Forwarded emails include all original content.
+- Permission to share that mail. A forward sends the whole email by default,
+  but not its attachments.
 
 </BeforeYouStart>
 </Intro>
@@ -52,7 +53,7 @@ easy to pick later.
 
 MailPrism emails a **6-digit code** to the new address. Next to the address,
 click **Enter code** and type it in. The code expires after 60 minutes; use
-**Resend Verification** for a new one. After five wrong tries, request a new
+**Resend code** for a new one. After five wrong tries, request a new
 code.
 
 An address must be verified before rules can forward to it.
@@ -95,12 +96,15 @@ much of your limit is used.
 </DoneWhen>
 
 :::warning Forward responsibly
-Forwarding sends the whole email from your Gmail account. It can't be undone from [Rule logs](../analytics/rule-logs-and-undo.md). Only forward
+Forwarding sends the whole email by default, without its attachments, from
+your Gmail account. It can't be undone from [Rule logs](../analytics/rule-logs-and-undo.md). Only forward
 to people you trust and have permission to share with.
 :::
 
 ## Related
 
+- [How to auto-forward specific emails in Gmail](./auto-forward-specific-emails-gmail.md):
+  Gmail's own forwarding filter next to a MailPrism rule, and when to use each.
 - [Actions reference: Forward options](../rules/actions.md#forward-options)
 - [Preferences: Forwarding addresses](../account/preferences.md#forwarding-addresses)
 - [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.
