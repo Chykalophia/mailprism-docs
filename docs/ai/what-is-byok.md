@@ -160,7 +160,8 @@ Bringing your own key is an option on top of that:
   rules, AI replies and drafts, nudge follow-ups and summaries. A few checks,
   such as the **Test Rule** preview, stay on MailPrism's AI.
 - **If your key fails:** MailPrism falls back to its own AI so your mail keeps
-  being processed, and those calls use your plan's AI credits.
+  being processed. Only AI-written replies spend credits: a reply written on
+  MailPrism's AI that way spends one of your plan's AI credits.
 - **Your key:** encrypted at rest, validated when you save it, and you can
   test, replace or remove it in **Settings → Integrations**.
 - **What it used:** the **Analytics** page shows what share of AI operations

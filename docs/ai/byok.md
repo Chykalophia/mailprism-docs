@@ -54,8 +54,9 @@ directly — cleanup runs against your key, so you don't need the add-on.
 
 :::info When MailPrism's AI steps in
 If your key fails (for example, it hits its own limit or is revoked), MailPrism falls
-back to its own AI so nothing stops working — and those fallback calls **do** use
-platform credits.
+back to its own AI so nothing stops working. Of those fallback calls, only an
+AI-written reply spends credits: one of your plan's AI credits per reply. If you're
+out of credits, that reply isn't written; everything else keeps running.
 :::
 
 Your key is **encrypted at rest** and never logged or exposed.
@@ -88,8 +89,8 @@ From the provider's integration page you can:
 
 - **Test** — re-validate the key against the provider.
 - **Replace** — swap in a new key.
-- **Remove** — delete the key. After removal, MailPrism falls back to platform
-  credits for that provider's operations.
+- **Remove** — delete the key. After removal, that provider's operations run on
+  MailPrism's own AI, and each AI-written reply spends one of your plan's AI credits.
 
 :::warning Keep your key secure
 Treat your API key like a password. Never share it or paste it into client-side code.
