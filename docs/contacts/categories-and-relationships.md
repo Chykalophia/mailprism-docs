@@ -45,7 +45,7 @@ You can also create your own categories with two scopes:
 | **Workspace** | Shared with everyone in your workspace |
 
 Assign a category when you add or edit a contact, or filter the contacts list by
-category. On Business-tier workspaces with [AI enabled](../ai/overview.md), the
+category. On Team-plan workspaces with [AI enabled](../ai/overview.md), the
 **Detect** button can suggest a category automatically.
 
 :::tip Don't confuse category with status

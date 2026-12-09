@@ -35,7 +35,7 @@ The **Current Plan** card at the top shows:
 While your plan shows **Past Due**, Stripe retries the payment. Until it goes through
 or the retries run out, your plan's usage limits and AI keep working, so your mail is
 still sorted and AI replies still spend your AI credits. Features that need a specific
-plan, such as AI contact categories and AI Instant Nudge on Business, switch off until
+plan, such as AI contact categories and AI Instant Nudge on the Team plan, switch off until
 the payment goes through. If the retries run out and the subscription ends up unpaid or
 canceled, you're on Free: Free limits apply and AI stops, unless you're a member of a
 team workspace whose owner is on a paid plan.
@@ -57,7 +57,7 @@ MailPrism offers a free tier plus paid plans:
 
 - **Free** — get started at no cost. Free runs rule-based automation and has no AI,
   unless you're a member of a team workspace whose owner is on a paid plan.
-- **Starter**, **Pro**, **Business** — increasing limits and features.
+- **Personal** (formerly Starter), **Pro**, **Team** (formerly Business) — increasing limits and features.
 - **Enterprise** — custom needs and support.
 
 Paid plans are subscriptions. MailPrism doesn't sell one-time or lifetime access. If
@@ -135,9 +135,9 @@ The **AI email cleanup** add-on runs an extra AI pass that tidies messy
 forwarded threads — long reply chains, wrapped emails, multi-hop forwards —
 before they reach your assistant. The card adapts to your situation:
 
-- **Free or Starter plan** — upgrade to **Pro or above** to unlock it (this
+- **Free or Personal plan** — upgrade to **Pro or above** to unlock it (this
   applies even if you've added your own AI key).
-- **Business or Enterprise on your own account, with your own Anthropic key (BYOK)** — you're already covered;
+- **Team or Enterprise on your own account, with your own Anthropic key (BYOK)** — you're already covered;
   cleanup runs against your key and no add-on is needed.
 - **Pro or above, not yet enabled** — an **Enable** button starts checkout.
 - **Pro or above, already enabled** — shows the renewal date and a **Cancel at
@@ -166,7 +166,7 @@ Have one? On the Billing page, find the **Redeem Lifetime Code** card:
 2. Click **Redeem**.
 
 You'll see a confirmation once it's applied. Your plan becomes the tier the code
-grants — **Business** unless the code says otherwise. Some codes also lift your usage
+grants — **Team** unless the code says otherwise. Some codes also lift your usage
 limits; if yours does, the usage cards show **∞ unlimited**.
 
 After redeeming, the Billing page shows:

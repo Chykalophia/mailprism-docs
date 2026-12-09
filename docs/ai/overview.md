@@ -19,10 +19,10 @@ off, nothing is sent for AI analysis. See **[AI privacy & consent](./privacy-and
 :::
 
 :::note Which plans include AI
-AI is included on paid plans (Starter and up). The Free plan has no AI: it runs
+AI is included on paid plans (Personal and up). The Free plan has no AI: it runs
 rule-based automation, and AI features, the
 **[AI rule drafter](../rules/building-with-ai.md)** included, need a paid plan.
-Bring-your-own-key (BYOK) is available on Business and Enterprise.
+Bring-your-own-key (BYOK) is available on Team and Enterprise.
 
 If you're a member of a team workspace whose owner is on a paid plan, you use that
 team's AI, even if your own plan is Free.
