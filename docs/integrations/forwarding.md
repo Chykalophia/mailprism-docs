@@ -96,8 +96,8 @@ much of your limit is used.
 </DoneWhen>
 
 :::warning Forward responsibly
-Forwarding sends the email's text, without its attachments, from your Gmail
-account. It can't be undone from [Rule logs](../analytics/rule-logs-and-undo.md). Only forward
+Forwarding sends the whole email by default, without its attachments, from
+your Gmail account. It can't be undone from [Rule logs](../analytics/rule-logs-and-undo.md). Only forward
 to people you trust and have permission to share with.
 :::
 

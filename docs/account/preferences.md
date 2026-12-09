@@ -200,7 +200,7 @@ to. (Set up the forwarding action itself in your rules.)
   `[FWD]`.
 
 :::warning Forward responsibly
-A forward sends the email's text, but not its attachments. Only forward to addresses you trust
+A forward sends the whole email by default, but not its attachments. Only forward to addresses you trust
 and have permission to share with.
 :::
 
