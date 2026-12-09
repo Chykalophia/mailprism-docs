@@ -147,7 +147,8 @@ try does with your key.
 MailPrism is an app for Gmail that sorts your mail with rules and AI, tracks
 which conversations need your reply and which are waiting on someone else, and
 drafts replies. Its AI works out of the box: paid plans include a monthly
-allowance of AI credits, and each AI-written reply spends one.
+allowance of AI credits, and each AI-written reply spends one. Free has no AI,
+unless you're a member of a team workspace whose owner is on a paid plan.
 
 Bringing your own key is an option on top of that:
 
