@@ -39,8 +39,8 @@ Once you've added a valid key (and AI processing is on), the AI features listed 
 - **You're billed directly** by OpenAI or Anthropic at their rates.
 - MailPrism's platform AI credits are **not consumed** for calls your key handles.
 
-If you've added both keys, MailPrism picks which one a call uses. If that call fails,
-the work can move to your other key or to MailPrism's own AI.
+If you've added both keys, MailPrism picks which one a call tries first. If that key
+fails, your other key is tried next, and MailPrism's own AI only after both have failed.
 
 ### What runs on your key
 
@@ -53,11 +53,13 @@ this table: on the Team and Enterprise plans, an Anthropic key covers it
 directly — cleanup runs against your key, so you don't need the add-on.
 
 :::info When MailPrism's AI steps in
-If your key fails (for example, it hits its own limit or is revoked), MailPrism moves
-the work to another provider it can use, which may be your other saved key or
-MailPrism's own AI, so nothing stops working. Of the calls that run on MailPrism's
-own AI, only an AI-written reply spends credits: one of your plan's AI credits per reply. If you're
-out of credits, that reply isn't written; everything else keeps running.
+If your key fails (for example, it hits its own limit or is revoked), MailPrism tries
+your other saved key, if you have one, and moves the work to its own AI only when
+every key of yours has failed, so nothing stops working. Of the calls that run on
+MailPrism's own AI, only an AI-written reply spends credits: one of your plan's AI
+credits per reply. Being out of credits doesn't stop your own keys: a reply is still
+written on any key of yours that works. Only when all your keys have failed and
+you're out of credits is that reply not written; everything else keeps running.
 :::
 
 Your key is **encrypted at rest** and never logged or exposed.
