@@ -26,8 +26,8 @@ action to a rule and pick the address.
 <BeforeYouStart>
 
 - Access to the other inbox, to read the verification code.
-- Permission to share that mail. A forward includes the email's full text, but
-  not its attachments.
+- Permission to share that mail. A forward sends the whole email by default,
+  but not its attachments.
 
 </BeforeYouStart>
 </Intro>
@@ -96,7 +96,8 @@ much of your limit is used.
 </DoneWhen>
 
 :::warning Forward responsibly
-Forwarding sends the whole email from your Gmail account. It can't be undone from [Rule logs](../analytics/rule-logs-and-undo.md). Only forward
+Forwarding sends the email's text, without its attachments, from your Gmail
+account. It can't be undone from [Rule logs](../analytics/rule-logs-and-undo.md). Only forward
 to people you trust and have permission to share with.
 :::
 

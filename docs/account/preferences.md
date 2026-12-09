@@ -187,7 +187,7 @@ to. (Set up the forwarding action itself in your rules.)
   **6-digit verification code** to that address. The code expires after an hour.
 - An address **must be verified** before it can receive forwarded mail. Click **Enter
   code** next to the address and type the code from that email. Use **Resend
-  Verification** for a new code. Five wrong guesses lock the code until you request a
+  code** for a new code. Five wrong guesses lock the code until you request a
   new one.
 - Toggle an address on or off, send a **test** forward, or remove it.
 
@@ -200,7 +200,7 @@ to. (Set up the forwarding action itself in your rules.)
   `[FWD]`.
 
 :::warning Forward responsibly
-Forwarded emails include all original content. Only forward to addresses you trust
+A forward sends the email's text, but not its attachments. Only forward to addresses you trust
 and have permission to share with.
 :::
 

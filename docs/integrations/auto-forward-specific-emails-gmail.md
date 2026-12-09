@@ -175,6 +175,9 @@ much of your limit is used.
   email's text. It doesn't include the attachments. If the other person needs
   the files, such as PDF receipts for your accountant, use Gmail's own filter
   for that mail.
+- **Full email, or trimmed.** By default the action forwards the **Full email
+  (no cleaning)**. In the action you can pick **Trim signatures only** or
+  **Just the new message**, which drops the signature and the older replies.
 - **It goes from your Gmail.** The forward is sent from the Gmail account the
   email arrived in, so the other person sees your address.
 - **New mail only.** Rules run as mail arrives. Emails you already have aren't
