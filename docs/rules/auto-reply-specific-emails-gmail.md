@@ -1,0 +1,230 @@
+---
+title: "How to Auto-Reply to Specific Emails in Gmail"
+sidebar_label: Auto-reply to specific senders
+description: "Send an automatic reply only to certain senders or emails in Gmail, not to everyone: Gmail's template filter, step by step, or a MailPrism rule that drafts or sends it."
+glance:
+  time: 15 minutes
+  plan: Every plan
+  where: [Rules, Create rule, Rule builder]
+  app: /rules/new
+  appLabel: Open Create rule
+---
+
+# How to Auto-Reply to Specific Emails in Gmail
+
+Gmail's vacation responder answers everyone. Most of the time that's not what you
+want. You want new leads to hear back right away, or a client's "invoice" emails to
+get a quick "got it, paying this week", and everybody else to get nothing.
+
+Gmail can do that with a **template** and a **filter**. MailPrism does it with a
+**rule** that either sends the reply or leaves it as a draft for you to check
+first. This page shows both.
+
+<Intro>
+<InShort>
+
+**In Gmail:** turn on **Templates** under **Settings → See all settings →
+Advanced**, save your reply as a template, then make a filter for the emails and
+tick **Send template**.
+
+**In MailPrism:** save your reply under **Settings → Email Templates → Quick
+Replies**, then go to **Rules → Create rule → Rule builder**, add conditions that
+pick the emails, and add **Create Draft Reply** (you check and send) or **Send
+Auto-Reply** (it goes out on its own).
+
+</InShort>
+<BeforeYouStart>
+
+- The words of your reply. Write it so it reads right for anyone the rule might
+  answer.
+- Gmail on a computer. Google says templates can only be turned on and used in
+  Gmail on a computer.
+- For MailPrism's way: a connected Gmail account. See
+  **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
+
+</BeforeYouStart>
+</Intro>
+
+## Way 1: A Gmail template and filter
+
+<Steps id="gmail">
+<Step hint="Templates are off until you turn them on.">
+
+## Turn on templates
+
+1. In Gmail on your computer, click **Settings** (the gear) at the top right.
+2. Click **See all settings**, then the **Advanced** tab.
+3. Next to **Templates**, click **Enable**.
+4. Click **Save Changes** at the bottom.
+
+</Step>
+<Step hint="The template is the reply the filter will send.">
+
+## Save your reply as a template
+
+1. Click **Compose** and write the reply.
+2. Click **More options** at the bottom of the draft, then **Templates**.
+3. Choose **Save draft as template**, then **Save as new template**.
+
+</Step>
+<Step hint="Check the search first, then turn it into a filter.">
+
+## Make the filter that sends it
+
+1. Click **Show search options** at the right of Gmail's search box.
+2. Describe the emails to answer. For example: **From** `orders@client.com`, or
+   **Subject** `quote request`.
+3. Click **Search** and check that only the right emails show up.
+4. Open **Show search options** again and click **Create filter**.
+5. Tick **Send template** and pick your template.
+6. Click **Create filter**.
+
+</Step>
+</Steps>
+
+**Good to know about Gmail's way:**
+
+- **It always sends.** There's no draft step: every email the filter matches gets
+  the template straight away.
+- **Test it on yourself.** Google's help page doesn't say how Gmail handles a
+  sender who writes again and again, or another auto-reply writing back. Send a
+  test from a second address you own before you rely on it.
+- **Changing it later.** Your filters are under **Settings → See all settings →
+  Filters and Blocked Addresses**, with **Edit** and **Delete** next to each.
+  Change the template itself from **Compose → More options → Templates**.
+
+## Way 2: A MailPrism rule
+
+A rule can pick emails by more than words: by whether the sender has written to you
+before, whether they're in your contacts, or what MailPrism's AI reads in the
+email. It can **draft** the reply instead of sending it, and every reply it
+makes is listed in the **Rule Logs**.
+
+<Steps id="mailprism">
+<Step
+  app="/settings/templates"
+  shot="/img/screens/productivity/templates.webp"
+  shotAlt="Settings, Email Templates, with the Quick Replies list"
+  hint="A quick reply is fixed text, so the rule says exactly what you wrote.">
+
+## Save your reply as a quick reply
+
+Open **Settings → Email Templates**. Under **Quick Replies**, click **Add Reply**
+and fill in the **Name**, the **Subject** and the **Message**. Save it.
+
+Would you rather the reply fit each email? An **AI template** writes a fresh reply
+from your instructions every time. AI templates are a premium feature, and each
+AI-written reply spends one of your plan's AI credits (none if you use your own
+AI key). See
+**[Email templates](../productivity/templates.md#ai-templates)**.
+
+</Step>
+<Step
+  app="/rules/new"
+  shot="/img/screens/rules/builder.webp"
+  shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
+  spot={{x: 88.6, y: 7.6, w: 8.9, h: 4.6}}
+  hint="Choose Rule builder at the top right.">
+
+## Pick the emails to answer
+
+Go to **Rules → Create rule**, choose **Rule builder**, and name the rule, like
+*Reply to new leads*. Then add conditions:
+
+| You want to answer | Condition |
+|--------------------|-----------|
+| One sender | **From (Email)** · *equals* · `orders@client.com` |
+| Anyone at a client's company | **From (Email)** · *matches regex* · `@client\.com$` |
+| Emails about one thing | **Subject** · *contains* · `quote request` |
+| People who've never emailed you before | **Sender History** · *equals* · **First-time sender** |
+| Only people in your contacts | **Is Known Contact** · *is true* |
+
+Put two together to narrow it down: *Subject contains "quote request"* **and**
+*First-time sender* answers new enquiries and leaves your regulars alone. To
+answer when any one condition matches, set **Match** to **ANY**. Every field is in
+the **[Conditions reference](./conditions.md)**.
+
+</Step>
+<Step
+  shot="/img/screens/rules/edit.webp"
+  shotAlt="The rule builder form"
+  hint="Start with a draft. Switch to sending once you trust it.">
+
+## Add the reply action
+
+Under **Actions**, add one of these and pick your quick reply in its list:
+
+- **Create Draft Reply** saves the reply as a draft in the email's thread in
+  Gmail. Nothing leaves until you open it and click send.
+- **Send Auto-Reply** sends it from your Gmail account, in the same thread.
+
+Make sure you pick your quick reply. The list starts on **AI Generated (no
+template)**, which lets the AI write each reply itself. With **Send Auto-Reply**,
+that means replies go out that you never read. See the
+**[Actions reference](./actions.md#replies--sending)**.
+
+</Step>
+<Step
+  shot="/img/screens/rules/edit.webp"
+  shotAlt="The Enabled switch next to the rule name"
+  spot={{x: 58.3, y: 23.8, w: 18.4, h: 6}}
+  hint="A test never runs the actions, so nothing is sent.">
+
+## Save, then test
+
+Save the rule with **Enabled** on. To check it before the next email comes in,
+open the rule, choose **Edit**, and in the **Test Rule** card choose **Test
+Against Last 10 Emails**. You see which of your recent emails it would have
+answered. A test never runs the actions, so nothing is drafted or sent. See
+**[Testing rules](./testing.md)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next matching email gets your reply: a draft waiting in its Gmail thread, or a
+sent reply in the thread. In MailPrism, **Analytics → Rule Logs** lists the email,
+with the rule that answered it.
+
+</DoneWhen>
+
+**Good to know about MailPrism's way:**
+
+- **It won't argue with robots.** A rule skips emails that are themselves
+  auto-replies, out-of-office notes or mailing-list posts, so two auto-replies
+  can't keep writing to each other.
+- **One reply per email.** A rule answers each email once, even if Gmail hands it
+  over twice. MailPrism also limits how many automatic replies one address can
+  get from you in a day.
+- **Forged senders get nothing.** When Gmail can't confirm an email really came
+  from the address it shows, **Send Auto-Reply** doesn't answer it, so a faked
+  sender can't make your account write to a stranger.
+- **A sent reply can't be pulled back.** **Undo** in the Rule Logs can't recall
+  an email that went out, which is why a draft is the safer start. Undo leaves
+  drafts in place too: delete one in Gmail if you don't want it. See
+  **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+- **New mail only.** A rule answers emails as they arrive, not ones already in
+  your inbox.
+- **Away for a while?** For an "I'm out until Monday" reply to everyone, use
+  **[Auto-responders](../tracking/auto-responders.md)** instead.
+
+## Which way to use
+
+| | Gmail template filter | MailPrism rule |
+|---|---|---|
+| Picks emails by | Sender, recipient, words, size, attachments | Sender, recipient, words, attachments, whether you know the sender, and the AI's reading of it |
+| Check before it goes | No, it always sends | Yes, with **Create Draft Reply** |
+| Reply that fits each email | No, the same text every time | Yes, with an AI template |
+| Skips auto-replies and mailing lists | Not stated by Google | Yes |
+| Shows what it answered | No | Rule Logs, with the reason |
+
+## Related
+
+- [Email templates](../productivity/templates.md): quick replies, AI templates and
+  their variables.
+- [Actions reference](./actions.md#replies--sending): every reply and send action.
+- [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md)
+- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md)
+
+**[See how MailPrism handles your Gmail](https://mailprism.ai/?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide)**

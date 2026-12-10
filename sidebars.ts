@@ -62,6 +62,8 @@ const sidebars: SidebarsConfig = {
       items: [
         'rules/overview',
         'rules/auto-move-emails-to-folder-gmail',
+        'rules/gmail-filter-multiple-email-addresses',
+        'rules/auto-reply-specific-emails-gmail',
         'rules/conditions',
         'rules/actions',
         'rules/building-with-ai',
