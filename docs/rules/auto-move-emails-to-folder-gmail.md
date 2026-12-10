@@ -199,9 +199,9 @@ In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
 **Good to know about MailPrism's way:**
 
 - **You can put it back.** Open **Analytics → Rule Logs**, find the email, and
-  click **Undo**: it goes back to your inbox and the label comes off. Undo takes
-  back only what that rule did, so labels the email already had, and changes
-  made since, stay. That works for 48 hours by default (a workspace owner or
+  click **Undo**. It reverses the changes that rule made: the email comes back
+  to your inbox, and the label comes off if the rule added it. Labels the email
+  already had, and changes made since, stay. That works for 48 hours by default (a workspace owner or
   admin can set 24 or 72). See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **New mail only.** A rule moves emails as they arrive. To move the ones you
