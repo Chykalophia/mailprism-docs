@@ -222,7 +222,7 @@ In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
 
 | | Gmail filter | MailPrism rule |
 |---|---|---|
-| Picks emails by | Sender, recipient, words, size, attachments | The same, plus how often and how well you know the sender, when it arrived, and the AI's reading of it |
+| Picks emails by | Sender, recipient, words, size, attachments | Sender, recipient, words, whether it has attachments, how often and how well you know the sender, when it arrived, and the AI's reading of it |
 | Emails you already have | Can move them too | New mail only |
 | Shows what it moved | No | Rule Logs, with the reason |
 | Put one back | By hand in Gmail | **Undo** in Rule Logs, for 48 hours by default |
