@@ -160,8 +160,11 @@ Fix the rule that moved it, rather than moving each email back by hand:
 
 ## Nothing in MailPrism? Check Gmail's own filters
 
-If neither the Rule Logs nor Spam Protection's list shows the email, MailPrism
-has no record of moving it, and something outside MailPrism may have. But
+If neither the Rule Logs nor Spam Protection's list shows the email, first
+check whether you screened out its sender: open the email's details and choose
+**Sender page**. If it says **Screened out**, MailPrism archived the email (see
+the step above). If not, MailPrism has no record of moving it, and something
+outside MailPrism may have. But
 these records don't go back forever: Spam Protection keeps its catches for 30
 days, and how far the Rule Logs go back depends on your plan. For an older
 email, look for Spam Protection's label on it, **MailPrism/Spam** unless you
