@@ -17,7 +17,7 @@ newsletters, two webinars and a conference you went to in 2023, and half your
 inbox is mail you never read.
 
 Gmail can unsubscribe you for you: from a single email, or from a list of
-everyone who sends you mail in bulk. MailPrism adds one page that groups those
+your active subscriptions. MailPrism adds one page that groups those
 senders by company, unsubscribes from a whole company's lists at once, and keeps
 a history of what it did. This page shows each way.
 
@@ -87,8 +87,8 @@ senders often still offer it.
 
 ## Way 2: Gmail's Manage subscriptions
 
-Gmail added a list of everyone you get bulk mail from in July 2025. Google says
-it's still rolling out, so you may not have it yet.
+Gmail added **Manage subscriptions**, a list of your active email subscriptions,
+in July 2025. Google says it's still rolling out, so you may not have it yet.
 
 <Steps id="gmail-manage">
 <Step hint="On a phone, tap Menu at the top left.">
@@ -125,7 +125,8 @@ future emails straight to Spam. See
 - **One click per sender.** Google doesn't describe a way to select many senders
   and unsubscribe from them all at once.
 - **Old emails stay.** Unsubscribing stops new mail. To clear what's already
-  there, search for the sender, select all and delete, or see
+  there, search for the sender, select all and delete. Gmail deletes whole
+  conversations, so open any thread you're unsure of first. Or see
   **[How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md)**.
 - **Wrong sender?** If something you wanted lands in Spam, open it and click
   **Report not spam** to bring that sender's mail back to your inbox.
@@ -164,8 +165,8 @@ write, their email count, and two buttons:
 | **Unsub** | Unsubscribe from that one sender |
 | **Ignore** (the crossed-out eye) | Hide the sender from this list, and keep getting their mail |
 
-To unsubscribe from everything a company sends, click **Unsubscribe All** at the
-top of the open group.
+To unsubscribe from every sender in a group (one company on one domain), click
+**Unsubscribe All** at the top of the open group.
 
 MailPrism uses the sender's own unsubscribe channel: the one-click link most
 senders offer, an unsubscribe email when that's what they provide, or the
@@ -197,8 +198,9 @@ Their mail stops once they've processed it, which can take a day or two.
 **Good to know about MailPrism's way:**
 
 - **Old emails stay.** Like Gmail, unsubscribing stops new mail and leaves what
-  you already have. Done all on a **Newsletters & promotions** bundle in your
-  **[inbox](./overview.md#bundles)** clears them out of the way in one click.
+  you already have. Clicking **Done all** on the **Newsletters & promotions**
+  bundle in your **[inbox](./overview.md#bundles)** clears them out of the way
+  in one click.
 - **For senders who keep coming back,** a rule can do it as their mail arrives:
   the **Unsubscribe from Sender** action, on a narrow condition like one
   sender's domain. It only works on emails that carry an unsubscribe header. See

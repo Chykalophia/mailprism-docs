@@ -83,7 +83,8 @@ In the Gmail app on Android, iPhone or iPad, it's the same: open the email, tap
 From now on, every email from that address lands in **Spam**, not your inbox.
 Gmail deletes mail in Spam for good after 30 days. Google's help talks only about
 future emails, so to clear the ones they already sent, search for `from:` and
-their address, select them all and delete.
+their address, select them all and delete. Gmail deletes whole conversations,
+so open any thread with your own replies in it first.
 
 </Step>
 <Step hint="Changed your mind? Unblock from the same menu.">
@@ -233,7 +234,8 @@ Spam, Trash or All Mail, depending on the action. In MailPrism,
 
 - **New mail only.** A rule acts on emails as they arrive. To clear what's
   already there, search Gmail for the sender (`from:@example.com`), select all
-  and delete.
+  and delete. Gmail deletes whole conversations, so open any thread you're
+  unsure of first.
 - **One rule, many senders.** Add a sender to the same rule whenever a new one
   turns up, instead of blocking each in Gmail.
 - **Watch it first.** Not sure about a pattern? Start with **Archive**, which you
