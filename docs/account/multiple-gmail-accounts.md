@@ -31,7 +31,7 @@ inbox's account picker to see everything together, pick the sending address in
 </InShort>
 <BeforeYouStart>
 
-- **Pro or above**, to connect more than one Gmail account: Free and Starter
+- **Pro or above**, to connect more than one Gmail account: Free and Personal
   allow one. **Settings → Gmail Accounts** shows how many you've used and your
   plan's limit; see **[Billing](./billing.md)**.
 - The password, or a signed-in browser, for each Google account you add.

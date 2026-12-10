@@ -10,7 +10,7 @@ description: The dashboard widget that surfaces what MailPrism's automations did
 doing on your behalf — so you can see the AI at work without digging through logs.
 
 :::info Needs AI on
-Insights only appear while AI is on and your plan includes AI analysis (Starter and
+Insights only appear while AI is on and your plan includes AI analysis (Personal and
 up). If you turn AI off, MailPrism stops analyzing your email and no new insights are
 generated. See **[AI privacy & consent](./privacy-and-consent.md)**.
 :::

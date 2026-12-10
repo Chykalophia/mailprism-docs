@@ -55,7 +55,7 @@ primary provider, with OpenAI as the fallback) to analyze your email. You
 can turn AI off at any time in **Settings → Privacy → AI Data Processing**. While it's
 off, nothing is sent for AI analysis.
 
-When AI is on (and your plan includes it — Starter and up):
+When AI is on (and your plan includes it — Personal and up):
 
 - The email's **subject, sender, recipients (To/Cc), and body text** are sent to an AI
   provider to produce the signals — category, urgency, sentiment, and so on. For reply

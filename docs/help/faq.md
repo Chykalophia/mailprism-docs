@@ -167,7 +167,7 @@ their models. See
 
 ### Which plans include AI?
 
-AI is included on paid plans (Starter and up). The Free plan has no AI: it runs
+AI is included on paid plans (Personal and up). The Free plan has no AI: it runs
 rule-based automation, and the **[AI rule drafter](../rules/building-with-ai.md)** needs a
 paid plan too. Bring-your-own-key (BYOK) requires the Business or Enterprise plan on your own
 account.
