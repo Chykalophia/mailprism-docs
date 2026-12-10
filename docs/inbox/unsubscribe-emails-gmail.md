@@ -202,7 +202,8 @@ Their mail stops once they've processed it, which can take a day or two.
   you already have. **Done all** on the **Newsletters & promotions** bundle in
   your **[inbox](./overview.md#bundles)** clears the whole bundle in one click,
   including newsletters you still read, so open the bundle first. By default it
-  archives them and marks them read.
+  archives them and marks them read; check the **▾** next to it, since a saved
+  choice for the bundle can keep them in your inbox instead.
 - **For senders who keep coming back,** a rule can do it as their mail arrives:
   the **Unsubscribe from Sender** action, on a narrow condition like one
   sender's domain. It only works on emails that carry an unsubscribe header. See
