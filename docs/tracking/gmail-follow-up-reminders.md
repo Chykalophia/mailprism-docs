@@ -27,8 +27,8 @@ stops by itself when they reply. This page shows all three.
 **Nudges** tick **Suggest emails to follow up on**. Or snooze the email to the day
 you want it back.
 
-**In MailPrism:** open **Replies**, open the thread you're waiting on, and on its
-**Nudge** button choose **Remind Me**. You get a reminder email on your schedule,
+**In MailPrism:** open **Replies**, open the thread you're waiting on, click the arrow
+on its **Nudge** button, and choose **Remind Me**. You get a reminder email on your schedule,
 and the reminders stop once they write back.
 
 </InShort>
@@ -110,29 +110,33 @@ follow up on. See **[Reply tracking](./overview.md)**.
 
 ## Start a reminder from the Nudge button
 
-On the email, click the arrow next to the **Nudge** button. You get two kinds:
+On the email, click the arrow next to the **Nudge** button and pick from the menu.
+You get two kinds:
 
 | Choose | What happens |
 |--------|--------------|
 | **Remind Me** | MailPrism emails *you* a reminder about the thread |
 | **Nudge Them** | MailPrism sends a short follow-up *to them*, from your Gmail account, in the same thread |
 
-On an email you sent, the main **Nudge** button starts **Nudge Them**, which writes
-to the other person. To be reminded yourself, use the arrow and choose **Remind
-Me** (it uses your default timing), or **Configure Reminder…** to set the timing
-first.
+In **Replies**, a click on the main **Nudge** button itself starts **Remind Me**,
+even on an email you sent. Use the arrow menu whenever you want to be sure which
+one you get. **Remind Me** from the menu uses MailPrism's built-in timing: a
+reminder 2, 4 and 7 days after you start it, three in all. To pick your own timing,
+choose **Configure Reminder...** instead.
 
 </Step>
-<Step hint="The popup shows a preview of every date.">
+<Step hint="The popup counts the days from when you start it.">
 
 ## Set when it reminds you
 
-**Configure Reminder…** opens **Quick Reminder Setup**. Set **First reminder in**
+**Configure Reminder...** opens **Quick Reminder Setup**. Set **First reminder in**
 (say, 3 days), **Then every**, and **Maximum**, the most reminders it will send. The
-**Schedule** line shows the day each one would go out. Click **Start Reminder**.
+**Schedule** line shows which day after you start it each one goes out. Click
+**Start Reminder**.
 
-**Configure Nudge…** opens the same setup for **Nudge Them**, where **Tone** picks
-which built-in follow-up message goes to the other person. See
+**Configure Nudge...** opens **Quick Nudge Setup** for **Nudge Them**. It has the
+same timing fields, and **Tone** picks which follow-up message goes to the other
+person. Click **Start Nudge**. See
 **[Nudges and reminders](./nudges-and-reminders.md#flow-configuration)**.
 
 </Step>
@@ -153,9 +157,9 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 - **Your own emails don't count.** If you answer the thread yourself, a **Remind Me**
   keeps going. Cancel it from the **Nudge** button, or take the `@Nudge` label off
   in Gmail.
-- **Nudge Them writes as you.** It sends to the other person from your Gmail
-  account, using MailPrism's built-in follow-up messages. If you'd rather write the
-  follow-up yourself, start with **Remind Me**.
+- **Nudge Them writes as you.** It sends to the first address in the email's **To**
+  line, from your Gmail account, using MailPrism's built-in follow-up messages. If
+  you'd rather write the follow-up yourself, start with **Remind Me**.
 - **A rule can start them too.** The **Start Nudge Flow** and **Start Reminder
   Flow** actions start one on every email a rule picks. See the
   **[Actions reference](../rules/actions.md)**.
@@ -170,11 +174,21 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 | How it reaches you | A suggestion at the top of your inbox | The email back at the top of your inbox | A reminder email to you |
 | Can follow up with them for you | No | No | Yes, with **Nudge Them** |
 
-## Related
+## Related guides
+
+- [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): an automatic answer to the senders you choose.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+- [How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md): clear out mail you never keep, once it's old.
+
+## See also
 
 - [Nudges and reminders](./nudges-and-reminders.md): every setting, and when a
   nudge stops.
 - [Reply tracking](./overview.md): Needs Action, Awaiting Reply and the Replies view.
-- [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md)
 
-**[See how MailPrism handles your Gmail](https://mailprism.ai/?utm_source=docs&utm_medium=guide&utm_campaign=gmail-follow-up-reminders)**
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-gmail-follow-up-reminders&utm_medium=guide#signup)**

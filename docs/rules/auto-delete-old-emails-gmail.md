@@ -28,9 +28,10 @@ in. This page shows both.
 at the top left, click the **Select all** link, then **Delete**. Repeat it now
 and then, because Gmail won't do it for you.
 
-**In MailPrism:** go to **Rules → Create rule → Rule builder**, pick the emails you
-never keep, add **Email Age (Days)** · *greater than* · `30`, and add **Move to
-Trash**. Each new email the rule picks goes to Trash once it's that old.
+**In MailPrism:** go to **Rules → Create rule → Rule builder**, switch **Enabled**
+off, pick the emails you never keep, and add **Move to Trash**. Test it, add **Email
+Age (Days)** · *greater than* · `30`, then switch it on. Once a new email the rule
+picks is that old, its conversation goes to Trash.
 
 </InShort>
 <BeforeYouStart>
@@ -103,8 +104,13 @@ Want it gone sooner? In **Trash**, click **Empty Trash now**.
 A rule can wait. When an email arrives that the rule would act on once it's old
 enough, MailPrism sets a check for the day it crosses that age. On that day it looks
 at the email again, as it is in Gmail by then, and moves it to Trash if the rule
-still matches. If you've read it, moved it, or switched the rule off in the
-meantime, the rule takes that into account.
+still matches. If you've switched the rule off in the meantime, or the email no
+longer fits a condition, like **Is Unread** after you've read it, nothing happens.
+
+**Move to Trash acts on the whole conversation.** When the rule trashes an email,
+the Gmail conversation it's in goes to Trash with it, newer replies included. That's
+why this works best for one-way mail, like newsletters, promos and alerts, that
+nobody replies to.
 
 <Steps id="mailprism">
 <Step
@@ -112,12 +118,15 @@ meantime, the rule takes that into account.
   shot="/img/screens/rules/builder.webp"
   shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
   spot={{x: 88.6, y: 7.6, w: 8.9, h: 4.6}}
-  hint="Choose Rule builder at the top right.">
+  hint="Switch Enabled off first. A new rule starts switched on.">
 
-## Pick the emails you never keep
+## Build it switched off
 
 Go to **Rules → Create rule**, choose **Rule builder**, and name the rule, like
-*Trash old newsletters*. Then add conditions that pick the emails:
+*Trash old newsletters*. Next to the name, switch **Enabled** off. A new rule starts
+switched on, and you don't want this one running before its age condition is in.
+
+Then add conditions that pick the emails:
 
 | You want to clear | Condition |
 |-------------------|-----------|
@@ -130,79 +139,79 @@ Put two together to narrow it down: *From contains "newsletter"* **and** *Is
 Unread* clears the newsletters you never got to and keeps the ones you read. Every
 field is in the **[Conditions reference](./conditions.md)**.
 
+Under **Actions**, add **Move to Trash**. A rule needs an action before it saves.
+Save it, with **Enabled** still off.
+
 </Step>
 <Step
   shot="/img/screens/rules/edit.webp"
   shotAlt="The rule builder form"
   hint="Test before you add the age. Today's emails are all young.">
 
-## Test it, then add the age
+## Test what it picks
 
 A test checks your emails as they are right now. It can't fast-forward time, and
 your most recent emails are usually too new to pass an age condition. So test the
-picking first: open the rule, choose
-**Edit**, and in the **Test Rule** card choose **Test Against Last 10 Emails**. You
-see which recent emails your conditions pick. A test never runs the actions.
-See **[Testing rules](./testing.md)**.
+picking first: open the rule, choose **Edit**, and in the **Test Rule** card choose
+**Test Against Last 10 Emails**. You see which recent emails your conditions pick.
+A test never runs the actions, and it works while the rule is off. See
+**[Testing rules](./testing.md)**.
 
-Happy with what it picks? Add one more condition:
-
-**Email Age (Days)** · *greater than* · `30`
-
-Use any number of days up to 365, or **Email Age (Hours)** for less than a day.
-
-</Step>
-<Step
-  shot="/img/screens/rules/edit.webp"
-  shotAlt="The rule builder form"
-  hint="Not sure yet? Archive first. Archive can be undone.">
-
-## Add Move to Trash
-
-Under **Actions**, add **Move to Trash**. The email goes to Gmail's **Trash**, where
-Gmail keeps it for 30 days before deleting it for good.
-
-Not ready to trash things yet? Add **Archive** instead for a few weeks. It takes the
-email out of your inbox and keeps it in **All Mail**, where you can always find it.
-The Rule Logs can undo an archive only for a short while after it runs (48 hours
-unless your workspace changed it). Switch to **Move to Trash** once what it catches
-looks boring. See the
-**[Actions reference](./actions.md)**.
+Picking something you'd want to keep? Tighten the conditions and test again.
 
 </Step>
 <Step
   shot="/img/screens/rules/edit.webp"
   shotAlt="The Enabled switch next to the rule name"
   spot={{x: 58.3, y: 23.8, w: 18.4, h: 6}}
-  hint="It starts with mail that arrives after you save.">
+  hint="It starts with mail that arrives after you switch it on.">
 
-## Save it with Enabled on
+## Add the age, then switch it on
 
-Save the rule with **Enabled** on. From now on, each email that arrives and fits
-the rule gets its check for the day it's old enough.
+Still on the **Edit** page, add one more condition:
+
+**Email Age (Days)** · *greater than* · `30`
+
+Use any number of days up to 365, or **Email Age (Hours)** for less than a day.
+Check that the age condition is there, then switch **Enabled** on and save. From
+now on, each email that arrives and fits the rule gets its check for the day it's
+old enough.
+
+Not ready to trash things yet? Use **Archive** in place of **Move to Trash** for a
+few weeks. It also acts on the whole conversation, takes it out of your inbox and
+keeps it in **All Mail**, where you can always find it. The Rule Logs can undo an
+archive only for a short while after it runs (48 hours unless your workspace
+changed it). Switch to **Move to Trash** once what it catches looks boring. See the
+**[Actions reference](./actions.md)**.
 
 </Step>
 </Steps>
 
 <DoneWhen>
 
-From the day you save it, each new email the rule picks goes to Gmail's Trash once
-it passes the age you set. In MailPrism, **Analytics → Rule Logs** lists each one,
-with the rule that moved it.
+From the day you switch it on, once a new email the rule picks passes the age you
+set, its conversation goes to Gmail's Trash. Gmail keeps it there for 30 days before
+deleting it for good. In MailPrism, **Analytics → Rule Logs** lists each one, with
+the rule that moved it.
 
 </DoneWhen>
 
 **Good to know about MailPrism's way:**
 
 - **New mail only.** The rule plans its checks as emails arrive, so mail that was
-  already in Gmail before you saved it isn't touched. Clear that once with Gmail's
-  search (Way 1), and the rule keeps it clear after that.
-- **Trash can't be undone from the log.** A run that moved an email to Trash has no
-  **Undo** in the Rule Logs. The email sits in Gmail's Trash for 30 days, and you
+  already in Gmail before you switched it on isn't touched. Clear that once with
+  Gmail's search (Way 1), and the rule keeps it clear after that.
+- **The whole conversation goes.** Like Gmail's **Delete**, a rule's **Move to
+  Trash** takes the conversation, not one email. Keep the rule to mail nobody
+  replies to.
+- **Trash can't be undone from the log.** A run that moved a conversation to Trash
+  has no **Undo** in the Rule Logs. It sits in Gmail's Trash for 30 days, and you
   can move it back from there. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
-- **Never on its own.** Don't save a rule with only **Email Age** in it. That would
-  trash every email you get once it's old enough, clients included.
+- **Never on its own.** Don't switch on a rule with only **Email Age** in it, or a
+  **Move to Trash** rule before its age condition is in. The first trashes every
+  email you get once it's old enough, clients included. The second trashes what it
+  picks the moment it arrives.
 - **Switching it off stops it.** A rule you turn off before an email's day comes
   doesn't act on that email.
 
@@ -213,14 +222,26 @@ with the rule that moved it.
 | Clears the mail you have today | Yes | No, new mail only |
 | Keeps clearing it from now on | No, you repeat it | Yes |
 | Picks emails by | Sender, label, category, words, age | Sender, label, words, read or unread, age, and more |
+| Removes | Whole conversations | Whole conversations |
 | Looks at the email again before it acts | No | Yes, on the day it's old enough |
 | Shows what it cleared | No | Rule Logs, with the rule that did it |
 
-## Related
+## Related guides
 
-- [Conditions reference](./conditions.md#time-based-fields): Email Age and the other time
-  conditions.
-- [How to automatically move emails to a folder in Gmail](./auto-move-emails-to-folder-gmail.md)
-- [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md)
+- [How to automatically move emails to a folder in Gmail](./auto-move-emails-to-folder-gmail.md): label and archive chosen emails as they arrive.
+- [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
 
-**[See how MailPrism handles your Gmail](https://mailprism.ai/?utm_source=docs&utm_medium=guide&utm_campaign=auto-delete-old-emails-gmail)**
+## See also
+
+- [Conditions reference](./conditions.md#time-based-fields): Email Age and the
+  other time conditions.
+- [Rule logs and undo](../analytics/rule-logs-and-undo.md): what each rule did,
+  and what you can put back.
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-auto-delete-old-emails-gmail&utm_medium=guide#signup)**
