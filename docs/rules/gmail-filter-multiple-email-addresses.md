@@ -157,10 +157,10 @@ If you'd rather keep it to one line, use **From (Email)** · *matches regex*:
 | A few exact addresses | `^(amy@example\.com\|david@example\.com)$` |
 | Two companies | `@(example\.com\|example\.org)$` |
 
-Put a `\` before each dot. A pattern over 500 characters won't save. One over
-200 characters, or with a repeat inside a repeat like `(a+)+`, still saves, but
-MailPrism treats it as unsafe and that condition never matches, so test it (last
-step).
+Put a `\` before each dot. A pattern over 500 characters won't save. One of 201
+to 500 characters, or one with a repeat inside a repeat like `(a+)+`, still
+saves, but MailPrism treats it as unsafe and that condition never matches, so
+test it (last step).
 Patterns are in the **[Conditions reference](./conditions.md)**.
 
 </Step>
