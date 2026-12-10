@@ -230,6 +230,14 @@ Your paid plan keeps working until the end of the period you've paid for. After 
 your account moves to the **Free** plan. See
 **[Billing & Plans](../account/billing.md)**.
 
+### Do you offer refunds?
+
+No. Paid plans aren't refunded, including for unused time when you cancel or
+downgrade. You can cancel any time from **Settings → Billing**, and you keep your
+plan until the end of the period you've paid for. On a free trial, cancel before it
+ends and nothing is charged. If we charge you by mistake, we correct it. See
+**[Billing & Plans](../account/billing.md#common-billing-questions)**.
+
 ### How do I update my card or get an invoice?
 
 Open the **Stripe customer portal** via **Manage Subscription** on the Billing page;
