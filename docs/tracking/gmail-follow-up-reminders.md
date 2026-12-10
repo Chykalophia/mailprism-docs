@@ -1,0 +1,199 @@
+---
+title: "How to Get Follow-Up Reminders in Gmail"
+sidebar_label: Follow-up reminders in Gmail
+description: "Get reminded when someone hasn't replied to your email: Gmail's nudges and Snooze, step by step, or a MailPrism reminder that stops by itself once they write back."
+glance:
+  time: 5 minutes
+  plan: Every plan
+  where: [Replies, An email, Nudge]
+  app: /mail/replies
+  appLabel: Open Replies
+---
+
+# How to Get Follow-Up Reminders in Gmail
+
+You send a quote, a proposal, a "did you get a chance to look at this?" And then
+nothing. A week later you remember, or you don't.
+
+Gmail has two ways to bring that email back to you: **nudges**, which suggest
+emails to follow up on at the top of your inbox, and **Snooze**, which brings an
+email back on a day you pick. MailPrism adds a reminder that watches the thread and
+stops by itself when they reply. This page shows all three.
+
+<Intro>
+<InShort>
+
+**In Gmail:** go to **Settings → See all settings → General**, and next to
+**Nudges** tick **Suggest emails to follow up on**. Or snooze the email to the day
+you want it back.
+
+**In MailPrism:** open **Replies**, open the thread you're waiting on, click the arrow
+on its **Nudge** button, and choose **Remind Me**. You get a reminder email on your schedule,
+and the reminders stop once they write back.
+
+</InShort>
+<BeforeYouStart>
+
+- Gmail on a computer for Gmail's settings.
+- For Gmail's nudges: conversation view turned on. Google says nudges need it.
+- For MailPrism's way: a connected Gmail account. See
+  **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
+
+</BeforeYouStart>
+</Intro>
+
+## Way 1: Gmail's nudges, or Snooze
+
+<Steps id="gmail">
+<Step hint="Nudges are suggestions. Gmail picks which emails get one.">
+
+## Turn on nudges
+
+1. In Gmail on your computer, click **Settings** (the gear) at the top right, then
+   **See all settings**.
+2. On the **General** tab, find **Nudges**.
+3. Tick **Suggest emails to follow up on**. Tick **Suggest emails to reply to** too
+   if you want reminders about emails you haven't answered.
+4. Click **Save Changes** at the bottom.
+
+From then on, you may see some of your sent emails at the top of your inbox, as
+suggestions to follow up on.
+
+</Step>
+<Step hint="Snooze works by the clock: you pick when it comes back.">
+
+## Or snooze the email to a day you pick
+
+For one email you don't want to lose track of:
+
+1. Point to the email in your list and click **Snooze** on the right.
+2. Choose the day and time you want it back.
+
+The email leaves your inbox and comes back to the top of it at that time. To see
+what's snoozed, click **Snoozed** on the left, or search `in:snoozed`.
+
+</Step>
+</Steps>
+
+**Good to know about Gmail's way:**
+
+- **Gmail decides what gets a nudge.** Google's help says you *may* see
+  suggestions. It doesn't say which emails get one or how long Gmail waits, so
+  don't count on a nudge for the email that matters.
+- **Nudges only show up in your inbox.** Nothing is sent to anyone, and nothing
+  reminds you when you're not looking at Gmail.
+- **Snooze works by the clock.** You pick when the email comes back. Google's
+  snooze help doesn't say what a reply does to a snoozed email, so check the
+  thread when it shows up again.
+
+## Way 2: A MailPrism reminder
+
+MailPrism keeps a list of the threads where you're waiting on someone. On any of
+them you can start a reminder: MailPrism emails you on the schedule you set, and
+stops as soon as someone other than you writes on the thread.
+
+<Steps id="mailprism">
+<Step
+  app="/mail/replies"
+  shot="/img/screens/tracking/replies.webp"
+  shotAlt="The Replies view, with tracked conversations on the left and the open conversation on the right"
+  hint="Replies lists what needs you and what you're waiting on.">
+
+## Find the thread you're waiting on
+
+Open **Replies** in the sidebar. Threads where you sent the last message and are
+waiting on the other person are marked **Awaiting Reply**. Open the one you want to
+follow up on. See **[Reply tracking](./overview.md)**.
+
+</Step>
+<Step hint="Remind Me emails you. Nudge Them emails the other person.">
+
+## Start a reminder from the Nudge button
+
+On the email, click the arrow next to the **Nudge** button and pick from the menu.
+You get two kinds:
+
+| Choose | What happens |
+|--------|--------------|
+| **Remind Me** | MailPrism emails *you* a reminder about the thread |
+| **Nudge Them** | MailPrism sends a short follow-up *to them*, from your Gmail account, in the same thread |
+
+In **Replies**, a click on the main **Nudge** button itself starts **Remind Me**,
+even on an email you sent. Use the arrow menu whenever you want to be sure which
+one you get. **Remind Me** from the menu uses MailPrism's built-in timing: a
+reminder 2 days after you start it, then 4 days after that, then 7 days after that,
+three in all. To pick your own timing, choose **Configure Reminder...** instead.
+
+</Step>
+<Step hint="Each reminder waits after the one before it.">
+
+## Set when it reminds you
+
+**Configure Reminder...** opens **Quick Reminder Setup**. Set **First reminder in**
+(say, 3 days), **Then every**, and **Maximum**, the most reminders it will send.
+Click **Start Reminder**.
+
+The first reminder comes when **First reminder in** says. After that, each reminder
+counts its wait from the one before it, and the wait grows by **Then every** each
+time. With 3 days and every 2 days, that's about 3 days after you start, then 5 days
+after that, then 7 days after that. The popup's **Schedule** line lists those waits
+as day numbers, so later reminders go out later than it seems to show.
+
+**Configure Nudge...** opens **Quick Nudge Setup** for **Nudge Them**. It has the
+same timing fields, and **Tone** picks which follow-up message goes to the other
+person. Click **Start Nudge**. See
+**[Nudges and reminders](./nudges-and-reminders.md#flow-configuration)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The email gets an `@Nudge` label in Gmail. On the day you set, a reminder about the
+thread arrives in your own inbox. Once they reply, the reminders stop. To see every
+running reminder and nudge, open **Settings → Nudge Flows**.
+
+</DoneWhen>
+
+**Good to know about MailPrism's way:**
+
+- **It stops on a reply.** A reminder or nudge ends as soon as someone other than
+  you writes on the thread, when its last one has gone out, or when you cancel it.
+- **Your own emails don't count.** If you answer the thread yourself, a **Remind Me**
+  keeps going. Cancel it from the **Nudge** button, or take the `@Nudge` label off
+  in Gmail.
+- **Nudge Them writes as you.** It sends to the first address in the email's **To**
+  line, from your Gmail account, using MailPrism's built-in follow-up messages. If
+  you'd rather write the follow-up yourself, start with **Remind Me**.
+- **A rule can start them too.** The **Start Nudge Flow** and **Start Reminder
+  Flow** actions start one on every email a rule picks. See the
+  **[Actions reference](../rules/actions.md)**.
+
+## Which way to use
+
+| | Gmail nudges | Gmail Snooze | MailPrism reminder |
+|---|---|---|---|
+| You pick the email | No, Gmail picks | Yes | Yes |
+| You pick when | No | Yes | Yes, and how often |
+| Stops if they reply | Not stated by Google | Not stated by Google | Yes |
+| How it reaches you | A suggestion at the top of your inbox | The email back at the top of your inbox | A reminder email to you |
+| Can follow up with them for you | No | No | Yes, with **Nudge Them** |
+
+## Related guides
+
+- [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): an automatic answer to the senders you choose.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+- [How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md): clear out mail you never keep, once it's old.
+
+## See also
+
+- [Nudges and reminders](./nudges-and-reminders.md): every setting, and when a
+  nudge stops.
+- [Reply tracking](./overview.md): Needs Action, Awaiting Reply and the Replies view.
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-gmail-follow-up-reminders&utm_medium=guide#signup)**

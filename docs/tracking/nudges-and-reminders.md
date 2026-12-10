@@ -25,6 +25,10 @@ There are two kinds, and MailPrism picks the right one for you automatically.
 When you click **Nudge** on an email, MailPrism checks the sender. If *you* sent the
 email, it starts a **Nudge Them** flow. If someone else sent it, it starts a
 **Remind Me** flow. You can always override this from the dropdown.
+
+One exception today: in **Replies**, the main button starts **Remind Me** even on
+an email you sent. To nudge the other person from Replies, choose **Nudge Them**
+from the dropdown.
 :::
 
 ## Starting a nudge on an email
@@ -51,7 +55,7 @@ Whether you use the quick setup popup or a saved template, a flow has these sett
 
 | Setting | What it controls |
 |---------|------------------|
-| **Delays** | How long to wait before each follow-up (e.g. day 2, then 4, then 7) |
+| **Delays** | How long to wait before each follow-up, counted from the one before it (e.g. 2 days, then 4 days after that, then 7 days after that) |
 | **Delay unit** | The unit for those delays: **minutes**, **hours**, **days**, or **weeks** |
 | **Tone** | Which built-in follow-up message is sent: **Professional**, **Friendly**, **Casual**, **Formal**, or **Urgent** |
 | **Max follow-ups** | The most messages this flow will ever send — **1–5** in the quick setup popup, up to **10** in a saved flow template (depending on your plan) — so you're never pushy |
@@ -67,8 +71,11 @@ Nudge** writes its message with AI.
 
 The quick setup popup builds the schedule from a **first delay**, a repeat
 **interval**, and a **maximum** count. For example, "first in 2 days, then every 2
-days, max 3" produces three follow-ups. The popup shows a live **Schedule** preview so
-you can see exactly when each message would go out.
+days, max 3" produces three follow-ups. The first goes after the first delay. Each
+later one counts its wait from the one before it, and the wait grows by the interval
+each time: here 2 days, then 4 days after that, then 6 days after that. The popup's
+**Schedule** preview lists those waits as day numbers, so later follow-ups go out
+later than it seems to show.
 
 ## When a nudge stops
 
