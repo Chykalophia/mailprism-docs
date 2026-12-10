@@ -113,7 +113,9 @@ matched.
 
 The **Apply Label** action lets you pick from your Gmail labels, so the label
 has to exist first. Any label you made in Gmail works (if a new one isn't in the
-list yet, click **Sync Labels** on the account).
+list yet, click **Sync Labels** on the account). If the rule runs on more than
+one account, MailPrism makes the label on any of them that doesn't have it yet;
+see **[Rules across multiple accounts](./multi-account.md)**.
 
 To make one in MailPrism, open **Settings → Gmail Accounts** and click **Create
 Label** on the account. Type the **Label Name** and click **Create Label**. Use
@@ -197,8 +199,10 @@ In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
 **Good to know about MailPrism's way:**
 
 - **You can put it back.** Open **Analytics → Rule Logs**, find the email, and
-  click **Undo**: it goes back to your inbox and the label comes off. That works
-  for 48 hours by default (a workspace owner or admin can set 24 or 72). See
+  click **Undo**: it goes back to your inbox and the label comes off. Undo takes
+  back only what that rule did, so labels the email already had, and changes
+  made since, stay. That works for 48 hours by default (a workspace owner or
+  admin can set 24 or 72). See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **New mail only.** A rule moves emails as they arrive. To move the ones you
   already have, use Gmail's **Also apply filter to matching conversations**, or

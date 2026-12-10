@@ -29,8 +29,9 @@ condition **From contains `newsletter`**, add the actions **Apply label** and
 - A connected Gmail account. See **[Connect Gmail](./connecting-gmail.md)**.
 - About five minutes.
 - A Gmail label called `Newsletters`. The action's label list only shows labels
-  that already exist, so make it first in Gmail or under **Settings → Gmail
-  Accounts → Create Label**.
+  that already exist, so make it first under **Settings → Gmail Accounts →
+  Create Label**. If you make it in Gmail instead, click **Sync Labels** on the
+  account there so it shows up.
 
 </BeforeYouStart>
 </Intro>
