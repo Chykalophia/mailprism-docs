@@ -172,17 +172,19 @@ Still on the **Edit** page, add one more condition:
 
 **Email Age (Days)** · *greater than* · `30`
 
-Use any number of days up to 365, or **Email Age (Hours)** for less than a day.
+Use any number of days up to 365, or **Email Age (Hours)** · *greater than* for a
+shorter wait, such as `12` hours.
+
+Not ready to trash things yet? Before you switch the rule on, replace **Move to
+Trash** with **Archive** for a few weeks. It also acts on the whole conversation,
+takes it out of your inbox and keeps it in **All Mail**, where you can always find
+it. The Rule Logs can undo an archive only for a short while after it runs (48
+hours unless your workspace changed it). Switch to **Move to Trash** once what it
+catches looks boring. See the **[Actions reference](./actions.md)**.
+
 Check that the age condition is there, then switch **Enabled** on and save. From
 now on, each email that arrives and fits the rule gets its check for the day it's
 old enough.
-
-Not ready to trash things yet? Use **Archive** in place of **Move to Trash** for a
-few weeks. It also acts on the whole conversation, takes it out of your inbox and
-keeps it in **All Mail**, where you can always find it. The Rule Logs can undo an
-archive only for a short while after it runs (48 hours unless your workspace
-changed it). Switch to **Move to Trash** once what it catches looks boring. See the
-**[Actions reference](./actions.md)**.
 
 </Step>
 </Steps>
