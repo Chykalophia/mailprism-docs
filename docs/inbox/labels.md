@@ -74,5 +74,7 @@ label:clients/acme
 
 Rules can apply or remove labels for you — for example, label every newsletter or tag
 anything from a key client automatically. See **[Actions reference](../rules/actions.md)**.
+To file mail out of the inbox the way a folder would, see
+**[How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md)**.
 
 → Next: **[Search & filters](./search-and-filters.md)**
