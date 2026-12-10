@@ -178,10 +178,11 @@ You don't need your own key to see whether AI email help is worth it.
 MailPrism is in a **private beta**. Join the waitlist, and when your invite
 arrives, the beta gives you **2 months of Pro free**:
 
-- a card is needed to start;
+- the beta is on Pro yearly; there's no monthly option;
+- a card is needed to start, and nothing is charged during the 2 months;
 - Pro includes a monthly allowance of AI credits, so the AI works without a key;
-- cancel before the 2 months end and you pay nothing; otherwise Pro continues,
-  and on yearly billing your first year is at the private beta price.
+- cancel before the 2 months end and you pay nothing; otherwise Pro yearly
+  continues, at the private beta price for your first year.
 
 Bringing your own key isn't part of Pro. If you find you need it, it's on Team.
 
