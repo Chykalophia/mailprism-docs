@@ -193,8 +193,21 @@ and lets you undo it. Start with
 **[Create your first rule](../getting-started/first-rule.md)**.
 :::
 
-## Related
+## Related guides
+
+- [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
+- [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+
+## See also
 
 - [Rule Logs & Undo](../analytics/rule-logs-and-undo.md)
 - [How rules work](../rules/overview.md)
 - [Troubleshooting: a rule did too much](./troubleshooting.md#a-rule-did-too-much)
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-email-skipped-inbox&utm_medium=guide#signup)**

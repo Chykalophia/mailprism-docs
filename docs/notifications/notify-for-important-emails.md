@@ -136,9 +136,22 @@ matched and has a **View rule** button. See
   Gmail decides what is high priority there; a MailPrism rule alerts you for
   exactly the senders and words you chose.
 
-## Related
+## Related guides
+
+- [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
+- [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
+
+## See also
 
 - [Rule notification emails](./rule-notification-emails.md)
 - [Create your first rule](../getting-started/first-rule.md)
 - [Actions reference](../rules/actions.md)
 - [Notification settings](../account/notifications.md)
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-notify-for-important-emails&utm_medium=guide#signup)**

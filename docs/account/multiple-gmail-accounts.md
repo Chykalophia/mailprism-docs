@@ -134,9 +134,22 @@ off, in
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
-## Related
+## Related guides
+
+- [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
+- [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
+
+## See also
 
 - [Connect Gmail](../getting-started/connecting-gmail.md)
 - [Managing your Gmail connection](./gmail-connection.md)
 - [Rules across multiple accounts](../rules/multi-account.md)
 - [Your inbox](../inbox/overview.md)
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-multiple-gmail-accounts&utm_medium=guide#signup)**

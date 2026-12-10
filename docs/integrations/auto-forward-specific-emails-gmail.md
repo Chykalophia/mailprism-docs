@@ -199,10 +199,23 @@ much of your limit is used.
 | Picks emails by | Sender, recipient, words, size, attachments | Sender, recipient, words, attachments, plus how you know the sender, when it arrived, and the AI's reading of it |
 | Limits you set | None | Forwards per hour and per day |
 
-## Related
+## Related guides
+
+- [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): answer only certain senders, automatically.
+- [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
+
+## See also
 
 - [Forward email to another address](./forwarding.md): every MailPrism
   forwarding setting.
 - [Actions reference: Forward options](../rules/actions.md#forward-options)
 - [Create your first rule](../getting-started/first-rule.md)
 - [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-auto-forward-specific-emails-gmail&utm_medium=guide#signup)**

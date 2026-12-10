@@ -157,8 +157,10 @@ If you'd rather keep it to one line, use **From (Email)** · *matches regex*:
 | A few exact addresses | `^(amy@example\.com\|david@example\.com)$` |
 | Two companies | `@(example\.com\|example\.org)$` |
 
-Put a `\` before each dot. MailPrism rejects very long or unsafe patterns: the
-rule still saves, but that condition never matches, so test it (last step).
+Put a `\` before each dot. A pattern over 500 characters won't save. One over
+200 characters, or with a repeat inside a repeat like `(a+)+`, still saves, but
+MailPrism treats it as unsafe and that condition never matches, so test it (last
+step).
 Patterns are in the **[Conditions reference](./conditions.md)**.
 
 </Step>
@@ -232,11 +234,21 @@ The next email from any address on your list gets the actions. In MailPrism,
 | "Any of these senders, and this subject" | Yes | Yes, with a condition group |
 | Shows what it caught | No | Rule Logs, with the reason |
 
-## Related
+## Related guides
 
-- [How to automatically move emails to a folder in Gmail](./auto-move-emails-to-folder-gmail.md)
-- [How to auto-reply to specific emails in Gmail](./auto-reply-specific-emails-gmail.md)
+- [How to automatically move emails to a folder in Gmail](./auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
+- [How to auto-reply to specific emails in Gmail](./auto-reply-specific-emails-gmail.md): answer only certain senders, automatically.
+- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+
+## See also
+
 - [Conditions reference](./conditions.md): every field, operator and pattern.
 - [Create your first rule](../getting-started/first-rule.md)
 
-**[See how MailPrism handles your Gmail](https://mailprism.ai/?utm_source=docs-gmail-filter-multiple-email-addresses&utm_medium=guide)**
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-gmail-filter-multiple-email-addresses&utm_medium=guide#signup)**
