@@ -240,6 +240,7 @@ The next email from any address on your list gets the actions. In MailPrism,
 - [How to auto-reply to specific emails in Gmail](./auto-reply-specific-emails-gmail.md): answer only certain senders, automatically.
 - [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+- [How to block emails on Gmail](./block-emails-gmail.md): keep one sender, a list or a whole domain out of your inbox.
 
 ## See also
 

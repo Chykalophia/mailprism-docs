@@ -233,6 +233,7 @@ the rule that moved it.
 - [How to automatically move emails to a folder in Gmail](./auto-move-emails-to-folder-gmail.md): label and archive chosen emails as they arrive.
 - [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
 - [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
+- [How to unsubscribe from emails in Gmail](../inbox/unsubscribe-emails-gmail.md): stop the newsletters and promos at the source.
 
 ## See also
 

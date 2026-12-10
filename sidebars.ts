@@ -46,6 +46,7 @@ const sidebars: SidebarsConfig = {
         'inbox/quick-actions',
         'inbox/replies',
         'inbox/unsubscribe',
+        'inbox/unsubscribe-emails-gmail',
       ],
     },
     {
@@ -65,6 +66,7 @@ const sidebars: SidebarsConfig = {
         'rules/gmail-filter-multiple-email-addresses',
         'rules/auto-reply-specific-emails-gmail',
         'rules/auto-delete-old-emails-gmail',
+        'rules/block-emails-gmail',
         'rules/conditions',
         'rules/actions',
         'rules/building-with-ai',

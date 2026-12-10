@@ -108,4 +108,5 @@ or block the mail — you'll still receive those emails in your inbox.
 :::
 
 → Related: **[Email actions](./email-actions.md)** ·
-**[Inbox overview](./overview.md)**
+**[Inbox overview](./overview.md)** ·
+**[How to unsubscribe from emails in Gmail](./unsubscribe-emails-gmail.md)**
