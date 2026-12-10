@@ -26,8 +26,8 @@ for the controls that make it safer — a **delay** and **cancel if replied**.
 | **Apply Label** | Add a Gmail label |
 | **Remove Label** | Remove a Gmail label |
 | **Assign Tracking Label** | Apply a MailPrism response-tracking label |
-| **Archive** | Remove from the inbox (kept in All Mail) |
-| **Move to Trash** | Move the email to Trash |
+| **Archive** | Remove the whole conversation from the inbox (kept in All Mail) |
+| **Move to Trash** | Move the whole conversation to Trash, newer replies included |
 | **Move to Spam** | Move the email to Gmail Spam, which also feeds Gmail's spam filter. MailPrism can't undo this; rescue an email with **Not spam** in Gmail |
 
 ## Email state
@@ -37,6 +37,13 @@ for the controls that make it safer — a **delay** and **cancel if replied**.
 | **Mark as Read** / **Mark as Unread** | Change the read state |
 | **Mark as Important** / **Mark as Not Important** | Change Gmail importance |
 | **Add Star** / **Remove Star** | Toggle the star |
+
+:::note Whole conversation or one email
+**Apply Label**, **Remove Label**, **Archive**, **Move to Trash**, and the read and
+importance actions act on the whole Gmail conversation the email is in, newer
+replies included. **Add Star**, **Remove Star**, **Forward Email** and **Move to
+Spam** act on the one email.
+:::
 
 ## Replies & sending
 
