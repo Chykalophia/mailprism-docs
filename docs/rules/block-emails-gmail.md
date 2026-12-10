@@ -33,7 +33,7 @@ to **Reply**), then **Block "sender"**. Their future emails go to Spam.
 
 **In MailPrism:** go to **Rules → Create rule → Rule builder**, add a **From
 (Email)** condition for the sender or domain, and add **Move to Spam** (or **Move
-to Trash**). Save it switched off, test it, then switch it on and save.
+to Trash**). Preview it on your recent mail, then click **Create Rule**.
 
 </InShort>
 <BeforeYouStart>
@@ -84,8 +84,9 @@ From now on, every email from that address lands in **Spam**, not your inbox.
 Gmail deletes mail in Spam for good after 30 days. Google's help talks only about
 future emails, so to clear the ones they already sent, search for `from:` and
 their address and tick the select box. If the results run past one page, click
-the link above the list to select every match, then delete. Gmail deletes whole
-conversations, so open any thread with your own replies in it first.
+the link above the list to select every match, then delete. With conversation
+view on (Gmail's default), that deletes whole conversations, so open any thread
+with your own replies in it first.
 
 </Step>
 <Step hint="Changed your mind? Unblock from the same menu.">
@@ -139,8 +140,9 @@ filter instead.
 - **Both live in one place.** Blocked addresses and filters sit together under
   **Settings → See all settings → Filters and Blocked Addresses**, where you can
   edit or remove them.
-- **No record.** Gmail doesn't tell you which emails a filter deleted or which
-  blocked emails went to Spam. If something you wanted goes missing, see
+- **No record of deletes.** Gmail doesn't list which emails a filter deleted.
+  Blocked emails do sit in Spam, until Gmail empties it after 30 days. If
+  something you wanted goes missing, see
   **[Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md)**
 - **A list of senders, one filter.** Type several addresses in **From** with
   `OR` between them. See
@@ -198,28 +200,27 @@ Under **Actions**, add one of these:
 | **Move to Trash** | Gmail's Trash, with the whole conversation | From Gmail's Trash, for 30 days. No **Undo** in the Rule Logs |
 | **Archive** | Out of the inbox, kept in **All Mail** | **Undo** in the Rule Logs, for 48 hours by default |
 
-**Move to Spam** also teaches Gmail's spam filter, so pick it for real junk.
+Pick **Move to Spam** for real junk.
 For a person you'd just rather not see, **Archive** is the gentle choice: nothing
 is deleted, and you can always find their mail with a search. Every action is
 in the **[Actions reference](./actions.md)**.
 
 </Step>
 <Step
-  shot="/img/screens/rules/edit.webp"
-  shotAlt="The Enabled switch next to the rule name"
-  spot={{x: 58.3, y: 23.8, w: 18.4, h: 6}}
-  hint="A test never runs the actions, so nothing moves.">
+  hint="A preview never runs the actions, so nothing moves.">
 
-## Test, then switch it on
+## Preview, then save
 
-Next to the rule's name, switch **Enabled** off (a new rule starts switched on),
-then save. Open the rule, choose **Edit**, and in the **Test Rule** card
-choose **Test Against Last 10 Emails**. You see which of your recent emails it
-would have caught. A test never runs the actions, so nothing moves. See
-**[Testing rules](./testing.md)**.
+Before you save, go to the **Preview Rule** card below the actions and choose
+**Preview on Last 50 Emails**. With an AI condition, like the cold-pitch rule,
+the button says **Preview on Last 3 Emails**, because AI reads each email. You
+see which of your recent emails the rule would have caught. A preview never runs
+the actions, so nothing moves. See **[Testing rules](./testing.md)**.
 
-Catching someone you want to hear from? Tighten the condition and test again.
-When it only picks the mail you want gone, switch **Enabled** on and save.
+Catching someone you want to hear from? Tighten the condition and preview again.
+When it only picks the mail you want gone, click **Create Rule**. A new rule
+starts switched on. The same card is on the rule's **Edit** page, for later
+changes.
 
 </Step>
 </Steps>
@@ -238,8 +239,8 @@ on the action. In MailPrism,
 - **New mail only.** A rule acts on emails as they arrive. To clear what's
   already there, search Gmail for the sender (`from:@example.com`) and tick the
   select box. If the results run past one page, click the link above the list
-  to select every match, then delete. Gmail deletes whole conversations, so
-  open any thread you're unsure of first.
+  to select every match, then delete. With conversation view on, that deletes
+  whole conversations, so open any thread you're unsure of first.
 - **One rule, many senders.** Add a sender to the same rule whenever a new one
   turns up, instead of blocking each in Gmail.
 - **Watch it first.** Not sure about a pattern? Start with **Archive**, which you
