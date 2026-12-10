@@ -139,7 +139,7 @@ No **Undo** button? Then put it back in Gmail yourself:
 Fix the rule that moved it, rather than moving each email back by hand:
 
 - **Your own rule:** open it from **Rules**, choose **Edit**, and tighten its
-  conditions. The **Test Rule** card on the same page shows which of your recent
+  conditions. The **Preview Rule** card on the same page shows which of your recent
   emails it would still match, without changing anything. See
   **[Testing rules](../rules/testing.md)**. Or switch the rule off while you
   work on it.

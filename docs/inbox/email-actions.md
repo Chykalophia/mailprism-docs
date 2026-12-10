@@ -117,11 +117,11 @@ the **Nudge Them** dropdown, and **Add / Remove Label** instead.
 ## Unsubscribing
 
 MailPrism handles unsubscribing from its dedicated **Bulk Unsubscribe** manager rather
-than a per-email button. It groups noisy senders by brand and domain, shows how often
-each emails you, and lets you unsubscribe from many at once — with an **undo** window
-in case you change your mind. It uses senders' official unsubscribe methods, in this
-order: the sender's one-click unsubscribe link, then an unsubscribe email, then a link
-found in the email body.
+than a per-email button. It lists bulk senders from your Gmail **Promotions** tab,
+grouped by domain, shows how often each emails you, and lets you unsubscribe from many
+at once — with an **undo** window in case you change your mind. It uses each sender's
+official unsubscribe option: the one-click unsubscribe link, or else an unsubscribe
+email.
 
 You can also keep an **ignore list** of senders so they stay out of the unsubscribe
 results. See **[Unsubscribe](./unsubscribe.md)**.

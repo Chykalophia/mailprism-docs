@@ -150,14 +150,15 @@ the dropdown. You can add other actions to the same rule, such as **Apply
 Label**, so you can see in Gmail which emails went out.
 
 </Step>
-<Step hint="A test never runs the actions, so nothing is forwarded.">
+<Step hint="A preview never runs the actions, so nothing is forwarded.">
 
 ## Save, then test
 
 Save the rule with **Enabled** on. To check it, open the rule, choose **Edit**,
-and in the **Test Rule** card choose **Test Against Last 10 Emails**. You see
-which of your recent emails it would match. A test never runs the actions, so
-nothing is forwarded. See **[Testing rules](../rules/testing.md)**.
+and in the **Preview Rule** card choose **Preview on Last 50 Emails**. If the rule
+uses **AI Category**, the button reads **Preview on Last 3 Emails**, since each
+email checked uses AI. You see which of your recent emails it would match. A
+preview never runs the actions, so nothing is forwarded. See **[Testing rules](../rules/testing.md)**.
 
 </Step>
 </Steps>

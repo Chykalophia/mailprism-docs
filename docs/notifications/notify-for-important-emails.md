@@ -94,11 +94,13 @@ email also stands out in Gmail.
 ## Save, then test
 
 Save the rule with **Enabled** on. To check it, open the rule, choose **Edit**,
-and in the **Test Rule** card choose **Test Against Last 10 Emails**. You see
-which of your recent emails it would match. A test never runs the actions, so
-it sends no alert. See **[Testing rules](../rules/testing.md)**.
+and in the **Preview Rule** card choose **Preview on Last 50 Emails**. If the rule
+uses **AI Urgency**, the button reads **Preview on Last 3 Emails**, since each
+email checked uses AI. You see which of your recent emails it would match. A
+preview never runs the actions, so it sends no alert. See
+**[Testing rules](../rules/testing.md)**.
 
-A test checks this rule on its own. If a rule with a higher priority matches the
+A preview checks this rule on its own. If a rule with a higher priority matches the
 same email and has **Stop processing more rules** on, this rule never runs for
 that email, and no alert is sent. Give the alert rule the higher priority (a
 lower number), or turn off **Stop processing more rules** on the other rule. See
