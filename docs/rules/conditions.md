@@ -85,6 +85,11 @@ Use **From (Email)** to match a precise address and ignore the display name. Use
 <span class="mp-pill mp-pill--red">Blocked sender</span> (`denylist`)
 <span class="mp-pill mp-pill--gray">Not specified</span> (`normal`)
 
+Mail from a blocked sender never reaches your rules: MailPrism stops before any
+rule runs, and archives the email if you screened that sender out. So a rule
+that needs **Trust Status** to equal **Blocked sender** never matches. Use
+**Trusted contact** or **Not specified** instead.
+
 → More on relationships: **[Contacts](../contacts/categories-and-relationships.md)**
 
 ---
