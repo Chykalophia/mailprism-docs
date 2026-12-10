@@ -114,8 +114,8 @@ and fill in the **Name**, the **Subject** and the **Message**. Save it.
 
 Would you rather the reply fit each email? An **AI template** writes a fresh reply
 from your instructions every time. AI templates are a premium feature, and each
-AI-written reply spends one of your plan's AI credits (none if you use your own
-AI key). See
+AI-written reply spends one of your plan's AI credits, unless a working AI key
+of your own writes it. See
 **[Email templates](../productivity/templates.md#ai-templates)**.
 
 </Step>
@@ -136,11 +136,11 @@ Go to **Rules → Create rule**, choose **Rule builder**, and name the rule, lik
 | One sender | **From (Email)** · *equals* · `orders@client.com` |
 | Anyone at a client's company | **From (Email)** · *matches regex* · `@client\.com$` |
 | Emails about one thing | **Subject** · *contains* · `quote request` |
-| People who've never emailed you before | **Sender History** · *equals* · **First-time sender** |
+| People you have little or no history with | **Sender History** · *equals* · **First-time sender** |
 | Only people in your contacts | **Is Known Contact** · *is true* |
 
 Put two together to narrow it down: *Subject contains "quote request"* **and**
-*First-time sender* answers new enquiries and leaves your regulars alone. To
+*First-time sender* answers new enquiries and leaves your regular contacts alone. To
 answer when any one condition matches, set **Match** to **ANY**. Every field is in
 the **[Conditions reference](./conditions.md)**.
 
@@ -200,9 +200,10 @@ with the rule that answered it.
 - **Forged senders get nothing.** When Gmail can't confirm an email really came
   from the address it shows, **Send Auto-Reply** doesn't answer it, so a faked
   sender can't make your account write to a stranger.
-- **A sent reply can't be pulled back.** **Undo** in the Rule Logs can't recall
-  an email that went out, which is why a draft is the safer start. Undo leaves
-  drafts in place too: delete one in Gmail if you don't want it. See
+- **A sent reply can't be pulled back.** A run that sent a reply has no **Undo**
+  in the Rule Logs, which is why a draft is the safer start. Undoing a run that
+  made a draft leaves the draft in place: delete it in Gmail if you don't want
+  it. Undo only reverses the changes that rule made to the email. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **New mail only.** A rule answers emails as they arrive, not ones already in
   your inbox.

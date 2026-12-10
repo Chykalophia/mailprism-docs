@@ -90,8 +90,10 @@ so the same trick works there.
 
 **Good to know about Gmail's way:**
 
-- **Curly braces work too.** `{amy@example.com david@example.com}` in the search
-  box means the same as the `OR` list. Pick whichever is easier for you to read.
+- **Curly braces work too.** In the search box,
+  `{from:amy@example.com from:david@example.com}` finds the same emails as the
+  `OR` list. Keep `from:` on each address, or Gmail looks for it anywhere in
+  the email.
 - **Mixing "any" and "all".** Words in other boxes all have to match. **From**
   `amy@example.com OR david@example.com` with **Subject** `invoice` finds
   invoices from either of them, not every email they send.
@@ -155,9 +157,9 @@ If you'd rather keep it to one line, use **From (Email)** · *matches regex*:
 | A few exact addresses | `^(amy@example\.com\|david@example\.com)$` |
 | Two companies | `@(example\.com\|example\.org)$` |
 
-Put a `\` before each dot. A pattern MailPrism thinks is too slow to run is
-skipped, and the condition then doesn't match, so test it (last step). Patterns
-are in the **[Conditions reference](./conditions.md)**.
+Put a `\` before each dot. MailPrism rejects very long or unsafe patterns: the
+rule still saves, but that condition never matches, so test it (last step).
+Patterns are in the **[Conditions reference](./conditions.md)**.
 
 </Step>
 <Step
@@ -210,9 +212,13 @@ The next email from any address on your list gets the actions. In MailPrism,
   condition. Nothing else changes.
 - **Not just who, but what.** The same rule can also match on how well you know
   the sender (**Sender History**), whether they're in your contacts, or what
-  MailPrism's AI reads in the email. AI conditions need a plan that includes AI.
+  MailPrism's AI reads in the email. AI conditions need a plan that includes AI,
+  or membership of a team workspace whose owner is on a paid plan, and AI
+  processing allowed in **Settings → Privacy → AI Data Processing**.
 - **You can put it back.** If the rule labels or archives the wrong email, click
-  **Undo** on it in **Analytics → Rule Logs** within 48 hours by default. See
+  **Undo** on it in **Analytics → Rule Logs** within 48 hours by default. Undo
+  reverses only that rule's changes: labels the email already had, and changes
+  made since, stay. A run that forwarded or sent an email has no Undo. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **New mail only.** A rule acts on emails as they arrive. For the ones you
   already have, use Gmail's search and select them there.
