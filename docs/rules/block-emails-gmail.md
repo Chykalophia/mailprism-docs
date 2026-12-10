@@ -33,7 +33,7 @@ to **Reply**), then **Block "sender"**. Their future emails go to Spam.
 
 **In MailPrism:** go to **Rules → Create rule → Rule builder**, add a **From
 (Email)** condition for the sender or domain, and add **Move to Spam** (or **Move
-to Trash**). Test it, then save it switched on.
+to Trash**). Save it switched off, test it, then switch it on.
 
 </InShort>
 <BeforeYouStart>
@@ -83,8 +83,9 @@ In the Gmail app on Android, iPhone or iPad, it's the same: open the email, tap
 From now on, every email from that address lands in **Spam**, not your inbox.
 Gmail deletes mail in Spam for good after 30 days. Google's help talks only about
 future emails, so to clear the ones they already sent, search for `from:` and
-their address, select them all and delete. Gmail deletes whole conversations,
-so open any thread with your own replies in it first.
+their address and tick the select box. If the results run past one page, click
+the link above the list to select every match, then delete. Gmail deletes whole
+conversations, so open any thread with your own replies in it first.
 
 </Step>
 <Step hint="Changed your mind? Unblock from the same menu.">
@@ -211,21 +212,23 @@ in the **[Actions reference](./actions.md)**.
 
 ## Test, then switch it on
 
-Save the rule. Then open it, choose **Edit**, and in the **Test Rule** card
+Next to the rule's name, switch **Enabled** off (a new rule starts switched on),
+then save. Open the rule, choose **Edit**, and in the **Test Rule** card
 choose **Test Against Last 10 Emails**. You see which of your recent emails it
 would have caught. A test never runs the actions, so nothing moves. See
 **[Testing rules](./testing.md)**.
 
 Catching someone you want to hear from? Tighten the condition and test again.
-When it only picks the mail you want gone, check that **Enabled** is on and save.
+When it only picks the mail you want gone, switch **Enabled** on and save.
 
 </Step>
 </Steps>
 
 <DoneWhen>
 
-The next email from a sender the rule picks never reaches your inbox: it goes to
-Spam, Trash or All Mail, depending on the action. In MailPrism,
+The next email from a sender the rule picks leaves your inbox moments after it
+arrives (or when quiet hours end): it goes to Spam, Trash or All Mail, depending
+on the action. In MailPrism,
 **Analytics → Rule Logs** lists each one, with the rule that moved it.
 
 </DoneWhen>
@@ -233,9 +236,9 @@ Spam, Trash or All Mail, depending on the action. In MailPrism,
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. To clear what's
-  already there, search Gmail for the sender (`from:@example.com`), select all
-  and delete. Gmail deletes whole conversations, so open any thread you're
-  unsure of first.
+  already there, search Gmail for the sender (`from:@example.com`), select every
+  match (past the first page too) and delete. Gmail deletes whole
+  conversations, so open any thread you're unsure of first.
 - **One rule, many senders.** Add a sender to the same rule whenever a new one
   turns up, instead of blocking each in Gmail.
 - **Watch it first.** Not sure about a pattern? Start with **Archive**, which you

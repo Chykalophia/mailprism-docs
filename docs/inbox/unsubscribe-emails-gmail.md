@@ -125,8 +125,9 @@ future emails straight to Spam. See
 - **One click per sender.** Google doesn't describe a way to select many senders
   and unsubscribe from them all at once.
 - **Old emails stay.** Unsubscribing stops new mail. To clear what's already
-  there, search for the sender, select all and delete. Gmail deletes whole
-  conversations, so open any thread you're unsure of first. Or see
+  there, search for the sender and tick the select box. If the results run past
+  one page, click the link above the list to select every match. Then delete.
+  Gmail deletes whole conversations, so open any thread you're unsure of first. Or see
   **[How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md)**.
 - **Wrong sender?** If something you wanted lands in Spam, open it and click
   **Report not spam** to bring that sender's mail back to your inbox.
@@ -198,9 +199,10 @@ Their mail stops once they've processed it, which can take a day or two.
 **Good to know about MailPrism's way:**
 
 - **Old emails stay.** Like Gmail, unsubscribing stops new mail and leaves what
-  you already have. Clicking **Done all** on the **Newsletters & promotions**
-  bundle in your **[inbox](./overview.md#bundles)** clears them out of the way
-  in one click.
+  you already have. **Done all** on the **Newsletters & promotions** bundle in
+  your **[inbox](./overview.md#bundles)** clears the whole bundle in one click,
+  including newsletters you still read, so open the bundle first. By default it
+  archives them and marks them read.
 - **For senders who keep coming back,** a rule can do it as their mail arrives:
   the **Unsubscribe from Sender** action, on a narrow condition like one
   sender's domain. It only works on emails that carry an unsubscribe header. See
