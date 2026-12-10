@@ -58,10 +58,11 @@ In Gmail's search box, type a search with `older_than:` and press Enter:
 | Everything older than a year | `older_than:1y` |
 | Promotions older than 30 days | `category:promotions older_than:30d` |
 | One label, older than six months | `label:receipts older_than:6m` |
-| Old mail, but keep anything you starred | `older_than:1y -is:starred` |
 
-The minus sign leaves out what follows it. Look through the results before the next
-step: everything on this list is about to go.
+Look through the results before the next step: everything on this list is about to
+go. Gmail lists whole conversations, and **Delete** removes the whole conversation,
+so an old thread can take a newer or starred reply in it along with it. Open any
+thread you're not sure about first.
 
 </Step>
 <Step hint="Select all only shows up when there's more than one page.">
@@ -137,8 +138,9 @@ field is in the **[Conditions reference](./conditions.md)**.
 
 ## Test it, then add the age
 
-A test checks your emails as they are right now, and your last 10 emails are all
-too new to pass an age condition. So test the picking first: open the rule, choose
+A test checks your emails as they are right now. It can't fast-forward time, and
+your most recent emails are usually too new to pass an age condition. So test the
+picking first: open the rule, choose
 **Edit**, and in the **Test Rule** card choose **Test Against Last 10 Emails**. You
 see which recent emails your conditions pick. A test never runs the actions.
 See **[Testing rules](./testing.md)**.
@@ -161,8 +163,10 @@ Under **Actions**, add **Move to Trash**. The email goes to Gmail's **Trash**, w
 Gmail keeps it for 30 days before deleting it for good.
 
 Not ready to trash things yet? Add **Archive** instead for a few weeks. It takes the
-email out of your inbox and keeps it in **All Mail**, and you can undo it from the
-Rule Logs. Switch to **Move to Trash** once what it catches looks boring. See the
+email out of your inbox and keeps it in **All Mail**, where you can always find it.
+The Rule Logs can undo an archive only for a short while after it runs (48 hours
+unless your workspace changed it). Switch to **Move to Trash** once what it catches
+looks boring. See the
 **[Actions reference](./actions.md)**.
 
 </Step>

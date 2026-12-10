@@ -60,7 +60,7 @@ From then on, you may see some of your sent emails at the top of your inbox, as
 suggestions to follow up on.
 
 </Step>
-<Step hint="Snooze brings the email back whether or not they replied.">
+<Step hint="Snooze works by the clock: you pick when it comes back.">
 
 ## Or snooze the email to a day you pick
 
@@ -82,8 +82,9 @@ what's snoozed, click **Snoozed** on the left, or search `in:snoozed`.
   don't count on a nudge for the email that matters.
 - **Nudges only show up in your inbox.** Nothing is sent to anyone, and nothing
   reminds you when you're not looking at Gmail.
-- **Snooze doesn't check for a reply.** The email comes back at the time you set,
-  even if they answered yesterday.
+- **Snooze works by the clock.** You pick when the email comes back. Google's
+  snooze help doesn't say what a reply does to a snoozed email, so check the
+  thread when it shows up again.
 
 ## Way 2: A MailPrism reminder
 
@@ -165,7 +166,7 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 |---|---|---|---|
 | You pick the email | No, Gmail picks | Yes | Yes |
 | You pick when | No | Yes | Yes, and how often |
-| Stops if they reply | Not stated by Google | No | Yes |
+| Stops if they reply | Not stated by Google | Not stated by Google | Yes |
 | How it reaches you | A suggestion at the top of your inbox | The email back at the top of your inbox | A reminder email to you |
 | Can follow up with them for you | No | No | Yes, with **Nudge Them** |
 
