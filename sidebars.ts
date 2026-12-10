@@ -96,6 +96,7 @@ const sidebars: SidebarsConfig = {
         'ai/summaries',
         'ai/pattern-learning',
         'ai/privacy-and-consent',
+        'ai/what-is-byok',
         'ai/byok',
         'ai/usage-and-cost',
       ],

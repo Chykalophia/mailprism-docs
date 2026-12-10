@@ -10,6 +10,9 @@ By default, AI analysis runs through MailPrism. **Bring Your Own Key (BYOK)** le
 connect your own provider account instead, so analysis is billed to you directly and
 runs against your own rate limits.
 
+New to BYOK, or deciding whether you need it? Start with
+**[What is BYOK?](./what-is-byok.md)**
+
 ## Supported providers
 
 | Provider | Status |
@@ -21,8 +24,8 @@ These are the only providers you can bring a key for today. Other providers are 
 yet available for BYOK.
 
 :::note Tier requirement
-Available on the **Business** and **Enterprise** plans. It goes by the plan on **your own
-account**: being a member of someone else's Business workspace doesn't unlock it. On other
+Available on the **Team** plan (formerly Business) and the **Enterprise** plan. It goes by the plan on **your own
+account**: being a member of someone else's Team workspace doesn't unlock it. On other
 plans, the OpenAI and Anthropic integrations show an **Upgrade** prompt. See
 **[Billing & Plans](../account/billing.md)** for what your plan includes.
 :::
@@ -36,8 +39,8 @@ Once you've added a valid key (and AI processing is on), the AI features listed 
 - **You're billed directly** by OpenAI or Anthropic at their rates.
 - MailPrism's platform AI credits are **not consumed** for calls your key handles.
 
-If you've added both keys, your OpenAI key is tried first, then your Anthropic key.
-There's no setting in the app to change this order.
+If you've added both keys, MailPrism picks which one a call tries first. If that key
+fails, your other key is tried next, and MailPrism's own AI only after both have failed.
 
 ### What runs on your key
 
@@ -46,13 +49,17 @@ There's no setting in the app to change this order.
 | Email classification and analysis in your rules, thread and reply detection, tracking-label decisions, contact categories, AI rule drafting, rule and category suggestions, smart filtering, smart-field extraction, AI replies and drafts, nudge follow-ups, summaries, writing-style analysis | Manual **Analyze** on a single email, the **Test Rule** preview, similar-correction lookups when drafting, follow-up safety checks, contact **AI Fix**, and profile context suggestions |
 
 The **[AI email cleanup](../account/billing.md#ai-email-cleanup)** pass is separate from
-this table: on the Business and Enterprise plans, an Anthropic key covers it
+this table: on the Team and Enterprise plans, an Anthropic key covers it
 directly — cleanup runs against your key, so you don't need the add-on.
 
 :::info When MailPrism's AI steps in
-If your key fails (for example, it hits its own limit or is revoked), MailPrism falls
-back to its own AI so nothing stops working — and those fallback calls **do** use
-platform credits.
+If your key fails (for example, it hits its own limit or is revoked), MailPrism tries
+your other saved key, if you have one, and moves the work to its own AI only when
+every key of yours has failed, so nothing stops working. Of the calls that run on
+MailPrism's own AI, only an AI-written reply spends credits: one of your plan's AI
+credits per reply. Being out of credits doesn't stop your own keys: a reply is still
+written on any key of yours that works. Only when all your keys have failed and
+you're out of credits is that reply not written; everything else keeps running.
 :::
 
 Your key is **encrypted at rest** and never logged or exposed.
@@ -85,8 +92,10 @@ From the provider's integration page you can:
 
 - **Test** — re-validate the key against the provider.
 - **Replace** — swap in a new key.
-- **Remove** — delete the key. After removal, MailPrism falls back to platform
-  credits for that provider's operations.
+- **Remove** — delete the key. After removal, if you still have your other key saved,
+  work runs on that key first and on MailPrism's own AI only if it fails. With no key
+  left, work runs on MailPrism's own AI, and each AI-written reply spends one of your
+  plan's AI credits.
 
 :::warning Keep your key secure
 Treat your API key like a password. Never share it or paste it into client-side code.

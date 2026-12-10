@@ -169,7 +169,7 @@ their models. See
 
 AI is included on paid plans (Personal and up). The Free plan has no AI: it runs
 rule-based automation, and the **[AI rule drafter](../rules/building-with-ai.md)** needs a
-paid plan too. Bring-your-own-key (BYOK) requires the Business or Enterprise plan on your own
+paid plan too. Bring-your-own-key (BYOK) requires the Team (formerly Business) or Enterprise plan on your own
 account.
 
 If you're a member of a team workspace whose owner is on a paid plan, you use that
@@ -184,7 +184,7 @@ and **cold outreach** — each usable as a rule condition. See
 ### Can I use my own AI keys?
 
 Yes — **BYOK** (Bring Your Own Key) lets you connect your own **OpenAI** or
-**Anthropic** key on the **Business** or **Enterprise** plan. It goes by the plan on your own
+**Anthropic** key on the **Team** (formerly Business) or **Enterprise** plan. It goes by the plan on your own
 account, not a workspace you're a member of. See **[BYOK](../ai/byok.md)**.
 
 ### What does AI analysis cost me?
