@@ -236,9 +236,10 @@ on the action. In MailPrism,
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. To clear what's
-  already there, search Gmail for the sender (`from:@example.com`), select every
-  match (past the first page too) and delete. Gmail deletes whole
-  conversations, so open any thread you're unsure of first.
+  already there, search Gmail for the sender (`from:@example.com`) and tick the
+  select box. If the results run past one page, click the link above the list
+  to select every match, then delete. Gmail deletes whole conversations, so
+  open any thread you're unsure of first.
 - **One rule, many senders.** Add a sender to the same rule whenever a new one
   turns up, instead of blocking each in Gmail.
 - **Watch it first.** Not sure about a pattern? Start with **Archive**, which you
