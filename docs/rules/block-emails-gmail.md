@@ -33,7 +33,7 @@ to **Reply**), then **Block "sender"**. Their future emails go to Spam.
 
 **In MailPrism:** go to **Rules → Create rule → Rule builder**, add a **From
 (Email)** condition for the sender or domain, and add **Move to Spam** (or **Move
-to Trash**). Save it switched off, test it, then switch it on.
+to Trash**). Save it switched off, test it, then switch it on and save.
 
 </InShort>
 <BeforeYouStart>
