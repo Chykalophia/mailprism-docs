@@ -230,11 +230,23 @@ In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
 The two work side by side. Many people keep their simple Gmail filters and use
 MailPrism rules for the emails that words alone can't pick out.
 
-## Related
+## Related guides
+
+- [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
+- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+
+## See also
 
 - [Create your first rule](../getting-started/first-rule.md): a rule that
   labels and archives newsletters, start to finish.
 - [Labels and organization](../inbox/labels.md): how MailPrism shows and applies
   your Gmail labels.
-- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md)
-- [Get notified only for important emails](../notifications/notify-for-important-emails.md)
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-auto-move-emails-to-folder-gmail&utm_medium=guide#signup)**

@@ -91,14 +91,18 @@ Auto-Reply** (it goes out on its own).
   test from a second address you own before you rely on it.
 - **Changing it later.** Your filters are under **Settings → See all settings →
   Filters and Blocked Addresses**, with **Edit** and **Delete** next to each.
-  Change the template itself from **Compose → More options → Templates**.
+  To change the template itself, click **Compose** and write the new text. Then
+  click **More options → Templates → Save draft as template**, choose your
+  template under **Overwrite Template**, and click **Save**.
 
 ## Way 2: A MailPrism rule
 
 A rule can pick emails by more than words: by whether the sender has written to you
 before, whether they're in your contacts, or what MailPrism's AI reads in the
 email. It can **draft** the reply instead of sending it, and every reply it
-makes is listed in the **Rule Logs**.
+makes is listed in the **Rule Logs**. Conditions on what the AI reads need a plan
+that includes AI, or membership of a team workspace whose owner is on a paid
+plan, and AI processing allowed in **Settings → Privacy → AI Data Processing**.
 
 <Steps id="mailprism">
 <Step
@@ -110,7 +114,8 @@ makes is listed in the **Rule Logs**.
 ## Save your reply as a quick reply
 
 Open **Settings → Email Templates**. Under **Quick Replies**, click **Add Reply**
-and fill in the **Name**, the **Subject** and the **Message**. Save it.
+and fill in the **Reply Name** and the **Message**. The **Subject (for new
+emails)** field is optional. Click **Add Quick Reply** to save it.
 
 Would you rather the reply fit each email? An **AI template** writes a fresh reply
 from your instructions every time. AI templates are a premium feature, and each
@@ -191,9 +196,10 @@ with the rule that answered it.
 
 **Good to know about MailPrism's way:**
 
-- **It won't argue with robots.** A rule skips emails that are themselves
-  auto-replies, out-of-office notes or mailing-list posts, so two auto-replies
-  can't keep writing to each other.
+- **It won't argue with robots.** **Create Draft Reply** and **Send
+  Auto-Reply** skip emails that are themselves auto-replies, out-of-office notes
+  or mailing-list posts, so two auto-replies can't keep writing to each other.
+  The rule's other actions, like adding a label, still run on those emails.
 - **One reply per email.** A rule answers each email once, even if Gmail hands it
   over twice. MailPrism also limits how many automatic replies one address can
   get from you in a day.
@@ -217,15 +223,25 @@ with the rule that answered it.
 | Picks emails by | Sender, recipient, words, size, attachments | Sender, recipient, words, attachments, whether you know the sender, and the AI's reading of it |
 | Check before it goes | No, it always sends | Yes, with **Create Draft Reply** |
 | Reply that fits each email | No, the same text every time | Yes, with an AI template |
-| Skips auto-replies and mailing lists | Not stated by Google | Yes |
+| Skips auto-replies and mailing lists | Not stated by Google | Yes, its reply actions do |
 | Shows what it answered | No | Rule Logs, with the reason |
 
-## Related
+## Related guides
+
+- [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
+- [Auto-reply outside business hours in Gmail](https://mailprism.ai/guides/auto-reply-outside-business-hours-gmail?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide):
+  an automatic reply for anyone who writes after hours.
+
+## See also
 
 - [Email templates](../productivity/templates.md): quick replies, AI templates and
   their variables.
 - [Actions reference](./actions.md#replies--sending): every reply and send action.
-- [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md)
-- [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md)
 
-**[See how MailPrism handles your Gmail](https://mailprism.ai/?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide)**
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide#signup)**

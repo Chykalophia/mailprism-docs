@@ -27,12 +27,13 @@ A quick reply is a saved snippet you drop into a message. Each one has:
 
 | Field | What it's for |
 |-------|---------------|
-| **Name** | A label so you can find it (e.g. *"Thanks for reaching out"*). Required. |
-| **Subject** | The subject line, used when the reply starts a *new* email. Optional. |
+| **Reply Name** | A label so you can find it (e.g. *"Thanks for reaching out"*). Required. |
+| **Subject (for new emails)** | The subject line, used when the reply starts a *new* email. Optional. |
 | **Message** | The body text. This is the reply itself. Required. |
-| **Shortcut** | An optional typing shortcut — must start with **/** (e.g. `/thanks`). |
+| **Shortcut (optional)** | An optional typing shortcut — must start with **/** (e.g. `/thanks`). |
 
-To add one, open **Settings → Email Templates → Quick Replies** and click **Add Reply**.
+To add one, open **Settings → Email Templates → Quick Replies**, click **Add Reply**, fill in the
+form and click **Add Quick Reply**.
 Edit or delete any reply from the same list. MailPrism shows a small **Used _n_×**
 counter so you can see which replies you actually lean on.
 
