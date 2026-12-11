@@ -219,10 +219,13 @@ Both are configurable and use a `@Nudge` Gmail label. See
 Yes — workspaces support members, roles, and invitations. See
 **[Workspaces & teams](../account/workspaces-and-teams.md)**.
 
-### Can I change plans anytime?
+### Can I change plans?
 
-Yes — upgrade or downgrade from **Settings → Billing**. See
-**[Billing & Plans](../account/billing.md)**.
+From **Free**, yes: use **Upgrade** under **Settings → Billing**. From a paid plan,
+you can't switch on your own — not up, not down, and not between monthly and annual.
+**[Contact support](./contact-support.md)** and we'll change it for you. You can
+still cancel yourself any time with **Manage Subscription**. See
+**[Change your plan](../account/billing.md#change-your-plan)**.
 
 ### What happens if I cancel?
 

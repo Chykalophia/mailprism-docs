@@ -54,8 +54,8 @@ don't get it.
 />
 
 Sent when a checkout for a paid plan goes through. It names the plan and whether
-you pay monthly or yearly. Manage the plan in **Settings › Billing**. See
-[Billing & Plans](../account/billing.md).
+you pay monthly or yearly. Your card, invoices and cancelling are in **Settings ›
+Billing**; to change plan, contact support. See [Billing & Plans](../account/billing.md).
 
 ---
 
