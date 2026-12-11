@@ -127,11 +127,12 @@ future emails straight to Spam. See
   and unsubscribe from them all at once.
 - **Old emails stay.** Unsubscribing stops new mail. To clear what's already
   there, search for `from:` and the sender's address (a plain search also finds
-  emails that only mention them) and tick the select box. If the results run
-  past one page, click the link above the list to select every match. Then
-  delete. Look down the results first: with conversation view on (Gmail's
-  default), deleting removes whole conversations, your replies included, so
-  untick any you want to keep, page by page. Or see
+  emails that only mention them), and look down the results first: with
+  conversation view on (Gmail's default), deleting removes whole conversations,
+  your replies included. If none are worth keeping, tick the select box, click
+  the link above the list to select every match, then delete. To keep some, go
+  page by page: tick the select box, untick the ones to keep, delete, and
+  repeat. Or see
   **[How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md)**.
 - **Wrong sender?** If something you wanted lands in Spam, open it and click
   **Report not spam** to bring that sender's mail back to your inbox.

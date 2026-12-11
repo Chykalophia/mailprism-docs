@@ -83,12 +83,13 @@ In the Gmail app on Android, iPhone or iPad, it's the same: open the email, tap
 From now on, every email from that address lands in **Spam**, not your inbox.
 Gmail deletes mail in Spam for good after 30 days. Google's help talks only about
 future emails, so to clear the ones they already sent, search for `from:` and
-their address and tick the select box. If the results run past one page, click
-the link above the list to select every match, then delete. Look down the
-results first: with conversation view on (Gmail's default), deleting removes
-whole conversations, your own replies included. To keep one, untick it (that
-works page by page, not with the select-every-match link), or open it and
-delete only their messages.
+their address, and look down the results first: with conversation view on
+(Gmail's default), deleting removes whole conversations, your own replies
+included. If none are worth keeping, tick the select box, click the link above
+the list to select every match when the results run past one page, then delete.
+To keep some, go page by page instead: tick the select box, untick the ones to
+keep, delete, and repeat. Or open a conversation and delete only their
+messages.
 
 </Step>
 <Step hint="Changed your mind? Unblock from the same menu.">
@@ -239,11 +240,11 @@ on the action. In MailPrism,
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. To clear what's
-  already there, search Gmail for the sender (`from:@example.com`) and tick the
-  select box. If the results run past one page, click the link above the list
-  to select every match, then delete. Look down the results first: deleting
-  removes whole conversations, your replies included, so untick any you want to
-  keep, page by page.
+  already there, search Gmail for the sender (`from:@example.com`) and look
+  down the results first: deleting removes whole conversations, your replies
+  included. If none are worth keeping, tick the select box, click the link
+  above the list to select every match, then delete. To keep some, go page by
+  page: tick the select box, untick the ones to keep, delete, and repeat.
 - **One rule, many senders.** Add a sender to the same rule whenever a new one
   turns up, instead of blocking each in Gmail.
 - **Watch it first.** Not sure about a pattern? Start with **Archive**, which you
