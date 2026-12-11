@@ -198,6 +198,12 @@ off; contact support with the code.
   then manage the change in Stripe.
 - **How do I update my card or get a receipt?** Open the Stripe portal via
   **Manage Subscription**; payment methods and invoices both live there.
+- **Do you offer refunds?** No. Paid plans aren't refunded, including for unused
+  time when you cancel or downgrade. You can cancel any time with **Manage
+  Subscription**, and you keep your plan until the end of the period you've paid
+  for. On a free trial, cancel before it ends and nothing is charged. If we charge
+  you by mistake, we correct it. See section 5.3 of the
+  [Terms of Service](https://app.mailprism.ai/terms).
 - **Need help?** Billing questions go to support — there's a help link at the
   bottom of the Billing page. You can also check the **[FAQ](../help/faq.md)**.
 
