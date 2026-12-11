@@ -61,6 +61,9 @@ MailPrism offers a free tier plus paid plans:
 - **Personal** (formerly Starter), **Pro**, **Team** (formerly Business) — increasing limits and features.
 - **Enterprise** — custom needs and support.
 
+Have an invite to the private beta or a founder code? See
+[Launch offers](#launch-offers-private-beta-and-founder-price).
+
 Paid plans are subscriptions. MailPrism doesn't sell one-time or lifetime access. If
 the MailPrism team has given you a **gift code**, it puts your account on one of the
 plans above with no renewal — see [Redeem a gift code](#redeem-a-gift-code).
@@ -80,6 +83,46 @@ upgrade to.)
   change for you.
 - **Want to stop paying?** Cancel yourself with **Manage Subscription** — see
   [Manage your subscription](#manage-your-subscription-stripe).
+
+---
+
+## Launch offers: private beta and founder price
+
+MailPrism is in a private beta, and two offers come with an invite from the
+MailPrism team: the **private beta** and the **founder price**. Both are for
+**yearly billing only**.
+
+This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing)**
+has the regular prices, and once you've used your invite, the app's beta pricing
+page shows your offer with its price.
+
+### Private beta: 2 months of Pro free
+
+- **Pro yearly only.** A private beta invite covers Pro on yearly billing. If you
+  pick Pro monthly instead, there are no free months and no beta discount: it's
+  a regular purchase.
+- **A card is needed to start.** Nothing is charged for the first 60 days
+  (about 2 months).
+- **For a first subscription.** If your account has had a MailPrism subscription
+  before, checkout can't start the free months.
+- **Cancel before the 60 days end and you pay nothing.** If you keep it, Pro
+  yearly carries on, with any first-year beta discount your invite includes,
+  then at the regular price from your second year.
+
+### Founder price
+
+- **40% off Pro or Team on yearly billing**, for as long as your subscription
+  stays active.
+- **No free trial.** You pay your first year at checkout, at the founder price.
+- **Cancelling ends it for good.** The founder price doesn't come back if you
+  cancel.
+- **Limited to 100 founders**, and one founder slot per account or team.
+
+### Using your invite
+
+Open the link in your invite email, or enter your code on the
+[beta page](https://app.mailprism.ai/beta). Create your account or sign in, and
+MailPrism takes you to beta pricing, where you add your card and start.
 
 ---
 
