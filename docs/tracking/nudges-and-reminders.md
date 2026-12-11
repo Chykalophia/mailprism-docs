@@ -83,18 +83,21 @@ A running nudge ends as soon as **any** of these happens:
 
 | What happens | The nudge ends when… |
 |--------------|----------------------|
-| **A new message arrives** | Someone other than you writes on the thread — the person you nudged, or anyone else on it (always on) |
+| **A new message arrives** | Someone other than you writes on the thread — the person you nudged, or anyone else on it (always on, even while the nudge is paused) |
 | **The last follow-up goes out** | The flow has sent its maximum number of follow-ups (always on) |
 | **You take the `@Nudge` label off** | The `@Nudge` label is removed from the email — for example, in Gmail |
 | **You cancel it** | You choose **Cancel** on the nudge |
 
 Messages you send yourself and drafts you save don't count as a new message.
-Archiving the email doesn't end a nudge, and neither does removing any other label.
+An automatic reply, such as an out-of-office message, does count, so it ends the
+nudge too. Archiving the email doesn't end a nudge, and neither does removing any other label.
 To stop one early, cancel it or take its `@Nudge` label off.
 
 :::tip Stop on reply keeps you polite
 Stopping on a new message is always on. The moment they write back, the chasing
 stops — no awkward "did you get my last email?" after they've already answered.
+MailPrism also checks the thread again right before each follow-up goes out, so a
+reply it hadn't caught yet still stops the send.
 :::
 
 :::caution A Remind Me keeps going after you reply
@@ -103,10 +106,11 @@ you've answered the email. Cancel it, or take the `@Nudge` label off, once you'v
 dealt with it. It also ends on its own if anyone else writes again on the thread.
 :::
 
-:::caution Cancel, don't resume, after a reply
-A paused nudge doesn't watch for new messages. If someone writes back while a nudge
-is paused, the reply doesn't end it, and resuming it carries on sending. Cancel it
-instead.
+:::info A paused nudge still ends on a reply
+If someone writes back while a nudge is paused, the reply ends it, just as it would
+a running one. When you resume a nudge, MailPrism checks the thread first: if they
+already replied, the nudge ends instead of sending, and you'll see "They already
+replied, so this nudge has ended."
 :::
 
 ## Active-nudge states
@@ -116,7 +120,7 @@ A running nudge moves through these states:
 | State | Meaning |
 |-------|---------|
 | <span class="mp-pill mp-pill--green">Active</span> | Running and waiting for the next scheduled send |
-| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you — resume it any time |
+| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you — resume it any time. A new message on the thread still ends it |
 | <span class="mp-pill mp-pill--gray">Completed</span> | Finished (a new message came in, the last follow-up went out, or the `@Nudge` label was taken off) |
 | <span class="mp-pill mp-pill--gray">Cancelled</span> | Stopped early by you |
 
@@ -126,12 +130,11 @@ when the next message goes out — under **Settings → Nudge Flows**.
 ## The @Nudge label
 
 While a nudge is active, MailPrism adds a Gmail label called **`@Nudge`** to the email.
-It's automatically applied when the nudge starts, and removed when a new message ends
-the nudge or you cancel it. The label shows up in Gmail (with an amber color) so you
+It's automatically applied when the nudge starts, and removed when the nudge ends: a
+new message comes in, the last follow-up goes out, or you cancel it. The label shows up in Gmail (with an amber color) so you
 can spot which threads are being followed up — even from the Gmail app.
 
-Taking the label off yourself ends the nudge. When a nudge ends because its last
-follow-up went out, the label stays on the email; remove it whenever you like.
+Taking the label off yourself ends the nudge, whether it's running or paused.
 
 ## Saved flow templates
 
@@ -142,10 +145,9 @@ If you reuse the same timing again and again, save it as a **flow template** und
 - Mark one template per type as your **default**, so the plain **Nudge** button uses it.
 - Edit or delete templates any time (you can't delete the default until you unset it).
 
-The template editor's **Stop Conditions** card shows two switches, **Stop when
-recipient replies** and **Stop when I archive**. Neither changes what happens today:
-every nudge stops on a new message whichever way the first is set, and archiving
-never stops one. See [When a nudge stops](#when-a-nudge-stops).
+The template editor's **Stop Conditions** card shows **Stop when they reply** as
+**Always on**: every nudge ends when a new message comes in, so there's nothing to
+switch. Archiving never stops a nudge. See [When a nudge stops](#when-a-nudge-stops).
 
 ## Global settings
 
