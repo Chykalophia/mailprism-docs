@@ -109,8 +109,9 @@ dealt with it. It also ends on its own if anyone else writes again on the thread
 :::info A paused nudge still ends on a reply
 If someone writes back while a nudge is paused, the reply ends it, just as it would
 a running one. When you resume a nudge, MailPrism checks the thread first: if they
-already replied, the nudge ends instead of sending, and you'll see "They already
-replied, so this nudge has ended."
+already replied, the nudge ends instead of sending. On **Settings → Nudge Flows**
+you'll see "They already replied, so this nudge has ended." From the email's
+**Nudge** button there's no message: the button just goes back to plain **Nudge**.
 :::
 
 ## Active-nudge states
