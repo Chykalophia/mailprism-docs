@@ -83,7 +83,8 @@ In the Gmail app on Android, iPhone or iPad, it's the same: open the email, tap
 From now on, every email from that address lands in **Spam**, not your inbox.
 Gmail deletes mail in Spam for good after 30 days. Google's help talks only about
 future emails, so to clear the ones they already sent, search for `from:` and
-their address, and look down the results first: with conversation view on
+their address with no space between (like `from:news@example.com`), and look
+down the results first: with conversation view on
 (Gmail's default), deleting removes whole conversations, your own replies
 included. If none are worth keeping, tick the select box, click the link above
 the list to select every match when the results run past one page, then delete.
@@ -242,8 +243,9 @@ on the action. In MailPrism,
 - **New mail only.** A rule acts on emails as they arrive. To clear what's
   already there, search Gmail for the sender (`from:@example.com`) and look
   down the results first: deleting removes whole conversations, your replies
-  included. If none are worth keeping, tick the select box, click the link
-  above the list to select every match, then delete. To keep some, go page by
+  included. If none are worth keeping, tick the select box. If the results run
+  past one page, also click the link above the list to select every match. Then
+  delete. To keep some, go page by
   page: tick the select box, untick the ones to keep, delete, and repeat.
 - **One rule, many senders.** Add a sender to the same rule whenever a new one
   turns up, instead of blocking each in Gmail.

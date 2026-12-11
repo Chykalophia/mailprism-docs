@@ -126,11 +126,13 @@ future emails straight to Spam. See
 - **One click per sender.** Google doesn't describe a way to select many senders
   and unsubscribe from them all at once.
 - **Old emails stay.** Unsubscribing stops new mail. To clear what's already
-  there, search for `from:` and the sender's address (a plain search also finds
-  emails that only mention them), and look down the results first: with
+  there, search for `from:` and the sender's address with no space between
+  (like `from:news@example.com`; a plain search also finds emails that only
+  mention them), and look down the results first: with
   conversation view on (Gmail's default), deleting removes whole conversations,
-  your replies included. If none are worth keeping, tick the select box, click
-  the link above the list to select every match, then delete. To keep some, go
+  your replies included. If none are worth keeping, tick the select box. If the
+  results run past one page, also click the link above the list to select every
+  match. Then delete. To keep some, go
   page by page: tick the select box, untick the ones to keep, delete, and
   repeat. Or see
   **[How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md)**.
