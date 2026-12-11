@@ -230,8 +230,9 @@ caught it.
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. For mail you already
-  have, search Gmail for the sender (`from:@clientco.com`) and tick the select
-  box. If the results run past one page, also click the link above the list to
+  have, search Gmail for `from:` followed by your client's address or domain,
+  with no space (like `from:anna@clientco.com`, with their address in place of
+  the example), and tick the select box. If the results run past one page, also click the link above the list to
   select every match. Then click **More** (the three dots) above the list and
   choose **Mark as important**.
 - **New clients get in on their own.** With a **Trust Status** condition, mark a
