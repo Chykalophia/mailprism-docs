@@ -158,7 +158,7 @@ Bringing your own key is an option on top of that:
   doesn't unlock it.
 - **What runs on your key:** most AI features, including email analysis in your
   rules and in the **Preview Rule** card, AI replies and drafts, nudge follow-ups
-  and summaries. A few checks, such as contact **AI Fix**, stay on MailPrism's AI.
+  and summaries. Follow-up safety checks and contact **AI Fix** stay on MailPrism's AI.
 - **If your key fails:** MailPrism tries your other saved key, if you have one,
   and uses its own AI only when every key of yours has failed, so your mail
   keeps being processed. Only AI-written replies spend credits: a reply written
