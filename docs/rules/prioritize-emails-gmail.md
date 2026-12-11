@@ -186,11 +186,12 @@ the **[Conditions reference](./conditions.md)**.
 
 ## Choose how it stands out
 
-Under **Actions**, add one or more:
+Under **Actions**, add one or more. For mail that comes first, add **Mark as
+Important**, **Add Star**, or both, to match the inbox type you picked in Way 1:
 
 | Action | What it does in Gmail |
 |--------|-----------------------|
-| **Mark as Important** | Adds Gmail's importance marker to the whole conversation, so it comes first under **Important first** and **Priority Inbox** |
+| **Mark as Important** | Adds Gmail's importance marker to the whole conversation, so it comes first under **Important first**, and in **Priority Inbox**'s important and unread section until you read it |
 | **Add Star** | Stars the email, so it comes first under **Starred first** |
 | **Apply Label** | Adds a Gmail label, like *Clients*, to the whole conversation, so you can open them all in one click |
 
@@ -219,10 +220,10 @@ starts switched on.
 
 <DoneWhen>
 
-The next email from someone the rule picks is marked important and starred
-moments after it arrives (or when quiet hours end). With Gmail's inbox type set
-to **Important first**, **Starred first** or **Priority Inbox**, it sits at the
-top. In MailPrism, **Analytics → Rule Logs** lists each one, with the rule that
+The next email from someone the rule picks gets the actions you chose, like the
+importance marker and a star, moments after it arrives (or when quiet hours
+end). With the matching Gmail inbox type (**Important first** for the marker,
+**Starred first** for the star), it sits at the top. In MailPrism, **Analytics → Rule Logs** lists each one, with the rule that
 caught it.
 
 </DoneWhen>
@@ -232,9 +233,10 @@ caught it.
 - **New mail only.** A rule acts on emails as they arrive. For mail you already
   have, search Gmail for `from:` followed by your client's address or domain,
   with no space (like `from:anna@clientco.com`, with their address in place of
-  the example), and tick the select box. If the results run past one page, also click the link above the list to
-  select every match. Then click **More** (the three dots) above the list and
-  choose **Mark as important**.
+  the example), and tick the select box. If the results run past one page,
+  also click the link above the list to select every match. Then click **More**
+  (the three dots) above the list and choose **Mark as important** for
+  **Important first**, or **Add star** for **Starred first**.
 - **New clients get in on their own.** With a **Trust Status** condition, mark a
   new client as trusted in **Contacts** and the rule picks them up. No need to
   edit the rule.
