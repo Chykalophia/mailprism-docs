@@ -44,7 +44,8 @@ team workspace whose owner is on a paid plan.
 The actions on this card depend on your plan:
 
 - **Free** — an **Upgrade** button to move to a paid plan.
-- **Paid** — **Manage Subscription** (opens the Stripe portal) and **Upgrade**.
+- **Paid** — **Manage Subscription** (opens the Stripe portal) and **Upgrade**
+  (opens the plans page). To change a paid plan, see [Change your plan](#change-your-plan).
 - **Activated with a gift code** — a <span class="mp-pill mp-pill--violet">Lifetime</span>
   badge next to your plan name, no billing controls, and the line *Lifetime access — no
   renewal needed*. See [Redeem a gift code](#redeem-a-gift-code).
@@ -68,9 +69,17 @@ The **plan comparison** on the Billing page highlights your current plan against
 the others. (Unlimited accounts don't see the comparison — there's nothing to
 upgrade to.)
 
-To change plans, use **Upgrade** on the Current Plan card. Billing — including
-switching between **monthly** and **annual** — is handled in the secure Stripe
-portal.
+### Change your plan
+
+- **On Free?** Use **Upgrade** on the Current Plan card, pick a paid plan, and
+  check out.
+- **Already on a paid plan?** You can't switch plans yourself — not to a higher or
+  lower plan, and not between **monthly** and **annual**. The Stripe portal doesn't
+  switch plans, and checkout won't start a second subscription for the same
+  workspace. **[Contact support](../help/contact-support.md)** and we'll make the
+  change for you.
+- **Want to stop paying?** Cancel yourself with **Manage Subscription** — see
+  [Manage your subscription](#manage-your-subscription-stripe).
 
 ---
 
@@ -98,8 +107,13 @@ Operations, tokens, and cost breakdowns live in
 can:
 
 - Update or replace your **payment method**.
-- Change or cancel your plan.
+- Update the **name and email** on your billing details.
+- **Cancel** your plan. It stays active until the end of the period you've paid for,
+  then your account moves to **Free**.
 - Download your full **invoice history**.
+
+The portal doesn't switch plans. To move to another plan, or between monthly and
+annual, [contact support](../help/contact-support.md).
 
 MailPrism never stores your card details — payment is handled entirely by Stripe.
 
@@ -194,8 +208,10 @@ off; contact support with the code.
 
 ## Common billing questions
 
-- **Can I switch plans anytime?** Yes — use **Upgrade** on the Current Plan card,
-  then manage the change in Stripe.
+- **Can I switch plans?** From Free, yes: use **Upgrade** on the Current Plan card.
+  From a paid plan, not on your own — [contact support](../help/contact-support.md)
+  and we'll change it for you, including moving between monthly and annual. You can
+  cancel yourself any time with **Manage Subscription**.
 - **How do I update my card or get a receipt?** Open the Stripe portal via
   **Manage Subscription**; payment methods and invoices both live there.
 - **Do you offer refunds?** No. Paid plans aren't refunded, including for unused

@@ -14,7 +14,7 @@ const POPULAR: Task[] = [
   {title: 'See who owes you a reply', to: '/inbox/replies', icon: 'reply', mins: 3},
   {title: 'Choose which emails MailPrism sends you', to: '/notifications/overview', icon: 'bell', mins: 3},
   {title: 'Let AI sort your mail', to: '/ai/classification', icon: 'sparkles', mins: 4},
-  {title: 'Change your plan', to: '/account/billing', icon: 'star', mins: 2},
+  {title: 'Manage your plan and billing', to: '/account/billing', icon: 'star', mins: 2},
 ];
 
 const START: {title: string; to: string; mins: number}[] = [
