@@ -185,7 +185,7 @@ The rule then needs one of the addresses **and** the word in the subject. See
   shot="/img/screens/rules/edit.webp"
   shotAlt="The Enabled switch next to the rule name"
   spot={{x: 58.3, y: 23.8, w: 18.4, h: 6}}
-  hint="A test never runs the actions.">
+  hint="A preview never runs the actions.">
 
 ## Add actions, save, then test
 
@@ -194,8 +194,9 @@ Under **Actions**, add what should happen, such as **Apply Label**, **Archive**,
 **[Actions reference](./actions.md)**.
 
 Save the rule with **Enabled** on. Then open it, choose **Edit**, and in the
-**Test Rule** card choose **Test Against Last 10 Emails**. You see which recent
-emails it would have caught. A test never runs the actions. See
+**Preview Rule** card choose **Preview on Last 50 Emails**. You see which recent
+emails it would have caught. A rule with an AI condition checks your last 3
+instead, and the button says so. A preview never runs the actions. See
 **[Testing rules](./testing.md)**.
 
 </Step>

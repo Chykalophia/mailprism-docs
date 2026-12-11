@@ -1,41 +1,41 @@
 ---
 sidebar_position: 5
 title: Testing Rules
-description: Try a rule against your recent email, see why a message didn't match, and run a rule on demand.
+description: Preview a rule against your recent email, see why a message didn't match, and run a rule on demand.
 ---
 
 # Testing Rules
 
-Before you trust a rule to run on its own, test it. MailPrism lets you check a rule
+Before you trust a rule to run on its own, test it. MailPrism lets you preview a rule
 against real email, dig into *why* a message didn't match, and run a rule on demand —
 all without waiting for the next email to arrive.
 
-## Test against recent emails
+## Preview against recent emails
 
-The **Test Rule** card is on an existing rule's **Edit** page. It lets you run the rule
-against your most recent messages without changing anything.
+The **Preview Rule** card shows which of your recent emails a rule would match,
+without changing anything. It's on the new-rule page, so you can check a rule before
+you save it, and on an existing rule's **Edit** page.
 
-1. Save the rule first, then open it and choose **Edit**. (The new-rule screen doesn't
-   have the Test Rule card.)
-2. In the **Test Rule** card, choose **Test Against Last 10 Emails**.
+1. Build the rule, or open an existing rule and choose **Edit**.
+2. In the **Preview Rule** card, choose **Preview on Last 50 Emails**.
 3. MailPrism evaluates the rule against those messages and shows a summary.
 
 You get a count of how many emails **Matched**, didn't match (**No Match**), and were
 **Skipped**, followed by a row per email so you can see exactly which ones the rule
 caught.
 
-:::note Testing never changes your mailbox
-A test only *evaluates* the rule — it never runs the actions. No labels are applied,
-nothing is archived, forwarded, or deleted. Testing is always safe.
+:::note A preview never changes your mailbox
+A preview only *evaluates* the rule — it never runs the actions. No labels are
+applied, nothing is archived, forwarded, or deleted. Previewing is always safe.
 :::
 
 ### Rules that use AI conditions
 
 If your rule includes AI conditions (category, urgency, sentiment, and similar),
-MailPrism analyzes each email as part of the test. AI analysis takes a few seconds per
-message, so AI-based tests run against **fewer emails** to stay fast. If a test runs
-long, some emails are marked **Skipped** and you'll see a notice — test again with
-fewer emails or simpler conditions.
+MailPrism analyzes each email as part of the preview. AI analysis takes a few seconds
+per message, so the button reads **Preview on Last 3 Emails** and the preview checks
+only your last 3 emails. If a preview runs long, some emails are marked **Skipped**
+and you'll see a notice. Preview again, or simplify the AI conditions.
 
 ## Test a single email
 
@@ -90,7 +90,7 @@ will match.
 
 | You want to… | Use |
 |--------------|-----|
-| Sanity-check a new rule against real mail | **Test Against Last 10 Emails** (rule editor) |
+| Sanity-check a new rule against real mail | **Preview on Last 50 Emails**, or **Last 3** with an AI condition (Preview Rule card, new-rule and Edit pages) |
 | Understand why one email was skipped | **Test Why** (Analytics → Not Matched) |
 | Apply a correct rule to an email it missed | **Execute** (Analytics → Not Matched) |
 

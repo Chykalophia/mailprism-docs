@@ -150,11 +150,11 @@ Save it, with **Enabled** still off.
 
 ## Test what it picks
 
-A test checks your emails as they are right now. It can't fast-forward time, and
-your most recent emails are usually too new to pass an age condition. So test the
-picking first: open the rule, choose **Edit**, and in the **Test Rule** card choose
-**Test Against Last 10 Emails**. You see which recent emails your conditions pick.
-A test never runs the actions, and it works while the rule is off. See
+A preview checks your emails as they are right now. It can't fast-forward time,
+and your most recent emails are usually too new to pass an age condition. So test
+the picking first: open the rule, choose **Edit**, and in the **Preview Rule** card
+choose **Preview on Last 50 Emails**. You see which recent emails your conditions
+pick. A preview never runs the actions, and it works while the rule is off. See
 **[Testing rules](./testing.md)**.
 
 Picking something you'd want to keep? Tighten the conditions and test again.

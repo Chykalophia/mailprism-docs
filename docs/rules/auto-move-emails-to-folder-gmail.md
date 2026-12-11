@@ -176,14 +176,15 @@ on it. Every action is in the **[Actions reference](./actions.md)**.
   shot="/img/screens/rules/edit.webp"
   shotAlt="The Enabled switch next to the rule name"
   spot={{x: 58.3, y: 23.8, w: 18.4, h: 6}}
-  hint="A test never runs the actions, so nothing moves.">
+  hint="A preview never runs the actions, so nothing moves.">
 
 ## Save, then test
 
 Save the rule with **Enabled** on. To check it before the next email comes in,
-open the rule, choose **Edit**, and in the **Test Rule** card choose **Test
-Against Last 10 Emails**. You see which of your recent emails it would have
-moved. A test never runs the actions, so nothing moves. See
+open the rule, choose **Edit**, and in the **Preview Rule** card choose **Preview
+on Last 50 Emails**. If the rule has an AI condition, such as **AI Category**, the
+button reads **Preview on Last 3 Emails**, since each email checked uses AI. You see which of your recent
+emails it would have moved. A preview never runs the actions, so nothing moves. See
 **[Testing rules](./testing.md)**.
 
 </Step>
