@@ -67,6 +67,7 @@ const sidebars: SidebarsConfig = {
         'rules/auto-reply-specific-emails-gmail',
         'rules/auto-delete-old-emails-gmail',
         'rules/block-emails-gmail',
+        'rules/prioritize-emails-gmail',
         'rules/conditions',
         'rules/actions',
         'rules/building-with-ai',
