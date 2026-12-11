@@ -26,8 +26,8 @@ contacts, or anything urgent.
 <InShort>
 
 **In Gmail:** click **Settings** (the gear), then under **Inbox type** choose
-**Important first** or **Priority Inbox**. Mail Gmail marks as important shows
-at the top.
+**Important first** or **Priority Inbox**. Mail that Gmail marks as important
+shows at the top.
 
 **For certain people:** in Gmail, click **Show search options**, type their
 addresses in **From**, click **Create filter**, and tick **Always mark it as
@@ -160,13 +160,13 @@ Go to **Rules → Create rule**, choose **Rule builder**, and name the rule, lik
 | You want first | Condition |
 |----------------|-----------|
 | One person | **From (Email)** · *equals* · `anna@clientco.com` |
-| Everyone at a client's company | **From (Email)** · *matches regex* · `@clientco\.com$` |
+| Everyone at a client's company | **From (Email)** · *matches regex* · `@(.*\.)?clientco\.com$` |
 | Everyone you've marked as trusted | **Trust Status** · *equals* · **Trusted contact** |
 | Anything urgent, from anyone | **AI Urgency** · *equals* · **High** |
 
 For several of these in one rule, add one condition each and set **Match** to
-**ANY**. In the company pattern, the `\.` means a real dot and `$` means "ends
-here".
+**ANY**. In the company pattern, `\.` means a real dot, `$` means "ends here",
+and `(.*\.)?` also lets in addresses at a subdomain, like `@eu.clientco.com`.
 
 To mark someone as trusted, open them in **Contacts**, click **Edit**, and set
 **Status** to **Trusted (Allowlist)**. See
@@ -230,9 +230,10 @@ caught it.
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. For mail you already
-  have, search Gmail for the sender (`from:@clientco.com`), tick the select box,
-  then click **More** (the three dots) above the list and choose **Mark as
-  important** or **Add star**.
+  have, search Gmail for the sender (`from:@clientco.com`) and tick the select
+  box. If the results run past one page, also click the link above the list to
+  select every match. Then click **More** (the three dots) above the list and
+  choose **Mark as important**.
 - **New clients get in on their own.** With a **Trust Status** condition, mark a
   new client as trusted in **Contacts** and the rule picks them up. No need to
   edit the rule.
