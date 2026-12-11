@@ -90,7 +90,7 @@ will match.
 
 | You want to… | Use |
 |--------------|-----|
-| Sanity-check a new rule against real mail | **Preview on Last 50 Emails** (Preview Rule card, new-rule and Edit pages) |
+| Sanity-check a new rule against real mail | **Preview on Last 50 Emails**, or **Last 3** with an AI condition (Preview Rule card, new-rule and Edit pages) |
 | Understand why one email was skipped | **Test Why** (Analytics → Not Matched) |
 | Apply a correct rule to an email it missed | **Execute** (Analytics → Not Matched) |
 

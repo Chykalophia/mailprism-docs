@@ -95,8 +95,8 @@ email also stands out in Gmail.
 
 Save the rule with **Enabled** on. To check it, open the rule, choose **Edit**,
 and in the **Preview Rule** card choose **Preview on Last 50 Emails**. If the rule
-uses **AI Urgency**, the button reads **Preview on Last 3 Emails**, since each
-email checked uses AI. You see which of your recent emails it would match. A
+has an AI condition, such as **AI Urgency**, the button reads **Preview on Last 3
+Emails**, since each email checked uses AI. You see which of your recent emails it would match. A
 preview never runs the actions, so it sends no alert. See
 **[Testing rules](../rules/testing.md)**.
 

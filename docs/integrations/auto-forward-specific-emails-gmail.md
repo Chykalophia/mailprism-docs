@@ -156,8 +156,8 @@ Label**, so you can see in Gmail which emails went out.
 
 Save the rule with **Enabled** on. To check it, open the rule, choose **Edit**,
 and in the **Preview Rule** card choose **Preview on Last 50 Emails**. If the rule
-uses **AI Category**, the button reads **Preview on Last 3 Emails**, since each
-email checked uses AI. You see which of your recent emails it would match. A
+has an AI condition, such as **AI Category**, the button reads **Preview on Last 3
+Emails**, since each email checked uses AI. You see which of your recent emails it would match. A
 preview never runs the actions, so nothing is forwarded. See **[Testing rules](../rules/testing.md)**.
 
 </Step>

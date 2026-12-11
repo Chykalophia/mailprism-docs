@@ -7,8 +7,8 @@ description: Clean up your inbox in one place — the Bulk Unsubscribe manager g
 # Bulk Unsubscribe
 
 Newsletters and promotional blasts pile up. MailPrism's **Bulk Unsubscribe Manager**
-is a dedicated page that finds the bulk senders cluttering your inbox and lets you
-unsubscribe from many at once.
+is a dedicated page that lists the bulk senders in your Gmail **Promotions** tab and
+lets you unsubscribe from many at once.
 
 :::note It's a page, not a button
 Unsubscribing in MailPrism happens from this manager — not from a per-email toolbar

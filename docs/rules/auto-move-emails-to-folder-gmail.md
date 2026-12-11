@@ -182,8 +182,8 @@ on it. Every action is in the **[Actions reference](./actions.md)**.
 
 Save the rule with **Enabled** on. To check it before the next email comes in,
 open the rule, choose **Edit**, and in the **Preview Rule** card choose **Preview
-on Last 50 Emails**. If the rule uses **AI Category**, the button reads **Preview
-on Last 3 Emails**, since each email checked uses AI. You see which of your recent
+on Last 50 Emails**. If the rule has an AI condition, such as **AI Category**, the
+button reads **Preview on Last 3 Emails**, since each email checked uses AI. You see which of your recent
 emails it would have moved. A preview never runs the actions, so nothing moves. See
 **[Testing rules](./testing.md)**.
 

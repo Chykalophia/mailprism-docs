@@ -179,8 +179,8 @@ that means replies go out that you never read. See the
 
 Save the rule with **Enabled** on. To check it before the next email comes in,
 open the rule, choose **Edit**, and in the **Preview Rule** card choose **Preview
-on Last 50 Emails**. You see which of your recent emails it would have
-answered. A preview never runs the actions, so nothing is drafted or sent. See
+on Last 50 Emails** (**Preview on Last 3 Emails** if the rule has an AI
+condition). You see which of your recent emails it would have answered. A preview never runs the actions, so nothing is drafted or sent. See
 **[Testing rules](./testing.md)**.
 
 </Step>
