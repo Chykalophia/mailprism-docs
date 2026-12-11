@@ -46,7 +46,7 @@ fails, your other key is tried next, and MailPrism's own AI only after both have
 
 | Runs on your key | Stays on MailPrism's AI |
 |------------------|-------------------------|
-| Email classification and analysis in your rules, thread and reply detection, tracking-label decisions, contact categories, AI rule drafting, rule and category suggestions, smart filtering, smart-field extraction, AI replies and drafts, nudge follow-ups, summaries, writing-style analysis | Manual **Analyze** on a single email, the **Preview Rule** card, similar-correction lookups when drafting, follow-up safety checks, contact **AI Fix**, and profile context suggestions |
+| Email classification and analysis in your rules, the **Preview Rule** card, manual **Analyze** on a single email, thread and reply detection, tracking-label decisions, contact categories, AI rule drafting, rule and category suggestions, smart filtering, smart-field extraction, AI replies and drafts, nudge follow-ups, summaries, writing-style analysis | Follow-up safety checks and contact **AI Fix** |
 
 The **[AI email cleanup](../account/billing.md#ai-email-cleanup)** pass is separate from
 this table: on the Team and Enterprise plans, an Anthropic key covers it
