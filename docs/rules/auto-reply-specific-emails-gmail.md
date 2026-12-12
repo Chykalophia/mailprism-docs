@@ -4,7 +4,7 @@ sidebar_label: Auto-reply to specific senders
 description: "Send an automatic reply only to certain senders or emails in Gmail, not to everyone: Gmail's template filter, step by step, or a MailPrism rule that drafts or sends it."
 glance:
   time: 15 minutes
-  plan: Every plan
+  plan: "Gmail filter: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule

@@ -4,7 +4,7 @@ sidebar_label: Auto-move emails to a folder
 description: "Gmail has labels, not folders. Send certain emails straight to a label and out of your inbox: Gmail's own filter, step by step, or one MailPrism rule you can check and undo."
 glance:
   time: 10 minutes
-  plan: Every plan
+  plan: "Gmail filter: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -149,10 +149,13 @@ To move an email when any one of several conditions matches, set **Match** to
 **ANY**. See **[Combining conditions](./conditions.md#combining-conditions)**.
 
 **AI Category** needs a plan that includes AI, with AI processing allowed in
-**Settings → Privacy → AI Data Processing**; without both, it never matches.
-The Free plan has no AI, unless you're a member of a team workspace whose owner
-is on a paid plan. The other conditions work on every plan. Every field is in
-the **[Conditions reference](./conditions.md)**.
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. Without AI,
+it only catches mail that Gmail itself sorted into its **Social**, **Forums** or
+**Promotions** tab, except mail Gmail marked important or from someone you've emailed or a
+contact you know. Forums mail then counts as
+**Newsletter**; **Financial/Billing** needs AI. The other conditions don't use
+AI. Every field is in the **[Conditions reference](./conditions.md)**.
 
 </Step>
 <Step

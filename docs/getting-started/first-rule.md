@@ -4,7 +4,7 @@ title: Create Your First Rule
 description: Build a simple rule that labels and archives newsletters, from start to finish.
 glance:
   time: 5 minutes
-  plan: Every plan
+  plan: "Within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule

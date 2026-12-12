@@ -137,8 +137,13 @@ arrived. The maximum is 365 days (8,760 hours). The same cap applies to
 ## AI analysis {#ai-signals}
 
 These fields read MailPrism's AI analysis of the email and expose the result as a
-condition. They require AI features to be turned on, and some spend AI credits
-each time they run.
+condition. They need a plan that includes AI, or membership of a team workspace
+whose owner is on a paid plan, with AI features turned on, and some spend AI
+credits each time they run. Without AI, they only see mail that Gmail itself
+sorted into its **Social**, **Forums** or **Promotions** tab, except mail Gmail marked important or from someone you've emailed or a
+contact you know.
+That mail counts as automated, with **Low** urgency and the category **Social**,
+**Newsletter** (Forums) or **Promotional**.
 
 | Field | Matches on | Operators |
 |-------|------------|-----------|

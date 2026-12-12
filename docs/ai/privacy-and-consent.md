@@ -98,8 +98,11 @@ For the providers behind analysis and how to use your own, see
 
 ## What turning AI off does to your rules
 
-Turning AI off doesn't break your automations. Rules that use **AI conditions**
-(like *urgency is high*) simply stop matching on those conditions. Every rule built
+Turning AI off doesn't break your automations. **AI conditions** then only see mail
+that Gmail itself sorted into its **Social**, **Forums** or **Promotions** tab,
+except mail Gmail marked important or from someone you've emailed or a contact you
+know. That mail counts as automated and **Low** urgency, so a condition like
+*urgency is high* doesn't match. Every rule built
 on plain conditions — sender, subject, labels, timing — keeps working exactly as
 before.
 

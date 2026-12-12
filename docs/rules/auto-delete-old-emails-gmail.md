@@ -4,7 +4,7 @@ sidebar_label: Auto-delete old emails
 description: "Gmail has no setting that deletes email once it's a certain age. Clear old mail with a Gmail search, step by step, or keep it cleared with a MailPrism rule that trashes emails once they pass the age you pick."
 glance:
   time: 15 minutes
-  plan: Every plan
+  plan: "Gmail's way: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
