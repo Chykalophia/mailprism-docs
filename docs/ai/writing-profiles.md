@@ -88,8 +88,12 @@ The card sits on **Settings → Writing Profiles** and works on your **default p
 | **Analyse new emails** | Runs again, skipping emails it has already analyzed. |
 | **Re-analyse recent mail** | Reads your 50 most recent sent emails again, even ones it has seen. |
 
-Analysis uses AI, so it needs AI turned on, and it uses AI credits for each email it hasn't
-seen before.
+Analysis uses AI, so it needs AI turned on. It doesn't spend AI credits: those pay for
+AI-written replies on MailPrism's AI. Each sent email it reads is usually one AI analysis,
+which counts toward your monthly **AI Analyses** (on a paid team, the team's shared
+allowance), shown under **Settings → Billing**. **Analyse new emails** skips emails it has
+already analyzed, so they don't count again; **Re-analyse recent mail** reads and counts
+them again. An analysis your own AI key answers doesn't count.
 
 :::info What gets stored
 To learn from your sent mail, MailPrism **stores the sent emails it analyzes** for that
