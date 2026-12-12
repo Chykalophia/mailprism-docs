@@ -132,7 +132,11 @@ A set of usage cards shows how much you've used this period:
 
 - **Rules Executed**
 - **Emails Processed**
-- **AI Credits**
+- **AI Analyses** (**Team AI Analyses** on a paid team): every request MailPrism's
+  own AI handled for you this month, failed attempts and retries included. That
+  covers the analyses AI rule conditions read, AI-written replies and the other AI
+  features. Requests your own AI key answers don't count.
+- **AI Credits**: the balance that AI-written replies on MailPrism's AI spend
 
 Each card shows the percent of your plan's allowance used. Unlimited accounts see
 **∞ unlimited** instead.
