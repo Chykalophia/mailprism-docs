@@ -212,7 +212,8 @@ Rather see the email arrive, and have it marked read later? Click the **clock
 icon** at the end of the **Mark as Read** row and set a delay, like 4 hours.
 If someone replies before then, the action still marks the whole conversation
 read, reply included. To keep a reply unread, also set **Cancel if anyone
-replies** there.
+replies** there. That skips the whole action, so the first email stays unread
+too.
 Every action is in the **[Actions reference](./actions.md)**.
 
 </Step>
