@@ -189,7 +189,9 @@ profile it used, and your default signature at the end.
 ## Edit, then send
 
 Read the draft and change anything you like: it's ordinary text in the reply
-box. Click **Send** when it's right. Changed your mind? Click **Discard**.
+box. Click **Send** when it's right. Changed your mind? Close the reply box.
+**Discard** also deletes every Gmail draft in that conversation, including one
+a **Create Draft Reply** rule wrote.
 
 </Step>
 </Steps>
@@ -223,8 +225,11 @@ thread, only when you click **Send**.
   goes to that key's provider (OpenAI or Anthropic) instead. You agree to this
   at sign-up.
   See **[Privacy & consent](./privacy-and-consent.md)**.
-- **The draft stays in MailPrism until you send.** A reply you started is saved
-  in this browser, not in Gmail's **Drafts** folder.
+- **A reply isn't saved until you send it.** MailPrism doesn't keep what you
+  wrote in the reply box, in the browser or in Gmail's **Drafts**: close the
+  box and it's gone. **Discard** goes further and deletes every Gmail draft in
+  that conversation, so a draft a **Create Draft Reply** rule wrote there goes
+  too.
 
 ## Which way to use
 

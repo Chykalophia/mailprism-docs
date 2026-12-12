@@ -4,7 +4,7 @@ sidebar_label: Mark emails as read automatically
 description: "Clear Gmail's unread count for good: mark every unread email as read at once, then have a Gmail filter or a MailPrism rule mark notifications, receipts and CC'd threads as read as they arrive."
 glance:
   time: 10 minutes
-  plan: Every plan
+  plan: "Gmail filter: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -189,11 +189,16 @@ For several of these in one rule, add one condition each and set **Match** to
 **ANY**. In the no-reply pattern, `-?` means "with or without a dash", so it
 catches both `noreply@` and `no-reply@`.
 
-The conditions marked **Needs AI** need a plan that includes AI, with AI
-processing allowed in **Settings → Privacy → AI Data Processing**; without both,
-they never match. The Free plan has no AI, unless you're a member of a team
-workspace whose owner is on a paid plan. The other conditions work on every
-plan. Every field is in the **[Conditions reference](./conditions.md)**.
+The conditions marked **Needs AI** read what MailPrism's AI makes of each
+email. That needs a plan that includes AI, with AI processing allowed in
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. Without AI,
+these conditions only catch mail that Gmail itself sorted into its **Social**,
+**Forums** or **Promotions** tab, unless Gmail marked it important or it's from
+someone you've emailed or a contact you know. That mail counts as automated,
+and Forums mail as a newsletter; **Notification** and **Transactional** need AI.
+The other conditions don't use AI. Every field is in the
+**[Conditions reference](./conditions.md)**.
 
 </Step>
 <Step
@@ -204,8 +209,10 @@ plan. Every field is in the **[Conditions reference](./conditions.md)**.
 ## Add Mark as Read
 
 Under **Actions**, add **Mark as Read**. On its own, it leaves the email in your
-inbox, just read. To file it away too, add **Archive**, or **Apply Label** and
-**Archive** to keep it under a label like *Notifications*. See
+inbox, just read. To file it away too, add **Archive**. If your plan allows a
+third action, add **Apply Label** as well, to keep it under a label like
+*Notifications*. Your plan sets how many rules you can have and how many
+actions each one holds. See
 **[How to automatically move emails to a folder](./auto-move-emails-to-folder-gmail.md)**.
 
 Rather see the email arrive, and have it marked read later? Click the **clock
@@ -258,11 +265,12 @@ it.
   again. Undo works for **48 hours** after the rule ran, by default; a workspace
   owner or admin can set 24 or 72. See
   **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md#undo)**.
-- **The built-in filters don't mark mail read.** On a plan with AI,
-  MailPrism's built-in filters label and archive newsletters, promotions,
-  social notifications, receipts and updates, and cold outreach, but leave them
-  unread. (They sort by what the AI reads each email as, so on Free they sort
-  nothing.) If you want those read too, this rule does it.
+- **The built-in filters don't mark mail read.** MailPrism's built-in filters
+  label and archive newsletters, promotions, social notifications, receipts and
+  updates, and cold outreach, but leave them unread. Without AI, only the
+  newsletter, promotion and social filters act, on mail Gmail already put in
+  its **Forums**, **Promotions** or **Social** tab. If you want those read too,
+  this rule does it.
 - **Not sure yet?** Turn on **Dry run** mode in **Settings → Rule Defaults &
   Safety**. Your rules still match and show up in the log, but none of them
   act. Switch it off once the matches look right.
@@ -273,7 +281,7 @@ it.
 |---|---|---|
 | Picks mail by | Addresses and words you type | Addresses and words, or what the email is (AI) |
 | Threads you're only copied on | `cc:` and your address in **Has the words** | **I'm in CC Recipients** |
-| A new app or shop you didn't list | Stays unread | Caught by **AI: Is Automated Email** (AI plans) |
+| A new app or shop you didn't list | Stays unread | Caught by **AI: Is Automated Email** (fully with AI; without, only what Gmail tabs as Social, Forums or Promotions) |
 | Mail already in your inbox | Yes, with **Also apply filter to matching conversations** | New mail only (use Step 1) |
 | Shows what it marked | No | Rule Logs, with Undo |
 | Set up in | Gmail on a computer | MailPrism |
