@@ -132,7 +132,9 @@ A set of usage cards shows how much you've used this period:
 
 - **Rules Executed**
 - **Emails Processed**
-- **AI Credits**
+- **AI Analyses**: the AI analyses of your mail this month, which AI rule
+  conditions read
+- **AI Credits**: the balance that AI-written replies spend
 
 Each card shows the percent of your plan's allowance used. Unlimited accounts see
 **∞ unlimited** instead.

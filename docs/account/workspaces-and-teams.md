@@ -178,7 +178,7 @@ bar for each item:
 - **Team Members**
 - **Rules**
 - **Emails Processed** (this month)
-- **AI Credits** (this month)
+- **AI Analyses** (this month)
 
 When a limit is reached, the bar turns amber and then red as you approach it.
 Unlimited items show as **Unlimited**.

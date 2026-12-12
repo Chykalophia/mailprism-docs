@@ -138,8 +138,16 @@ arrived. The maximum is 365 days (8,760 hours). The same cap applies to
 
 These fields read MailPrism's AI analysis of the email and expose the result as a
 condition. They need a plan that includes AI, or membership of a team workspace
-whose owner is on a paid plan, with AI features turned on, and some spend AI
-credits each time they run. Without AI, they only see mail that Gmail itself
+whose owner is on a paid plan, with AI features turned on.
+
+AI conditions don't spend AI credits: those pay for AI-written replies. The AI
+analysis they read counts toward your plan's monthly **AI Analyses**, shown under
+**Settings → Billing**. One analysis of an email serves every AI condition in all your
+rules, and an analysis your own AI key answers doesn't count. When this month's AI
+Analyses run out, AI conditions work as they do without AI until the allowance
+resets.
+
+Without AI, these fields only see mail that Gmail itself
 sorted into its **Social**, **Forums** or **Promotions** tab, except mail Gmail marked important or from someone you've emailed or a
 contact you know.
 That mail counts as automated, with **Low** urgency and the category **Social**,
@@ -151,9 +159,9 @@ That mail counts as automated, with **Low** urgency and the category **Social**,
 | **AI Urgency** | The AI-detected urgency level (see values below) | equals · does not equal |
 | **AI Sentiment** | The AI-detected emotional tone (see values below) | equals · does not equal |
 | **AI: Response Priority** | The AI's suggested response urgency (see values below) | equals · does not equal |
-| **AI: Email Needs Response** | The AI thinks the email needs a reply from you *(uses AI credits)* | is true · is false |
-| **AI: Requires External Action** | The AI detects an action outside email — sign in, approve, update payment, etc. *(uses AI credits)* | is true · is false |
-| **AI: Sender Expects Reply** | The AI thinks the sender is expecting a reply *(uses AI credits)* | is true · is false |
+| **AI: Email Needs Response** | The AI thinks the email needs a reply from you | is true · is false |
+| **AI: Requires External Action** | The AI detects an action outside email — sign in, approve, update payment, etc. | is true · is false |
+| **AI: Sender Expects Reply** | The AI thinks the sender is expecting a reply | is true · is false |
 | **AI: Is Automated Email** | The email is machine-generated with no human sender (receipts, alerts) | is true · is false |
 
 **AI Category** values:
