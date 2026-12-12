@@ -160,8 +160,10 @@ draft goes into the reply box. Nothing goes out until you click **Send**.
    Preference** and a **Formality Level**, and add **Custom Instructions**,
    like *"Never use exclamation marks"*.
 
-Analysing uses AI credits for each email it hasn't read before. You can wipe what
-it learned at any time with **Forget**. See
+Analysing doesn't spend AI credits, which pay for AI-written replies. Each sent
+email it reads usually adds one to your monthly **AI Analyses** (shown under
+**Settings → Billing**), and **Analyse new emails** skips the ones it has already
+analysed. You can wipe what it learned at any time with **Forget**. See
 **[Writing profiles](./writing-profiles.md)**.
 
 </Step>
