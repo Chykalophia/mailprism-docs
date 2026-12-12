@@ -161,7 +161,7 @@ draft goes into the reply box. Nothing goes out until you click **Send**.
    like *"Never use exclamation marks"*.
 
 Analysing doesn't spend AI credits, which pay for AI-written replies. Each sent
-email it reads is usually one of your monthly **AI Analyses** (shown under
+email it reads usually adds one to your monthly **AI Analyses** (shown under
 **Settings → Billing**), and **Analyse new emails** skips the ones it has already
 read. You can wipe what it learned at any time with **Forget**. See
 **[Writing profiles](./writing-profiles.md)**.
