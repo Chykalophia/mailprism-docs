@@ -4,7 +4,7 @@ sidebar_label: One filter, many senders
 description: "Catch emails from several addresses with one Gmail filter instead of ten: the OR and curly-brace search that does it, step by step, or one MailPrism rule with Match ANY."
 glance:
   time: 10 minutes
-  plan: Every plan
+  plan: "Gmail filter: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule

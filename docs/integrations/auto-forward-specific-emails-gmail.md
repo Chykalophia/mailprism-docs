@@ -4,7 +4,7 @@ sidebar_label: Auto-forward specific emails
 description: "Forward only certain Gmail emails, like receipts to your accountant or client mail to an assistant: Gmail's own filter, step by step, or one MailPrism rule."
 glance:
   time: 10 minutes, plus checking the other inbox
-  plan: Every plan
+  plan: "Gmail filter: any account. MailPrism rule: within your plan's rule limits"
   where: [Settings, Forwarding Rules]
   app: /settings/forwarding
   appLabel: Open Forwarding Rules
@@ -135,9 +135,11 @@ To forward when any one of several conditions matches, set **Match** to
 **ANY**. See **[Combining conditions](../rules/conditions.md#combining-conditions)**.
 
 **AI Category** needs a plan that includes AI, with AI processing allowed in
-**Settings → Privacy → AI Data Processing**; without both, it never matches. The
-Free plan has no AI, unless you're a member of a team workspace whose owner is
-on a paid plan. The other conditions work on every plan. Every field is in the
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. Without AI,
+**Financial/Billing** doesn't match: the only categories MailPrism sets then
+come from Gmail's own **Social**, **Forums** and **Promotions** tabs. The other
+conditions don't use AI. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
 
 </Step>

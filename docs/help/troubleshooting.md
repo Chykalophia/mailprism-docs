@@ -70,8 +70,10 @@ taking any action. See **[Testing rules](../rules/testing.md)**. Then check, in 
    subject. Use the test result to see **which condition didn't match**.
 3. **AND when it should be OR?** Over-strict logic is the usual culprit. See
    **[Combining conditions](../rules/conditions.md#combining-conditions)**.
-4. **Using AI conditions?** Confirm **AI features are on** in **Settings → Privacy** —
-   AI conditions never match while AI is off. See **[AI overview](../ai/overview.md)**.
+4. **Using AI conditions?** They need a plan that includes AI, with **AI features
+   on** in **Settings → Privacy**. Without AI, they only see mail that Gmail itself
+   sorted into its **Social**, **Forums** or **Promotions** tab. See
+   **[AI overview](../ai/overview.md)**.
 5. **Quiet hours.** Quiet hours pause rule processing during the window. Mail that
    arrives then is held and processed shortly after the window ends; mail held for more
    than 7 days is dropped. Check the window in **Settings → Rule Defaults & Safety → Quiet Hours**.

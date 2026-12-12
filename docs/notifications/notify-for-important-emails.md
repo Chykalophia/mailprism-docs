@@ -4,7 +4,7 @@ sidebar_label: Alerts for important emails
 description: "Too many Gmail notifications? Get an email alert only when a key client, your boss or a message you care about arrives, with one MailPrism rule."
 glance:
   time: 5 minutes
-  plan: Every plan
+  plan: "Within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -55,10 +55,12 @@ For a whole company, use *matches regex* with the `$` at the end, rather than
 such as `staff.lumenhealth.io`; to include them, use `[@.]lumenhealth\.io$`.
 
 **AI Urgency** needs a plan that includes AI, with AI processing allowed in
-**Settings → Privacy → AI Data Processing**. Without both, it never matches. The
-Free plan has no AI, unless you're a member of a team workspace whose owner is
-on a paid plan. The other three conditions work on every plan. Every field is in the
-**[Conditions reference](../rules/conditions.md)**.
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. Without AI,
+MailPrism only rates mail that Gmail itself sorted into its **Social**,
+**Forums** or **Promotions** tab, and rates all of it **Low**, so *equals*
+**High** doesn't match. The other three conditions don't use AI. Every field is
+in the **[Conditions reference](../rules/conditions.md)**.
 
 </Step>
 <Step app="/rules/new" hint="Choose Rule builder at the top right.">
@@ -86,7 +88,8 @@ any one of them is enough. See
 
 Under **Actions**, add **Send Me a Notification Email**. You can add more
 actions to the same rule, for example **Add Star** or **Apply Label**, so the
-email also stands out in Gmail.
+email also stands out in Gmail. Your plan sets how many rules you can have and
+how many actions each one holds.
 
 </Step>
 <Step hint="Save with Enabled on, then test it from the Edit page.">

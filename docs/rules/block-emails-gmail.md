@@ -4,7 +4,7 @@ sidebar_label: Block emails
 description: "Block a sender in Gmail in three clicks, and see what Gmail's Block can't do: a whole domain, a list of senders, cold pitches from strangers. Gmail's way step by step, plus a MailPrism rule that keeps a log."
 glance:
   time: 10 minutes
-  plan: Every plan
+  plan: "Gmail's way: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -183,10 +183,12 @@ In the domain pattern, the `\.` means a real dot and `$` means "ends here", so
 `@example.com.evil.net` doesn't slip through.
 
 **AI Category** needs a plan that includes AI, with AI processing allowed in
-**Settings → Privacy → AI Data Processing**; without both, it never matches.
-The Free plan has no AI, unless you're a member of a team workspace whose owner
-is on a paid plan. The other conditions work on every plan. Every field is in
-the **[Conditions reference](./conditions.md)**.
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. Without AI,
+**Cold Email** doesn't match: the only categories MailPrism sets then come from
+Gmail's own **Social**, **Forums** and **Promotions** tabs. The other
+conditions don't use AI. Every field is in the
+**[Conditions reference](./conditions.md)**.
 
 </Step>
 <Step

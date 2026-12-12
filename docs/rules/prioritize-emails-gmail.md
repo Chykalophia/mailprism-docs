@@ -4,7 +4,7 @@ sidebar_label: Prioritize emails
 description: "Put the emails that matter at the top of Gmail: Important first, Priority Inbox, a filter for certain people, or a MailPrism rule that stars and marks your clients' mail."
 glance:
   time: 10 minutes
-  plan: Every plan
+  plan: "Gmail's way: any account. MailPrism rule: within your plan's rule limits"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -173,9 +173,11 @@ To mark someone as trusted, open them in **Contacts**, click **Edit**, and set
 **[Categories & relationships](../contacts/categories-and-relationships.md)**.
 
 **AI Urgency** needs a plan that includes AI, with AI processing allowed in
-**Settings → Privacy → AI Data Processing**; without both, it never matches.
-The Free plan has no AI, unless you're a member of a team workspace whose owner
-is on a paid plan. The other conditions work on every plan. Every field is in
+**Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
+you're a member of a team workspace whose owner is on a paid plan. Without AI,
+MailPrism only rates mail that Gmail itself sorted into its **Social**,
+**Forums** or **Promotions** tab, and rates all of it **Low**, so *equals*
+**High** doesn't match. The other conditions don't use AI. Every field is in
 the **[Conditions reference](./conditions.md)**.
 
 </Step>
@@ -195,7 +197,8 @@ Important**, **Add Star**, or both, to match the inbox type you picked in Way 1:
 | **Add Star** | Stars the email, so it comes first under **Starred first** |
 | **Apply Label** | Adds a Gmail label, like *Clients*, to the whole conversation, so you can open them all in one click |
 
-Want a heads-up as well? See
+Your plan sets how many rules you can have and how many actions each one
+holds. Want a heads-up as well? See
 **[Get notified only for important emails](../notifications/notify-for-important-emails.md)**.
 Every action is in the **[Actions reference](./actions.md)**.
 
