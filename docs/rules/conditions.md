@@ -140,9 +140,9 @@ These fields read MailPrism's AI analysis of the email and expose the result as 
 condition. They need a plan that includes AI, or membership of a team workspace
 whose owner is on a paid plan, with AI features turned on.
 
-AI conditions don't spend AI credits: those pay for AI-written replies. The AI
-analysis they read counts toward your plan's monthly **AI Analyses**, shown under
-**Settings → Billing**. One analysis of an email serves every AI condition in all your
+AI conditions don't spend AI credits: those pay for AI-written replies on
+MailPrism's AI. The AI analysis they read counts toward your monthly **AI Analyses**
+(on a paid team, the team's shared allowance), shown under **Settings → Billing**. One analysis of an email serves every AI condition in all your
 rules, and an analysis your own AI key answers doesn't count. When this month's AI
 Analyses run out, AI conditions work as they do without AI until the allowance
 resets.
