@@ -127,8 +127,10 @@ If you can't find them, check that **Smart features** is turned on, on the same
   Google plan, your country and your language, and Google updates the list.
   Smart Reply and Smart Compose work in fewer languages than Gmail itself
   (English, Spanish, French, Italian and Portuguese among them).
-- **It doesn't learn your style by default.** Help me write writes from your
-  prompt and the email. Suggested Replies can be personalised on some plans.
+- **How much it sounds like you varies.** On some accounts, Help me write can
+  use your other emails and Drive files to match your tone, and Suggested
+  Replies can be personalised. Smart Compose's suggestions adapt to how you
+  write, unless you turn off **Smart Compose personalization** in settings.
 - **Nothing sends by itself.** Each of these fills in your reply; you still click
   **Send**.
 
@@ -151,7 +153,9 @@ draft goes into the reply box. Nothing goes out until you click **Send**.
 1. Go to **Settings → Writing Profiles**.
 2. On the **Learn from your sent mail** card, click **Analyse my writing**.
    MailPrism reads your recent sent emails and learns your greetings, sign-offs,
-   tone and usual length. It sends nothing to anyone.
+   tone and usual length. It sends no email to anyone, but the text of those
+   emails goes to MailPrism's AI provider to be analysed, and MailPrism keeps
+   the emails it analysed until you click **Forget**.
 3. To tune it by hand, edit your default profile: pick a **Tone**, a **Length
    Preference** and a **Formality Level**, and add **Custom Instructions**,
    like *"Never use exclamation marks"*.
@@ -227,7 +231,7 @@ thread, only when you click **Send**.
 | | Help me write | Smart Reply / Smart Compose | MailPrism Ask AI |
 |---|---|---|---|
 | Writes | A whole email from your prompt | A short reply, or the end of a sentence | A whole reply from your prompt and the email |
-| Sounds like you | Not by default | No | Yes, learned from your sent mail |
+| Sounds like you | On some accounts | Smart Compose adapts to how you write | Yes, learned from your sent mail |
 | Who has it | Google AI or eligible Workspace plans, or personal accounts in the US | Every Gmail account | MailPrism plans with AI (Personal and up) |
 | Sends by itself | No | No | No |
 | Where | Gmail on the web and in the app | Gmail on the web and in the app | MailPrism |

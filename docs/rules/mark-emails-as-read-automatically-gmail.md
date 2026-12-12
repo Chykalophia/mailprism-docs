@@ -77,7 +77,11 @@ To clear only part of it, add to the search. For example:
 Swap the example address for the sender's own.
 
 Searching for only older mail, like `older_than:1m`, keeps this month's unread
-mail unread, which is where anything you really missed is likely to be.
+mail unread, which is where anything you really missed is likely to be. One
+catch: with Gmail's conversation view on, an old unread email brings its whole
+conversation into the results, and marking it read marks newer replies in it
+read too. To keep those unread, turn conversation view off first, under
+**Settings → See all settings → General → Conversation view**.
 
 </Step>
 <Step hint="With more than one page of results, the link above the list selects every page, not only the first.">
@@ -206,6 +210,9 @@ inbox, just read. To file it away too, add **Archive**, or **Apply Label** and
 
 Rather see the email arrive, and have it marked read later? Click the **clock
 icon** at the end of the **Mark as Read** row and set a delay, like 4 hours.
+If someone replies before then, the action still marks the whole conversation
+read, reply included. To keep a reply unread, also set **Cancel if anyone
+replies** there.
 Every action is in the **[Actions reference](./actions.md)**.
 
 </Step>
@@ -242,7 +249,9 @@ it.
 - **It marks the whole conversation.** **Mark as Read** acts on every email in
   the Gmail conversation at that moment, earlier unread replies included. If a
   thread you're copied on gets a new reply sent straight to you, that reply
-  doesn't match an **I'm in CC Recipients** rule, so it arrives unread.
+  doesn't match an **I'm in CC Recipients** rule, so it arrives unread. (A
+  delayed **Mark as Read** still marks it read when it runs, unless you set
+  **Cancel if anyone replies**.)
 - **You can put it back.** If a rule marked something read that you needed, open
   **Analytics → Rule Logs**, find the email, and click **Undo**. It's unread
   again. Undo works for **48 hours** after the rule ran, by default; a workspace
