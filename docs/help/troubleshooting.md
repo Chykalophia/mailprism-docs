@@ -70,8 +70,9 @@ taking any action. See **[Testing rules](../rules/testing.md)**. Then check, in 
    subject. Use the test result to see **which condition didn't match**.
 3. **AND when it should be OR?** Over-strict logic is the usual culprit. See
    **[Combining conditions](../rules/conditions.md#combining-conditions)**.
-4. **Using AI conditions?** They need a plan that includes AI, with **AI features
-   on** in **Settings → Privacy**. Without AI, they only see mail that Gmail itself
+4. **Using AI conditions?** They need a plan that includes AI, or membership of a
+   team workspace whose owner is on a paid plan, with **AI features on** in
+   **Settings → Privacy**. Without AI, they only see mail that Gmail itself
    sorted into its **Social**, **Forums** or **Promotions** tab. See
    **[AI overview](../ai/overview.md)**.
 5. **Quiet hours.** Quiet hours pause rule processing during the window. Mail that

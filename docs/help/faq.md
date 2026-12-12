@@ -154,8 +154,9 @@ Yes, on paid plans. When you sign up, you agree to let MailPrism use AI provider
 primary provider, with OpenAI as the fallback) to analyze your email. You can
 turn AI off at any time in **Settings → Privacy → AI Data Processing**. While it's off,
 nothing is sent for AI analysis. Your rules' AI conditions then only catch mail that
-Gmail itself sorted into its **Social**, **Forums** or **Promotions** tab; the other
-conditions work as usual. On the Free
+Gmail itself sorted into its **Social**, **Forums** or **Promotions** tab, except mail
+Gmail marked important or from someone you've emailed or a contact you know; the
+other conditions work as usual. On the Free
 plan no AI runs, whatever this setting says, unless you're a member of a paid team's
 workspace — see [Which plans include AI?](#which-plans-include-ai).
 See **[AI privacy & consent](../ai/privacy-and-consent.md)**.

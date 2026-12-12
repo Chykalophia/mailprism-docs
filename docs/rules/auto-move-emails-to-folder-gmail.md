@@ -152,8 +152,8 @@ To move an email when any one of several conditions matches, set **Match** to
 **Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
 you're a member of a team workspace whose owner is on a paid plan. Without AI,
 it only catches mail that Gmail itself sorted into its **Social**, **Forums** or
-**Promotions** tab, unless Gmail marked it important or it's from someone
-you've emailed or a contact you know. Forums mail then counts as
+**Promotions** tab, except mail Gmail marked important or from someone you've emailed or a
+contact you know. Forums mail then counts as
 **Newsletter**; **Financial/Billing** needs AI. The other conditions don't use
 AI. Every field is in the **[Conditions reference](./conditions.md)**.
 

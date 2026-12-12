@@ -58,8 +58,9 @@ such as `staff.lumenhealth.io`; to include them, use `[@.]lumenhealth\.io$`.
 **Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
 you're a member of a team workspace whose owner is on a paid plan. Without AI,
 MailPrism only rates mail that Gmail itself sorted into its **Social**,
-**Forums** or **Promotions** tab, and rates all of it **Low**, so *equals*
-**High** doesn't match. The other three conditions don't use AI. Every field is
+**Forums** or **Promotions** tab, except mail Gmail marked important or from someone you've emailed or a
+contact you know, and rates all of it
+**Low**, so *equals* **High** doesn't match. The other three conditions don't use AI. Every field is
 in the **[Conditions reference](../rules/conditions.md)**.
 
 </Step>
