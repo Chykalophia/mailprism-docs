@@ -237,6 +237,7 @@ MailPrism rules for the emails that words alone can't pick out.
 - [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
 - [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
+- [How to mark emails as read automatically in Gmail](./mark-emails-as-read-automatically-gmail.md): keep notifications and copied-on threads out of your unread count.
 
 ## See also
 

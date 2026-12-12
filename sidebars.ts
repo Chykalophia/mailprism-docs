@@ -68,6 +68,7 @@ const sidebars: SidebarsConfig = {
         'rules/auto-delete-old-emails-gmail',
         'rules/block-emails-gmail',
         'rules/prioritize-emails-gmail',
+        'rules/mark-emails-as-read-automatically-gmail',
         'rules/conditions',
         'rules/actions',
         'rules/building-with-ai',
@@ -93,6 +94,7 @@ const sidebars: SidebarsConfig = {
       },
       items: [
         'ai/overview',
+        'ai/write-email-replies-with-ai-gmail',
         'ai/classification',
         'ai/custom-categories',
         'ai/smart-rules',
