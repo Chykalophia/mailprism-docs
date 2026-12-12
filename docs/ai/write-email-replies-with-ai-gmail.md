@@ -173,7 +173,8 @@ it learned at any time with **Forget**. See
    Or type **/** in the reply box and pick **Ask AI**.
 3. Type what you want to say, in a few words: *"say yes, ask if Friday works"*,
    or *"politely decline, too busy until March"*.
-4. Click **Generate** (or press **Ctrl/Cmd + Enter**).
+4. Click **Generate**, or press **Ctrl/Cmd + Enter** while you're still in
+   that box. (In the reply itself, the same keys send it.)
 
 The draft appears in the reply box, with a **Your style** badge naming the
 profile it used, and your default signature at the end.
@@ -214,7 +215,9 @@ thread, only when you click **Send**.
   so start with drafts.) See
   **[How to auto-reply to specific emails](../rules/auto-reply-specific-emails-gmail.md)**.
 - **Who reads the email.** To write a reply, the email goes to MailPrism's AI
-  providers (Google Gemini, OpenAI or Anthropic), which you agree to at sign-up.
+  provider: Google Gemini, with OpenAI as the backup. On your own AI key, it
+  goes to that key's provider (OpenAI or Anthropic) instead. You agree to this
+  at sign-up.
   See **[Privacy & consent](./privacy-and-consent.md)**.
 - **The draft stays in MailPrism until you send.** A reply you started is saved
   in this browser, not in Gmail's **Drafts** folder.

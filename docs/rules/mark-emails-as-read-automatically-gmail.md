@@ -59,7 +59,7 @@ Do this once, before you set anything up. It only changes the read state:
 nothing is deleted, archived or moved.
 
 <Steps id="gmail-backlog">
-<Step hint="is:unread finds every unread email, in every tab and label.">
+<Step hint="is:unread finds every unread email in your inbox, tabs and labels. Spam and Trash are left out.">
 
 ## Find everything unread
 
@@ -74,19 +74,22 @@ To clear only part of it, add to the search. For example:
 | Unread mail in the Promotions tab | `is:unread category:promotions` |
 | Unread mail from one sender | `is:unread from:notifications@app.com` |
 
+Swap the example address for the sender's own.
+
 Searching for only older mail, like `older_than:1m`, keeps this month's unread
 mail unread, which is where anything you really missed is likely to be.
 
 </Step>
-<Step hint="The link above the list selects every page of results, not only the first.">
+<Step hint="With more than one page of results, the link above the list selects every page, not only the first.">
 
 ## Select all of it, and mark it read
 
 1. Tick the **select box** at the top left, above the list of emails. This
    selects only the emails on the first page.
-2. A line appears above the list, saying how many are selected. Click the link
-   in it to select every conversation that matches your search, not just this
-   page.
+2. If the results run to more than one page, a line appears above the list,
+   saying how many are selected. Click the link in it to select every
+   conversation that matches your search, not just this page. With one page of
+   results, there's no link: the box already selected them all.
 3. At the top, click **Mark as read**.
 
 With thousands of emails, Gmail can take a little while to finish. Leave the tab
@@ -116,6 +119,9 @@ describe.
 | Anything from a no-reply address | **From:** `noreply OR no-reply` |
 | Order and shipping updates | **Subject:** `order OR shipped OR delivered` |
 | Mail sent to a list you're on | **To:** the list's address |
+| Threads you're only copied on | **Has the words:** `cc:` and your address, like `cc:you@example.com` |
+
+Swap the example addresses for real ones.
 
 3. Click **Search** and check that only mail you're happy to skip shows up.
 
@@ -140,8 +146,6 @@ describe.
 - **It only knows what you typed.** A filter matches addresses and words. A new
   app, a shop you bought from once, or a receipt with a subject you didn't
   guess will stay unread.
-- **It can't see whether you're only copied.** Gmail's filter has **To**, but no
-  way to say "I'm in Cc, not To". Copied-on threads stay unread.
 - **It doesn't tell you what it did.** There's no list of the emails a filter
   marked read. If a filter catches something you needed, you won't know unless
   you go looking. To check, search for the filter's words with `is:read`.
@@ -151,8 +155,8 @@ describe.
 ## Step 2, MailPrism's way: a rule
 
 A rule marks an email as read the moment it arrives, like a filter. It can also
-pick mail by what it is: whether you're only copied, whether a machine sent it,
-or what MailPrism's AI reads it as. And every email it marks shows up in the
+pick mail by what it is: whether a machine sent it, or what MailPrism's AI
+reads it as, so a sender you never listed is caught too. And every email it marks shows up in the
 rule's log, so you can see what it did and put one back.
 
 <Steps id="mailprism">
@@ -244,10 +248,11 @@ it.
   again. Undo works for **48 hours** after the rule ran, by default; a workspace
   owner or admin can set 24 or 72. See
   **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md#undo)**.
-- **The built-in filters don't mark mail read.** MailPrism's built-in filters
-  label and archive newsletters, promotions, social notifications, receipts and
-  updates, and cold outreach, but leave them unread. If you want those read
-  too, this rule does it.
+- **The built-in filters don't mark mail read.** On a plan with AI,
+  MailPrism's built-in filters label and archive newsletters, promotions,
+  social notifications, receipts and updates, and cold outreach, but leave them
+  unread. (They sort by what the AI reads each email as, so on Free they sort
+  nothing.) If you want those read too, this rule does it.
 - **Not sure yet?** Turn on **Dry run** mode in **Settings → Rule Defaults &
   Safety**. Your rules still match and show up in the log, but none of them
   act. Switch it off once the matches look right.
@@ -256,16 +261,16 @@ it.
 
 | | Gmail filter | MailPrism rule |
 |---|---|---|
-| Picks mail by | Addresses and words you type | Addresses and words, whether you're only copied, or what the email is (AI) |
-| Threads you're only copied on | Can't tell | **I'm in CC Recipients** |
+| Picks mail by | Addresses and words you type | Addresses and words, or what the email is (AI) |
+| Threads you're only copied on | `cc:` and your address in **Has the words** | **I'm in CC Recipients** |
 | A new app or shop you didn't list | Stays unread | Caught by **AI: Is Automated Email** (AI plans) |
 | Mail already in your inbox | Yes, with **Also apply filter to matching conversations** | New mail only (use Step 1) |
 | Shows what it marked | No | Rule Logs, with Undo |
 | Set up in | Gmail on a computer | MailPrism |
 
 For a few senders you know by name, a Gmail filter is all you need. When the
-noise comes from more places than you can list, or you want the copied-on
-threads out of your unread count, use a MailPrism rule.
+noise comes from more places than you can list, or you want to see what was
+marked and put it back, use a MailPrism rule.
 
 ## Related guides
 
