@@ -230,6 +230,7 @@ with the rule that answered it.
 
 - [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
 - [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
+- [How to write email replies with AI in Gmail](../ai/write-email-replies-with-ai-gmail.md): an AI draft of one reply, in your own writing style, to edit before you send.
 - [Auto-reply outside business hours in Gmail](https://mailprism.ai/guides/auto-reply-outside-business-hours-gmail?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide):
   an automatic reply for anyone who writes after hours.
 
