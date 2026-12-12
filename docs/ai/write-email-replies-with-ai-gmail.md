@@ -163,7 +163,7 @@ draft goes into the reply box. Nothing goes out until you click **Send**.
 Analysing doesn't spend AI credits, which pay for AI-written replies. Each sent
 email it reads usually adds one to your monthly **AI Analyses** (shown under
 **Settings → Billing**), and **Analyse new emails** skips the ones it has already
-read. You can wipe what it learned at any time with **Forget**. See
+analysed. You can wipe what it learned at any time with **Forget**. See
 **[Writing profiles](./writing-profiles.md)**.
 
 </Step>
