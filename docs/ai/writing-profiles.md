@@ -93,8 +93,8 @@ AI-written replies on MailPrism's AI. Each sent email it reads usually adds one 
 monthly **AI Analyses** (on a paid team, the team's shared allowance), shown under
 **Settings → Billing**. That count covers every request MailPrism's AI handles for you,
 not only this. **Analyse new emails** skips emails it has already analyzed, so they don't
-count again; **Re-analyse recent mail** reads and counts them again. Work your own AI key
-does doesn't count.
+count again; **Re-analyse recent mail** reads and counts them again. Analysis that your
+own AI key answers doesn't count.
 
 :::info What gets stored
 To learn from your sent mail, MailPrism **stores the sent emails it analyzes** for that
