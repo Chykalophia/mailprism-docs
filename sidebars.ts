@@ -188,6 +188,7 @@ const sidebars: SidebarsConfig = {
         'integrations/overview',
         'integrations/forwarding',
         'integrations/auto-forward-specific-emails-gmail',
+        'integrations/forward-multiple-emails-gmail',
         'integrations/clickup-routing',
         'integrations/calendar',
         'integrations/ai-providers',

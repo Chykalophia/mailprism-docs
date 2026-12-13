@@ -190,7 +190,8 @@ much of your limit is used.
 - **It goes from your Gmail.** The forward is sent from the Gmail account the
   email arrived in, so the other person sees your address.
 - **New mail only.** Rules run as mail arrives. Emails you already have aren't
-  forwarded; forward those by hand.
+  forwarded by this rule. To send those, see
+  **[How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md)**.
 - **Limits.** Under **Forwarding Settings** on the same page, click **Edit** to
   set **Max forwards per day** (1 to 2,000) and **Max forwards per hour** (1 to
   500). MailPrism also applies its own caps; the lower one wins.
@@ -208,6 +209,7 @@ much of your limit is used.
 
 ## Related guides
 
+- [How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md): send a batch of emails you already have, or forward by adding a label.
 - [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): answer only certain senders, automatically.
 - [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
 - [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
