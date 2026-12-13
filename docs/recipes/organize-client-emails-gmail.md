@@ -153,8 +153,8 @@ Under **Actions**, add:
 1. **Apply Label** → **Clients**
 2. **Add Star**
 
-Leave out **Archive**: this mail belongs in your inbox. (On a plan with AI, the
-built-in **Filter receipts & updates** can still file a client's receipt. Turn it
+Leave out **Archive**: this mail belongs in your inbox. (On a plan with AI, with AI
+processing on, the built-in **Filter receipts & updates** can still file a client's receipt. Turn it
 off in **Rules → Built-in** if you'd rather it didn't.) Every action is in the
 **[Actions reference](../rules/actions.md)**.
 

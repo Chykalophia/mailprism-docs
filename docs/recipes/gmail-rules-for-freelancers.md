@@ -51,9 +51,11 @@ Good to know before you start:
   paid plan uses that team's AI allowance.
 - **Nothing is deleted.** These recipes label, star and archive. Everything stays
   in Gmail, under its label and in **All Mail**, and a rule's changes can be undone
-  from **Analytics → Rule Logs** for 48 hours by default. The one exception is the
-  cold pitch recipe if you choose Spam: Gmail clears Spam after 30 days, and you
-  rescue an email there with Gmail's **Not spam**, not with Undo.
+  from **Analytics → Rule Logs** for 48 hours by default. Two things can send
+  mail to Spam instead: the cold pitch recipe if you choose Spam, and Spam
+  Protection, which has its own card in **Settings → Rule Defaults & Safety**.
+  Gmail clears Spam after 30 days, and you rescue an email there with Gmail's
+  **Not spam**, not with Undo.
 - **Rules act on new mail.** For mail you already have, each recipe's Gmail filter
   can label it in one go.
 
@@ -62,8 +64,8 @@ Good to know before you start:
 Password resets, "your invoice is ready", deploy alerts, calendar updates. Mail
 from no-reply senders isn't junk, but it's never a person waiting on you. This
 recipe labels it so you can tell at a glance, and doesn't archive it, so a
-sign-in code stays in your inbox. (On a plan with AI, the built-in **Filter
-receipts & updates** can still file a receipt from a no-reply sender. Turn it off
+sign-in code stays in your inbox. (On a plan with AI, with AI processing on,
+the built-in **Filter receipts & updates** can still file a receipt from a no-reply sender. Turn it off
 in **Rules → Built-in** if you'd rather it didn't.)
 
 | Part | What to set |
@@ -115,8 +117,9 @@ it would have caught. See **[Testing rules](../rules/testing.md)**. Then click
 </Step>
 </Steps>
 
-In Gmail, a simpler version is a filter with `noreply OR no-reply OR donotreply
-OR do-not-reply OR notifications OR notification` in **From**, and **Apply the label** ticked. Want them out of your unread count
+In Gmail, a broader version (it catches any sender with those words in the
+address) is a filter with `noreply OR no-reply OR donotreply OR do-not-reply OR
+notifications OR notification` in **From**, and **Apply the label** ticked. Want them out of your unread count
 too? See
 **[How to mark emails as read automatically in Gmail](../rules/mark-emails-as-read-automatically-gmail.md)**.
 

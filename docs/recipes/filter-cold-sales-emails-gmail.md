@@ -214,8 +214,10 @@ For the same sender again and again, Gmail's **Block** works. See
   Spam Protection has its own action on its card in **Settings → Rule Defaults &
   Safety**, and it can send some strangers' mail to Spam whatever you pick here.
   Check it there.
-- **A client got caught?** If it was archived, open **Analytics → Rule Logs**,
-  find the email, and click **Undo** (48 hours by default). If it went to Spam,
+- **A client got caught?** If a filter or rule archived it, open **Analytics →
+  Rule Logs**, find the email, and click **Undo** (48 hours by default). If Spam
+  Protection caught it, it's listed under **Caught in the last 30 days** on its
+  card, and you move it back in Gmail. If it went to Spam,
   open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
   Then mark them **Trusted (Allowlist)** in
   **Contacts**, so it doesn't happen again. See
