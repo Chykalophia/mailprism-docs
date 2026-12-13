@@ -143,6 +143,11 @@ Fix the rule that moved it, rather than moving each email back by hand:
   emails it would still match, without changing anything. See
   **[Testing rules](../rules/testing.md)**. Or switch the rule off while you
   work on it.
+- **One sender a rule or filter shouldn't touch:** on the email's entry in the
+  Rule Logs, click **Undo + leave sender out** instead of **Undo**. It puts the
+  email back the same way and adds "sender is not" their address to that rule
+  or built-in filter. See
+  **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
 - **A built-in filter:** turn it off on its own in the **Rules → Built-in** tab.
   Turning a filter off stops it from then on; it doesn't bring back mail it
   already archived.
