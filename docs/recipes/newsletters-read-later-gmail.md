@@ -192,8 +192,8 @@ lists each one, with the rule that moved it.
 - **Just the unread ones.** In Gmail, click **Read Later**, then add `is:unread`
   to the search at the top.
 - **You can put it back.** Open **Analytics → Rule Logs**, find the email, and
-  click **Undo**. It comes back to your inbox, and the label comes off. That works
-  for 48 hours by default. See
+  click **Undo**. That takes back what this rule did to the email (the archive and
+  the label), not changes made before or since. It works for 48 hours by default. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Clearing out old issues.** To have unread issues trashed once they're a few
   weeks old, see

@@ -1,7 +1,7 @@
 ---
 title: "How to Organize Receipts and Invoices in Gmail"
 sidebar_label: Receipts and invoices
-description: "A ready-made rule that puts every receipt, invoice and payment confirmation under one Gmail label, so tax time is one click. Gmail's filter way, step by step, or a MailPrism rule that works on every plan."
+description: "A ready-made rule that puts receipts, invoices and payment confirmation under one Gmail label, so tax time is one click. Gmail's filter way, step by step, or a MailPrism rule that works on every plan."
 glance:
   time: 10 minutes
   plan: "Gmail filter: any account. MailPrism rule: every plan, Free included"
@@ -19,13 +19,16 @@ ticket.
 
 This recipe puts all of it under one label as it arrives: **Receipts &
 Invoices**. The emails stay in your inbox (so you still see them), they just
-carry the label. At tax time you click the label and you're done.
+carry the label. At tax time you click the label and you're done. (Without AI
+it goes by the words in the subject, so a bill worded some other way can slip
+past. Way 2 shows the AI condition that catches those.)
 
 <Intro>
 <InShort>
 
 **In Gmail:** click **Show search options**, put `invoice OR receipt OR
-"payment received"` in **Subject**, click **Create filter**, tick **Apply the
+"order confirmation" OR "payment confirmation" OR "payment received" OR "your
+order"` in **Subject**, click **Create filter**, tick **Apply the
 label**, and make a label called *Receipts & Invoices*.
 
 **In MailPrism:** make the label, then go to **Rules → Create rule → Rule
@@ -67,8 +70,9 @@ already have in one go.
 ## Search for the receipts
 
 1. Click **Show search options** at the right of Gmail's search box.
-2. In **Subject**, type `invoice OR receipt OR "payment received" OR "order
-   confirmation"`. The quotes keep a phrase together.
+2. In **Subject**, type `invoice OR receipt OR "order confirmation" OR
+   "payment confirmation" OR "payment received" OR "your order"`. The quotes
+   keep a phrase together.
 3. Click **Search** and look down the results. Mostly receipts? Good.
 
 </Step>
@@ -198,8 +202,9 @@ In Gmail, click the label in the left sidebar to see them all. In MailPrism,
   both labels. Want receipts to stay in your inbox? Turn that filter off in
   **Rules → Built-in**.
 - **You can put it back.** Labelled the wrong email? Open **Analytics → Rule
-  Logs**, find it, and click **Undo**. The label comes off. That works for 48
-  hours by default. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+  Logs**, find it, and click **Undo**. That takes back what this rule did to the
+  email (the label, and the archive if you added it), not changes made before or
+  since. It works for 48 hours by default. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Your accountant wants them sent over?** See
   **[How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md)**.
 

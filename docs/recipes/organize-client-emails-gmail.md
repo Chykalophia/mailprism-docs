@@ -131,7 +131,10 @@ from clients*. Set **Match** to **ANY**, then add a condition for each client:
 | Everyone you've marked as trusted | **Trust Status** · *equals* · **Trusted contact** |
 
 In the company pattern, `\.` means a real dot and `$` means "ends here", so
-`@acme.com.evil.net` doesn't slip through. To mark someone as trusted, open them
+`@acme.com.evil.net` doesn't slip through. It doesn't cover a subdomain like
+`mail.acme.com` either: add a condition for that one if a client writes from it.
+Use the trusted option only if your trusted contacts are your clients, because it
+labels and stars every one of them. To mark someone as trusted, open them
 in **Contacts**, click **Edit**, and set **Status** to **Trusted (Allowlist)**.
 See **[Categories & relationships](../contacts/categories-and-relationships.md)**.
 None of these use AI. Every field is in the
@@ -196,8 +199,9 @@ each one, with the rule that labelled it.
   their court. See
   **[How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md)**.
 - **You can put it back.** Starred the wrong email? Open **Analytics → Rule
-  Logs**, find it, and click **Undo**. The star and the label come off. That works
-  for 48 hours by default. See
+  Logs**, find it, and click **Undo**. That takes back what this rule did to the
+  email (the star and the label), not changes made before or since. It works for
+  48 hours by default. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 
 ## Which way to use

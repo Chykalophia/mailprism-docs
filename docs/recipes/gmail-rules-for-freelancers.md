@@ -1,9 +1,9 @@
 ---
 title: "Gmail Filters for Freelancers and Founders"
 sidebar_label: Recipes for freelancers
-description: "Ready-made Gmail rules for people whose inbox is their business: client mail starred, receipts filed for tax time, newsletters set aside, cold pitches out of the way, tool notifications grouped. Each one takes ten minutes."
+description: "Ready-made Gmail rules for people whose inbox is their business: client mail starred, receipts filed for tax time, newsletters set aside, cold pitches out of the way, tool notifications grouped. Most take ten minutes."
 glance:
-  time: 10 minutes a recipe
+  time: 10 to 15 minutes a recipe
   plan: "Most recipes: every plan, Free included. Some steps need a plan with AI, and say so"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
@@ -51,7 +51,9 @@ Good to know before you start:
   paid plan uses that team's AI allowance.
 - **Nothing is deleted.** These recipes label, star and archive. Everything stays
   in Gmail, under its label and in **All Mail**, and a rule's changes can be undone
-  from **Analytics → Rule Logs** for 48 hours by default.
+  from **Analytics → Rule Logs** for 48 hours by default. The one exception is the
+  cold pitch recipe if you choose Spam: Gmail clears Spam after 30 days, and you
+  rescue an email there with Gmail's **Not spam**, not with Undo.
 - **Rules act on new mail.** For mail you already have, each recipe's Gmail filter
   can label it in one go.
 
@@ -111,8 +113,8 @@ it would have caught. See **[Testing rules](../rules/testing.md)**. Then click
 </Step>
 </Steps>
 
-In Gmail, the same thing is a filter with `noreply OR no-reply OR notifications`
-in **From**, and **Apply the label** ticked. Want them out of your unread count
+In Gmail, a simpler version is a filter with `noreply OR no-reply OR donotreply
+OR do-not-reply OR notifications OR notification` in **From**, and **Apply the label** ticked. Want them out of your unread count
 too? See
 **[How to mark emails as read automatically in Gmail](../rules/mark-emails-as-read-automatically-gmail.md)**.
 

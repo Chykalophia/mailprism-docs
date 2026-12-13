@@ -109,7 +109,9 @@ card also lets you have it archive or only label, instead of moving mail to Spam
 
 The next cold pitch skips your inbox and shows up under *Cold Email* in Gmail (or
 in Spam, if you chose it). In MailPrism, **Analytics → Rule Logs** lists it, with
-the filter that moved it and, for an AI decision, the reason.
+the filter that moved it and, for an AI decision, the reason. Repeat senders
+caught by Spam Protection don't show in the Rule Logs: they carry the label you
+set on the Spam Protection card.
 
 </DoneWhen>
 
@@ -147,9 +149,9 @@ Go to **Rules → Create rule**, choose **Rule builder**, and name the rule *New
 senders*. Add one condition: **Sender History** · *equals* · **First-time
 sender**.
 
-MailPrism counts the emails you and a sender have exchanged. A sender stays a
-first-time sender only while that history is close to nothing, so in practice
-this flags someone's first email or two, not every email they ever send. It
+MailPrism counts the emails you and a sender have exchanged, both ways. A sender
+is a first-time sender only while there's next to no history, so in practice
+this flags someone's first email, not every email they ever send. It
 doesn't use AI. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
 
@@ -165,8 +167,9 @@ Under **Actions**, add **Apply Label** → **New senders**. Leave out **Archive*
 A first email from a real lead matches this rule too, and you want to see it.
 
 On a plan with AI you can make it stricter: add **AI Category** · *equals* ·
-**Cold Email** as a second condition, with **Match** on **ALL**, and then
-**Archive** is safe to add.
+**Cold Email** as a second condition, with **Match** on **ALL**. Then
+**Archive** is safer to add, though AI can still misread a real lead, so run the
+preview and check the Rule Logs for a week before you do.
 
 </Step>
 <Step hint="A preview never runs the actions, so nothing changes.">
@@ -207,8 +210,10 @@ For the same sender again and again, Gmail's **Block** works. See
 
 - **Nothing is deleted** unless you choose Spam, which Gmail clears after 30 days.
   Archived pitches stay in Gmail under their label and in **All Mail**.
-- **A client got caught?** Open **Analytics → Rule Logs**, find the email, and
-  click **Undo** (48 hours by default). Then mark them **Trusted (Allowlist)** in
+- **A client got caught?** If it was archived, open **Analytics → Rule Logs**,
+  find the email, and click **Undo** (48 hours by default). If it went to Spam,
+  open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
+  Then mark them **Trusted (Allowlist)** in
   **Contacts**, so it doesn't happen again. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Missing a lead?** See
