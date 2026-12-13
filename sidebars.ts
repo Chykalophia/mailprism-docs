@@ -83,6 +83,18 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Rule Recipes',
+      className: 'cat-file',
+      link: {type: 'doc', id: 'recipes/gmail-rules-for-freelancers'},
+      items: [
+        'recipes/organize-client-emails-gmail',
+        'recipes/organize-receipts-invoices-gmail',
+        'recipes/newsletters-read-later-gmail',
+        'recipes/filter-cold-sales-emails-gmail',
+      ],
+    },
+    {
+      type: 'category',
       label: 'AI Features',
       className: 'cat-sparkles',
       link: {

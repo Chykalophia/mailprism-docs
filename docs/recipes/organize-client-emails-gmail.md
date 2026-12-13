@@ -1,0 +1,232 @@
+---
+title: "How to Organize Client Emails in Gmail"
+sidebar_label: Client emails
+description: "A ready-made rule that labels and stars every email from your clients, plus a label per client, so client work never gets lost among newsletters and pitches. Gmail's filter way, or a MailPrism rule on any plan."
+glance:
+  time: 15 minutes
+  plan: "Gmail filter: any account. MailPrism rule: every plan, Free included"
+  where: [Rules, Create rule, Rule builder]
+  app: /rules/new
+  appLabel: Open Create rule
+---
+
+# How to Organize Client Emails in Gmail
+
+When you freelance or run a small studio, client mail is the job. It's also
+easy to lose: a client's "quick tweak?" lands between a webinar invite and a
+shipping update, and by lunch it's on page two.
+
+This recipe does two things. Every email from a client gets the **Clients** label
+and a star, so it stands out wherever you look. And if you like, each client gets
+a label of their own, like **Clients/Acme**, so a whole project's mail is one
+click away.
+
+<Intro>
+<InShort>
+
+**In Gmail:** click **Show search options**, put `@acme.com` (your client's domain)
+in **From**, click **Create filter**, and tick **Star it** and **Apply the label**
+with a label called *Clients*. Repeat for each client, or list them with `OR`.
+
+**In MailPrism:** make the label, then go to **Rules → Create rule → Rule
+builder**, set **Match** to **ANY**, add one **From (Email)** condition per client,
+add **Apply Label** and **Add Star**, and save.
+
+</InShort>
+<BeforeYouStart>
+
+- Your clients' email addresses, or their company domains (the part after the
+  @, like `acme.com`).
+- A client who writes from a personal address, like `@gmail.com`? Use their full
+  address. A domain like `gmail.com` would catch millions of people.
+- Gmail on a computer. Filters and labels are set up in Gmail on the web.
+- For MailPrism's way: a connected Gmail account. See
+  **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
+
+</BeforeYouStart>
+</Intro>
+
+## The recipe
+
+| Part | What to set |
+|---|---|
+| **Rule name** | Mail from clients |
+| **Match** | **ANY** of the conditions |
+| **Conditions** | One per client: **From (Email)** · *equals* · `jane@acme.com` for one person, or **From (Email)** · *matches regex* · `@acme\.com$` for everyone at the company |
+| **Actions** | **Apply Label** → `Clients`, then **Add Star** |
+| **Plan** | Every plan. No AI needed |
+
+The email stays in your inbox. It just carries the label and the star.
+
+## Way 1: A Gmail filter
+
+<Steps id="gmail-filter">
+<Step hint="A domain on its own catches everyone at the company.">
+
+## Search for your clients
+
+1. Click **Show search options** at the right of Gmail's search box.
+2. In **From**, type your clients with `OR` between them, like
+   `@acme.com OR jane@studio.example OR @bigclient.co`.
+3. Click **Search** and check that only client mail shows up.
+
+</Step>
+<Step hint="Star it plus a label makes client mail easy to spot and to find.">
+
+## Create the filter
+
+1. Open **Show search options** again and click **Create filter**.
+2. Tick **Star it**.
+3. Tick **Apply the label**, choose **New label**, and type `Clients`.
+4. Tick **Also apply filter to matching conversations** to label the client mail
+   you already have.
+5. Click **Create filter**.
+
+For a label per client, make one filter per client, each with its own label. In
+**New label**, tick **Nest label under** and pick **Clients**, so you get
+**Clients/Acme**, **Clients/Studio** and so on.
+
+</Step>
+</Steps>
+
+## Way 2: A MailPrism rule
+
+The same recipe as a rule. It can also pick up every contact you've marked as
+trusted, so a new client gets in without editing the rule, and it logs every
+email it labelled.
+
+<Steps id="mailprism">
+<Step
+  app="/settings/gmail"
+  shot="/img/screens/account/gmail-account.webp"
+  shotAlt="Gmail Accounts settings, with the Create Label button on the account row"
+  spot={{x: 77.2, y: 33, w: 7.6, h: 3.6}}
+  hint="Use / to nest a label: Clients/Acme.">
+
+## Make the labels
+
+Open **Settings → Gmail Accounts** and click **Create Label** on the account.
+Type `Clients` as the **Label Name** and click **Create Label**. For a label per
+client, make those too, with `/` to nest them: `Clients/Acme` makes an *Acme*
+label inside *Clients*. (Made them in Gmail already? Click **Sync Labels** on the
+account if they aren't in the list yet.)
+
+</Step>
+<Step
+  app="/rules/new"
+  shot="/img/screens/rules/builder.webp"
+  shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
+  spot={{x: 88.6, y: 7.6, w: 8.9, h: 4.6}}
+  hint="Choose Rule builder at the top right.">
+
+## Add one condition per client
+
+Go to **Rules → Create rule**, choose **Rule builder**, and name the rule *Mail
+from clients*. Set **Match** to **ANY**, then add a condition for each client:
+
+| You want | Condition |
+|----------|-----------|
+| One person | **From (Email)** · *equals* · `jane@acme.com` |
+| Everyone at a client's company | **From (Email)** · *matches regex* · `@acme\.com$` |
+| Everyone you've marked as trusted | **Trust Status** · *equals* · **Trusted contact** |
+
+In the company pattern, `\.` means a real dot and `$` means "ends here", so
+`@acme.com.evil.net` doesn't slip through. To mark someone as trusted, open them
+in **Contacts**, click **Edit**, and set **Status** to **Trusted (Allowlist)**.
+See **[Categories & relationships](../contacts/categories-and-relationships.md)**.
+None of these use AI. Every field is in the
+**[Conditions reference](../rules/conditions.md)**.
+
+</Step>
+<Step
+  shot="/img/screens/rules/edit.webp"
+  shotAlt="The rule builder form"
+  hint="No Archive here: client mail stays in the inbox.">
+
+## Add the label and the star
+
+Under **Actions**, add:
+
+1. **Apply Label** → **Clients**
+2. **Add Star**
+
+Leave out **Archive**: this mail belongs in your inbox. Every action is in the
+**[Actions reference](../rules/actions.md)**.
+
+For a label per client, make one more small rule for each client, like *Acme*,
+with that client's condition and **Apply Label** → **Clients/Acme**. Your plan
+sets how many rules you can have, so on a small plan start with the one shared
+**Clients** rule.
+
+</Step>
+<Step hint="A preview never runs the actions, so nothing changes.">
+
+## Preview, then save
+
+Go to the **Preview Rule** card below the actions and choose **Preview on Last
+50 Emails**. You see which recent emails the rule would have caught. A preview
+never runs the actions, so nothing changes. See
+**[Testing rules](../rules/testing.md)**. When it only picks client mail, click
+**Create Rule**. A new rule starts switched on.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next email from a client arrives starred, with the **Clients** label. In
+Gmail, click **Clients** in the left sidebar to see all client mail, or
+**Clients/Acme** for one client. In MailPrism, **Analytics → Rule Logs** lists
+each one, with the rule that labelled it.
+
+</DoneWhen>
+
+**Good to know:**
+
+- **New client? One line.** Add a condition to the rule, or mark them trusted in
+  **Contacts** if the rule uses **Trust Status**. Either way, the next email they
+  send gets the label.
+- **New mail only.** The rule labels emails as they arrive. For client mail you
+  already have, use Gmail's filter from Way 1 once, with **Also apply filter to
+  matching conversations** ticked.
+- **Want them on top, too?** Add **Mark as Important** and set Gmail's inbox type
+  to **Important first**. See
+  **[How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md)**.
+- **Waiting on a client's answer?** MailPrism tracks threads where the ball is in
+  their court. See
+  **[How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md)**.
+- **You can put it back.** Starred the wrong email? Open **Analytics → Rule
+  Logs**, find it, and click **Undo**. The star and the label come off. That works
+  for 48 hours by default. See
+  **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+
+## Which way to use
+
+| | Gmail filter | MailPrism rule |
+|---|---|---|
+| Picks clients by | Address or domain | Address, domain, or everyone you've marked trusted |
+| A new client | Edit the filter | Add a condition, or mark them trusted |
+| Client mail you already have | Can label it too | New mail only |
+| Shows what it labelled | No | Rule Logs, with the rule |
+
+With a handful of steady clients, Gmail's filter works fine. When clients come and
+go every month, the rule with **Trust Status** saves you editing filters.
+
+## Related guides
+
+- [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): the other ready-made recipes.
+- [How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md): put client mail at the top of the inbox.
+- [How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md): get reminded when a client hasn't replied.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): a heads-up when a client writes.
+
+## See also
+
+- [Conditions reference](../rules/conditions.md): every field a rule can check.
+- [Contacts](../contacts/categories-and-relationships.md): mark people as trusted.
+
+## Try MailPrism
+
+MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
+we'll email you an invite.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-organize-client-emails-gmail&utm_medium=guide#signup)**
