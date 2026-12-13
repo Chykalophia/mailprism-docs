@@ -143,6 +143,10 @@ On an entry's row, beside **Undo**, when the rule behind that Undo still exists.
 (see **[What can't be undone](#what-cant-be-undone)**). Hover over the button to see
 which rule it will change.
 
+So when **Filter cold emails** is set to send pitches to **Spam**, its entries have
+neither button. Rescue the email with **Not spam** in Gmail, then
+**[leave the sender out by hand](#leave-a-sender-out-by-hand)**.
+
 ### What it does
 
 Two things, in this order:
@@ -155,16 +159,44 @@ Two things, in this order:
    This works on built-in filters too, such as **Filter cold emails**, without
    turning on **Advanced rule controls**.
 
-A message confirms both, for example: *Put back. "Filter cold emails" will now leave
+A message confirms both, for example: *Put back. "Filter Cold Emails" will now leave
 out client@example.com.* If the rule already left that address out, the message
 says so and the rule isn't changed again.
 
 If the undo itself fails, the rule isn't touched. If the email is put back but the
 rule can't be changed, you'll see *Put back, but "&lt;rule&gt;" could not be
-changed.* The entry is now undone, so neither button shows on it again: add the
-condition yourself from **Rules** (see **[Conditions](../rules/conditions.md)**).
-On a built-in filter, first turn on **Advanced rule controls** in the
-**Rules → All · History** tab.
+changed.* The entry is now undone, so neither button shows on it again:
+**[leave the sender out by hand](#leave-a-sender-out-by-hand)**.
+
+### Leave a sender out by hand
+
+When there's no button to click but the rule still exists, add the same condition
+yourself:
+
+1. Go to **Rules** and open the **All · History** tab. For a built-in filter, such
+   as **Filter cold emails**, first turn on **Advanced rule controls** there.
+2. Find the rule. In the list and in Rule Logs, the cold email filter is called
+   **Filter Cold Emails**. Open its menu and choose **Edit Rule**.
+3. Look at the buttons at the top of the conditions: **ALL**, **ANY** or **NOT**.
+   Which one is highlighted decides what to do next.
+   - **ALL** (the built-in filters, Filter Cold Emails included, start this way): click
+     **Add Condition** and add **From (Email)** · **Does Not Equal** · the
+     sender's address. Save.
+   - **ANY** or **NOT**: don't add the condition at the top level. Under ANY, it
+     would let the rule act on every email *not* from that sender, which is
+     nearly all your mail. Under NOT, it flips its meaning. Instead, rebuild
+     the rule the way the button does:
+     1. Click **Add Condition Group**, and set the new group to what the top
+        was (**ANY** or **NOT**).
+     2. Add the rule's existing conditions again inside that group, then
+        remove them from the top level.
+     3. Switch the top to **ALL**, and add **From (Email)** · **Does Not
+        Equal** · the sender's address there, beside the group.
+     4. Read the conditions through once more before you save: the top is ALL,
+        it holds the sender condition and the group, and the group holds the
+        rule's old conditions under its old setting.
+
+See **[Conditions](../rules/conditions.md)** for more on conditions.
 
 ### Good to know
 
@@ -176,11 +208,11 @@ On a built-in filter, first turn on **Advanced rule controls** in the
   them **Trusted (Allowlist)** in **[Contacts](../contacts/categories-and-relationships.md)**.
   Trusted doesn't stop **Filter cold emails**: this button does.
 - **Choose before you click.** An entry can be undone only once. If you already
-  clicked **Undo**, the entry no longer offers **Undo + leave sender out**: add the
-  condition yourself from **Rules**, as above.
+  clicked **Undo**, the entry no longer offers **Undo + leave sender out**:
+  [leave the sender out by hand](#leave-a-sender-out-by-hand).
 - **Several rules on one email.** Both buttons act on one rule's changes at a time.
   Refresh the page to undo, or leave the sender out of, the next one.
-- **Changing your mind.** Open the rule from **Rules**, choose **Edit**, and remove
+- **Changing your mind.** Open the rule from **Rules**, choose **Edit Rule**, and remove
   the **From (Email)** condition. A built-in filter is only editable once you turn on
   **Advanced rule controls** in the **Rules → All · History** tab. Otherwise you can
   only switch the filter off in the **Built-in** tab.
