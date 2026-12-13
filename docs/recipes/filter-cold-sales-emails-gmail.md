@@ -222,9 +222,9 @@ For the same sender again and again, Gmail's **Block** works. See
   open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
   To stop a MailPrism filter or rule catching them again, click **Undo + leave
   sender out** in **Rule Logs** instead of **Undo** (it sits beside Undo while
-  that rule still exists): it reverses that rule's changes, so an archived email
-  returns to your inbox, and adds "sender is not" their address to the rule
-  that caught it. Marking them
+  that rule still exists): it reverses that rule's changes, so if that rule
+  archived the email it returns to your inbox (other rules' changes stay), and
+  adds "sender is not" their exact address to the rule that caught it. Marking them
   **Trusted (Allowlist)** in **Contacts** keeps Spam Protection away from them,
   but not the cold email filter: the AI can still read their email as cold. If
   the Gmail filter caught them, edit that filter in Gmail. See

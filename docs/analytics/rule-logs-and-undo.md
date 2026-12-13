@@ -153,7 +153,7 @@ Two things, in this order:
 2. **It adds one condition to that rule:** **From (Email)** · **does not equal** ·
    the sender's address. From then on the rule never acts on mail from that address.
    This works on built-in filters too, such as **Filter cold emails**, without
-   switching to **[Advanced mode](../tracking/modes.md)**.
+   turning on **Advanced rule controls**.
 
 A message confirms both, for example: *Put back. "Filter cold emails" will now leave
 out client@example.com.* If the rule already left that address out, the message
@@ -176,8 +176,9 @@ changed.* Try again, or add the condition yourself from **Rules** (see
 - **Several rules on one email.** Both buttons act on one rule's changes at a time.
   Refresh the page to undo, or leave the sender out of, the next one.
 - **Changing your mind.** Open the rule from **Rules**, choose **Edit**, and remove
-  the **From (Email)** condition. On a built-in filter, editing its conditions takes
-  **[Advanced mode](../tracking/modes.md)**.
+  the **From (Email)** condition. A built-in filter is only editable once you turn on
+  **Advanced rule controls** in the **Rules → All · History** tab. Otherwise you can
+  only switch the filter off in the **Built-in** tab.
 
 ---
 
