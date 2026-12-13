@@ -137,7 +137,7 @@ These three properties work together:
    the AI reads: it can still call a trusted sender's email cold, and the built-in
    **Filter cold emails** can still act on it. To keep a rule off someone, open the
    email in **Analytics → Rule Logs** and click **Undo + leave sender out**. See
-   [Rule logs and undo](../analytics/rule-logs-and-undo.md).
+   [Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out).
 
 2. **The auto-contact filter.** When an inbound email is excluded (cold outreach, spam,
    automated, and so on), MailPrism only removes the auto-created contact if it's still

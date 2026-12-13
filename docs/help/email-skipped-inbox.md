@@ -113,6 +113,13 @@ By default a catch goes to **Spam**. If the card is set to **Archive** or
 
 ## Put it back
 
+On the email's entry in the Rule Logs there are two buttons (the second only
+while that rule still exists). **Undo** puts it
+back. **Undo + leave sender out** puts it back the same way and also stops that
+rule or filter acting on this sender again. An entry can be undone only once, so
+pick one before you click. See
+**[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
+
 If a rule archived or relabeled the email, click **Undo** on its entry in the
 Rule Logs. MailPrism reverses the label, archive, read, star and importance
 changes that rule made, and only those. If that rule archived the email, it
@@ -143,6 +150,12 @@ Fix the rule that moved it, rather than moving each email back by hand:
   emails it would still match, without changing anything. See
   **[Testing rules](../rules/testing.md)**. Or switch the rule off while you
   work on it.
+- **One sender a rule or filter shouldn't touch:** if the email's entry in the
+  Rule Logs still offers **Undo** and the rule still exists, click **Undo + leave
+  sender out** instead of **Undo**. It reverses that rule's changes the same way
+  and adds "sender is not" their address to that rule
+  or built-in filter. See
+  **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
 - **A built-in filter:** turn it off on its own in the **Rules → Built-in** tab.
   Turning a filter off stops it from then on; it doesn't bring back mail it
   already archived.

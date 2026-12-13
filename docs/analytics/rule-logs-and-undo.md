@@ -1,14 +1,15 @@
 ---
 sidebar_position: 2
 title: Rule Logs & Undo
-description: The line-by-line history of every rule execution — what matched, the actions taken, the AI's reasoning, and how to undo a rule's changes.
+description: The line-by-line history of every rule execution — what matched, the actions taken, the AI's reasoning, how to undo a rule's changes, and how to keep a rule off one sender.
 ---
 
 # Rule Logs & Undo
 
 The **Rule Logs** are your audit trail: a detailed history of every rule execution
 on your emails. Where **[Analytics](../analytics.md)** shows the totals, this page
-shows *exactly* what happened to each email — and lets you **undo** a rule's changes.
+shows *exactly* what happened to each email — and lets you **undo** a rule's changes,
+or undo them and **leave that sender out** of the rule from then on.
 
 <Screenshot
   src="/img/screens/analytics/rule-logs.webp"
@@ -77,8 +78,9 @@ See **[AI features](../ai/overview.md)** for more on how MailPrism reads your em
 If a rule did something you didn't want, you can **undo** it — MailPrism reverses the
 changes **that rule** made to the email.
 
-When an execution can be undone, an **Undo** button appears on its row. If a run
-can't be undone (see below), there's no button. After you undo, the entry is marked
+When an execution can be undone, an **Undo** button appears on its row, usually with
+**[Undo + leave sender out](#undo--leave-sender-out)** beside it. If a run can't be
+undone (see below), there's no button. After you undo, the entry is marked
 **Undone** and the **Undone** stat goes up.
 
 ### What Undo reverses
@@ -126,6 +128,62 @@ Change it in **Settings → Rule Defaults & Safety → Undo Settings** (24, 48 o
 After you undo one rule on an email, refresh the page to undo another rule on the same
 email.
 :::
+
+## Undo + leave sender out
+
+Use this when a rule or built-in filter acted on mail from someone it should leave
+alone: a client's email archived by **Filter cold emails**, say. **Undo** fixes that
+one email. **Undo + leave sender out** fixes it and stops the same rule doing it
+again to that sender.
+
+### Where it shows
+
+On an entry's row, beside **Undo**, when the rule behind that Undo still exists. No
+**Undo** button means no **Undo + leave sender out** either: the same limits apply
+(see **[What can't be undone](#what-cant-be-undone)**). Hover over the button to see
+which rule it will change.
+
+### What it does
+
+Two things, in this order:
+
+1. **It undoes that rule's changes to the email**, exactly as **Undo** does (see
+   **[What Undo reverses](#what-undo-reverses)**). If the rule archived the email,
+   it goes back to your inbox. Anything another rule, or you, changed stays as it is.
+2. **It adds one condition to that rule:** **From (Email)** · **does not equal** ·
+   the sender's address. From then on the rule never acts on mail from that address.
+   This works on built-in filters too, such as **Filter cold emails**, without
+   turning on **Advanced rule controls**.
+
+A message confirms both, for example: *Put back. "Filter cold emails" will now leave
+out client@example.com.* If the rule already left that address out, the message
+says so and the rule isn't changed again.
+
+If the undo itself fails, the rule isn't touched. If the email is put back but the
+rule can't be changed, you'll see *Put back, but "&lt;rule&gt;" could not be
+changed.* The entry is now undone, so neither button shows on it again: add the
+condition yourself from **Rules** (see **[Conditions](../rules/conditions.md)**).
+On a built-in filter, first turn on **Advanced rule controls** in the
+**Rules → All · History** tab.
+
+### Good to know
+
+- **One exact address.** The rule leaves out that address only, not the sender's
+  whole domain. Mail from a colleague at the same company, or from the sender's
+  other address, can still be caught.
+- **One rule.** Only the rule on that entry changes. Other rules, Spam Protection
+  and Gmail's own filters don't. To keep Spam Protection away from someone, mark
+  them **Trusted (Allowlist)** in **[Contacts](../contacts/categories-and-relationships.md)**.
+  Trusted doesn't stop **Filter cold emails**: this button does.
+- **Choose before you click.** An entry can be undone only once. If you already
+  clicked **Undo**, the entry no longer offers **Undo + leave sender out**: add the
+  condition yourself from **Rules**, as above.
+- **Several rules on one email.** Both buttons act on one rule's changes at a time.
+  Refresh the page to undo, or leave the sender out of, the next one.
+- **Changing your mind.** Open the rule from **Rules**, choose **Edit**, and remove
+  the **From (Email)** condition. A built-in filter is only editable once you turn on
+  **Advanced rule controls** in the **Rules → All · History** tab. Otherwise you can
+  only switch the filter off in the **Built-in** tab.
 
 ---
 
