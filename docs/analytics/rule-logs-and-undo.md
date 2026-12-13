@@ -193,7 +193,12 @@ yourself:
      2. Add the rule's existing conditions again inside that group, then
         remove them from the top level. If the top level also holds groups,
         move those too: rebuild each one inside the new group with
-        **Add Sub-Group**, then remove it from the top level.
+        **Add Sub-Group**, set each rebuilt sub-group to the old group's
+        **ALL**, **ANY** or **NOT** (a new one starts as ALL), then remove
+        the old group from the top level. Groups go at most three levels
+        deep, so if **Add Sub-Group** isn't there for a group you need to
+        rebuild, leave without saving: this rule can't take the sender
+        condition by hand.
      3. Switch the top to **ALL**, and add **From (Email)** · **Does Not
         Equal** · the sender's address there, beside the group.
      4. Read the conditions through once more before you save: the top is ALL,
