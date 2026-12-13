@@ -5,7 +5,7 @@ description: "Send several Gmail emails to your accountant, assistant or a clien
 glance:
   time: 10 minutes
   plan: "Gmail's way: any account. MailPrism rule: within your plan's rule limits"
-  where: [Settings, Forwarding Rules, Rules]
+  where: [Settings, Gmail Accounts, Forwarding Rules, Rules]
   app: /settings/forwarding
   appLabel: Open Forwarding Rules
 ---
@@ -58,7 +58,8 @@ This sends any number of emails together, in one new email, today.
 In Gmail on your computer, find the emails. A search helps: `from:acme.com` (put
 the sender's address or domain in place of `acme.com`), or
 `receipt after:2026/03/01 before:2026/04/01`. Tick the box next to each email you
-want to send.
+want to send. The boxes pick emails on the page you can see, so if the search runs
+to more than one page, send each page in turn.
 
 </Step>
 <Step hint="It's in the More menu above the list, not inside an email.">
@@ -80,7 +81,7 @@ want to send.
   better than others. Each file keeps that email's own attachments.
 - **As many as you like.** Google says you can attach as many emails as you
   want. If they come to more than 25 MB, Gmail attaches them through Google
-  Drive.
+  Drive. You pick them one page of results at a time.
 - **Once, by hand.** It's a one-off. Next month you select and send again.
   A Gmail filter can forward mail automatically, but only new mail as it
   arrives, not emails you already have. See
@@ -95,13 +96,20 @@ emails in Gmail, add the label, and each one is forwarded as its own email,
 from your Gmail account.
 
 <Steps id="mailprism">
-<Step hint="Make it something you'd never add by accident, like To accountant.">
+<Step
+  app="/settings/gmail"
+  shot="/img/screens/account/gmail-account.webp"
+  shotAlt="Gmail Accounts settings, with the Create Label button on the account row"
+  spot={{x: 77.2, y: 33, w: 7.6, h: 3.6}}
+  hint="Make it something you'd never add by accident, like To accountant.">
 
-## Make the label in Gmail
+## Make the label
 
-In Gmail on your computer, on the left, next to **Labels**, click **Create new
-label**. Name it, for example *To accountant*, and click **Create**. Make the label before the rule, so you can pick it in the
-rule.
+Open **Settings → Gmail Accounts** and click **Create Label** on the account.
+Type a **Label Name**, for example `To accountant`, and click **Create Label**.
+MailPrism makes it in Gmail too, and it's ready to pick in the rule. (Made it in
+Gmail already? Click **Sync Labels** on the account if it isn't in the rule's
+list yet.)
 
 </Step>
 <Step
@@ -177,7 +185,8 @@ shows how much of your limit is used.
 - **Once per address.** If you add the label to the same email again within 7
   days, MailPrism doesn't send it to the same address twice from the same rule.
 - **Big batches go in steps.** MailPrism works through label changes a few
-  dozen emails at a time, so a large batch takes a while to finish.
+  dozen emails at a time, so a large batch takes a while to finish. Check
+  **Forwarding Activity** to see which emails have gone.
 - **Limits.** Under **Forwarding Settings** on the same page, click **Edit** to
   set **Max forwards per day** (1 to 2,000) and **Max forwards per hour** (1 to
   500). MailPrism also applies its own caps; the lower one wins. Before a big
