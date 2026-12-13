@@ -80,7 +80,7 @@ hasn't replied; **Remind Me** pings you. See
 
 ## Contacts
 
-**Allowlist / Denylist** — A trusted sender (never treated as cold) / a blocked
+**Allowlist / Denylist** — A trusted sender (Spam Protection never catches them) / a blocked
 sender. See **[Categories & relationships](../contacts/categories-and-relationships.md)**.
 
 **Relationship** — How well you know a sender:

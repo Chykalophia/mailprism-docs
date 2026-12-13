@@ -220,8 +220,13 @@ For the same sender again and again, Gmail's **Block** works. See
   Protection caught it, it's listed under **Caught in the last 30 days** on its
   card, and you move it back in Gmail. If it went to Spam,
   open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
-  Then mark them **Trusted (Allowlist)** in
-  **Contacts**, so it doesn't happen again. See
+  To stop a MailPrism filter or rule catching them again, click **Undo + leave
+  sender out** in **Rule Logs** instead of **Undo** (it shows wherever Undo
+  does): it puts the email back and adds "sender is not" their address to the
+  rule that caught it. Marking them
+  **Trusted (Allowlist)** in **Contacts** keeps Spam Protection away from them,
+  but not the cold email filter: the AI can still read their email as cold. If
+  the Gmail filter caught them, edit that filter in Gmail. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Missing a lead?** See
   **[Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md)**
