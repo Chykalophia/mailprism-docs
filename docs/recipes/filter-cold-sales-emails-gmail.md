@@ -224,9 +224,12 @@ For the same sender again and again, Gmail's **Block** works. See
   filter or rule archived it, open **Analytics → Rule Logs**, find the email, and click **Undo** (48 hours by default). If Spam
   Protection caught it, it's listed under **Caught in the last 30 days** on its
   card, and you move it back in Gmail. If it went to Spam,
-  open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam, so
-  Rule Logs offers no **Undo + leave sender out** for it: to stop it happening
-  again, [leave the sender out by hand](../analytics/rule-logs-and-undo.md#leave-a-sender-out-by-hand)).
+  open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
+  If **Filter cold emails** sent it there, Rule Logs offers no **Undo + leave
+  sender out** for it: to stop it happening again,
+  [leave the sender out by hand](../analytics/rule-logs-and-undo.md#leave-a-sender-out-by-hand).
+  If Spam Protection sent it there, mark the sender **Trusted (Allowlist)** in
+  **Contacts** instead.
   To stop a MailPrism filter or rule catching them again, click **Undo + leave
   sender out** in **Rule Logs** instead of **Undo** (it sits beside Undo while
   that rule still exists): it reverses that rule's changes, so if that rule

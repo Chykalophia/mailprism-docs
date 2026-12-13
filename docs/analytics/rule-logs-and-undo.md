@@ -170,7 +170,8 @@ changed.* The entry is now undone, so neither button shows on it again:
 
 ### Leave a sender out by hand
 
-When there's no button to click, add the same condition yourself:
+When there's no button to click but the rule still exists, add the same condition
+yourself:
 
 1. Go to **Rules** and open the **All · History** tab. For a built-in filter, such
    as **Filter cold emails**, first turn on **Advanced rule controls** there.
