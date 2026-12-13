@@ -61,7 +61,7 @@ There are three values:
 
 | Status | Label in app | What it does |
 |--------|--------------|--------------|
-| `allowlist` | <span class="mp-pill mp-pill--green">Trusted</span> | Trusted sender. **Never** flagged as a cold email. |
+| `allowlist` | <span class="mp-pill mp-pill--green">Trusted</span> | Trusted sender. Spam Protection never catches them, and rules can match them with **Trust Status**. |
 | `denylist` | <span class="mp-pill mp-pill--red">Blocked</span> | Blocked sender. Treated as unwanted. |
 | `normal` | <span class="mp-pill mp-pill--gray">Normal</span> | Standard contact, no special treatment. |
 
@@ -133,8 +133,11 @@ These three properties work together:
 1. **Cold-outreach detection.** A `cold` relationship — a sender with almost no history
    with you — is a strong hint the message is unsolicited. Combined with AI's
    [cold-outreach signal](../ai/classification.md), it helps MailPrism separate genuine
-   first-contact from sales spam. An `allowlist` status overrides this: trusted senders
-   are **never** flagged as cold.
+   first-contact from sales spam. A trusted (`allowlist`) status doesn't change what
+   the AI reads: it can still call a trusted sender's email cold, and the built-in
+   **Filter cold emails** can still act on it. To keep a rule off someone, open the
+   email in **Analytics → Rule Logs** and click **Undo + leave sender out**. See
+   [Rule logs and undo](../analytics/rule-logs-and-undo.md).
 
 2. **The auto-contact filter.** When an inbound email is excluded (cold outreach, spam,
    automated, and so on), MailPrism only removes the auto-created contact if it's still
