@@ -105,6 +105,8 @@ to people you trust and have permission to share with.
 
 - [How to auto-forward specific emails in Gmail](./auto-forward-specific-emails-gmail.md):
   Gmail's own forwarding filter next to a MailPrism rule, and when to use each.
+- [How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md):
+  send a batch at once, or forward each email you give a label.
 - [Actions reference: Forward options](../rules/actions.md#forward-options)
 - [Preferences: Forwarding addresses](../account/preferences.md#forwarding-addresses)
 - [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.
