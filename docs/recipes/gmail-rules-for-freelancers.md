@@ -58,6 +58,11 @@ Good to know before you start:
   **Not spam**, not with Undo.
 - **Rules act on new mail.** For mail you already have, each recipe's Gmail filter
   can label it in one go.
+- **Gmail filters for several recipes at once.** The free
+  [Gmail filter maker](https://mailprism.ai/tools/gmail-filter-maker?utm_source=docs-gmail-rules-for-freelancers&utm_medium=guide) on our site writes filters for clients, receipts,
+  newsletters, tool notifications and cold pitches as one file you import into
+  Gmail. To write a single search of your own, use the free
+  [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-gmail-rules-for-freelancers&utm_medium=guide). Both run in your browser, with no sign-up.
 
 ## Notifications from tools
 

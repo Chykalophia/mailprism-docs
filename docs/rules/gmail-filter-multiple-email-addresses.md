@@ -94,6 +94,10 @@ so the same trick works there.
   `{from:amy@example.com from:david@example.com}` finds the same emails as the
   `OR` list. Keep `from:` on each address, or Gmail looks for it anywhere in
   the email.
+- **Let a tool write it.** The free [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-gmail-filter-multiple-email-addresses&utm_medium=guide) on our site
+  takes your senders, words, attachments or the mail's age and writes the
+  search, braces and all. Paste it into Gmail's search box and check the results, then click
+  **Show search options** and **Create filter**.
 - **Mixing "any" and "all".** Words in other boxes all have to match. **From**
   `amy@example.com OR david@example.com` with **Subject** `invoice` finds
   invoices from either of them, not every email they send.

@@ -89,6 +89,12 @@ For a label per client, make one filter per client, each with its own label. In
 </Step>
 </Steps>
 
+**Making several of these filters?** The free
+[Gmail filter maker](https://mailprism.ai/tools/gmail-filter-maker?utm_source=docs-organize-client-emails-gmail&utm_medium=guide) on our site writes a client filter like this one,
+plus filters for receipts, newsletters, tool notifications and cold pitches, as
+one file you import into Gmail. You pick the labels and what each filter does.
+It runs in your browser, with no sign-up.
+
 ## Way 2: A MailPrism rule
 
 The same recipe as a rule. It can also pick up every contact you've marked as

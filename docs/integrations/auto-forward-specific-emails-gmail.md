@@ -81,6 +81,10 @@ filter instead.
 
 **Good to know about Gmail's way:**
 
+- **Describing the emails.** The free [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-auto-forward-specific-emails-gmail&utm_medium=guide) on our site
+  writes the search from plain choices, like senders, subject words or
+  attachments. Paste it into Gmail's search box and check the results before you
+  make the forwarding filter.
 - **One address per filter.** To send the same emails to two people, Google says
   to make a filter for each forwarding address.
 - **New mail only.** A forwarding filter acts on email as it arrives. Emails you

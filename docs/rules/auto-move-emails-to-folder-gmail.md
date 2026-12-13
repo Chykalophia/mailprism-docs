@@ -87,6 +87,10 @@ save with the rule switched on.
 
 **Good to know about Gmail's way:**
 
+- **Not sure what to type?** The free [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-auto-move-emails-to-folder-gmail&utm_medium=guide) on our site
+  writes the search from plain choices, like senders, subject words or
+  attachments. Paste it into Gmail's search box, check the results, and carry on
+  from **Show search options**.
 - **Only you see labels.** Google notes that labels are different from folders:
   the people you write to don't get them.
 - **Changing it later.** Your filters are under **Settings → See all settings →

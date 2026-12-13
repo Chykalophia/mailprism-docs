@@ -84,6 +84,10 @@ Auto-Reply** (it goes out on its own).
 
 **Good to know about Gmail's way:**
 
+- **Describing the emails.** The free [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide) on our site
+  writes the search from plain choices, like senders or subject words. Paste it
+  into Gmail's search box and check the results before you make the filter that
+  replies.
 - **It always sends.** There's no draft step: every email the filter matches gets
   the template straight away.
 - **Test it on yourself.** Google's help page doesn't say how Gmail handles a
