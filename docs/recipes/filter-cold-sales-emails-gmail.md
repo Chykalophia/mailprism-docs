@@ -186,8 +186,9 @@ starts switched on.
 </Steps>
 
 Now, once a day, click **New senders** in Gmail. Reply to the leads, and archive
-or delete the pitches in one go. Once you've written back and forth with someone,
-they're no longer a first-time sender, so their mail stops getting the label.
+or delete the pitches in one go. Once there's a little history with someone (their
+second email counts, even if you never replied), they're no longer a first-time
+sender, so their mail stops getting the label.
 
 ## Way 3: A Gmail filter for the usual phrases
 
@@ -208,8 +209,11 @@ For the same sender again and again, Gmail's **Block** works. See
 
 **Good to know:**
 
-- **Nothing is deleted** unless you choose Spam, which Gmail clears after 30 days.
-  Archived pitches stay in Gmail under their label and in **All Mail**.
+- **This recipe deletes nothing** unless you choose Spam, which Gmail clears after
+  30 days. Archived pitches stay in Gmail under their label and in **All Mail**.
+  Spam Protection has its own action on its card in **Settings → Rule Defaults &
+  Safety**, and it can send some strangers' mail to Spam whatever you pick here.
+  Check it there.
 - **A client got caught?** If it was archived, open **Analytics → Rule Logs**,
   find the email, and click **Undo** (48 hours by default). If it went to Spam,
   open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).

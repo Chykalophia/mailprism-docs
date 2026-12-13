@@ -61,8 +61,10 @@ Good to know before you start:
 
 Password resets, "your invoice is ready", deploy alerts, calendar updates. Mail
 from no-reply senders isn't junk, but it's never a person waiting on you. This
-recipe labels it so you can tell at a glance, and leaves it in your inbox, so a
-sign-in code is never hidden.
+recipe labels it so you can tell at a glance, and doesn't archive it, so a
+sign-in code stays in your inbox. (On a plan with AI, the built-in **Filter
+receipts & updates** can still file a receipt from a no-reply sender. Turn it off
+in **Rules → Built-in** if you'd rather it didn't.)
 
 | Part | What to set |
 |---|---|

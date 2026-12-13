@@ -96,7 +96,8 @@ Newsletters come in three kinds, and each gets a different answer:
 A common shortcut is a filter on the word `unsubscribe` in **Has the words**. It
 catches nearly every newsletter, but also receipts, shop orders and anything else
 with an unsubscribe link in the footer. Naming the senders takes five minutes
-longer and never hides an invoice.
+longer and only files mail from those senders. (If one of them also bills you
+from the same address, that invoice gets filed too.)
 
 ## Way 2: A MailPrism rule
 

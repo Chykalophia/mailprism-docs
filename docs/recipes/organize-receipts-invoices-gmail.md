@@ -194,7 +194,8 @@ In Gmail, click the label in the left sidebar to see them all. In MailPrism,
   after it to see one year.
 - **Only the ones with a PDF?** Put the subject conditions in a group with
   **Match** set to **ANY**, and next to the group add **Has Attachment** · *is
-  true*, with the rule's **Match** set to **ALL**. See
+  true*, with the rule's **Match** set to **ALL**. If you added the AI condition,
+  put it inside the group too. See
   **[Combining conditions](../rules/conditions.md#combining-conditions)**.
 - **A built-in filter files some receipts too.** On a plan with AI, MailPrism's
   built-in **Filter receipts & updates** labels store receipts and shipping
