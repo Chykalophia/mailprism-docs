@@ -99,6 +99,12 @@ with an unsubscribe link in the footer. Naming the senders takes five minutes
 longer and only files mail from those senders. (If one of them also bills you
 from the same address, that invoice gets filed too.)
 
+Prefer the shortcut anyway? The free
+[Gmail filter maker](https://mailprism.ai/tools/gmail-filter-maker?utm_source=docs-newsletters-read-later-gmail&utm_medium=guide) on our site writes it as a filter you import into
+Gmail, and leaves out mail with the words *receipt* or *invoice*. It can make
+client, receipt and tool notification filters in the same file. It runs in your
+browser, with no sign-up.
+
 ## Way 2: A MailPrism rule
 
 The same recipe as a rule, with a log of every email it moved and an **Undo** if

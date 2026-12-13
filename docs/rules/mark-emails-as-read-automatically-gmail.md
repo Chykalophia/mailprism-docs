@@ -153,6 +153,10 @@ Swap the example addresses for real ones.
 - **It doesn't tell you what it did.** There's no list of the emails a filter
   marked read. If a filter catches something you needed, you won't know unless
   you go looking. To check, search for the filter's words with `is:read`.
+- **Help with the search.** The free [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-mark-emails-as-read-automatically-gmail&utm_medium=guide) on our site
+  writes one from plain choices, like senders, subject words or attachments.
+  Paste it into Gmail's search box and check the results before you make the
+  filter.
 - **Edit or delete it later** under **Settings → See all settings → Filters and
   Blocked Addresses**.
 

@@ -204,6 +204,11 @@ phrases pitches lean on:
    **Apply the label** with a new label like *Maybe pitch*, and click **Create
    filter**. Leave **Skip the Inbox** unticked.
 
+The free [Gmail filter maker](https://mailprism.ai/tools/gmail-filter-maker?utm_source=docs-filter-cold-sales-emails-gmail&utm_medium=guide) on our site has a phrase filter like this
+ready to import, with its own list of phrases. If you also fill in its Clients
+filter, mail from those domains is left out of the pitch filter. It's set to skip
+the inbox: untick that while you're still checking what it catches. It runs in your browser, with no sign-up.
+
 For the same sender again and again, Gmail's **Block** works. See
 **[How to block emails on Gmail](../rules/block-emails-gmail.md)**.
 

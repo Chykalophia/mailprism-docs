@@ -91,6 +91,12 @@ already have in one go.
 </Step>
 </Steps>
 
+**Making several of these filters?** The free
+[Gmail filter maker](https://mailprism.ai/tools/gmail-filter-maker?utm_source=docs-organize-receipts-invoices-gmail&utm_medium=guide) on our site writes a receipts filter like this one,
+plus filters for clients, newsletters, tool notifications and cold pitches, as
+one file you import into Gmail. Its receipts filter is set to skip the inbox:
+untick that to keep seeing them. It runs in your browser, with no sign-up.
+
 ## Way 2: A MailPrism rule
 
 The same recipe as a rule. The difference: every email it labels shows up in

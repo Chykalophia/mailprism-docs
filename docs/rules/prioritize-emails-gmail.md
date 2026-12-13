@@ -132,6 +132,8 @@ tells Gmail outright: these people are always important.
   Filters and Blocked Addresses**.
 - **A long list, one filter.** See
   **[One Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md)**.
+  The free [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-prioritize-emails-gmail&utm_medium=guide) on our site joins the addresses into
+  one search for you.
 - **Turn the guessing down.** Under **Settings → See all settings → Inbox →
   Importance markers**, you can tell Gmail not to use your past actions to
   predict what's important, or hide the markers.

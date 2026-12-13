@@ -98,6 +98,10 @@ Want it gone sooner? In **Trash**, click **Empty Trash now**.
   email once it's old, so an `older_than:` filter isn't a way to clear mail later.
 - **Spam and Trash aren't in normal searches.** Gmail leaves them out unless you add
   `in:anywhere`, and both empty themselves after 30 days anyway.
+- **Let a tool write the search.** The free
+  [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-auto-delete-old-emails-gmail&utm_medium=guide) on our site writes searches like these from
+  plain choices: older than, a category, a label, unread, larger than. Paste it
+  into Gmail's search box and check the results before you delete anything.
 
 ## Way 2: A MailPrism rule
 
