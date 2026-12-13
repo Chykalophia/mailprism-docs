@@ -55,7 +55,8 @@ This sends any number of emails together, in one new email, today.
 
 ## Select the emails
 
-In Gmail on your computer, find the emails. A search helps: `from:acme.com`, or
+In Gmail on your computer, find the emails. A search helps: `from:acme.com` (put
+the sender's address or domain in place of `acme.com`), or
 `receipt after:2026/03/01 before:2026/04/01`. Tick the box next to each email you
 want to send.
 
@@ -153,7 +154,8 @@ phone too, since it's an ordinary Gmail label.
 
 <DoneWhen>
 
-Each email you labelled arrives at the other address as its own email, and is
+Each email you labelled arrives at the other address as its own email, as long
+as it isn't in Gmail's **Spam** and is within your forwarding limits. Each one is
 listed under **Forwarding Activity** on the **Forwarding Rules** page, which also
 shows how much of your limit is used.
 
@@ -220,6 +222,7 @@ emails for an assistant, the label is quicker: select, label, done.
 
 MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
 billing. A card is needed to start, and nothing is charged if you cancel before
-the 2 months end. Then your first year is $171 (25% off $228).
+the 2 months end. After that, Pro yearly carries on, with any first-year discount
+your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
 
 **[Request an invite](https://mailprism.ai/?utm_source=docs-forward-multiple-emails-gmail&utm_medium=guide#signup)**
