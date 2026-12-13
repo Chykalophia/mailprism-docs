@@ -192,7 +192,7 @@ In Gmail, click the label in the left sidebar to see them all. In MailPrism,
 - **One tax year at a time.** Click the label in Gmail. In the search box at the
   top, Gmail shows the label's search. Add `after:2026/01/01 before:2027/01/01`
   after it to see one year.
-- **Only the ones with a PDF?** Put the subject conditions in a group with
+- **Only the ones with an attachment?** (Any file counts, not just a PDF.) Put the subject conditions in a group with
   **Match** set to **ANY**, and next to the group add **Has Attachment** · *is
   true*, with the rule's **Match** set to **ALL**. If you added the AI condition,
   put it inside the group too. See
