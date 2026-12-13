@@ -157,6 +157,10 @@ and select your label. Try it on one email first and check that it arrives. Then
 select the rest and do the same. The label works from the Gmail app on your
 phone too, since it's an ordinary Gmail label.
 
+A ticked conversation is every email in it: with Gmail's conversation view on,
+the label goes on each one, and MailPrism forwards each one. Check what's in a
+thread before you label it, because a forward can't be called back.
+
 </Step>
 </Steps>
 
