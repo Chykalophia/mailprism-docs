@@ -193,8 +193,19 @@ shows how much of your limit is used.
   **Forwarding Activity** to see which emails have gone.
 - **Limits.** Under **Forwarding Settings** on the same page, click **Edit** to
   set **Max forwards per day** (1 to 2,000) and **Max forwards per hour** (1 to
-  500). MailPrism also applies its own caps; the lower one wins. Before a big
-  batch, check that your limits cover it.
+  500). MailPrism also has its own caps, by default 30 forwards a minute, 100 an
+  hour and 500 a day, counted over the last minute, hour and 24 hours. The lower
+  limit wins, so a setting above 100 an hour or 500 a day sends no more.
+- **A forward past a limit is skipped for good.** MailPrism doesn't hold it and
+  try again later, and it isn't listed under **Forwarding Activity**. The cap of
+  30 a minute can stop part of a single batch, because MailPrism works through
+  several dozen label changes at once. To stay under the caps, label up to 25
+  emails, wait a few minutes before the next group, and keep to 100 an hour.
+- **Re-send what was skipped.** Compare the emails you labelled with
+  **Forwarding Activity**. For each one that's missing, take the label off and
+  add it again, and it's forwarded then. Re-label only the missing ones: every
+  re-labelled email counts toward your limits, even one that was already sent
+  and is skipped as a repeat.
 - **Spam stays put.** By default, emails in Gmail's **Spam** folder aren't
   forwarded.
 - **No undo.** A forward can't be taken back, and **Undo** in the

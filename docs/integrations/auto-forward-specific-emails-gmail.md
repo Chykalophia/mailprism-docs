@@ -194,7 +194,14 @@ much of your limit is used.
   **[How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md)**.
 - **Limits.** Under **Forwarding Settings** on the same page, click **Edit** to
   set **Max forwards per day** (1 to 2,000) and **Max forwards per hour** (1 to
-  500). MailPrism also applies its own caps; the lower one wins.
+  500). MailPrism also has its own caps, by default 30 forwards a minute, 100 an
+  hour and 500 a day, counted over the last minute, hour and 24 hours. The lower
+  limit wins, so a setting above 100 an hour or 500 a day sends no more.
+- **A forward past a limit is skipped for good.** If a matching email arrives
+  once a limit is reached, MailPrism doesn't forward it, doesn't try again later,
+  and doesn't list it under **Forwarding Activity**. To send it, forward it
+  yourself in Gmail, or add a label that a label rule forwards, as in
+  **[How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md)**.
 - **No undo.** A forward can't be taken back, and **Undo** in the
   **[Rule logs](../analytics/rule-logs-and-undo.md)** doesn't reverse it. Only
   forward to people you trust.

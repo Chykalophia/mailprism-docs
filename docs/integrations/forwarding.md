@@ -70,7 +70,9 @@ An address must be verified before rules can forward to it.
 Under **Forwarding Settings**, click **Edit** to change:
 
 - **Max forwards per day** (1 to 2,000) and **Max forwards per hour** (1 to 500).
-  MailPrism also applies its own caps; the lower one wins.
+  MailPrism also has its own caps, by default 30 forwards a minute, 100 an hour
+  and 500 a day; the lower limit wins. A forward past a limit is skipped, not
+  sent later, and isn't listed under **Forwarding Activity**.
 - **Include original headers**: adds the original From, To, Cc, Date and Subject
   above the forwarded message.
 - **Subject tag prefix**: an optional tag such as `[FWD]` at the start of the subject.
