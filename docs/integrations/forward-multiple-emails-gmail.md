@@ -98,9 +98,8 @@ from your Gmail account.
 
 ## Make the label in Gmail
 
-In Gmail on your computer, click **Create new label** in the menu on the left
-(under **More** if you don't see it), name it, for example *To accountant*, and
-click **Create**. Make the label before the rule, so you can pick it in the
+In Gmail on your computer, on the left, next to **Labels**, click **Create new
+label**. Name it, for example *To accountant*, and click **Create**. Make the label before the rule, so you can pick it in the
 rule.
 
 </Step>
@@ -144,8 +143,8 @@ code** for a new one. Rules can forward only to verified addresses.
 
 ## Add the label to the emails
 
-Back in Gmail, select the emails, click **Labels** at the top, tick your label
-and click **Apply**. Try it on one email first and check that it arrives. Then
+Back in Gmail, tick the box next to each email, click **Labels** at the top,
+and select your label. Try it on one email first and check that it arrives. Then
 select the rest and do the same. The label works from the Gmail app on your
 phone too, since it's an ordinary Gmail label.
 
@@ -168,7 +167,8 @@ shows how much of your limit is used.
 - **A conversation is several emails.** In Gmail a label goes on the whole
   conversation, so every email in it gets the label, and each one is forwarded.
   A thread of four emails arrives as four forwards. **Just the new message**
-  keeps them from repeating each other.
+  keeps them from repeating each other. Google says replies that come in later
+  don't get the label, so they aren't forwarded.
 - **From now on, not before.** The rule forwards emails that get the label after
   you switch it on. Emails that already had the label aren't sent. To send one
   of those, take the label off and add it again.
