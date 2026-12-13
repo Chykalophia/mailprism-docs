@@ -187,14 +187,18 @@ yourself:
      nearly all your mail. Under NOT, it flips its meaning. Instead, rebuild
      the rule the way the button does:
      1. Click **Add Condition Group**, and set the new group to what the top
-        was (**ANY** or **NOT**).
+        was (**ANY** or **NOT**). The group starts with one blank row,
+        **From (Email)** · **Contains**: use it for the first old condition,
+        or remove it with its trash icon. The rule won't save with it blank.
      2. Add the rule's existing conditions again inside that group, then
-        remove them from the top level.
+        remove them from the top level. If the top level also holds groups,
+        move those too: rebuild each one inside the new group with
+        **Add Sub-Group**, then remove it from the top level.
      3. Switch the top to **ALL**, and add **From (Email)** · **Does Not
         Equal** · the sender's address there, beside the group.
      4. Read the conditions through once more before you save: the top is ALL,
         it holds the sender condition and the group, and the group holds the
-        rule's old conditions under its old setting.
+        rule's old conditions and groups under its old setting.
 
 See **[Conditions](../rules/conditions.md)** for more on conditions.
 
