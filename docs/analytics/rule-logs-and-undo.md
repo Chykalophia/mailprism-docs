@@ -176,9 +176,25 @@ yourself:
 1. Go to **Rules** and open the **All · History** tab. For a built-in filter, such
    as **Filter cold emails**, first turn on **Advanced rule controls** there.
 2. Find the rule. In the list and in Rule Logs, the cold email filter is called
-   **Filter Cold Emails**. Choose **Edit**.
-3. Add a condition: **From (Email)** · **does not equal** · the sender's address.
-   Save.
+   **Filter Cold Emails**. Open its menu and choose **Edit Rule**.
+3. Look at the buttons at the top of the conditions: **ALL**, **ANY** or **NOT**.
+   Which one is highlighted decides what to do next.
+   - **ALL** (the built-in filters, Filter Cold Emails included, start this way): click
+     **Add Condition** and add **From (Email)** · **Does Not Equal** · the
+     sender's address. Save.
+   - **ANY** or **NOT**: don't add the condition at the top level. Under ANY, it
+     would let the rule act on every email *not* from that sender, which is
+     nearly all your mail. Under NOT, it flips its meaning. Instead, rebuild
+     the rule the way the button does:
+     1. Click **Add Condition Group**, and set the new group to what the top
+        was (**ANY** or **NOT**).
+     2. Add the rule's existing conditions again inside that group, then
+        remove them from the top level.
+     3. Switch the top to **ALL**, and add **From (Email)** · **Does Not
+        Equal** · the sender's address there, beside the group.
+     4. Read the conditions through once more before you save: the top is ALL,
+        it holds the sender condition and the group, and the group holds the
+        rule's old conditions under its old setting.
 
 See **[Conditions](../rules/conditions.md)** for more on conditions.
 
@@ -196,7 +212,7 @@ See **[Conditions](../rules/conditions.md)** for more on conditions.
   [leave the sender out by hand](#leave-a-sender-out-by-hand).
 - **Several rules on one email.** Both buttons act on one rule's changes at a time.
   Refresh the page to undo, or leave the sender out of, the next one.
-- **Changing your mind.** Open the rule from **Rules**, choose **Edit**, and remove
+- **Changing your mind.** Open the rule from **Rules**, choose **Edit Rule**, and remove
   the **From (Email)** condition. A built-in filter is only editable once you turn on
   **Advanced rule controls** in the **Rules → All · History** tab. Otherwise you can
   only switch the filter off in the **Built-in** tab.
