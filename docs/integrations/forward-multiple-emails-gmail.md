@@ -201,7 +201,9 @@ shows how much of your limit is used.
   30 a minute can stop part of a single batch, because MailPrism works through
   several dozen label changes at once. To stay under the caps, label up to 25
   emails, wait a few minutes before the next group, and keep to 100 an hour and
-  500 a day, or to your own limits if they're lower.
+  500 a day, or to your own limits if they're lower. Before each group, check
+  on the **Forwarding Rules** page how much of your limit is used, and make the
+  group no bigger than what's left.
 - **Re-send what was skipped.** Compare the emails you labelled with
   **Forwarding Activity**. Wait until the limit you reached has room again: a
   minute for the per-minute cap, up to an hour or a day for the others. Then,
