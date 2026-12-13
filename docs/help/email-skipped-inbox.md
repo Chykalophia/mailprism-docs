@@ -119,6 +119,12 @@ changes that rule made, and only those. If that rule archived the email, it
 returns to your inbox. If another rule, or you, archived it, it stays archived:
 undo the other rule's entry too, or click **Move to Inbox** in Gmail.
 
+If that rule or filter should never act on this sender, click **Undo + leave
+sender out** instead of **Undo**: it makes the same undo and also leaves the
+sender out of that rule. An entry can be undone only once, so pick one before
+you click. See
+**[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
+
 Undo works for **48 hours** after the rule ran, by default. A workspace
 owner or admin can change the window in **Settings → Rule Defaults & Safety →
 Undo Settings**. See **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md#undo)**.

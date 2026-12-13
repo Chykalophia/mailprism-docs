@@ -161,8 +161,10 @@ says so and the rule isn't changed again.
 
 If the undo itself fails, the rule isn't touched. If the email is put back but the
 rule can't be changed, you'll see *Put back, but "&lt;rule&gt;" could not be
-changed.* Try again, or add the condition yourself from **Rules** (see
-**[Conditions](../rules/conditions.md)**).
+changed.* The entry is now undone, so neither button shows on it again: add the
+condition yourself from **Rules** (see **[Conditions](../rules/conditions.md)**).
+On a built-in filter, first turn on **Advanced rule controls** in the
+**Rules → All · History** tab.
 
 ### Good to know
 
@@ -173,6 +175,9 @@ changed.* Try again, or add the condition yourself from **Rules** (see
   and Gmail's own filters don't. To keep Spam Protection away from someone, mark
   them **Trusted (Allowlist)** in **[Contacts](../contacts/categories-and-relationships.md)**.
   Trusted doesn't stop **Filter cold emails**: this button does.
+- **Choose before you click.** An entry can be undone only once. If you already
+  clicked **Undo**, the entry no longer offers **Undo + leave sender out**: add the
+  condition yourself from **Rules**, as above.
 - **Several rules on one email.** Both buttons act on one rule's changes at a time.
   Refresh the page to undo, or leave the sender out of, the next one.
 - **Changing your mind.** Open the rule from **Rules**, choose **Edit**, and remove
