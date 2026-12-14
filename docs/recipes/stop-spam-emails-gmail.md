@@ -54,7 +54,7 @@ worse: an unsubscribe link in mail you never asked for can be part of the spam.
 |-----------|---------|-----|
 | Junk from a stranger, never asked for | **Report spam** | Moves it to Spam and helps Gmail spot more like it |
 | The same person or company, again and again | **Block** | Google says all their future emails go to Spam |
-| A newsletter or shop you once signed up for | **Unsubscribe** | Stops it at the source; Gmail's **Manage subscriptions** lists them all |
+| A newsletter or shop you once signed up for | **Unsubscribe** | Stops it at the source; Gmail's **Manage subscriptions** lists the ones it sees as active |
 | Asks for a password, a payment or a login | Don't click anything | It may be phishing; see Google's [avoid and report phishing emails](https://support.google.com/mail/answer/8253) |
 
 ## Way 1: Gmail's own tools
@@ -206,8 +206,8 @@ pitch, not just the repeats, see
 
 A new client might write from a fresh address, or your accountant might send to a
 list. To make sure Spam Protection never touches them, go to **Contacts → Add
-Contact**, enter their address (or their company's domain), set **Status** to
-**Trusted (Allowlist)**, and click **Add Contact**. See
+Contact**, enter their address (or, with **Type** set to **Domain**, their company's
+domain), set **Status** to **Trusted (Allowlist)**, and click **Add Contact**. See
 **[How to whitelist an email address in Gmail](../contacts/whitelist-email-address-gmail.md)**.
 
 </Step>
@@ -215,8 +215,8 @@ Contact**, enter their address (or their company's domain), set **Status** to
 
 <DoneWhen>
 
-The next fake follow-up or email from a reported sender never sits in your inbox:
-it's in Spam (or archived, or labelled, as you chose) under *MailPrism/Spam*. On
+The next fake follow-up or email from a reported sender is caught and labelled
+*MailPrism/Spam*: in Spam, archived, or (with **Label only**) still in your inbox. On
 the **Spam Protection** card, **Caught in the last 30 days** lists it, with the
 reason.
 
@@ -249,7 +249,7 @@ reason.
 
 | | Gmail | MailPrism Spam Protection |
 |---|---|---|
-| Spam you report | Moves it to Spam; Gmail may send that sender's future mail there | Catches every later email from that address |
+| Spam you report | Moves it to Spam; Gmail may send that sender's future mail there | Catches later email from that address, until you **Forget** it, mark it **Trusted**, or click **Not spam** on one |
 | A sender who keeps writing | **Block**, one address at a time | Learned from your **Report spam** click |
 | Fake "Re:" follow-ups from strangers | Only if Gmail's filter spots them | Caught, with no setup |
 | Cold pitches that keep coming | Report or block each one | **Treat repeat cold outreach as spam** (needs AI) |
