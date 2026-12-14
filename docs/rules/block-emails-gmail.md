@@ -276,6 +276,7 @@ like cold pitches from new senders each day, use a MailPrism rule.
 - [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
 - [How to automatically delete old emails in Gmail](./auto-delete-old-emails-gmail.md): clear out mail once it reaches an age you pick.
 - [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
+- [How to stop spam emails in Gmail](../recipes/stop-spam-emails-gmail.md): report, block or unsubscribe, and catch the spam Gmail lets through.
 
 ## See also
 

@@ -137,6 +137,7 @@ These longer guides cover the jobs around the recipes:
 - [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): answer new leads right away.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): a heads-up for key clients, and quiet for the rest.
 - [How to unsubscribe from emails in Gmail](../inbox/unsubscribe-emails-gmail.md): stop the newsletters you never read.
+- [How to stop spam emails in Gmail](./stop-spam-emails-gmail.md): catch the fake follow-ups and repeat senders Gmail's filter lets through.
 
 ## Try MailPrism
 
