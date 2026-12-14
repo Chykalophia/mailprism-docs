@@ -84,9 +84,11 @@ each does with your email, see
 
 ## Way 2: MailPrism's summaries
 
-With AI on, MailPrism's AI reads each new email when it arrives and writes a
-short summary of it, along with whether it asks something of you. You see those
-summaries in two places: on your dashboard, and on top of any email a rule
+With AI on, MailPrism's AI analyses each new email that reaches one of your AI
+rules and writes a short summary of it, along with whether it asks something of
+you. The default inbox rules MailPrism adds when you connect Gmail are AI rules,
+so this runs unless you've turned them off or another rule stopped the email
+first. You see those summaries in two places: on your dashboard, and on top of any email a rule
 forwards.
 
 <Steps id="mailprism">
@@ -171,8 +173,8 @@ summary on top.
 - **In a reply, too.** A rule's reply template can include the AI summary of the
   email with `{ai_summary}`. See **[Email summaries](./summaries.md)**.
 - **Where your email goes.** MailPrism's own AI uses Google Gemini first and
-  OpenAI as a fallback. On Team, with your own key, most AI features, summaries
-  included, run on your key first. See
+  OpenAI as a fallback. On Team or Enterprise, with your own key, most AI
+  features, summaries included, run on your key first. See
   **[AI privacy & consent](./privacy-and-consent.md)** and
   **[BYOK](./byok.md)**.
 

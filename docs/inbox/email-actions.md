@@ -90,8 +90,11 @@ conversation:
 
 | Action | What it does |
 |--------|--------------|
-| **Nudge Them** | Start an automated follow-up sequence to the recipient. Its dropdown also offers **Remind Me** and **AI Instant Nudge**. |
-| **AI Instant Nudge** | Generate and send an AI-written follow-up right away (you confirm first) |
+| **Nudge Them** | Start an automated follow-up sequence to the recipient. Its dropdown also offers **Remind Me**. |
+
+AI-written follow-ups are **coming soon**: follow-ups are sent from built-in message
+templates for now. A few accounts that switched AI follow-ups on earlier still see
+**AI Instant Nudge** in the dropdown.
 
 → Details: **[Nudges & reminders](../tracking/nudges-and-reminders.md)**
 
