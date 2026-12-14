@@ -169,11 +169,13 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
   `gmail.com` or `outlook.com` would trust strangers too, so MailPrism ignores a
   trusted domain for free email providers. Add each person's address instead.
 - **A domain means that exact domain.** Trusting `clientco.com` doesn't cover
-  `eu.clientco.com`. MailPrism only saves a domain in the form `clientco.com`,
-  so for one like `clientco.co.uk` or a subdomain, add each address instead.
+  `eu.clientco.com`. **Add Contact** only saves a domain in the form
+  `clientco.com`, so for one like `clientco.co.uk` or a subdomain, add each
+  address instead.
+- **Addresses are the narrow choice.** Trusting a domain trusts anyone who
+  writes from it. Listing each full address lets in only the people you know.
 - **Blocked wins.** A person you've marked **Blocked (Denylist)** stays blocked,
-  even when their company's domain is trusted. If a domain is both trusted and
-  blocked, blocked wins.
+  even when their company's domain is trusted.
 
 ## Put trusted senders first
 
