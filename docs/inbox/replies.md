@@ -139,5 +139,6 @@ so nothing disappears silently. For each one you can **Track & trust sender**
 ## Related
 
 - [Response tracking](../tracking/overview.md): states, and how mail enters tracking.
+- [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): Gmail's way and MailPrism's, side by side.
 - [Tracking modes](../tracking/modes.md): how automatic tracking is.
 - [Inbox overview](./overview.md): the Replies view inside the inbox.

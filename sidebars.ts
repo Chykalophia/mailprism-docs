@@ -140,6 +140,7 @@ const sidebars: SidebarsConfig = {
         'tracking/exemptions',
         'tracking/nudges-and-reminders',
         'tracking/gmail-follow-up-reminders',
+        'tracking/find-unanswered-emails-gmail',
         'tracking/auto-responders',
       ],
     },
