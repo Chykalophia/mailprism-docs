@@ -10,6 +10,10 @@ glance:
   appLabel: Open Replies
 ---
 
+<head>
+  <link rel="canonical" href="https://mailprism.ai/guides/find-unanswered-emails-gmail" />
+</head>
+
 # How to Find Emails You Haven't Replied To in Gmail
 
 A client asks a question on Monday. You read it on your phone between calls,
@@ -21,6 +25,10 @@ which bring some unanswered emails back to the top of your inbox, and **stars**,
 which let you keep your own list. MailPrism adds a list it keeps for you: the
 emails that ask something of you, gone from the list once you reply. This page
 shows both.
+
+For more ways in Gmail alone, with Snooze, Tasks and a **Needs reply** section at
+the top of your inbox, see our main guide,
+**[How to find unanswered emails in Gmail](https://mailprism.ai/guides/find-unanswered-emails-gmail?utm_source=docs-find-unanswered-emails-gmail&utm_medium=guide)**.
 
 <Intro>
 <InShort>

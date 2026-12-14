@@ -10,6 +10,10 @@ glance:
   appLabel: Open Replies
 ---
 
+<head>
+  <link rel="canonical" href="https://mailprism.ai/guides/get-reminded-no-reply-gmail" />
+</head>
+
 # How to Get Follow-Up Reminders in Gmail
 
 You send a quote, a proposal, a "did you get a chance to look at this?" And then
@@ -19,6 +23,10 @@ Gmail has two ways to bring that email back to you: **nudges**, which suggest
 emails to follow up on at the top of your inbox, and **Snooze**, which brings an
 email back on a day you pick. MailPrism adds a reminder that watches the thread and
 stops by itself when they reply. This page shows all three.
+
+For two more ways in Gmail alone, Tasks with a date and a weekly search for the
+emails you sent that nobody answered, see our main guide,
+**[Get reminded when nobody replies in Gmail](https://mailprism.ai/guides/get-reminded-no-reply-gmail?utm_source=docs-gmail-follow-up-reminders&utm_medium=guide)**.
 
 <Intro>
 <InShort>

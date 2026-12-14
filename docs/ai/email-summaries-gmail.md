@@ -10,6 +10,10 @@ glance:
   appLabel: Open Dashboard
 ---
 
+<head>
+  <link rel="canonical" href="https://mailprism.ai/guides/summarize-gmail-threads-ai" />
+</head>
+
 # How to Get AI Email Summaries in Gmail
 
 Forty emails came in while you were with a client. Some are long threads, some
