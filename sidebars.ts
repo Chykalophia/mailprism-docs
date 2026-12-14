@@ -87,6 +87,7 @@ const sidebars: SidebarsConfig = {
       className: 'cat-file',
       link: {type: 'doc', id: 'recipes/gmail-rules-for-freelancers'},
       items: [
+        'recipes/gmail-filter-templates',
         'recipes/organize-client-emails-gmail',
         'recipes/organize-receipts-invoices-gmail',
         'recipes/newsletters-read-later-gmail',

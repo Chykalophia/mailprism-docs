@@ -63,6 +63,9 @@ Good to know before you start:
   newsletters, tool notifications and cold pitches as one file you import into
   Gmail. To write a single search of your own, use the free
   [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-gmail-rules-for-freelancers&utm_medium=guide). Both run in your browser, with no sign-up.
+  Or start from the **[Gmail filter starter pack](./gmail-filter-templates.md)**:
+  ten ready-made filters in one file, for newsletters, receipts, shipping,
+  social, notifications, calendar replies and more.
 
 ## Notifications from tools
 
