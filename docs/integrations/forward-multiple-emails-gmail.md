@@ -189,12 +189,13 @@ shows how much of your limit is used.
 - **Once a day, then once per rule for 7 days.** With **Prevent duplicate
   actions** on, as it is unless you changed it in
   **[Preferences](../account/preferences.md#confirmations)**, MailPrism tries
-  to forward an email at most once a day, from any rule. Every try counts,
-  even one a limit refused or one skipped as a repeat, so adding the label
-  again within the day sends nothing and starts the day over. After that,
-  MailPrism still remembers for 7 days that this rule sent the email to this
-  address, and doesn't send it there again. After 7 days, adding the label
-  again forwards the email again.
+  to forward an email at most once a day, from any rule. Every try starts the
+  day over, even one a limit refused or one skipped as a repeat, so adding the
+  label again within the day sends nothing. A repeat skipped this way doesn't
+  use up your limits. After that, MailPrism still remembers for 7 days that
+  this rule sent the email to this address, and doesn't send it there again;
+  a repeat skipped this way does count toward your limits. After 7 days,
+  adding the label again forwards the email again.
 - **Big batches go in steps.** MailPrism works through label changes a few
   dozen emails at a time, so a large batch takes a while to finish. Check
   **Forwarding Activity** to see which emails have gone.
@@ -226,7 +227,9 @@ shows how much of your limit is used.
   conversation re-labelled a week later forwards its earlier emails a second
   time. If you turned **Prevent duplicate actions** off, you only need to wait
   until the limit you reached has room again: a minute for the per-minute cap,
-  up to an hour or a day for the others.
+  up to an hour or a day for the others. The 7-day memory works either way,
+  and an email a limit refused was never sent, so it isn't skipped as a
+  repeat.
 - **Spam stays put.** By default, emails in Gmail's **Spam** folder aren't
   forwarded.
 - **No undo.** A forward can't be taken back, and **Undo** in the
