@@ -13,9 +13,10 @@ This page covers the **`{ai_summary}`** variable in **rule reply templates** —
 example, an auto-reply that says *"Here's what you sent:"* followed by `{ai_summary}`.
 See **[Templates](../productivity/templates.md)** for the other variables.
 
-Separately, on a paid plan with AI on, MailPrism's AI analysis of each new email
-includes a one-sentence summary. (A Free member of a paid team uses the team's
-AI.) The dashboard's **Needs you** list shows it under the subject. A rule that
+Separately, on a paid plan with AI on, MailPrism's AI analyses each new email
+that reaches one of your AI rules (the default inbox rules are AI rules), and
+that analysis includes a one-sentence summary. (A Free member of a paid team uses
+the team's AI.) The dashboard's **Needs you** list shows it under the subject. A rule that
 forwards mail can also add a short summary on top; that needs the AI email
 cleanup add-on on Pro or above, or your own Anthropic key on Team or Enterprise.
 See **[How to get AI email summaries in Gmail](./email-summaries-gmail.md)**.

@@ -35,7 +35,7 @@ The **Current Plan** card at the top shows:
 While your plan shows **Past Due**, Stripe retries the payment. Until it goes through
 or the retries run out, your plan's usage limits and AI keep working, so your mail is
 still sorted and AI replies still spend your AI credits. Features that need a specific
-plan, such as AI contact categories and AI Instant Nudge on the Team plan, switch off until
+plan, such as AI contact categories on the Team plan, switch off until
 the payment goes through. If the retries run out and the subscription ends up unpaid or
 canceled, you're on Free: Free limits apply and AI stops, unless you're a member of a
 team workspace whose owner is on a paid plan.
