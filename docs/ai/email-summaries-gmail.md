@@ -152,6 +152,9 @@ Save the rule with **Enabled** on. With **Generate summary** or **Use AI to
 clean tricky threads** on, each forwarded email then starts with **Summary**.
 With only **Generate summary** or **Extract action items**, what they write sits
 on top of the email itself.
+If AI can't run for an email, for example because AI processing is off in
+**Settings → Privacy → AI Data Processing** or the AI service fails, the email
+is still forwarded, cleaned without AI, so it may not start with **Summary**.
 If the AI options are locked, you need the AI email cleanup add-on on Pro or
 above, or your own Anthropic key on Team or Enterprise.
 
@@ -162,7 +165,7 @@ above, or your own Anthropic key on Team or Enterprise.
 
 New emails waiting on you show a one-line summary under **Needs you** on your
 dashboard, and, if you set up the rule, each email it forwards arrives with a
-summary on top.
+summary on top whenever AI can run for it.
 
 </DoneWhen>
 
