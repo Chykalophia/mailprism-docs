@@ -48,19 +48,22 @@ the file, click **Open file**, untick any filter you don't want, and click
 ## The 10 filters
 
 "Skip the inbox" moves the email out of your inbox and keeps it under its label
-(and in **All Mail**). "Mark read" takes it out of your unread count.
+(and in **All Mail**). "Mark read" takes it out of your unread count. Every
+filter that skips the inbox leaves alone any email whose subject has a word like
+*code*, *verify*, *sign in*, *login*, *password*, *security* or *new device*, so
+sign-in codes and security alerts stay in your inbox.
 
 | # | Filter | Catches | Label | Also |
 |---|--------|---------|-------|------|
-| 1 | **Newsletters** | Mail with the word *unsubscribe*, except receipts, orders, shipping and security mail | Newsletters | Skip the inbox |
+| 1 | **Newsletters** | Mail with the word *unsubscribe*, except receipts, orders and shipping | Newsletters | Skip the inbox |
 | 2 | **Receipts and invoices** | Subjects with *receipt*, *invoice*, *order confirmation*, *payment received* and similar | Receipts & Invoices | Skip the inbox |
 | 3 | **Shipping updates** | Subjects like *has shipped*, *out for delivery*, *was delivered*, *tracking number* | Shipping | Skip the inbox |
 | 4 | **Social networks** | Mail from Facebook, LinkedIn, X, Instagram, Pinterest, Reddit, TikTok, Threads, Quora and Nextdoor | Social | Skip the inbox |
-| 5 | **App notifications** | Mail from *noreply*, *no-reply*, *notifications* and similar senders, except codes, sign-ins and receipts | Notifications | Skip the inbox |
+| 5 | **App notifications** | Mail from *noreply*, *no-reply*, *notifications* and similar senders, except receipts | Notifications | Skip the inbox |
 | 6 | **Sign-in codes and security alerts** | Subjects like *verification code*, *security alert*, *new sign-in*, *password reset* | Security | Stays in the inbox, on purpose |
-| 7 | **Calendar invites** | New invitations (emails with *invite.ics*) | Calendar | Stays in the inbox, so you can answer it |
-| 8 | **Calendar replies** | *Accepted*, *Declined* and *Tentatively accepted* replies that carry the invite file | Calendar | Skip the inbox, mark read |
-| 9 | **Surveys and review requests** | Subjects like *how did we do*, *rate your*, *leave a review*, *survey* | Surveys | Skip the inbox, mark read |
+| 7 | **Calendar invites** | New invitations (emails with an *invite.ics* attachment) | Calendar | Stays in the inbox, so you can answer it |
+| 8 | **Calendar replies** | *Accepted*, *Declined* and *Tentatively accepted* replies that carry an *invite.ics* attachment | Calendar | Skip the inbox, mark read |
+| 9 | **Surveys and review requests** | Mail with an *unsubscribe* link and a subject like *how did we do*, *rate your*, *leave a review*, *take our survey* | Surveys | Skip the inbox |
 | 10 | **Out-of-office replies** | Subjects like *automatic reply*, *out of office*, *auto-reply* | Auto-replies | Skip the inbox, mark read |
 
 Things to know before you tick them all:
@@ -75,8 +78,21 @@ Things to know before you tick them all:
 - **Work tools send from no-reply addresses.** If you act on GitHub, Jira or
   Slack notifications all day, skip filter 5, or let it run and read the
   **Notifications** label like a second inbox.
-- **Codes stay put.** Filter 6 only labels, so a sign-in code is never hidden
-  when you need it in the next minute.
+- **Codes stay put.** Filter 6 only labels, and every filter that moves mail
+  skips subjects with *code*, *sign in*, *password*, *security* and the like. A
+  security email worded some other way, like "Was this you?", could still be
+  moved by filters 1, 4 or 5, so glance at those labels after a sign-in you
+  didn't expect.
+- **A client's invoice thread** has *invoice* in the subject, so filter 2 moves
+  it under **Receipts & Invoices**, unread. If clients email you about invoices,
+  check that label like an inbox, or skip filter 2.
+- **Surveys come from companies.** Filter 9 only moves mail that has an
+  *unsubscribe* link, so a colleague asking you to "leave a review" of their
+  draft stays in your inbox. A company's survey without that link isn't
+  caught.
+- **Out-of-office replies** are matched by subject, so a colleague's own email
+  titled "Out of office next week" is filed under **Auto-replies** and marked
+  read. Skip filter 10 if your team sends those.
 - **One email can get two labels.** A shipping notice from a no-reply address
   can match filters 3 and 5. That does no harm: it's in both labels, and in
   **All Mail**.
@@ -130,9 +146,9 @@ Downloads folder. If your browser opens it as text instead, save the page with
 The 10 filters (or the ones you kept) are listed in the **Filters and Blocked
 Addresses** tab, and new mail starts showing up under labels like
 **Newsletters** and **Receipts & Invoices** in Gmail's left sidebar (click
-**More** if you don't see them). If a label from the table is missing, make it
-under **Settings → See all settings → Labels → Create new label**, with exactly
-the name in the table.
+**More** if you don't see them). If a label from the table is missing, click
+**+** next to **Labels** in Gmail's left menu, type exactly the name in the
+table, and click **Create**.
 
 </DoneWhen>
 
