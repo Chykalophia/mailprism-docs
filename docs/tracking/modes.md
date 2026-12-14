@@ -1,12 +1,12 @@
 ---
 sidebar_position: 2
 title: Tracking Modes
-description: Basic mode (zero-config, automatic) vs Advanced mode (custom labels and rules) — and how to switch between them.
+description: Basic mode (built-in system labels, no setup) vs Advanced mode (custom labels and rules), what puts new mail in Needs Action on each plan, and how to switch.
 ---
 
 # Tracking Modes
 
-Response tracking runs in one of two modes. **Basic** is automatic and needs no setup;
+Response tracking runs in one of two modes. **Basic** needs no setup;
 **Advanced** trades that simplicity for full control. You choose under
 **Settings → Tracking Labels → Tracking Mode**, and you can switch any time.
 
@@ -19,38 +19,65 @@ The two modes are **mutually exclusive** — turning one on turns the other off.
 
 ## Basic mode
 
-Zero configuration. MailPrism tracks threads automatically based on **who sent the
-last message**:
+No setup. MailPrism uses its built-in **system labels** for the core states, so you
+don't create or manage any labels yourself.
 
-- **Incoming emails** become <span class="mp-pill mp-pill--red">Needs Action</span>.
-- **When you reply**, the thread moves to <span class="mp-pill mp-pill--amber">Awaiting Reply</span>.
-- **When they respond**, it returns to <span class="mp-pill mp-pill--red">Needs Action</span>.
-- **Resolve** a thread when the conversation is complete.
+### How new mail gets into Needs Action
 
-This uses MailPrism's built-in **system labels** for the core states — you don't
-create or manage any labels yourself.
+A new conversation goes on your <span class="mp-pill mp-pill--red">Needs Action</span>
+list in one of these ways:
 
-### AI noise filtering
+- **AI reads it** and finds it asks something of you. This needs AI: see the table
+  below.
+- **You track it yourself**: mark it from the inbox or the Replies view, or press
+  **Track & trust sender** in the **Untracked** list.
+- **A rule of yours** runs a tracking action, such as *Track response needed*. See the
+  **[Actions reference](../rules/actions.md#response-tracking)**.
+- **You label it in Gmail** with the Gmail label linked to Needs Action, where there is
+  one (see **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
-Basic mode includes an optional **AI-powered filtering** toggle (recommended). With it
-on, MailPrism skips newsletters, notifications, and promotional mail that don't need a
-response, so your **Needs Action** list stays meaningful instead of filling up with
-noise. A CRITICAL alert from a sender you know, or an automated notice that needs
-action from you, isn't treated as routine: once it's in **Needs Action** it stays
-there — see
-**[Teammates and alerts](./overview.md#teammates-and-alerts)**.
+Without AI, an incoming email does **not** go on the list by itself. MailPrism doesn't
+track a new conversation just because someone wrote to you.
 
-:::note AI filtering needs AI on
-This toggle only does anything while AI is on and your plan includes it. With AI off, Basic
-mode still tracks threads by direction — it just won't filter out the noise.
+| Your plan | New mail that needs you |
+|-----------|-------------------------|
+| **Free** | Not added by itself: the Free plan has no AI. Track it yourself, or with a rule. |
+| **Free member of a paid team** | Added by AI, using the team's AI allowance. |
+| **Personal, Pro or Team** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
+
+### Once a conversation is tracked
+
+From then on, MailPrism moves it by **who sent the last message**, with or without AI:
+
+- **When you reply**, it moves to <span class="mp-pill mp-pill--amber">Awaiting Reply</span>
+  (the **After you reply** setting below can change this).
+- **When they write back**, it returns to <span class="mp-pill mp-pill--red">Needs Action</span>.
+  With AI on, MailPrism reads their message first, so an FYI that asks nothing of you
+  can leave it waiting on them.
+- **Resolve** it when the conversation is complete.
+
+### Filtering out noise
+
+With AI on, MailPrism skips newsletters, notifications, promotional mail and cold
+pitches that don't need a response, so your **Needs Action** list stays meaningful
+instead of filling up with noise. A CRITICAL alert from a sender you know, or an
+automated notice that needs action from you, isn't treated as routine: once it's in
+**Needs Action** it stays there. See
+**[Teammates and alerts](./overview.md#teammates-and-alerts)**, and tune what counts as
+noise in **[Tracking profiles](./profiles.md)**.
+
+:::note The AI-powered filtering switch
+Basic mode shows an **AI-powered filtering** switch. In the current app, this filtering
+is part of how AI reads new mail, so it happens while AI is on, whichever way the switch
+is set. With AI off there is nothing to filter, because new mail isn't added by itself.
 :::
 
 → See **[Response tracking overview](./overview.md)** for what each state means.
 
 ## Advanced mode
 
-Full control. Instead of automatic direction-based tracking, you build your own
-workflow:
+Full control. New mail still reaches Needs Action the same ways as in Basic mode, and on
+top of that you build your own workflow:
 
 - **Create custom tracking labels** for your specific needs.
 - **Link them to Gmail labels** for two-way sync.
