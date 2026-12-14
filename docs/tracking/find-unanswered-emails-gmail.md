@@ -85,6 +85,8 @@ To see your list, type `is:starred` in Gmail's search box, or click **Starred**
 on the left. If you use stars for other things too, pick one star type just for
 replies under **Settings → See all settings**, in the **Stars** section, and
 search for that one; Google's search help lists a `has:` name for each star.
+With more than one star in use, each click on the star moves to the next one,
+so click until your replies star shows.
 
 </Step>
 </Steps>
@@ -119,8 +121,10 @@ conversation leaves your list, usually for **Awaiting Reply**.
 
 ## Open Replies
 
-Click **Replies** in the sidebar. The number next to it is how many
-conversations need you.
+Click **Open Replies** at the top of this page to go straight to the Replies
+page. In some layouts, **Replies** in MailPrism's sidebar opens a shorter list
+inside your inbox instead; the steps here use the full Replies page. The number
+next to **Replies** in the sidebar is how many conversations need you.
 
 The list opens on **Needs Action**. If it shows another state, because you
 picked one last time, choose **Needs Action** in the filter at the top. The
@@ -229,8 +233,8 @@ it.
 ## Try MailPrism
 
 MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
-billing. A card is needed to start, and nothing is charged if you cancel before
-the 2 months end. After that, Pro yearly carries on, with any first-year discount
+billing. A card is needed to start, and nothing is charged if you cancel within
+the first 60 days. After that, Pro yearly carries on, with any first-year discount
 your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
 
 **[Request an invite](https://mailprism.ai/?utm_source=docs-find-unanswered-emails-gmail&utm_medium=guide#signup)**
