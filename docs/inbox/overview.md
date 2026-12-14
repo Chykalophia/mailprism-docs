@@ -63,10 +63,11 @@ dashboard's reply cards, or press **G** then **R**.
 />
 
 **New senders** works like a screener. Each row says it's the first email from that
-address and offers **Let in** or **Screen out**. Mail from someone you let in always
-reaches your inbox. Mail from someone you screen out skips it: MailPrism archives
-each new email from them as it arrives, so it stays in Gmail under **All Mail**, and
-no rule runs on it. Changed your mind? Open one of their emails' details, choose
+address and offers **Let in** or **Screen out**. Spam Protection never catches mail
+from someone you let in, but your own rules still act on it: a rule that archives
+or moves mail can still take theirs out of your inbox. Mail from someone you screen
+out skips it: MailPrism archives each new email from them as it arrives, so it stays
+in Gmail under **All Mail**, and no rule runs on it. Changed your mind? Open one of their emails' details, choose
 **Sender page**, then **Let in** or **Clear decision**.
 
 <Screenshot
