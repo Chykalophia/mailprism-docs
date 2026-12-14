@@ -9,13 +9,20 @@ description: AI-generated email summaries power the ai_summary template variable
 A long email isn't always worth a full read. MailPrism's AI can condense a single
 message into a short, plain-language summary.
 
-Today, summaries power the **`{ai_summary}`** variable in **rule reply templates** — for
+This page covers the **`{ai_summary}`** variable in **rule reply templates** — for
 example, an auto-reply that says *"Here's what you sent:"* followed by `{ai_summary}`.
 See **[Templates](../productivity/templates.md)** for the other variables.
 
+Separately, on a paid plan with AI on, MailPrism's AI analysis of each new email
+includes a one-sentence summary. (A Free member of a paid team uses the team's
+AI.) The dashboard's **Needs you** list shows it under the subject. A rule that
+forwards mail can also add a short summary on top; that needs the AI email
+cleanup add-on on Pro or above, or your own Anthropic key on Team or Enterprise.
+See **[How to get AI email summaries in Gmail](./email-summaries-gmail.md)**.
+
 :::note No summary button in the inbox
 There's no button in the inbox to show a summary for an email you're reading.
-Summaries are generated when a rule's template uses `{ai_summary}`.
+A `{ai_summary}` summary is generated when a rule's template uses it.
 :::
 
 :::info AI consent required
@@ -53,4 +60,4 @@ nothing is sent until you send it yourself. Test the rule first (see
 check the wording.
 :::
 
-→ Related: **[Reading an email](../inbox/reading-email.md)** · **[AI, Explained](./overview.md)**
+→ Related: **[How to get AI email summaries in Gmail](./email-summaries-gmail.md)** · **[Reading an email](../inbox/reading-email.md)** · **[AI, Explained](./overview.md)**

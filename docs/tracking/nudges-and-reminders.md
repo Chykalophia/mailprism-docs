@@ -24,11 +24,8 @@ There are two kinds, and MailPrism picks the right one for you automatically.
 :::tip MailPrism auto-detects which one
 When you click **Nudge** on an email, MailPrism checks the sender. If *you* sent the
 email, it starts a **Nudge Them** flow. If someone else sent it, it starts a
-**Remind Me** flow. You can always override this from the dropdown.
-
-One exception today: in **Replies**, the main button starts **Remind Me** even on
-an email you sent. To nudge the other person from Replies, choose **Nudge Them**
-from the dropdown.
+**Remind Me** flow. This works the same in **Replies**. You can always override
+this from the dropdown.
 :::
 
 ## Starting a nudge on an email
@@ -71,11 +68,10 @@ Nudge** writes its message with AI.
 
 The quick setup popup builds the schedule from a **first delay**, a repeat
 **interval**, and a **maximum** count. For example, "first in 2 days, then every 2
-days, max 3" produces three follow-ups. The first goes after the first delay. Each
-later one counts its wait from the one before it, and the wait grows by the interval
-each time: here 2 days, then 4 days after that, then 6 days after that. The popup's
-**Schedule** preview lists those waits as day numbers, so later follow-ups go out
-later than it seems to show.
+days, max 3" produces three follow-ups. The first goes after the first delay, and
+each later one goes one interval after the one before it: here on days 2, 4 and 6.
+The popup's **Schedule** preview shows those real send days, counted from when you
+start: **Day 2 → Day 4 → Day 6**.
 
 ## When a nudge stops
 
