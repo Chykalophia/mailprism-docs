@@ -90,7 +90,7 @@ you. The default inbox rules MailPrism adds when you connect Gmail are AI rules,
 so this runs unless you've turned them off or another rule stopped the email
 first. You see those summaries on your dashboard. A rule that forwards mail can
 also put a short summary on top of each email it forwards, once you turn on
-**Generate summary** in that rule.
+**Generate summary** or **Use AI to clean tricky threads** in that rule.
 
 <Steps id="mailprism">
 <Step
@@ -142,8 +142,16 @@ cleaning presets, choose **Custom…**, then turn on:
 - **Generate summary**: two or three sentences on the email, at the top.
 - **Extract action items**: a list of what the email asks for, under the summary.
 
-Save the rule with **Enabled** on. Each forwarded email then starts with
-**Summary**, then **Action Items** if you turned it on, then the email itself.
+Or turn on **Use AI to clean tricky threads**, in the same box. It rewrites the
+whole forwarded email into sections: **Summary** first, then **Message**, then
+**Thread Context**, **Action Items** and **Key Points** where the email has them.
+With it on, the two switches above add nothing more: its own **Summary** and
+**Action Items** take their place.
+
+Save the rule with **Enabled** on. With **Generate summary** or **Use AI to
+clean tricky threads** on, each forwarded email then starts with **Summary**.
+With only **Generate summary** or **Extract action items**, what they write sits
+on top of the email itself.
 If the AI options are locked, you need the AI email cleanup add-on on Pro or
 above, or your own Anthropic key on Team or Enterprise.
 
@@ -183,7 +191,7 @@ summary on top.
 
 | | Gmail's Summarize this email | MailPrism's dashboard | MailPrism's forwarded summary |
 |---|---|---|---|
-| What's summarized | One whole thread, when you click | One email in each conversation waiting on you | Each email a rule forwards, with **Generate summary** on |
+| What's summarized | One whole thread, when you click | One email in each conversation waiting on you | Each email a rule forwards, with **Generate summary** or **Use AI to clean tricky threads** on |
 | Where you read it | At the top of the thread | Under **Needs you** on the dashboard | In the inbox you forward to |
 | Plan | Where Google offers it | A paid plan with AI on | The AI email cleanup add-on, or your own Anthropic key on Team or Enterprise |
 
