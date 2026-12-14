@@ -259,6 +259,7 @@ scattered problem into one five-minute pass a day.
 
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): the other ready-made recipes.
 - [How to block emails on Gmail](../rules/block-emails-gmail.md): stop one sender, or a whole domain.
+- [How to stop spam emails in Gmail](./stop-spam-emails-gmail.md): the junk that isn't a sales pitch, and the senders you've already reported.
 - [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): answer new leads right away.
 - [How to organize client emails in Gmail](./organize-client-emails-gmail.md): star and label mail from the people you work for.
 

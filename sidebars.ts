@@ -91,6 +91,7 @@ const sidebars: SidebarsConfig = {
         'recipes/organize-receipts-invoices-gmail',
         'recipes/newsletters-read-later-gmail',
         'recipes/filter-cold-sales-emails-gmail',
+        'recipes/stop-spam-emails-gmail',
       ],
     },
     {
