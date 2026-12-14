@@ -189,8 +189,9 @@ spam** in Gmail on one of their emails clears it too.
 
 Check that **Treat repeat cold outreach as spam** is on (it starts on). Once
 MailPrism's AI has flagged two emails from a sender as cold outreach, their
-later ones get the action you chose, for 90 days after the last flag. Senders you've written to are never caught this way. This needs a plan
-that includes AI, with AI processing allowed; the Free plan has no AI, unless
+later ones get the action you chose, for 90 days after the last flag. Senders
+you've written to are never caught this way. This needs a plan that includes
+AI, with AI processing allowed; the Free plan has no AI, unless
 you're a member of a team workspace whose owner is on a paid plan. For the first
 pitch, not just the repeats, see
 **[How to filter cold sales emails out of Gmail](./filter-cold-sales-emails-gmail.md)**.

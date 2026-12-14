@@ -94,7 +94,7 @@ important or it comes from someone you already write to. See
 
 ## In Spam? Check Spam Protection's catches
 
-MailPrism's **Spam Protection** checks new mail before any rule runs, and it
+MailPrism's **Spam Protection** checks mail before any rule runs, and it
 doesn't write to the Rule Logs. Open **Settings → Rule Defaults & Safety** and
 look at the **Spam Protection** card, under **Caught in the last 30 days**. Each
 catch shows the subject, the sender, the date and the reason, such as:

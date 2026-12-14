@@ -104,8 +104,8 @@ the **rule**: when an email matches your conditions, your actions run.
 - **Every action is logged.** **Analytics → Rule Logs** lists each email a rule
   acted on, which rule, and why it matched. **Undo** reverses the labels, archiving
   and other Gmail changes the rule made, for 48 hours by default. A run that sent,
-  forwarded, unsubscribed, trashed or moved mail to Spam, started a workflow, or
-  sent the email to a destination has no Undo, since a sent message can't be
+  forwarded, unsubscribed, trashed or moved mail to Spam, ran a **Start Workflow**
+  action, or sent the email to a destination has no Undo, since a sent message can't be
   recalled. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Try before it acts.** Preview a rule on your recent emails (see
   **[Testing rules](../rules/testing.md)**), or turn on **Dry run mode** so your
