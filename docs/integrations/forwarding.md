@@ -78,6 +78,11 @@ Under **Forwarding Settings**, click **Edit** to change:
   above the forwarded message.
 - **Subject tag prefix**: an optional tag such as `[FWD]` at the start of the subject.
 
+MailPrism remembers each forward for 7 days. If a rule runs again on an email
+it already forwarded, for example because you labelled the email again, it
+doesn't send it to the same address twice within that time. After 7 days it
+sends it again. Either way, the repeat counts toward your limits.
+
 </Step>
 <Step app="/rules/new" hint="Pick the verified address from the Forward Email dropdown.">
 

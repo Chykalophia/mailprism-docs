@@ -186,8 +186,11 @@ shows how much of your limit is used.
 - **From now on, not before.** The rule forwards emails that get the label after
   you switch it on. Emails that already had the label aren't sent. To send one
   of those, take the label off and add it again.
-- **Once per address.** If you add the label to the same email again within 7
-  days, MailPrism doesn't send it to the same address twice from the same rule.
+- **Once per address, for 7 days.** MailPrism remembers each email it forwards
+  for 7 days. If you add the label to the same email again within that time,
+  it doesn't send it to the same address twice from the same rule. After 7
+  days it no longer remembers, so adding the label again forwards the email
+  again.
 - **Big batches go in steps.** MailPrism works through label changes a few
   dozen emails at a time, so a large batch takes a while to finish. Check
   **Forwarding Activity** to see which emails have gone.
@@ -213,7 +216,10 @@ shows how much of your limit is used.
   forwarded then. Re-label only the missing ones: every
   re-labelled email counts toward your limits, even one that was already sent
   and is skipped as a repeat. With conversation view on, re-labelling one email
-  re-labels its whole conversation, so count every email in it.
+  re-labels its whole conversation, so count every email in it. Re-send within
+  7 days of the first batch: after that, an email that already went is sent
+  again, so a conversation re-labelled a week later forwards its earlier
+  emails a second time.
 - **Spam stays put.** By default, emails in Gmail's **Spam** folder aren't
   forwarded.
 - **No undo.** A forward can't be taken back, and **Undo** in the
