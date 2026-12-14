@@ -42,8 +42,8 @@ track a new conversation just because someone wrote to you.
 | Your plan | New mail that needs you |
 |-----------|-------------------------|
 | **Free** | Not added by itself: the Free plan has no AI. Track it yourself, or with a rule. |
-| **Free member of a paid team** | Added by AI, using the team's AI allowance. |
-| **Personal, Pro or Team** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
+| **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |
+| **Personal, Pro, Team or Enterprise** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
 
 ### Once a conversation is tracked
 
@@ -63,8 +63,9 @@ pitches that don't need a response, so your **Needs Action** list stays meaningf
 instead of filling up with noise. A CRITICAL alert from a sender you know, or an
 automated notice that needs action from you, isn't treated as routine: once it's in
 **Needs Action** it stays there. See
-**[Teammates and alerts](./overview.md#teammates-and-alerts)**, and tune what counts as
-noise in **[Tracking profiles](./profiles.md)**.
+**[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
+noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
+that sender's mail past these filters.
 
 :::note The AI-powered filtering switch
 Basic mode shows an **AI-powered filtering** switch. In the current app, this filtering
