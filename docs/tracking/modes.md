@@ -45,6 +45,12 @@ track a new conversation just because someone wrote to you.
 | **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |
 | **Personal, Pro, Team or Enterprise** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
 
+AI also stops adding new mail while **AI Data Processing** is off, and once the month's
+**AI Analyses** run out (your plan's, or your team's on a paid team: see
+**[Usage](../account/billing.md#usage)**). It starts again when you switch it back on, or
+when the count resets on the 1st of the month. Mail that arrived in between isn't added
+later by itself: track it yourself if it needs you.
+
 ### Once a conversation is tracked
 
 From then on, MailPrism moves it by **who sent the last message**, with or without AI:
