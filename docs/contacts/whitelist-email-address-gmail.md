@@ -140,7 +140,8 @@ anything gets caught.
 
 <DoneWhen>
 
-Their next email lands in your inbox, not in Spam. In MailPrism, the contact
+With the Gmail filter and Trusted both in place, their next email lands in your
+inbox, not in Spam, unless one of your own rules moves it. In MailPrism, the contact
 shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
 **Contacts**.
 
@@ -162,7 +163,7 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
 - **Your rules still run.** A rule you made, or a built-in filter like **Filter
   cold emails**, can still act on a trusted sender's email. To keep one rule off
   someone, open the email in **Analytics → Rule Logs** and click **Undo + leave
-  sender out**. See
+  sender out**, while the entry still offers **Undo**. See
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
 - **Free email providers need each address.** Trusting a domain like
   `gmail.com` or `outlook.com` would trust strangers too, so MailPrism ignores a

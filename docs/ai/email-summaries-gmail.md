@@ -148,8 +148,9 @@ whole forwarded email into sections: **Summary** first, then **Message**, then
 With it on, the two switches above add nothing more: its own **Summary** and
 **Action Items** take their place.
 
-Save the rule with **Enabled** on. Each forwarded email then starts with
-**Summary**. With **Generate summary**, the summary and any **Action Items** sit
+Save the rule with **Enabled** on. With **Generate summary** or **Use AI to
+clean tricky threads** on, each forwarded email then starts with **Summary**.
+With only **Generate summary** or **Extract action items**, what they write sits
 on top of the email itself.
 If the AI options are locked, you need the AI email cleanup add-on on Pro or
 above, or your own Anthropic key on Team or Enterprise.
