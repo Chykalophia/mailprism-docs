@@ -81,17 +81,20 @@ A conversation can start being tracked in several ways:
 | **A rule** | A rule you built runs a tracking action (for example, *Track response needed*). |
 | **Manually** | You mark a thread yourself from the inbox or Replies view. |
 | **Label import** | You sync a Gmail label you already use into MailPrism's tracking. |
-| **Basic mode** | Tracking is automatic — incoming mail and your replies are picked up for you. |
-| **AI** | When AI features are on, MailPrism reads a thread and decides whether it's worth tracking. |
+| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. Otherwise, you, a rule, or a linked Gmail label adds it to tracking. |
 
-How automatic this is depends on your **tracking mode** — see
-**[Tracking modes](./modes.md)**.
+Without AI, an incoming email isn't tracked by itself. Once a thread is tracked, your
+replies and theirs move it between states whatever your plan. See
+**[Tracking modes](./modes.md)** for what each plan gets.
 
 :::note When AI is used
 The AI parts of tracking — reading a thread to judge its state, or filtering out
 newsletters and notifications — only run while AI is on and your plan includes it. To
 judge a thread, MailPrism sends each message's sender, recipients, date, and text, plus
-your own address. With AI off, tracking still works using your rules, manual actions, and email direction.
+your own address. With AI off, new threads are tracked only by your rules, your Gmail
+labels and manual actions, and tracked threads still move on as you and they reply. The Free plan has no AI, unless you're a
+member of a team workspace whose owner is on a paid plan, which uses the team's AI
+allowance.
 :::
 
 ## Resolving and auto-resolution

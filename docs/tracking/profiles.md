@@ -19,7 +19,8 @@ You'll find it under **Settings → Tracking Profile**. Its job is simple: *mute
 noise, keep the signal*.
 
 :::note This page tunes tracking — it doesn't replace it
-If you just want sensible automatic tracking, the **Basic** mode covers it — see the
+If you just want sensible tracking with no setup, the **Basic** mode covers it (new mail
+is added by itself only with AI on) — see the
 **[Response tracking overview](./overview.md)** and **[Tracking modes](./modes.md)**. To
 choose labels, modes, and sync, see **[Settings → Tracking](./labels-and-sync.md)**.
 :::

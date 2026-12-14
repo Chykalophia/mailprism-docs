@@ -19,7 +19,7 @@ Tracking labels live inside the broader response-tracking setup, which has two m
 
 | Mode | Who it's for |
 |------|--------------|
-| **Basic** | Zero configuration. MailPrism tracks automatically using built-in **system labels** based on email direction (incoming → Needs Action, your reply → Awaiting Reply). Optional AI filtering skips newsletters and notifications. |
+| **Basic** | No setup. MailPrism uses its built-in **system labels**. With AI on and a plan that includes it, new mail that needs you goes to Needs Action and noise is skipped. Once a thread is tracked, your reply moves it to Awaiting Reply (see **After you reply**), and a reply that needs you brings it back. See **[Tracking modes](./modes.md#basic-mode)**. |
 | **Advanced** | Full control. Create your **own** tracking labels, link them to Gmail labels, and assign them with rules. |
 
 Switching to Basic doesn't delete your custom labels — they're **paused** and preserved,
