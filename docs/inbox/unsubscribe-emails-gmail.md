@@ -125,8 +125,10 @@ future emails straight to Spam. See
 
 - **One click per sender.** Google doesn't describe a way to select many senders
   and unsubscribe from them all at once.
-- **Old emails stay.** Unsubscribing stops new mail. To clear what's already
-  there, search for `from:` and the sender's address with no space between
+- **Old emails stay.** Unsubscribing stops new mail. To empty the whole
+  **Promotions** tab in one go, see
+  **[How to delete all promotions in Gmail](https://mailprism.ai/guides/delete-promotions-unsubscribe-gmail?utm_source=docs-unsubscribe-emails-gmail&utm_medium=guide)**.
+  To clear one sender's emails, search for `from:` and the sender's address with no space between
   (like `from:news@example.com`; a plain search also finds emails that only
   mention them), and look down the results first: with
   conversation view on (Gmail's default), deleting removes whole conversations,
@@ -236,6 +238,7 @@ Their mail stops once they've processed it, which can take a day or two.
 
 ## Related guides
 
+- [How to delete all promotions in Gmail](https://mailprism.ai/guides/delete-promotions-unsubscribe-gmail?utm_source=docs-unsubscribe-emails-gmail&utm_medium=guide): empty the Promotions tab at once, and filter the newsletters you keep.
 - [How to block emails on Gmail](../rules/block-emails-gmail.md): for senders who ignore unsubscribe, or never offered it.
 - [How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md): clear out what's already piled up.
 - [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): keep the newsletters you do want, out of your inbox.
