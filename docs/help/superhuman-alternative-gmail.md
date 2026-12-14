@@ -56,12 +56,13 @@ according to Superhuman's own pages:
 - **Remind Me** brings a conversation back to the top of your inbox at a time
   you choose, by default only if nobody replied
   ([Remind Me](https://help.superhuman.com/hc/en-us/articles/43822934607251-Remind-Me)).
-- **AI writing**: Instant Reply, Write with AI, Auto Drafts, Auto Summarize and
-  Ask AI ([Superhuman AI](https://superhuman.com/products/mail/ai)).
+- **AI writing**: Instant Reply, Write with Voice, Auto Summarize and Ask AI
+  ([Superhuman AI](https://superhuman.com/products/mail/ai)).
 - **Read Statuses** show when someone opened your email
   ([Read Statuses](https://help.superhuman.com/hc/en-us/articles/46005603745293)),
-  and **Send Later** schedules a message
-  ([Superhuman for executives](https://help.superhuman.com/hc/en-us/articles/47718700548621-Executives)).
+  and **Send Later** is listed among its plan features
+  ([Mail plans](https://superhuman.com/plans/mail),
+  [Superhuman for executives](https://help.superhuman.com/hc/en-us/articles/47718700548621-Executives)).
 - **Apps** for the web (with a Chrome extension), Mac, Windows, iOS and Android
   ([Superhuman apps](https://superhuman.com/apps/mail)), for **Gmail and
   Microsoft 365** accounts
@@ -70,7 +71,7 @@ according to Superhuman's own pages:
 **Price.** Superhuman's Mail plans page lists **Starter at $25** and **Business
 at $33** per member a month, billed annually
 ([Mail plans](https://superhuman.com/plans/mail)). Its suite plans page lists
-Business at $40 a month when billed monthly
+Business at $40 per member a month when billed monthly
 ([Plans](https://superhuman.com/plans)). Its pages differ on free trials, so
 check there for the offer that applies to you.
 
@@ -103,8 +104,9 @@ the **rule**: when an email matches your conditions, your actions run.
 - **Every action is logged.** **Analytics → Rule Logs** lists each email a rule
   acted on, which rule, and why it matched. **Undo** reverses the labels, archiving
   and other Gmail changes the rule made, for 48 hours by default. A run that sent,
-  forwarded, unsubscribed, trashed or moved mail to Spam has no Undo, since a sent message
-  can't be recalled. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+  forwarded, unsubscribed, trashed or moved mail to Spam, started a workflow, or
+  sent the email to a destination has no Undo, since a sent message can't be
+  recalled. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Try before it acts.** Preview a rule on your recent emails (see
   **[Testing rules](../rules/testing.md)**), or turn on **Dry run mode** so your
   rules only log what they *would* do (see
@@ -147,7 +149,7 @@ on a paid plan.
 |---|---|---|
 | Lowest paid plan | Starter, $25 per member a month, billed annually | Personal, $12 a month, or $9 a month billed yearly |
 | Main plan | Business, $33 per member a month, billed annually | Pro, $24 a month, or $19 a month billed yearly |
-| For a team | Starter or Business, up to 25 members; Enterprise beyond | Team, $22 a seat a month, or $18 a seat a month billed yearly |
+| For a team | Starter or Business, up to 25 seats ([Mail plans](https://superhuman.com/plans/mail)); Enterprise beyond | Team, $22 a seat a month, or $18 a seat a month billed yearly, for at least 2 seats |
 | Free plan | See Superhuman's [Plans](https://superhuman.com/plans) | Yes, without AI |
 
 Superhuman's prices are from its own pages on 14 December 2026. MailPrism's are
@@ -161,8 +163,8 @@ Superhuman is the better fit if you:
 - **use Outlook or Microsoft 365**: MailPrism works with Gmail only;
 - **want desktop and phone apps** built for reading and writing mail;
 - **rely on read statuses** to see when someone opened your email;
-- **schedule emails with Send Later**: MailPrism's compose window doesn't
-  schedule a send;
+- **want to send emails later**: Superhuman lists Send Later, and MailPrism's
+  compose window doesn't schedule a send;
 - **use Grammarly or Superhuman Docs** and want them in one suite.
 
 ## Who MailPrism suits
