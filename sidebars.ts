@@ -156,7 +156,11 @@ const sidebars: SidebarsConfig = {
         description: 'Organize senders and track your relationship with them.',
         slug: '/contacts',
       },
-      items: ['contacts/overview', 'contacts/categories-and-relationships'],
+      items: [
+        'contacts/overview',
+        'contacts/categories-and-relationships',
+        'contacts/whitelist-email-address-gmail',
+      ],
     },
     {
       type: 'category',

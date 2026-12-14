@@ -44,7 +44,10 @@ Every email has a **Nudge** split-button:
     AI-written follow-ups as **Coming soon** and can't switch them on, so most
     accounts don't see this item. Where it shows, it sends one AI-written follow-up
     right away, after you confirm. If AI can't write one that passes its checks, a
-    standard template is sent instead.
+    standard template is sent instead. Nothing is sent, and you see **Follow-up not
+    sent** with the reason, if your plan no longer includes AI, AI processing is
+    off in **Settings → Privacy → AI Data Processing**, or MailPrism's safety check
+    flags the original email.
 
 Once a nudge is running, the button changes to show its state, and the menu offers
 **Pause**, **Resume**, **View Schedule**, **Edit Settings…**, and **Cancel**.
