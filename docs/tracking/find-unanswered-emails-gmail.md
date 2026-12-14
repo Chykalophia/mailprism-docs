@@ -91,8 +91,8 @@ search for that one; Google's search help lists a `has:` name for each star.
 **Good to know about Gmail's way:**
 
 - **Nudges are Gmail's guess.** Google doesn't say how it picks the emails it
-  nudges, or how long it waits. Many unanswered emails never get one, and it's
-  not a list you can open.
+  nudges, or how long it waits, so don't count on every unanswered email getting
+  one. And it's not a list you can open.
 - **Stars are only as good as your habit.** Gmail doesn't star or unstar
   anything for you. An email you meant to star and didn't is lost again, and a
   star you forgot to take off stays on the list after you've replied.
