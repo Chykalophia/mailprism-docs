@@ -165,7 +165,7 @@ above, or your own Anthropic key on Team or Enterprise.
 
 New emails waiting on you show a one-line summary under **Needs you** on your
 dashboard, and, if you set up the rule, each email it forwards arrives with a
-summary on top.
+summary on top whenever AI can run for it.
 
 </DoneWhen>
 
