@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?><feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+	<title>Mail Filters</title>
+	<id>tag:mail.google.com,2008:filters:mailprism-starter-pack</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-01-newsletters</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='unsubscribe -subject:(receipt OR invoice OR &quot;order confirmation&quot; OR &quot;your order&quot; OR shipped OR delivered) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Newsletters'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-02-receipts</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='subject:(receipt OR invoice OR &quot;order confirmation&quot; OR &quot;payment received&quot; OR &quot;payment confirmation&quot; OR &quot;thank you for your order&quot; OR &quot;thanks for your order&quot;) -subject:(shipped OR &quot;out for delivery&quot; OR delivered) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Receipts &amp; Invoices'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-03-shipping</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='subject:(&quot;has shipped&quot; OR &quot;have shipped&quot; OR &quot;out for delivery&quot; OR &quot;was delivered&quot; OR &quot;has been delivered&quot; OR &quot;tracking number&quot; OR &quot;on its way&quot; OR &quot;delivery update&quot;) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Shipping'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-04-social</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='from:(facebookmail.com OR linkedin.com OR x.com OR twitter.com OR instagram.com OR pinterest.com OR reddit.com OR tiktok.com OR threads.net OR quora.com OR nextdoor.com) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Social'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-05-notifications</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='from:(noreply OR no-reply OR donotreply OR do-not-reply OR notifications OR notification) -subject:(receipt OR invoice) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Notifications'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-06-security</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='subject:(&quot;verification code&quot; OR &quot;security code&quot; OR &quot;login code&quot; OR &quot;sign-in code&quot; OR &quot;security alert&quot; OR &quot;new sign-in&quot; OR &quot;new sign in&quot; OR &quot;new device&quot; OR &quot;password reset&quot; OR &quot;reset your password&quot;)'/>
+	<apps:property name='label' value='Security'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-07-invites</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='filename:invite.ics -subject:(Accepted OR Declined OR &quot;Tentatively accepted&quot;)'/>
+	<apps:property name='label' value='Calendar'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-08-calendar-replies</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='filename:invite.ics subject:(Accepted OR Declined OR &quot;Tentatively accepted&quot;) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Calendar'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='shouldMarkAsRead' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-09-surveys</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='unsubscribe subject:(&quot;how did we do&quot; OR &quot;rate your&quot; OR &quot;rate us&quot; OR &quot;leave a review&quot; OR &quot;write a review&quot; OR &quot;leave us a review&quot; OR &quot;take our survey&quot; OR &quot;customer survey&quot; OR &quot;satisfaction survey&quot;) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Surveys'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+<entry>
+	<category term='filter'></category>
+	<title>Mail Filter</title>
+	<id>tag:mail.google.com,2008:filter:mailprism-starter-10-auto-replies</id>
+	<updated>2026-12-14T00:00:00Z</updated>
+	<content></content>
+	<apps:property name='hasTheWord' value='subject:(&quot;automatic reply&quot; OR &quot;auto-reply&quot; OR autoreply OR &quot;out of office&quot; OR &quot;away from the office&quot;) -subject:(code OR verify OR verification OR &quot;sign in&quot; OR &quot;sign-in&quot; OR &quot;signed in&quot; OR login OR &quot;log in&quot; OR password OR security OR &quot;new device&quot;)'/>
+	<apps:property name='label' value='Auto-replies'/>
+	<apps:property name='shouldArchive' value='true'/>
+	<apps:property name='shouldMarkAsRead' value='true'/>
+	<apps:property name='sizeOperator' value='s_sl'/>
+	<apps:property name='sizeUnit' value='s_smb'/>
+</entry>
+</feed>
