@@ -255,6 +255,7 @@ const sidebars: SidebarsConfig = {
         'help/faq',
         'help/troubleshooting',
         'help/email-skipped-inbox',
+        'help/superhuman-alternative-gmail',
         'help/privacy-security',
         'help/glossary',
         'help/contact-support',
