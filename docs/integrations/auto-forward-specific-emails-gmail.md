@@ -202,13 +202,17 @@ much of your limit is used.
   and doesn't list it under **Forwarding Activity**. To send it, forward it
   yourself in Gmail, or add a label that a label rule forwards, as in
   **[How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md)**.
-  Check **Forwarding Activity** first and label only the emails missing there:
-  every labelled email counts toward your limits, even one already sent. With
-  Gmail's conversation view on, a label goes on the whole conversation, so
-  count every email in it. MailPrism skips a repeat only when the same rule
-  sent that email to the same address in the last 7 days, so the label rule
-  forwards again any email in the conversation that your automatic rule
-  already sent.
+  With **Prevent duplicate actions** on, as it is by default, wait a full day
+  after the limit refused it: the refused forward counts as a try, and a label
+  added sooner sends nothing and starts the day over. Check **Forwarding
+  Activity** first and label only the emails missing there: every labelled
+  email counts toward your limits, even one already sent. With Gmail's
+  conversation view on, a label goes on the whole conversation, so count every
+  email in it. After that first day, the label rule skips only a repeat that it
+  sent itself to the same address in the last 7 days, so it forwards again any
+  email in the conversation that your automatic rule already sent. To label
+  single emails instead, turn conversation view off first, under **Settings →
+  See all settings → General** in Gmail.
 - **No undo.** A forward can't be taken back, and **Undo** in the
   **[Rule logs](../analytics/rule-logs-and-undo.md)** doesn't reverse it. Only
   forward to people you trust.
