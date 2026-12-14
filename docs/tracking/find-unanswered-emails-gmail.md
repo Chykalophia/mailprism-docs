@@ -18,8 +18,8 @@ tells you it's still waiting on you.
 
 Gmail has no search for "emails I haven't replied to". It does have **nudges**,
 which bring some unanswered emails back to the top of your inbox, and **stars**,
-which let you keep your own list. MailPrism adds a list it keeps for you: every
-email that asks something of you, gone from the list once you reply. This page
+which let you keep your own list. MailPrism adds a list it keeps for you: the
+emails that ask something of you, gone from the list once you reply. This page
 shows both.
 
 <Intro>
@@ -31,7 +31,7 @@ answer, and find them all later with `is:starred`.
 
 **In MailPrism:** open **Replies**. The **Needs Action** list holds the
 conversations waiting on you. Reply, from MailPrism or from Gmail, and the
-conversation moves to **Awaiting Reply** by itself.
+conversation leaves the list by itself, usually for **Awaiting Reply**.
 
 </InShort>
 <BeforeYouStart>
@@ -41,8 +41,9 @@ conversation moves to **Awaiting Reply** by itself.
 - For MailPrism's way: a connected Gmail account. See
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
 - For MailPrism's automatic list: a paid plan, with AI on. The Free plan has no
-  AI; there you add emails to the list yourself (see **Add one by hand**). A Free member of a
-  paid team uses the team's AI.
+  AI, so new emails don't go on the list by themselves; there you add them
+  yourself (see **Add one by hand**), and your replies still move them on. A Free
+  member of a paid team uses the team's AI.
 
 </BeforeYouStart>
 </Intro>
@@ -105,7 +106,7 @@ search for that one; Google's search help lists a `has:` name for each star.
 MailPrism follows each conversation and knows whose turn it is. With AI on, it
 reads each new email and puts the ones that ask something of you in **Needs
 Action**. When you reply, from MailPrism, from Gmail or from your phone, the
-conversation moves to **Awaiting Reply**, and it's off your list.
+conversation leaves your list, usually for **Awaiting Reply**.
 
 <Steps id="mailprism">
 <Step
@@ -145,13 +146,16 @@ action** says why MailPrism put it on the list, when it recorded a reason.
   shotDark="/img/screens/tracking/replies-dark.webp"
   shotAlt="The action bar: Reply All, Forward, Tracked, Nudge, Archive and More"
   spot={{x: 47, y: 20.2, w: 52.4, h: 4.8}}
-  hint="Replying anywhere takes it off the list.">
+  hint="Replying anywhere usually takes it off the list.">
 
 ## Reply, or clear it
 
 - **Reply** with **Reply All**, or the arrow next to it for **Reply**. Or answer
-  in Gmail as you always do: MailPrism sees your reply there too. Either way the
-  conversation moves to **Awaiting Reply**.
+  in Gmail as you always do: MailPrism sees your reply there too. A reply that
+  asks them something moves the conversation to **Awaiting Reply**. With AI on, a
+  reply that settles it ("Thanks, all sorted") can close it instead. To make every
+  reply mean **Awaiting Reply**, see **After you reply** under
+  **Settings → Tracking Labels**.
 - **Not something you owe?** Click the arrow next to **Tracked** and choose
   **Resolve**. Click the arrow, not **Tracked** itself: that stops tracking the
   conversation.
@@ -171,7 +175,7 @@ the list when you reply, like the rest. This works on every plan.
 <DoneWhen>
 
 **Needs Action** shows the conversations waiting on you, and each one you answer
-moves to **Awaiting Reply** without you doing anything more.
+leaves the list without you doing anything more.
 
 </DoneWhen>
 
@@ -182,12 +186,12 @@ moves to **Awaiting Reply** without you doing anything more.
   under **Settings → Privacy → AI Data Processing**. On the Free plan, add
   emails with **Track**; once they're on the list, your replies still move them
   on. See **[AI, explained](../ai/overview.md)**.
-- **Noise stays out.** By default, newsletters, promotions, notifications, cold
-  pitches and spam don't go on the list. To keep a sender off the list for good, see
+- **Noise stays out.** By default, the AI leaves newsletters, promotions,
+  notifications, cold pitches and spam off the list. To keep a sender off the list for good, see
   **[Exemptions](./exemptions.md)**.
 - **New mail first.** The list fills from mail that arrives once your Gmail
-  account is connected. Older emails you still owe an answer aren't on it: add
-  them with **Track**.
+  account is connected, plus roughly the last two days before that. Older emails
+  you still owe an answer aren't on it: add them with **Track**.
 - **It can come back.** If your reply promises something by a date, the
   conversation can come back to **Needs Action** once that date passes. And when
   they write back, it usually lands in **Needs Action** again. See
@@ -200,9 +204,9 @@ moves to **Awaiting Reply** without you doing anything more.
 
 | | Gmail's nudges and stars | MailPrism's Needs Action |
 |---|---|---|
-| What you get | Some emails nudged to the top, plus the ones you starred | One list of every conversation waiting on you |
+| What you get | Some emails nudged to the top, plus the ones you starred | One list of the conversations waiting on you |
 | Who decides | Gmail picks the nudges; you pick the stars | MailPrism's AI, plus any you add with **Track** |
-| After you reply | Take the star off yourself | It moves to **Awaiting Reply** by itself |
+| After you reply | Take the star off yourself | It leaves the list by itself, usually for **Awaiting Reply** |
 | Plan | Any Gmail account | Automatic on a paid plan with AI on; **Track** on every plan |
 
 If a few emails a week slip, nudges and a star habit may be enough. If your
