@@ -37,14 +37,15 @@ someone else, add **Forward Email** to a rule, choose **Custom…**, and turn on
 <BeforeYouStart>
 
 - For Gmail's button: Gmail on a computer, in a country and language where
-  Google offers it.
+  Google offers it, with Gmail's smart features turned on. Google's way to turn
+  these summaries off is to turn smart features off (see below).
 - For MailPrism: a connected Gmail account (see
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**), on a paid plan
   with AI on, under **Settings → Privacy → AI Data Processing**. The Free plan
   has no AI, so it shows Gmail's preview text in place of a summary. A Free
   member of a paid team uses the team's AI.
 - For forwarded summaries: the **AI email cleanup** add-on, on Pro and above,
-  or, on Team, your own Anthropic key. See
+  or, on Team or Enterprise, your own Anthropic key. See
   **[Billing → AI email cleanup](../account/billing.md#ai-email-cleanup)**.
 
 </BeforeYouStart>
@@ -68,7 +69,7 @@ eligible Google Workspace or Google AI plan.
 
 Google's help:
 [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387).
-For turning Gmail's summaries off, pasting a thread into a chatbot, and what
+For how to turn smart features on or off, pasting a thread into a chatbot, and what
 each does with your email, see
 **[How to summarize Gmail threads with AI](https://mailprism.ai/guides/summarize-gmail-threads-ai?utm_source=docs-email-summaries-gmail&utm_medium=guide)**.
 
@@ -138,8 +139,8 @@ cleaning presets, choose **Custom…**, then turn on:
 
 Save the rule with **Enabled** on. Each forwarded email then starts with
 **Summary**, then **Action Items** if you turned it on, then the email itself.
-If the AI options are locked, their tooltip says what you need: a paid plan with
-the AI Cleanup add-on, or your own AI key.
+If the AI options are locked, you need the AI email cleanup add-on on Pro or
+above, or your own Anthropic key on Team or Enterprise.
 
 </Step>
 </Steps>
@@ -179,7 +180,7 @@ summary on top.
 |---|---|---|---|
 | What's summarized | One whole thread, when you click | One email in each conversation waiting on you | Each email a rule forwards |
 | Where you read it | At the top of the thread | Under **Needs you** on the dashboard | In the inbox you forward to |
-| Plan | Where Google offers it | A paid plan with AI on | The AI email cleanup add-on, or your own key on Team |
+| Plan | Where Google offers it | A paid plan with AI on | The AI email cleanup add-on, or your own Anthropic key on Team or Enterprise |
 
 To catch up on one long thread, Gmail's button is quickest, if you have it. To
 see at a glance what each waiting email is about, every morning, use MailPrism's
