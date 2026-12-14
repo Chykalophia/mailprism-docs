@@ -40,10 +40,11 @@ Every email has a **Nudge** split-button:
   - **Configure Nudge… / Configure Reminder…** — open a quick setup popup to tweak
     the timing and tone *before* starting.
   - **AI Instant Nudge** — only on accounts where AI-written follow-ups were
-    switched on earlier, on Team or Enterprise. Settings now lists AI-written
-    follow-ups as **Coming soon** and can't switch them on, so most accounts don't
-    see this item. Where it shows, it sends one AI-written follow-up right away,
-    after you confirm.
+    switched on earlier, on Team, Enterprise or a legacy plan. Settings now lists
+    AI-written follow-ups as **Coming soon** and can't switch them on, so most
+    accounts don't see this item. Where it shows, it sends one AI-written follow-up
+    right away, after you confirm. If AI can't write one that passes its checks, a
+    standard template is sent instead.
 
 Once a nudge is running, the button changes to show its state, and the menu offers
 **Pause**, **Resume**, **View Schedule**, **Edit Settings…**, and **Cancel**.

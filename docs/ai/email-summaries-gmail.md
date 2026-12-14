@@ -88,8 +88,9 @@ With AI on, MailPrism's AI analyses each new email that reaches one of your AI
 rules and writes a short summary of it, along with whether it asks something of
 you. The default inbox rules MailPrism adds when you connect Gmail are AI rules,
 so this runs unless you've turned them off or another rule stopped the email
-first. You see those summaries in two places: on your dashboard, and on top of any email a rule
-forwards.
+first. You see those summaries on your dashboard. A rule that forwards mail can
+also put a short summary on top of each email it forwards, once you turn on
+**Generate summary** in that rule.
 
 <Steps id="mailprism">
 <Step
@@ -182,7 +183,7 @@ summary on top.
 
 | | Gmail's Summarize this email | MailPrism's dashboard | MailPrism's forwarded summary |
 |---|---|---|---|
-| What's summarized | One whole thread, when you click | One email in each conversation waiting on you | Each email a rule forwards |
+| What's summarized | One whole thread, when you click | One email in each conversation waiting on you | Each email a rule forwards, with **Generate summary** on |
 | Where you read it | At the top of the thread | Under **Needs you** on the dashboard | In the inbox you forward to |
 | Plan | Where Google offers it | A paid plan with AI on | The AI email cleanup add-on, or your own Anthropic key on Team or Enterprise |
 
