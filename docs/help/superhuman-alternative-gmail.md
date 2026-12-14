@@ -101,8 +101,10 @@ the **rule**: when an email matches your conditions, your actions run.
   reply, unsubscribing, and starting a follow-up. See the
   **[Actions reference](../rules/actions.md)**.
 - **Every action is logged.** **Analytics → Rule Logs** lists each email a rule
-  acted on, which rule, and why it matched. **Undo** puts it back, for 48 hours
-  by default. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+  acted on, which rule, and why it matched. **Undo** reverses the labels, archiving
+  and other Gmail changes the rule made, for 48 hours by default. A run that sent,
+  forwarded, unsubscribed, trashed or moved mail to Spam has no Undo, since a sent message
+  can't be recalled. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Try before it acts.** Preview a rule on your recent emails (see
   **[Testing rules](../rules/testing.md)**), or turn on **Dry run mode** so your
   rules only log what they *would* do (see
@@ -135,8 +137,8 @@ opened matters to you, that's a reason to stay with Superhuman.
 MailPrism's AI can sort mail by what it's about, judge whether an email needs
 you, summarize, and draft replies you edit before sending. See
 **[AI features](../ai/overview.md)**. AI starts on the Personal plan: Personal
-includes 50 AI credits a month and Pro 1,000, and each AI-written reply uses
-one. The Free plan has no AI, unless you're a member of a team whose owner is
+includes 50 AI credits a month and Pro 1,000, and each reply MailPrism's AI
+writes uses one. The Free plan has no AI, unless you're a member of a team whose owner is
 on a paid plan.
 
 ## Price side by side
@@ -178,8 +180,10 @@ freelancers and consultants, who:
 
 Both work on the same Gmail account, so you can try MailPrism without giving
 Superhuman up. One thing to know first: from the moment you connect, MailPrism's
-five **built-in filters** label and archive newsletters, promotions, social
-notifications, receipts and cold outreach, and spam protection is on. If
+five **built-in filters** are on, to label and archive newsletters, promotions,
+social notifications, receipts and updates, and cold outreach, and spam
+protection is on. The receipts and cold outreach filters act only on a plan
+with AI, with AI processing allowed. If
 Superhuman's Auto Archive is also on, two tools may move the same mail. You can
 switch each built-in filter off under **Rules → Built-in**, and see what moved an
 email in the Rule Logs. See **[What runs from the moment you
