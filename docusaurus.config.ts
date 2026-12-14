@@ -77,6 +77,13 @@ const config: Config = {
         sitemap: {
           changefreq: 'weekly',
           priority: 0.5,
+          // These guides name a mailprism.ai guide as their canonical page, so
+          // they stay out of this sitemap: one page per topic for search engines.
+          ignorePatterns: [
+            '/tracking/find-unanswered-emails-gmail',
+            '/ai/email-summaries-gmail',
+            '/tracking/gmail-follow-up-reminders',
+          ],
         },
       } satisfies Preset.Options,
     ],
