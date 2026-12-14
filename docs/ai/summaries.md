@@ -53,4 +53,4 @@ nothing is sent until you send it yourself. Test the rule first (see
 check the wording.
 :::
 
-→ Related: **[Reading an email](../inbox/reading-email.md)** · **[AI, Explained](./overview.md)**
+→ Related: **[How to get AI email summaries in Gmail](./email-summaries-gmail.md)** · **[Reading an email](../inbox/reading-email.md)** · **[AI, Explained](./overview.md)**

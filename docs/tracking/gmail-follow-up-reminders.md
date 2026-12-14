@@ -182,6 +182,7 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 ## Related guides
 
 - [How to find emails you haven't replied to in Gmail](./find-unanswered-emails-gmail.md): the other side, the emails still waiting on you.
+- [How to send a nudge email in Gmail](./send-nudge-email-gmail.md): what to write in a follow-up, and how to send it.
 - [How to auto-reply to specific emails in Gmail](../rules/auto-reply-specific-emails-gmail.md): an automatic answer to the senders you choose.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
 - [How to automatically delete old emails in Gmail](../rules/auto-delete-old-emails-gmail.md): clear out mail you never keep, once it's old.
