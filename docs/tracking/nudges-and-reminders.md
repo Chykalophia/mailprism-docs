@@ -71,11 +71,10 @@ Nudge** writes its message with AI.
 
 The quick setup popup builds the schedule from a **first delay**, a repeat
 **interval**, and a **maximum** count. For example, "first in 2 days, then every 2
-days, max 3" produces three follow-ups. The first goes after the first delay. Each
-later one counts its wait from the one before it, and the wait grows by the interval
-each time: here 2 days, then 4 days after that, then 6 days after that. The popup's
-**Schedule** preview lists those waits as day numbers, so later follow-ups go out
-later than it seems to show.
+days, max 3" produces three follow-ups. The first goes after the first delay, and
+each later one goes one interval after the one before it: here on days 2, 4 and 6.
+The popup's **Schedule** preview shows those real send days, counted from when you
+start: **Day 2 → Day 4 → Day 6**.
 
 ## When a nudge stops
 

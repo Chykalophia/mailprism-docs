@@ -118,14 +118,14 @@ You get two kinds:
 | **Remind Me** | MailPrism emails *you* a reminder about the thread |
 | **Nudge Them** | MailPrism sends a short follow-up *to them*, from your Gmail account, in the same thread |
 
-In **Replies**, a click on the main **Nudge** button itself starts **Remind Me**,
-even on an email you sent. Use the arrow menu whenever you want to be sure which
+In **Replies**, a click on the main **Nudge** button itself starts **Nudge Them**
+on an email you sent, and **Remind Me** on one you received. Use the arrow menu whenever you want to be sure which
 one you get. **Remind Me** from the menu uses MailPrism's built-in timing: a
 reminder 2 days after you start it, then 4 days after that, then 7 days after that,
 three in all. To pick your own timing, choose **Configure Reminder...** instead.
 
 </Step>
-<Step hint="Each reminder waits after the one before it.">
+<Step hint="The Schedule line shows the day each reminder goes.">
 
 ## Set when it reminds you
 
@@ -134,10 +134,9 @@ three in all. To pick your own timing, choose **Configure Reminder...** instead.
 Click **Start Reminder**.
 
 The first reminder comes when **First reminder in** says. After that, each reminder
-counts its wait from the one before it, and the wait grows by **Then every** each
-time. With 3 days and every 2 days, that's about 3 days after you start, then 5 days
-after that, then 7 days after that. The popup's **Schedule** line lists those waits
-as day numbers, so later reminders go out later than it seems to show.
+comes one **Then every** after the one before it. With 3 days and every 2 days, a
+maximum of 3, that's days 3, 5 and 7 after you start. The popup's **Schedule** line
+shows those days: **Day 3 → Day 5 → Day 7**.
 
 **Configure Nudge...** opens **Quick Nudge Setup** for **Nudge Them**. It has the
 same timing fields, and **Tone** picks which follow-up message goes to the other

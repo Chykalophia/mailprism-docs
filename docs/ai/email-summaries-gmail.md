@@ -38,7 +38,7 @@ someone else, add **Forward Email** to a rule, choose **Custom…**, and turn on
 
 - For Gmail's button: Gmail on a computer, in a country and language where
   Google offers it, with Gmail's smart features turned on. Google's way to turn
-  these summaries off is to turn smart features off (see below).
+  these summaries off is to turn smart features off.
 - For MailPrism: a connected Gmail account (see
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**), on a paid plan
   with AI on, under **Settings → Privacy → AI Data Processing**. The Free plan
@@ -62,8 +62,9 @@ pulls out the key points.
 
 Google's help says this works for all Gmail users globally, but its feature
 list says that for personal Gmail accounts without a paid plan, Gemini features
-in Gmail are for now limited to the US. If you don't see the button, your
-account, country or language doesn't have it yet. To ask follow-up questions,
+in Gmail are for now limited to the US. If you don't see the button, first check
+that smart features are on in Gmail's settings, on the **General** tab; if they
+are, your account, country or language doesn't have it yet. To ask follow-up questions,
 like what you still owe, **Ask Gemini** at the top right opens a panel, on an
 eligible Google Workspace or Google AI plan.
 
