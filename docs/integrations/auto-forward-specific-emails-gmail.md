@@ -203,7 +203,9 @@ much of your limit is used.
   yourself in Gmail, or add a label that a label rule forwards, as in
   **[How to forward multiple emails at once in Gmail](./forward-multiple-emails-gmail.md)**.
   Check **Forwarding Activity** first and label only the emails missing there:
-  every labelled email counts toward your limits, even one already sent.
+  every labelled email counts toward your limits, even one already sent. With
+  Gmail's conversation view on, a label goes on the whole conversation, so
+  count every email in it.
 - **No undo.** A forward can't be taken back, and **Undo** in the
   **[Rule logs](../analytics/rule-logs-and-undo.md)** doesn't reverse it. Only
   forward to people you trust.
