@@ -99,7 +99,7 @@ week or two. Once it only ever holds pitches, switch to **Spam** if you like.
 Open **Settings → Rule Defaults & Safety** and find the **Spam Protection** card.
 Turn on **Treat repeat cold outreach as spam**. Once MailPrism has flagged two
 emails from a sender as cold outreach, their later ones get Spam Protection's
-action. Senders you've written to, or marked as not spam, are never caught. The
+action, for 90 days after the last flag. Senders you've written to, or marked as not spam, are never caught. The
 card also lets you have it archive or only label, instead of moving mail to Spam.
 
 </Step>

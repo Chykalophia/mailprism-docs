@@ -189,8 +189,9 @@ spam** in Gmail on one of their emails clears it too.
 
 Check that **Treat repeat cold outreach as spam** is on (it starts on). Once
 MailPrism's AI has flagged two emails from a sender as cold outreach, their
-later ones get the action you chose. Senders you've written to are never caught this way. This needs a plan
-that includes AI, with AI processing allowed; the Free plan has no AI, unless
+later ones get the action you chose, for 90 days after the last flag. Senders
+you've written to are never caught this way. This needs a plan that includes
+AI, with AI processing allowed; the Free plan has no AI, unless
 you're a member of a team workspace whose owner is on a paid plan. For the first
 pitch, not just the repeats, see
 **[How to filter cold sales emails out of Gmail](./filter-cold-sales-emails-gmail.md)**.
@@ -239,8 +240,10 @@ reason.
 - **Undo works in Gmail, not in MailPrism.** Mail moved to Spam can't be undone
   from the Rule Logs. Click **Not spam** in Gmail, which also tells MailPrism
   that sender is fine.
-- **New mail.** It checks emails as they arrive. Older spam already in your
-  inbox is yours to report with Way 1.
+- **New mail, mostly.** It checks emails as they arrive, and again whenever
+  MailPrism processes an email once more, like when you run a rule on emails
+  already in your inbox. Other older spam already in your inbox is yours to
+  report with Way 1.
 - **Want it stricter?** The **Domain legitimacy gate**, on the same settings page
   and off unless you turn it on, labels, archives or trashes mail from sender
   domains that don't resolve. See **[Domain legitimacy gate](../account/preferences.md#domain-legitimacy-gate)**.
