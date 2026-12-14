@@ -38,7 +38,8 @@ someone else, add **Forward Email** to a rule, choose **Custom…**, and turn on
 
 - For Gmail's button: Gmail on a computer, in a country and language where
   Google offers it, with Gmail's smart features turned on. Google's way to turn
-  these summaries off is to turn smart features off.
+  these summaries off is to turn smart features off, which also turns off other
+  Gmail tools such as AI-assisted writing and proofreading.
 - For MailPrism: a connected Gmail account (see
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**), on a paid plan
   with AI on, under **Settings → Privacy → AI Data Processing**. The Free plan
