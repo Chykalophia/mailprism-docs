@@ -1,6 +1,11 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {consentHeadTags, isTrackingEnvironment} from './src/analytics/consent';
+
+// GA4 and the consent banner, as on mailprism.ai. Off on Vercel previews and in
+// development (`npm start`). VERCEL_ENV is set during Vercel builds.
+const TRACKING_ENABLED = isTrackingEnvironment(process.env.VERCEL_ENV, process.env.NODE_ENV);
 
 const config: Config = {
   title: 'MailPrism',
@@ -41,6 +46,7 @@ const config: Config = {
       attributes: {},
       innerHTML: `(function(){try{var o=JSON.parse(localStorage.getItem('mp-reading')||'{}'),d=document.documentElement;var a={size:['s','l','xl'],spacing:['roomy','airy'],font:['lexend','hyperlegible'],links:['underline'],extras:['hide'],motion:['reduce'],contrast:['high']};Object.keys(a).forEach(function(k){if(a[k].indexOf(o[k])>-1)d.setAttribute('data-mp-'+k,o[k]);});}catch(e){}})();`,
     },
+    ...consentHeadTags(TRACKING_ENABLED),
   ],
 
   presets: [
@@ -171,6 +177,15 @@ const config: Config = {
           items: [
             {label: 'Privacy Policy', href: 'https://mailprism.ai/privacy'},
             {label: 'Terms of Service', href: 'https://mailprism.ai/terms'},
+            {label: 'Cookie Policy', href: 'https://mailprism.ai/cookie-policy'},
+            // Plain links with the classes iubenda binds to, as on mailprism.ai,
+            // so its click handler opens the banner's preferences.
+            {
+              html: '<a class="footer__link-item iubenda-cs-preferences-link" href="https://mailprism.ai/cookie-policy">Cookie preferences</a>',
+            },
+            {
+              html: '<a class="footer__link-item iubenda-cs-uspr-link" href="https://mailprism.ai/cookie-policy">Your Privacy Choices</a>',
+            },
           ],
         },
       ],
