@@ -48,7 +48,7 @@ conversation leaves the list by itself, usually for **Awaiting Reply**.
   conversation view turned on.
 - For MailPrism's way: a connected Gmail account. See
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
-- For MailPrism's automatic list: a paid plan (Personal, Pro or Team), with AI
+- For MailPrism's automatic list: a paid plan (Personal or higher), with AI
   on. The Free plan has no AI, so new emails don't go on the list by themselves;
   there you add them yourself (see **Add one by hand**), and your replies still
   move them on. A Free member of a paid team uses the team's AI. See
@@ -220,7 +220,7 @@ leaves the list without you doing anything more.
 | What you get | Some emails nudged to the top, plus the ones you starred | One list of the conversations waiting on you |
 | Who decides | Gmail picks the nudges; you pick the stars | MailPrism's AI, plus any you add with **Track** |
 | After you reply | Take the star off yourself | It leaves the list by itself, usually for **Awaiting Reply** |
-| Plan | Any Gmail account | Automatic on Personal, Pro and Team, with AI on; **Track** on every plan |
+| Plan | Any Gmail account | Automatic on Personal and higher, with AI on; **Track** on every plan |
 
 If a few emails a week slip, nudges and a star habit may be enough. If your
 inbox is your business, with clients, leads and invoices all waiting on an
@@ -228,7 +228,8 @@ answer, let MailPrism keep the list, so nothing depends on remembering to star
 it.
 
 The lowest plan that fills the list for you is **Personal**: $12 a month, or $9
-a month billed yearly. On Free you keep the list with **Track**. To see what
+a month billed yearly. On Free you keep the list with **Track**, unless you're
+a member of a team on a paid plan, whose AI you share. To see what
 Free does and what each paid plan adds, read
 **[Plans: what Free does and what each paid plan adds](../account/plans.md)**.
 
