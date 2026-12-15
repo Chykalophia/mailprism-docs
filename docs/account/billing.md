@@ -11,7 +11,7 @@ Everything money-related lives under **Settings → Billing**.
 :::info Prices and what each plan includes
 This page covers managing your subscription. For what Free does, what each paid
 plan adds, and the prices, see **[Plans: what Free does and what each paid plan
-adds](./plans.md)**. The **[pricing on our website](https://mailprism.ai/pricing)**
+adds](./plans.md)**. The **[pricing on our website](https://mailprism.ai/pricing?utm_source=docs-billing&utm_medium=guide)**
 and the plan comparison on the in-app Billing page always have the current numbers.
 :::
 
@@ -95,7 +95,7 @@ MailPrism is in a private beta, and two offers come with an invite from the
 MailPrism team: the **private beta** and the **founder price**. Both are for
 **yearly billing only**.
 
-This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing)**
+This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing?utm_source=docs-billing&utm_medium=guide)**
 has the regular prices, and once you've used your invite, the app's beta pricing
 page shows your offer with its price.
 

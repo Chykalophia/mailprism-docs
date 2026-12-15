@@ -117,6 +117,8 @@ one Gmail account.
 - **10,000 emails a month**.
 - **Up to 3 Gmail accounts**, and up to **3 people** in your workspace. See
   [Multiple Gmail accounts](./multiple-gmail-accounts.md).
+- **Custom AI categories.** Create your own AI categories and edit the built-in
+  ones. Team includes this too; Free and Personal don't. See [Custom categories](../ai/custom-categories.md).
 
 ## What Team adds
 
