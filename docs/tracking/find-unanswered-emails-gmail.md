@@ -4,7 +4,7 @@ sidebar_label: Find emails you haven't replied to
 description: "Gmail can't search for emails you haven't answered. Turn on Gmail's reply nudges and star what you owe, step by step, or use MailPrism's Needs Action list, which empties itself as you reply."
 glance:
   time: 5 minutes
-  plan: "Gmail's way: any account. MailPrism's automatic list: a paid plan with AI on"
+  plan: "Gmail's way: any account. MailPrism's automatic list: Personal plan or higher, with AI on"
   where: [Replies, Needs Action]
   app: /mail/replies
   appLabel: Open Replies
@@ -48,10 +48,11 @@ conversation leaves the list by itself, usually for **Awaiting Reply**.
   conversation view turned on.
 - For MailPrism's way: a connected Gmail account. See
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
-- For MailPrism's automatic list: a paid plan, with AI on. The Free plan has no
-  AI, so new emails don't go on the list by themselves; there you add them
-  yourself (see **Add one by hand**), and your replies still move them on. A Free
-  member of a paid team uses the team's AI.
+- For MailPrism's automatic list: a paid plan (Personal or higher), with AI
+  on. The Free plan has no AI, so new emails don't go on the list by themselves;
+  there you add them yourself (see **Add one by hand**), and your replies still
+  move them on. A Free member of a paid team uses the team's AI. See
+  **[Plans](../account/plans.md)** for what Free does and what each paid plan adds.
 
 </BeforeYouStart>
 </Intro>
@@ -194,8 +195,8 @@ leaves the list without you doing anything more.
 **Good to know about MailPrism's way:**
 
 - **The automatic list needs AI.** MailPrism's AI decides which new emails ask
-  something of you, so the list fills itself only on a paid plan, with AI on
-  under **Settings → Privacy → AI Data Processing**. On the Free plan, add
+  something of you, so the list fills itself only on a paid plan (Personal and
+  up), with AI on under **Settings → Privacy → AI Data Processing**. On the Free plan, add
   emails with **Track**; once they're on the list, your replies still move them
   on. See **[AI, explained](../ai/overview.md)**.
 - **Noise stays out.** By default, the AI leaves newsletters, promotions,
@@ -219,12 +220,18 @@ leaves the list without you doing anything more.
 | What you get | Some emails nudged to the top, plus the ones you starred | One list of the conversations waiting on you |
 | Who decides | Gmail picks the nudges; you pick the stars | MailPrism's AI, plus any you add with **Track** |
 | After you reply | Take the star off yourself | It leaves the list by itself, usually for **Awaiting Reply** |
-| Plan | Any Gmail account | Automatic on a paid plan with AI on; **Track** on every plan |
+| Plan | Any Gmail account | Automatic on Personal and higher, with AI on; **Track** on every plan |
 
 If a few emails a week slip, nudges and a star habit may be enough. If your
 inbox is your business, with clients, leads and invoices all waiting on an
 answer, let MailPrism keep the list, so nothing depends on remembering to star
 it.
+
+The lowest plan that fills the list for you is **Personal**: $12 a month, or $9
+a month billed yearly. On Free you keep the list with **Track**, unless you're
+a member of a team on a paid plan, whose AI you share. To see what
+Free does and what each paid plan adds, read
+**[Plans: what Free does and what each paid plan adds](../account/plans.md)**.
 
 ## Related guides
 
@@ -237,6 +244,7 @@ it.
 - [Work through your replies](../inbox/replies.md): the Replies page, step by step, and Response Analytics.
 - [Response tracking](./overview.md): the states a conversation moves through.
 - [Exemptions](./exemptions.md): senders that are never tracked.
+- [Plans](../account/plans.md): what Free does, and what each paid plan adds.
 
 ## Try MailPrism
 
@@ -244,5 +252,6 @@ MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
 billing. A card is needed to start, and nothing is charged if you cancel within
 the first 60 days. After that, Pro yearly carries on, with any first-year discount
 your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+To compare Free with the paid plans first, see [Plans](../account/plans.md).
 
 **[Request an invite](https://mailprism.ai/?utm_source=docs-find-unanswered-emails-gmail&utm_medium=guide#signup)**
