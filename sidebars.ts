@@ -235,6 +235,7 @@ const sidebars: SidebarsConfig = {
         'account/gmail-connection',
         'account/multiple-gmail-accounts',
         'account/workspaces-and-teams',
+        'account/plans',
         'account/billing',
         'account/notifications',
         'account/privacy-and-data',

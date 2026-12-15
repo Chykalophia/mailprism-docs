@@ -8,10 +8,11 @@ description: Manage your subscription, view usage, update payment, find invoices
 
 Everything money-related lives under **Settings → Billing**.
 
-:::info Where to find current prices
-Plans, prices, and what's included change over time, so this page never hardcodes
-numbers. For the latest, see the **[pricing on our website](https://mailprism.ai/pricing)**
-or the live plan comparison on the in-app Billing page.
+:::info Prices and what each plan includes
+This page covers managing your subscription. For what Free does, what each paid
+plan adds, and the prices, see **[Plans: what Free does and what each paid plan
+adds](./plans.md)**. The **[pricing on our website](https://mailprism.ai/pricing)**
+and the plan comparison on the in-app Billing page always have the current numbers.
 :::
 
 ---
@@ -60,6 +61,8 @@ MailPrism offers a free tier plus paid plans:
   unless you're a member of a team workspace whose owner is on a paid plan.
 - **Personal** (formerly Starter), **Pro**, **Team** (formerly Business) — increasing limits and features.
 - **Enterprise** — custom needs and support.
+
+For what Free, Personal, Pro and Team include, side by side, see [Plans](./plans.md).
 
 Have an invite to the private beta or a founder code? See
 [Launch offers](#launch-offers-private-beta-and-founder-price).
