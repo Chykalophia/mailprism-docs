@@ -91,7 +91,8 @@ that team's AI, even if your own plan is Free.
 
 Personal is for one person on one Gmail account who wants AI to do the sorting.
 
-- **AI sorting.** All five built-in filters act, cold outreach and receipts
+- **AI sorting.** With AI processing allowed (it's on unless you turn it off),
+  all five built-in filters act, **Cold Email** and **Receipts & Updates**
   included, and AI can sort mail into categories and judge whether an email needs
   you. That uses **AI analyses**: **3,500 a month**. See
   [Email classification](../ai/classification.md).
@@ -101,8 +102,10 @@ Personal is for one person on one Gmail account who wants AI to do the sorting.
 - **5 rules**, up to **3 actions** each.
 - **2,500 emails a month**, on **1 Gmail account**.
 
-AI analyses and AI credits are two separate allowances. Analyses are for sorting
-and reading mail; credits are only for replies the AI writes.
+AI analyses and AI credits are two separate allowances. Every request MailPrism's
+own AI handles counts as an analysis, sorting and replies alike. Credits are spent
+only by replies MailPrism's AI writes, one each, so a reply counts against both. A
+reply written on your own AI key (on Team) spends no credit.
 
 ## What Pro adds
 

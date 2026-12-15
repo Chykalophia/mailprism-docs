@@ -62,7 +62,7 @@ MailPrism offers a free tier plus paid plans:
 - **Personal** (formerly Starter), **Pro**, **Team** (formerly Business) — increasing limits and features.
 - **Enterprise** — custom needs and support.
 
-For what each plan includes, side by side, see [Plans](./plans.md).
+For what Free, Personal, Pro and Team include, side by side, see [Plans](./plans.md).
 
 Have an invite to the private beta or a founder code? See
 [Launch offers](#launch-offers-private-beta-and-founder-price).

@@ -55,8 +55,9 @@ to approve MailPrism for your organization. See
 
 Yes. Free runs up to 3 rules of your own and the built-in filters for promotions,
 social notifications and newsletters, on 1 Gmail account, with no AI. AI starts on
-the Personal plan. See **[Plans: what Free does and what each paid plan
-adds](../account/plans.md)** for the full comparison and prices.
+the Personal plan; a Free member of a team workspace whose owner is on a paid plan
+uses that team's AI. See **[Plans: what Free does and what each paid plan
+adds](../account/plans.md)** for Free, Personal, Pro and Team side by side, with prices.
 
 ## Gmail & permissions
 
