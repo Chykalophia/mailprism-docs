@@ -1,0 +1,157 @@
+---
+title: "MailPrism Plans: What Free Does and What Each Paid Plan Adds"
+sidebar_label: Plans and what's included
+description: "What you get on MailPrism's Free plan (rules, three built-in filters, no AI) and what Personal, Pro and Team add: AI sorting, AI-written replies, more rules, more mail and more Gmail accounts, with prices."
+keywords: [mailprism free plan, mailprism pricing, mailprism plans, mailprism personal, mailprism pro, mailprism team]
+---
+
+# Plans: What Free Does and What Each Paid Plan Adds
+
+MailPrism has a Free plan and three paid plans: **Personal**, **Pro** and
+**Team**. This page says plainly what Free does on its own, and what each paid
+plan adds, so you can pick one without signing up first.
+
+<Intro>
+<InShort>
+
+**Free** runs your own rules (up to 3) and three of the built-in filters, with
+no AI. It's a fair way to try rules on real mail.
+
+**Personal** ($12 a month) adds AI: sorting by what an email is about, and AI
+help writing replies.
+
+**Pro** ($24 a month) gives you much more of everything, and up to 3 Gmail
+accounts.
+
+**Team** ($22 a seat a month, from 2 seats) is Pro's allowance for each seat,
+shared by the whole team, with unlimited rules.
+
+</InShort>
+<BeforeYouStart>
+
+- MailPrism works with **Gmail and Google Workspace accounts only**.
+- Prices are in US dollars. Paying yearly costs less per month; the table below
+  has both.
+
+</BeforeYouStart>
+</Intro>
+
+## The plans side by side
+
+| | Free | Personal | Pro | Team |
+|---|---|---|---|---|
+| **Price, billed monthly** | $0 | $12 a month | $24 a month | $22 a seat a month |
+| **Price, billed yearly** | $0 | $9 a month ($108 a year) | $19 a month ($228 a year) | $18 a seat a month ($216 a seat a year) |
+| **Your own rules** | 3 | 5 | 20 | Unlimited |
+| **Actions in one rule** | 2 | 3 | 10 | Unlimited |
+| **Emails processed a month** | 500 | 2,500 | 10,000 | 10,000 per seat, shared |
+| **AI analyses a month** (AI sorting) | None | 3,500 | 13,000 | 13,000 per seat, shared |
+| **AI credits a month** (AI-written replies) | None | 50 | 1,000 | 1,000 per seat, shared |
+| **Gmail accounts** | 1 | 1 | 3 | Up to 25 |
+| **People in your workspace** | Just you | Just you | Up to 3 | Up to 25 (2 to 25 seats) |
+| **Bring your own AI key** | No | No | No | Yes |
+
+The [pricing page](https://mailprism.ai/pricing?utm_source=docs-plans&utm_medium=guide)
+always has the current prices.
+
+## What Free does
+
+Free is rule-based automation with **no AI**. No AI reads your mail on Free.
+
+**Your own rules run.** You can have **3 rules**, each with up to **2 actions**.
+A rule matches on things like the sender, the subject or words in the email, and
+then labels, archives, stars, forwards or marks it read. See
+[Rules overview](../rules/overview.md).
+
+**Three built-in filters sort mail for you.** When you connect Gmail, five
+built-in filters start switched on. On Free, three of them sort mail:
+**promotions**, **social notifications** and **newsletters** (the mail Gmail
+files under Forums). They work from Gmail's own inbox tabs, so they need no AI.
+They label and archive that mail, so it skips your inbox and stays in Gmail
+under its label. Built-in filters don't count toward your 3 rules. See
+[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect).
+
+**What Free doesn't do.** These need AI, so they start on Personal:
+
+- the **cold outreach** and **receipts and updates** built-in filters;
+- reply tracking that decides on its own which conversations **need your reply**
+  and which are **waiting** on someone else;
+- AI rule conditions, AI summaries, and AI help writing replies.
+
+Free covers **500 emails a month** on **1 Gmail account**. When a plan's monthly
+email allowance runs out, MailPrism stops processing new mail until the next
+month starts or you upgrade. Your mail still arrives in Gmail as usual.
+
+:::note On a team? You may already have AI
+If you're a member of a team workspace whose owner is on a paid plan, you use
+that team's AI, even if your own plan is Free.
+:::
+
+## What Personal adds
+
+Personal is for one person on one Gmail account who wants AI to do the sorting.
+
+- **AI sorting.** All five built-in filters act, cold outreach and receipts
+  included, and AI can sort mail into categories and judge whether an email needs
+  you. That uses **AI analyses**: **3,500 a month**. See
+  [Email classification](../ai/classification.md).
+- **AI-written replies.** AI drafts a reply you edit before you send it. Each
+  reply MailPrism's AI writes uses one **AI credit**: **50 a month**. See
+  [How to write email replies with AI in Gmail](../ai/write-email-replies-with-ai-gmail.md).
+- **5 rules**, up to **3 actions** each.
+- **2,500 emails a month**, on **1 Gmail account**.
+
+AI analyses and AI credits are two separate allowances. Analyses are for sorting
+and reading mail; credits are only for replies the AI writes.
+
+## What Pro adds
+
+Pro is for a founder or freelancer whose inbox is busy, or who runs more than
+one Gmail account.
+
+- **13,000 AI analyses** and **1,000 AI credits** a month.
+- **20 rules**, up to **10 actions** each.
+- **10,000 emails a month**.
+- **Up to 3 Gmail accounts**, and up to **3 people** in your workspace. See
+  [Multiple Gmail accounts](./multiple-gmail-accounts.md).
+
+## What Team adds
+
+Team is for a small team that shares one workspace. It's billed **per seat**,
+for **2 to 25 seats**.
+
+- **Pro's allowance for every seat, in one shared pool.** Each seat adds
+  10,000 emails, 13,000 AI analyses and 1,000 AI credits a month to a pool the
+  whole team uses. A 2-seat Team has 20,000 emails, 26,000 AI analyses and
+  2,000 AI credits a month.
+- **Unlimited rules**, with no limit on actions in a rule.
+- **Up to 25 Gmail accounts** and **up to 25 people** in the workspace. See
+  [Workspaces & Teams](./workspaces-and-teams.md).
+- **Bring your own AI key**, so AI runs on your own OpenAI or Anthropic account.
+  It goes by the plan on your own account: being a member of someone else's Team
+  doesn't unlock it. See [BYOK & AI keys](../ai/byok.md).
+- **Priority support.**
+
+## Which plan should I pick?
+
+- **Trying rules on real mail, no AI?** Start on **Free**.
+- **One Gmail account, and you want AI to sort it?** **Personal**.
+- **A busy inbox, or two or three Gmail accounts?** **Pro**.
+- **Two or more people sharing one workspace?** **Team**.
+
+You can move up from Free whenever you like: use **Upgrade** in
+[Settings → Billing](https://app.mailprism.ai/settings/billing?utm_source=docs-plans&utm_medium=guide).
+To change a paid plan, see [Change your plan](./billing.md#change-your-plan).
+
+## Related guides
+
+- [Billing & Plans](./billing.md): your subscription, usage, payment and invoices.
+- [AI features](../ai/overview.md): what the AI does, and how to stay in control of it.
+- [Bring your own key (BYOK)](../ai/byok.md): run AI on your own provider account.
+- [FAQ](../help/faq.md): the questions people ask most.
+
+## Try MailPrism
+
+MailPrism is invite-only right now, with a Free plan and no card needed for it.
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-plans&utm_medium=guide#signup)**

@@ -53,9 +53,10 @@ to approve MailPrism for your organization. See
 
 ### Is there a free plan?
 
-Plan names and what each includes live on the live pricing page and your in-app
-**Billing** screen. See **[Billing & Plans](../account/billing.md)** — we don't list
-prices here because they can change.
+Yes. Free runs up to 3 rules of your own and the built-in filters for promotions,
+social notifications and newsletters, on 1 Gmail account, with no AI. AI starts on
+the Personal plan. See **[Plans: what Free does and what each paid plan
+adds](../account/plans.md)** for the full comparison and prices.
 
 ## Gmail & permissions
 
