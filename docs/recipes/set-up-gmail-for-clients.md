@@ -109,17 +109,18 @@ description shows on the rule's card on the **Rules** page, so the client can
 read why it's there.
 
 **Customers.** Set **Match** to **ANY** and add one condition for each
-customer: **From (Email)** · *equals* · `jane@acme.com` for one person, or
-**From (Email)** · *matches regex* · `@acme\.com$` for everyone at a company.
+customer: **From (Email)** · *Equals* · `jane@acme.com` for one person, or
+**From (Email)** · *Matches Regex* · `@acme\.com$` for everyone at a company.
 The full recipe, with what each pattern means, is in
 **[How to organize client emails in Gmail](./organize-client-emails-gmail.md)**.
 
 **Website leads.** Add one condition that only the form's mail meets:
-**From (Email)** · *equals* · the address the form sends from, or
-**Subject** · *contains* · the form's subject line, like `New enquiry`. If the
-form sends from the client's own address, use the subject, and in the rule's
-advanced options set **Run this rule on** to **Received mail only**, so the
-client's own sent mail isn't caught.
+**From (Email)** · *Equals* · the address the form sends from, or
+**Subject** · *Contains* · the form's subject line, like `New enquiry`. If the
+form sends from the client's own address, use the subject, and leave **Run this
+rule on** at **Received and sent mail**. A form that sends through the client's
+own Gmail files each enquiry as sent mail too, and a rule set to **Received mail
+only** skips it.
 
 **Notifications.** Follow
 **[Notifications from tools](./gmail-rules-for-freelancers.md#notifications-from-tools)**.
@@ -139,14 +140,15 @@ label yet, MailPrism creates it there the first time the rule acts.
 A few things belong to one account and don't travel in the file. On import,
 a rule that uses them is skipped, with the reason shown:
 
-- **Forward** to an address. Forwarding addresses are verified per account,
+- **Forward Email** to an address. Forwarding addresses are verified per account,
   so the client adds those once their account is set up. See
   **[Forwarding](../integrations/forwarding.md)**.
 - **Reply templates** and AI reply actions that name one of your templates.
-- **Tracking labels** you made in your own account.
+- **Tracking labels** you made in your own account, whether as an action or in a
+  condition.
 
-Labels, stars, **Mark as Important**, **Archive** and every condition travel
-fine. So does **Trust Status** · *equals* · **Trusted contact**: in the
+Labels, stars, **Mark as Important**, **Archive** and every other condition
+travel fine. So does **Trust Status** · *Equals* · **Trusted contact**: in the
 client's account it uses the client's own contacts.
 
 </Step>
@@ -237,7 +239,8 @@ MailPrism checks each rule the way the rule builder does. Rules that pass
 arrive **switched off**, after any rules the client already has. A rule that
 can't be imported is listed with the reason, and so is one past the client's
 plan limit. A rule with the same name as one the client already has is
-skipped.
+skipped. If the client is already at their plan's rule limit, the whole import
+is refused, so import before they make rules of their own.
 
 </Step>
 <Step hint="Preview on their mail, then switch each rule on.">
@@ -251,7 +254,8 @@ account, set **Apply to Account** to the right mailbox first. When it only
 catches what it should, switch the rule on.
 Rules act on mail that arrives from then on. To label mail the client already
 has, use a Gmail filter once, with **Also apply filter to matching
-conversations** ticked.
+conversations** ticked, then delete that filter in Gmail's settings so the
+MailPrism rule alone handles new mail.
 
 </Step>
 </Steps>
