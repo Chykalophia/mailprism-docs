@@ -118,7 +118,8 @@ matched.
 The **Apply Label** action lets you pick from your Gmail labels, so the label
 has to exist first. Any label you made in Gmail works, and so does one you make
 in MailPrism with **Create Label** (if a new one isn't in the list yet, click
-**Sync Labels** on the account). If the rule runs on more than
+**Sync Labels** on the account; a rule page that was already open shows it only
+after a reload, which clears anything you haven't saved). If the rule runs on more than
 one account, MailPrism makes the label on any of them that doesn't have it yet;
 see **[Rules across multiple accounts](./multi-account.md)**.
 
