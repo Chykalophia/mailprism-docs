@@ -79,6 +79,22 @@ check theirs before you build more. See
 
 <Steps id="build">
 <Step
+  app="/settings/gmail"
+  shot="/img/screens/account/gmail-account.webp"
+  shotAlt="Gmail Accounts settings, with the Create Label button on the account row"
+  spot={{x: 77.2, y: 33, w: 7.6, h: 3.6}}
+  hint="The rule's label list shows only labels that already exist.">
+
+## Make the labels in your account
+
+**Apply Label** lists only labels your Gmail already has, so make them first.
+Open **Settings → Gmail Accounts**, click **Create Label** on your account, and
+create `Customers`, `Leads` and `Notifications`, each with **Create Label**.
+These are for building and testing in your account. The client's Gmail gets
+its own copies later, by itself (see the next step).
+
+</Step>
+<Step
   app="/rules/new"
   shot="/img/screens/rules/builder.webp"
   shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
