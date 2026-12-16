@@ -91,9 +91,10 @@ upgrade to.)
 
 ## Launch offers: private beta and founder price
 
-MailPrism is in a private beta, and two offers come with an invite from the
-MailPrism team: the **private beta** and the **founder price**. Both are for
-**yearly billing only**.
+MailPrism is in a private beta. An invite from the MailPrism team comes with one
+of two offers, never both: the **private beta** or the **founder price**. The
+page your invite link opens names your offer. Both offers are for **yearly
+billing only**.
 
 This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing?utm_source=docs-billing&utm_medium=guide)**
 has the regular prices, and once you've used your invite, the app's beta pricing
