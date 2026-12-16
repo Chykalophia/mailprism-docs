@@ -68,6 +68,7 @@ const sidebars: SidebarsConfig = {
         'rules/auto-delete-old-emails-gmail',
         'rules/block-emails-gmail',
         'rules/prioritize-emails-gmail',
+        'rules/gmail-filters-not-enough',
         'rules/mark-emails-as-read-automatically-gmail',
         'rules/conditions',
         'rules/actions',
