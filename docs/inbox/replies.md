@@ -118,8 +118,10 @@ shows, for the last 7, 30 or 90 days:
 - **Activity Timeline**: tracked emails and responses per day.
 - **Status Breakdown**: how many conversations are in each state now.
 - **Top Senders Requiring Response**: who is waiting on you, and for how long.
-- **Response Time Distribution**: how quickly you usually reply, from *Under 1 hour*
-  to *Over 3 days*.
+- **Response Time Distribution**: resolved conversations by how long they took,
+  from when MailPrism started tracking them to when they were resolved, from
+  *Under 1 hour* to *Over 3 days*. Time spent waiting on the other person
+  counts too, so it isn't your reply time: that's **Avg Response Time**.
 
 </Step>
 </Steps>
