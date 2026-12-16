@@ -73,7 +73,7 @@ work with once, a label of their own is clutter by the time the project ends,
 so they share one.
 
 The `/` nests the labels: in Gmail's sidebar, **Acme** and **Projects** sit
-inside **Clients**, and clicking **Clients** shows all of them together.
+under **Clients**. Click a client's own label to see that client's mail.
 
 ### What fits your plan
 
@@ -85,6 +85,7 @@ run. This setup uses the two actions Free allows, so it works on Free:
 | **Free** | 3 | 2 | Two retainer clients and the shared project rule. Label and tracking, no star |
 | **Personal** | 5 | 3 | Up to four retainer clients plus the project rule, each with a star too. Or three, plus the sent-invoices rule further down |
 | **Pro** | 20 | 10 | Up to 18 retainer clients, the project rule and the sent-invoices rule |
+| **Team** | Unlimited | Unlimited | A rule for every client, and room for more |
 
 More than two retainer clients on Free? Give the two busiest their own rule,
 and put the rest in the project rule under `Clients/Projects`. Prices and
@@ -138,7 +139,7 @@ Under **Actions**, add:
 1. **Apply Label** → **Clients/Acme**
 2. **Track Response Needed**
 
-On Personal or Pro, add **Add Star** as a third action if you like your client
+On a paid plan, add **Add Star** as a third action if you like your client
 mail starred. Leave out **Archive**: client mail belongs in your inbox.
 
 </Step>
@@ -197,9 +198,11 @@ always come back on a reply.
 
 <DoneWhen>
 
-The next email from a client arrives with their label, and shows in
-**Replies** under **Needs Action**. When you answer it, it moves to **Awaiting
-Reply**. When the client writes back, it returns to **Needs Action**.
+The next email from a client arrives with their label. On Free, it shows in
+**Replies** under **Needs Action**; when you answer it, it moves to **Awaiting
+Reply**, and when the client writes back, it returns to **Needs Action**. On a
+plan with AI, AI reads the email first and may leave a reply that asks nothing
+of you on **Awaiting Reply** (see below).
 
 </DoneWhen>
 
@@ -223,12 +226,15 @@ waiting on a client: the proof you sent, the question about the deadline. See
 
 How much MailPrism decides for you depends on your plan:
 
-- **On Free, no AI reads your mail.** Every email from a client puts the
+- **On Free, no AI reads your mail** (unless you're a Free member of a team
+  workspace whose owner is on a paid plan: you then use that team's AI, as on
+  the paid plans below). Every email from a client puts the
   conversation on **Needs Action**, a quick "thanks!" too. Resolve those
   yourself: it takes one click, and nothing waits on you by mistake.
 - **On Personal and up, with AI processing on,** AI reads each new email. It
   can tell that a reply asks nothing of you and leave the conversation on
-  **Awaiting Reply**, and it adds mail that needs you from people your rules
+  **Awaiting Reply**, in which case the rule's tracking step is skipped for that
+  email. It also adds mail that needs you from people your rules
   don't know yet, like a new lead. See
   **[Tracking modes](../tracking/modes.md)**.
 
@@ -277,8 +283,9 @@ didn't, turn that filter off in **Rules → Built-in**.
 client has gone quiet on a proof or an unpaid invoice, open the conversation
 and use **Nudge**: **Nudge Them** sends the client a polite follow-up on a
 schedule you set, and **Remind Me** sends you a reminder instead, if you'd
-rather write the chase yourself. Either stops once someone writes on the
-thread. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
+rather write the chase yourself. A nudge stops once the client writes on the
+thread. Your own reply doesn't stop a **Remind Me**, so after you've sent your
+chase, choose **Cancel** in the **Nudge** menu. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
 
 ## Good to know
 
@@ -287,15 +294,18 @@ thread. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
   click in **Contacts** if the rule uses **Trust Status**.
 - **Retainer ended?** Switch the client's rule off on the **Rules** page, or
   delete it. A project is over? Take that client's line out of the project
-  rule. Either way, their old mail keeps its label.
+  rule. If the rule uses **Trust Status**, open the client in **Contacts**,
+  click **Edit**, and set **Status** back to **Normal**. Either way, their old
+  mail keeps its label.
 - **Rules act on new mail.** For client mail you already have, make a Gmail
   filter once with **Also apply filter to matching conversations** ticked, then
   delete the filter in Gmail's settings. The
   **[client emails recipe](./organize-client-emails-gmail.md#way-1-a-gmail-filter)**
   shows how.
 - **Nothing is deleted.** The rules here label and track. Starred or labelled
-  the wrong email? Open **Analytics → Rule Logs**, find it, and click **Undo**,
-  within 48 hours by default. See
+  the wrong email? Open **Analytics → Rule Logs** and find it. Where the entry
+  offers **Undo**, it takes back that rule's label and star, for 48 hours by
+  default. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Free covers 500 emails a month.** When the month's allowance runs out,
   MailPrism stops processing new mail until the next month starts. Your mail
