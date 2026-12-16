@@ -228,8 +228,9 @@ top. **Needs Action** is every client conversation waiting on you. **Awaiting
 Reply** is every one waiting on a client: the proof you sent, the question
 about the deadline. See **[Response tracking](../tracking/overview.md)**.
 
-On Free, a notice at the top of **Replies** offers AI tracking on a paid plan.
-It's about the conversations AI would find on its own, which Free doesn't do.
+On Free (unless you use a paid team's AI), a notice at the top of **Replies**
+offers AI tracking on a paid plan. It's about the conversations AI would find
+on its own, which Free doesn't do.
 The conversations your client rules track still show in the list below it, so
 your setup is working.
 
