@@ -28,9 +28,9 @@ want a solid set of filters first, start with the
 <Intro>
 <InShort>
 
-**Gmail filters stop at three things:** they can't tell what an email is about,
-they can't tell which conversations are waiting on a reply, and they can't rank
-people by how much they matter to you.
+**Where Gmail filters stop, in the main:** they can't tell what an email is
+about, they can't tell which conversations are waiting on a reply, and they
+can't rank people by your history with them. The full list is below.
 
 **MailPrism adds:**
 
@@ -58,11 +58,13 @@ people by how much they matter to you.
 
 Keep using filters where they fit. They're free, built into Gmail, and they run
 the moment mail arrives. A filter is the right tool when you can describe the
-mail by words or addresses alone:
+mail by what's on its surface: who sent it, who it's to, words in the subject
+or body, its size, or whether it has an attachment.
 
 - **One sender or one domain**: everything from `@yourbank.com` gets a label.
 - **A fixed phrase**: every subject that starts with `[Jira]` skips the inbox.
-- **Simple actions**: label, archive, mark as read, star, forward or delete.
+- **Simple actions**: label, archive, mark as read, star, mark as important,
+  forward or delete.
 
 Gmail's help page lists what a filter can do: send email to a label, archive,
 delete, star or forward it
@@ -82,7 +84,7 @@ anything else.
 |----------------------|-----------------|
 | **Tell what an email is about** | It matches words, not meaning. A receipt that never says *receipt* slips past. A client's message with an *unsubscribe* line in the footer gets filed as a newsletter |
 | **Know which conversations wait on a reply** | It sees each email on its own, not the conversation. There's no list of what you owe people, or of what they owe you |
-| **Rank people by how much they matter** | It knows addresses, not your history with them. Gmail's own **Important** marker is Gmail's guess from how you use your mail, not a rule you set |
+| **Rank people by how much they matter** | A filter can mark the addresses you list as important, but it knows nothing of your history with anyone. Add a new client and you edit the filter. Gmail's automatic **Important** marker is Gmail's own guess, not a rule you set |
 | **Follow a conversation** | Google says a reply to a filtered message is only filtered if it also matches the filter's search ([Gmail Help](https://support.google.com/mail/answer/6579?hl=en)). Change the subject, or reply from another address, and the thread drifts back to your inbox |
 | **Stay easy to manage** | Filters live in one list under **Settings → Filters and Blocked Addresses**, each shown by its search words, with no names and no switch to pause one. After a few dozen, it's hard to tell which filter does what |
 | **Show or undo what it did** | Gmail keeps no record of which emails a filter moved. Delete the filter and the mail it filed stays filed |
@@ -140,8 +142,10 @@ AI sorting needs **Personal**, **Pro** or **Team**, with AI processing allowed
 in **Settings → Privacy → AI Data Processing**. The Free plan has no AI. A Free
 member of a team workspace whose owner is on a paid plan uses that team's AI.
 Each plan with AI has a monthly allowance of AI analyses, shown under
-**Settings → Billing**; see **[Plans](../account/plans.md)**. Every AI
-condition is in the **[Conditions reference](./conditions.md#ai-signals)**.
+**Settings → Billing**; see **[Plans](../account/plans.md)**. When the month's
+analyses run out, AI conditions work as they do without AI until the allowance
+resets. Every AI condition is in the
+**[Conditions reference](./conditions.md#ai-signals)**.
 
 From the moment you connect Gmail, MailPrism's built-in filters also label and
 archive mail for you. On Free, without AI, three of them sort only mail Gmail
@@ -149,7 +153,7 @@ itself put in its **Promotions**, **Social** or **Forums** tab: **Filter
 promotions**, **Filter social notifications** and **Filter newsletters**. They
 leave alone mail Gmail marks important and mail from senders you already know.
 **Filter cold emails** and **Filter receipts & updates** need AI, so they act
-only on a plan with AI. See
+only on a plan with AI, while **AI Data Processing** is on. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ### Reply tracking: what's waiting on you
@@ -161,7 +165,7 @@ by who wrote last:
 |--------------|-----------------------------|
 | Someone emails you | <span class="mp-pill mp-pill--red">Needs Action</span>: your turn |
 | You reply, from MailPrism or from Gmail | <span class="mp-pill mp-pill--amber">Awaiting Reply</span>: their turn |
-| They write back | <span class="mp-pill mp-pill--red">Needs Action</span> again |
+| They write back | <span class="mp-pill mp-pill--red">Needs Action</span> again. With AI on, a reply that asks nothing of you can stay on **Awaiting Reply** |
 | You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists |
 
 Open **Replies** in MailPrism's sidebar to see the lists. How a conversation
@@ -170,9 +174,14 @@ gets onto them depends on your plan:
 - **Every plan, Free included:** a rule with the action **Track Response
   Needed** puts the conversations it catches on **Needs Action**, like every
   email from a client. **Mark Awaiting Reply** on a rule for your sent mail puts
-  the ones you're waiting on on **Awaiting Reply**.
-- **Personal, Pro and Team, with AI on:** AI also adds new mail that asks
-  something of you, from people your rules don't know yet, like a new lead.
+  the ones you're waiting on on **Awaiting Reply**. On Free, every email the
+  rule catches goes on the list, a quick "thanks!" too, so resolve those
+  yourself.
+- **Personal, Pro and Team, with AI on:** AI reads each new email first. It can
+  leave a reply that asks nothing of you on **Awaiting Reply**, or resolve the
+  conversation, and then the rule's tracking step is skipped for that email.
+  AI also adds new mail that asks something of you, from people your rules
+  don't know yet, like a new lead.
 
 See **[Response tracking](../tracking/overview.md)** and
 **[Tracking modes](../tracking/modes.md)**. To set it up around clients or
@@ -193,13 +202,16 @@ forwarding and trash can't be undone. See
 | What you want | Free | Personal | Pro | Team |
 |---------------|------|----------|-----|------|
 | Rules by sender, subject, words and sender history | 3 rules, 2 actions each | 5 rules, 3 actions each | 20 rules, 10 actions each | Unlimited |
-| Built-in filters | Promotions, social and newsletters, from Gmail's own tabs | All five | All five | All five |
-| AI sorting (AI Category, AI Urgency and the other AI conditions) | No | Yes | Yes | Yes |
+| Built-in filters | Promotions, social and newsletters, from Gmail's own tabs | All five, with AI on | All five, with AI on | All five, with AI on |
+| AI sorting (AI Category, AI Urgency and the other AI conditions) | No | With AI on | With AI on | With AI on |
 | Reply tracking set by your rules | Yes | Yes | Yes | Yes |
-| New mail added to **Needs Action** by AI | No | Yes | Yes | Yes |
+| New mail added to **Needs Action** by AI | No | With AI on | With AI on | With AI on |
 | Rule logs and undo | Yes | Yes | Yes | Yes |
 
-Free covers 500 emails a month on one Gmail account. Prices, mail allowances
+*With AI on* means AI processing is allowed in **Settings → Privacy → AI Data
+Processing**. A Free member of a team workspace whose owner is on a paid plan
+uses that team's AI, as on the paid plans. Free covers 500 emails a month on
+one Gmail account. Prices, mail allowances
 and the rest are on **[Plans](../account/plans.md)**.
 
 ## Move one filter's job to a rule
@@ -261,8 +273,10 @@ Emails**. When it only picks the mail you meant, click **Create Rule**. A new ru
 
 <DoneWhen>
 
-The next bill that arrives gets the **Bills** label, whatever its subject says,
-and shows under **Analytics → Rule Logs** with the rule that labelled it. If
+The next email that matches your rule gets the **Bills** label and shows under
+**Analytics → Rule Logs** with the rule that labelled it. With **AI Category**,
+that's any bill, whatever its subject says. With a sender condition, it's mail
+from that sender. If
 the old Gmail filter now does the same job twice, delete it in Gmail's
 **Settings → Filters and Blocked Addresses**.
 
