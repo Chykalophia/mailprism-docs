@@ -30,8 +30,8 @@ condition **From contains `newsletter`**, add the actions **Apply label** and
 - About five minutes.
 - A Gmail label called `Newsletters`. The action's label list only shows labels
   that already exist, so make it first under **Settings → Gmail Accounts →
-  Create Label**. If you make it in Gmail instead, click **Sync Labels** on the
-  account there so it shows up.
+  Create Label**. If it isn't in the list yet, click **Sync Labels** on the
+  account there so it shows up. That goes for a label made in Gmail too.
 
 </BeforeYouStart>
 </Intro>

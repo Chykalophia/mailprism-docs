@@ -24,8 +24,8 @@ This guide sets up both halves:
 - **A label for each client**, split by how you work with them: clients on a
   retainer each get their own, one-off project clients share one.
 - **A list of every client conversation that's waiting on you**, and a second
-  list of the ones where you're waiting on the client. A client's reply always
-  lands back on the first list.
+  list of the ones where you're waiting on the client. A client's reply lands
+  back on the first list.
 
 It builds on the **[client emails recipe](./organize-client-emails-gmail.md)**,
 which labels and stars all client mail with one rule. Read that one if you
@@ -107,8 +107,9 @@ everything else each plan includes are on
 Open **Settings → Gmail Accounts** and click **Create Label** on the account.
 Make one label for each retainer client, like `Clients/Acme`, and one called
 `Clients/Projects`, each with **Create Label**. A rule's **Apply Label** list
-only shows labels that already exist. (Made them in Gmail already? Click **Sync
-Labels** on the account if they aren't in the list yet.)
+only shows labels MailPrism has synced from Gmail. If a new label isn't in the
+list yet, click **Sync Labels** on the account. That goes for labels you made
+here with **Create Label** and for ones you made in Gmail.
 
 </Step>
 <Step
@@ -130,8 +131,10 @@ for the client:
 | One person | **From (Email)** · *Equals* · `jane@acme.com` |
 
 In the company pattern, `\.` means a real dot and `$` means "ends here", so
-`@acme.com.evil.net` doesn't slip through. A client who writes from a personal
-address, like `@gmail.com`, needs the *Equals* line with their full address.
+`@acme.com.evil.net` doesn't slip through. When you click away from the box,
+it may say "Enter a valid email address" under a pattern like this. Ignore
+that: the rule saves, and the pattern matches. A client who writes from a
+personal address, like `@gmail.com`, needs the *Equals* line with their full address.
 Add one line for each address the client writes from.
 
 Under **Actions**, add:
@@ -191,7 +194,9 @@ You'll mark conversations resolved when a job is done. Clients often come back
 to an old thread with "one more thing". With this off, a conversation you
 resolved yourself stays resolved when the client replies on it, and their new
 question doesn't reach your list. Conversations MailPrism resolved by itself
-always come back on a reply.
+come back when a person replies. Your client rule also matches automatic
+replies from a client's address, so a client's out-of-office reply can bring a
+resolved conversation back too.
 
 </Step>
 </Steps>
@@ -202,7 +207,7 @@ The next email from a client arrives with their label. On Free, it shows in
 **Replies** under **Needs Action**; when you answer it, it moves to **Awaiting
 Reply**, and when the client writes back, it returns to **Needs Action**. On a
 plan with AI, AI reads the email first and may leave a reply that asks nothing
-of you on **Awaiting Reply** (see below).
+of you on **Awaiting Reply**, or resolve the conversation (see below).
 
 </DoneWhen>
 
@@ -219,10 +224,16 @@ MailPrism moves the conversation by who wrote last:
 | The client writes back | <span class="mp-pill mp-pill--red">Needs Action</span> again |
 | You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists, until they write again |
 
-Open **Replies** in MailPrism's sidebar. The **Needs Action** tab is every
-client conversation waiting on you. The **Awaiting Reply** tab is every one
-waiting on a client: the proof you sent, the question about the deadline. See
-**[Response tracking](../tracking/overview.md)**.
+Open **Replies** in MailPrism's sidebar and pick a list in the filter at the
+top. **Needs Action** is every client conversation waiting on you. **Awaiting
+Reply** is every one waiting on a client: the proof you sent, the question
+about the deadline. See **[Response tracking](../tracking/overview.md)**.
+
+On Free (unless you use a paid team's AI), a notice at the top of **Replies**
+offers AI tracking on a paid plan. It's about the conversations AI would find
+on its own, which Free doesn't do.
+The conversations your client rules track still show in the list below it, so
+your setup is working.
 
 How much MailPrism decides for you depends on your plan:
 
@@ -233,9 +244,9 @@ How much MailPrism decides for you depends on your plan:
   yourself: it takes one click, and nothing waits on you by mistake.
 - **On Personal and up, with AI processing on,** AI reads each new email. It
   can tell that a reply asks nothing of you and leave the conversation on
-  **Awaiting Reply**, in which case the rule's tracking step is skipped for that
-  email. It also adds mail that needs you from people your rules
-  don't know yet, like a new lead. See
+  **Awaiting Reply**, or, when the reply just wraps things up, mark it
+  resolved. Either way, the rule's tracking step is skipped for that email.
+  It also adds mail that needs you from people your rules don't know yet, like a new lead. See
   **[Tracking modes](../tracking/modes.md)**.
 
 Something that isn't from a client still needs an answer? Track it by hand
@@ -285,7 +296,7 @@ and use **Nudge**: **Nudge Them** sends the client a polite follow-up on a
 schedule you set, and **Remind Me** sends you a reminder instead, if you'd
 rather write the chase yourself. A nudge stops once the client writes on the
 thread. Your own reply doesn't stop a **Remind Me**, so after you've sent your
-chase, choose **Cancel** in the **Nudge** menu. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
+chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
 
 ## Good to know
 
@@ -293,8 +304,9 @@ chase, choose **Cancel** in the **Nudge** menu. See **[Nudges & reminders](../tr
   their own. A new project client is one more line in the project rule, or one
   click in **Contacts** if the rule uses **Trust Status**.
 - **Retainer ended?** Switch the client's rule off on the **Rules** page, or
-  delete it. A project is over? Take that client's line out of the project
-  rule. If the rule uses **Trust Status**, open the client in **Contacts**,
+  delete it. A switched-off rule still counts toward your plan's rule limit, so
+  on Free, delete it when you need the slot for a new client. A project is
+  over? Take that client's line out of the project rule. If the rule uses **Trust Status**, open the client in **Contacts**,
   click **Edit**, and set **Status** back to **Normal**. Either way, their old
   mail keeps its label.
 - **Rules act on new mail.** For client mail you already have, make a Gmail

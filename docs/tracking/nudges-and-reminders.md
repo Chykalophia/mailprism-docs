@@ -51,7 +51,7 @@ Every email has a **Nudge** split-button:
     flags the original email.
 
 Once a nudge is running, the button changes to show its state, and the menu offers
-**Pause**, **Resume**, **View Schedule**, **Edit Settings…**, and **Cancel**.
+**Pause Nudge**, **Resume Nudge**, **View Schedule**, **Edit Settings…**, and **Cancel Nudge**.
 
 ## Flow configuration
 
@@ -89,7 +89,7 @@ A running nudge ends as soon as **any** of these happens:
 | **A new message arrives** | Someone other than you writes on the thread — the person you nudged, or anyone else on it (always on, even while the nudge is paused) |
 | **The last follow-up goes out** | The flow has sent its maximum number of follow-ups (always on) |
 | **You take the `@Nudge` label off** | The `@Nudge` label is removed from the email — for example, in Gmail |
-| **You cancel it** | You choose **Cancel** on the nudge |
+| **You cancel it** | You choose **Cancel Nudge** on the nudge |
 
 Messages you send yourself and drafts you save don't count as a new message.
 An automatic reply, such as an out-of-office message, does count, so it ends the
