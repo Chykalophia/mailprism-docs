@@ -194,8 +194,9 @@ You'll mark conversations resolved when a job is done. Clients often come back
 to an old thread with "one more thing". With this off, a conversation you
 resolved yourself stays resolved when the client replies on it, and their new
 question doesn't reach your list. Conversations MailPrism resolved by itself
-come back when a person replies. A reply from an automated or no-reply address
-doesn't bring a resolved conversation back, with this on or off.
+come back when a person replies. Your client rule also matches automatic
+replies from a client's address, so a client's out-of-office reply can bring a
+resolved conversation back too.
 
 </Step>
 </Steps>
