@@ -62,8 +62,8 @@ expected a business to answer an email within an hour, and a reply within an
 hour met the expectations of 88 percent
 ([Toister Performance Solutions](https://www.toistersolutions.com/blog/how-quickly-should-you-respond-to-email)).
 In a 2023 LinkedIn poll of over 600 people by Inc. columnist Justin Bariso,
-81 percent said a work email should get an answer within one business day
-([Inc.](https://www.inc.com/justin-bariso/teamwork-collaboration-how-long-respond-email.html)).
+over 81 percent said a work email should get an answer within one business
+day or sooner ([Inc.](https://www.inc.com/justin-bariso/teamwork-collaboration-how-long-respond-email.html)).
 Neither asked about freelancers' clients in particular, so read them as a
 guide to what people are used to, not a law.
 
@@ -126,7 +126,7 @@ can combine them:
 | Search | What it finds |
 |--------|---------------|
 | `label:clients is:unread` | Client mail you haven't opened yet |
-| `label:clients is:unread older_than:1d` | Unopened client mail that's more than a day old: you've broken your promise |
+| `label:clients is:unread older_than:1d` | Unopened client mail that's more than a day old. It counts calendar days, so Friday's mail shows up on Saturday |
 | `is:starred label:clients` | Client mail you've starred and not yet dealt with, if you unstar each one when you've answered it |
 
 Gmail's `older_than:` counts in days, months or years (`1d`, `2m`, `1y`), not
@@ -173,7 +173,8 @@ and weekends need your signature line, or a tool that does it. See
 With the steps above, you'll see what's waiting. What Gmail doesn't do:
 
 - **Keep a list of conversations that wait on you.** Stars and `is:unread`
-  are stand-ins. An email you opened and meant to answer drops out of both.
+  are stand-ins. An email you opened drops out of `is:unread`, and a star
+  only works if you set it and remember to take it off.
 - **Tell you how fast you reply.** Google's help describes no report of your
   own reply times.
 - **Notice when a client writes again** in a conversation you'd already
@@ -200,10 +201,12 @@ it's on **Needs Action** again.
 Go to **Rules → Create rule** and choose **Rule builder**. Name the rule
 *Clients*. Add the condition **From (Email)** · *Contains* · `@acme.com` for
 each client, and set **Match** to **ANY**. Under **Actions**, add
-**Track Response Needed**, plus **Apply Label** and **Add Star** if you like. Then
-preview the rule and click **Create Rule**.
+**Track Response Needed**. A second action, like **Apply Label** or
+**Add Star**, is up to you. Then preview the rule and click **Create Rule**.
 
-This works on every plan, Free included. On Free, every email the rule catches
+This works on every plan, Free included. Free allows two actions in a rule, so
+there pick **Track Response Needed** and one more; Personal allows three. On
+Free, every email the rule catches
 goes on **Needs Action**, a quick "thanks!" too, so resolve those with one
 click. On **Personal**, **Pro** or **Team**, with AI processing on, AI reads
 each new email first: a reply that asks nothing of you can stay on **Awaiting
@@ -227,8 +230,30 @@ Open **Replies** in MailPrism's sidebar, keep the filter on **Needs Action**,
 and work top to bottom. Each row says in one line why it needs you. A
 conversation leaves the list when you reply, from MailPrism or from Gmail, so
 you're never checking whether you already answered. Nothing left to say?
-Use **Tracked** above the email to mark it **Resolved**. See
-**[Work through your replies](../inbox/replies.md)**.
+Click the arrow next to **Tracked** above the email and choose **Resolve**.
+Click the arrow, not **Tracked** itself: that stops tracking the conversation.
+See **[Work through your replies](../inbox/replies.md)**.
+
+A quick "got it" counts as a reply too: the conversation moves to **Awaiting
+Reply** and leaves **Needs Action**. If you still owe the full answer, keep a
+star on it in Gmail until you send it.
+
+</Step>
+<Step
+  app="/settings/tracking"
+  shot="/img/screens/tracking/settings.webp"
+  shotAlt="Settings, Tracking Labels: the tracking mode cards and switches"
+  hint="Off by default. Turn it on so a finished conversation comes back when the client writes again.">
+
+## Turn on Reopen on reply
+
+Open **Settings → Tracking Labels** and find the **Reopen on reply** card.
+Switch on **Reopen resolved conversations when someone replies**. It saves as
+soon as you flip it.
+
+It's off by default. With it off, a conversation you resolved yourself stays
+resolved when the client writes on it again, and their new email doesn't come
+back to **Needs Action**. With it on, it does.
 
 </Step>
 <Step
@@ -268,7 +293,8 @@ responder**. Under **Business Hours**, set your **Start Time**, **End Time**,
 time zone and **Work Days**. Write the **Response Message**: `{business_hours}`
 puts your hours in it. Under **Workflow**, start with **Create draft for
 review** so you see each reply before it goes, then click **Save Changes**.
-It skips no-reply addresses, mailing lists and other automated mail, and
+Once the drafts read right, switch **Workflow** to **Send immediately**. It
+skips no-reply addresses, mailing lists and other automated mail, and
 answers each sender at most once a day. See
 **[Auto-responders](../tracking/auto-responders.md)**.
 
@@ -278,7 +304,8 @@ answers each sender at most once a day. See
 <DoneWhen>
 
 Your promise is in your signature, the next client email lands on **Needs
-Action**, and it leaves the list as soon as you reply. After a week,
+Action**, it leaves the list as soon as you reply, and **Reopen on reply** is
+on. After a week,
 **Response Analytics** shows your average reply time.
 
 </DoneWhen>
@@ -288,8 +315,10 @@ Action**, and it leaves the list as soon as you reply. After a week,
 - **Quick replies.** Save your holding reply under **Settings → Email
   Templates → Quick Replies**, give it a shortcut like `/gotit`, and insert it
   while you write. See **[Email templates](../productivity/templates.md)**.
-- **AI drafts in your voice**, on a paid plan. Each AI-written reply uses one
-  AI credit from your plan's monthly allowance. See
+- **AI drafts in your voice**, on a paid plan. Each reply MailPrism's AI
+  writes uses one AI credit from your plan's monthly allowance. On Team, a
+  reply written on your own AI key spends no credit
+  (see **[Bring your own key](../ai/byok.md)**). See
   **[Write email replies with AI in Gmail](../ai/write-email-replies-with-ai-gmail.md)**.
 - **An alert for your key clients**, so the urgent ones reach you between
   check-ins. See
@@ -328,6 +357,9 @@ team workspace whose owner is on a paid plan uses that team's AI. Free covers
   doesn't skew it.
 - **Overdue counts both lists.** A conversation waiting on a client for more
   than 24 hours counts too. That's your cue to nudge.
+- **Resolved stays resolved unless you say otherwise.** Without **Reopen on
+  reply**, a client's new email in a conversation you resolved doesn't come
+  back to **Needs Action**. Turn it on in **Settings → Tracking Labels**.
 - **Rules act on new mail.** A rule you create now doesn't go back through
   mail you already have.
 
