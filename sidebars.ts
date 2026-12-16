@@ -93,6 +93,7 @@ const sidebars: SidebarsConfig = {
         'recipes/newsletters-read-later-gmail',
         'recipes/filter-cold-sales-emails-gmail',
         'recipes/stop-spam-emails-gmail',
+        'recipes/set-up-gmail-for-clients',
       ],
     },
     {

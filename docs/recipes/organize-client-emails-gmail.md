@@ -230,6 +230,7 @@ go every month, the rule with **Trust Status** saves you editing filters.
 - [How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md): put client mail at the top of the inbox.
 - [How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md): get reminded when a client hasn't replied.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): a heads-up when a client writes.
+- [How to set up Gmail for a client](./set-up-gmail-for-clients.md): set this rule up in a client's Gmail and hand it over, if you look after their email.
 
 ## See also
 
