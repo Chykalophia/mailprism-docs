@@ -70,7 +70,8 @@ detail page.
 ### Sync labels
 
 Click **Sync Labels** on a connected account to pull the latest labels from Gmail.
-Use this if you created or renamed labels in Gmail and want MailPrism to catch up.
+Use this after you make a label with **Create Label**, or create or rename labels
+in Gmail, so MailPrism catches up and rules can pick them.
 
 ### Create a label
 

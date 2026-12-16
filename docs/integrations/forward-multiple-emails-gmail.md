@@ -107,9 +107,9 @@ from your Gmail account.
 
 Open **Settings → Gmail Accounts** and click **Create Label** on the account.
 Type a **Label Name**, for example `To accountant`, and click **Create Label**.
-MailPrism makes it in Gmail too, and it's ready to pick in the rule. (Made it in
-Gmail already? Click **Sync Labels** on the account if it isn't in the rule's
-list yet.)
+MailPrism makes it in Gmail too. If it isn't in the rule's label list yet, click
+**Sync Labels** on the account. That goes for a label you made here with
+**Create Label** and for one you made in Gmail.
 
 </Step>
 <Step

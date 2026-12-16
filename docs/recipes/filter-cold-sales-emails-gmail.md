@@ -133,7 +133,8 @@ you can go through all of it in one pass.
 ## Make the label
 
 Open **Settings → Gmail Accounts** and click **Create Label** on the account.
-Type `New senders` as the **Label Name** and click **Create Label**.
+Type `New senders` as the **Label Name** and click **Create Label**. If it isn't
+in the rule's label list yet, click **Sync Labels** on the account.
 
 </Step>
 <Step

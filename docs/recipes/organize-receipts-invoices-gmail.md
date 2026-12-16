@@ -114,9 +114,9 @@ one condition that catches bills however they're worded.
 ## Make the label
 
 Open **Settings → Gmail Accounts** and click **Create Label** on the account.
-Type `Receipts & Invoices` as the **Label Name** and click **Create Label**. (Made
-it in Gmail already? Click **Sync Labels** on the account if it isn't in the list
-yet.)
+Type `Receipts & Invoices` as the **Label Name** and click **Create Label**. If it
+isn't in the rule's label list yet, click **Sync Labels** on the account. That
+goes for a label you made here with **Create Label** and for one you made in Gmail.
 
 </Step>
 <Step

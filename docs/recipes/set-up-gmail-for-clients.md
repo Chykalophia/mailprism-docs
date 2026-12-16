@@ -89,7 +89,8 @@ check theirs before you build more. See
 
 **Apply Label** lists only labels your Gmail already has, so make them first.
 Open **Settings → Gmail Accounts**, click **Create Label** on your account, and
-create `Customers`, `Leads` and `Notifications`, each with **Create Label**.
+create `Customers`, `Leads` and `Notifications`, each with **Create Label**. If
+one isn't in the rule's label list yet, click **Sync Labels** on the account.
 These are for building and testing in your account. The client's Gmail gets
 its own copies later, by itself (see the next step).
 
