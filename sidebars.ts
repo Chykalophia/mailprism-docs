@@ -90,6 +90,7 @@ const sidebars: SidebarsConfig = {
         'recipes/gmail-filter-templates',
         'recipes/organize-client-emails-gmail',
         'recipes/freelancer-client-email-gmail',
+        'recipes/founder-email-gmail',
         'recipes/organize-receipts-invoices-gmail',
         'recipes/newsletters-read-later-gmail',
         'recipes/filter-cold-sales-emails-gmail',

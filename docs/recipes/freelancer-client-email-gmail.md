@@ -329,6 +329,7 @@ chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders]
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): more ready-made recipes for an inbox that is your business.
 - [How to organize receipts and invoices in Gmail](./organize-receipts-invoices-gmail.md): receipts and payment notices under one label.
 - [How to set up Gmail for a client](./set-up-gmail-for-clients.md): for web designers who set these rules up in a client's own Gmail.
+- [How to manage email in Gmail as a founder](./founder-email-gmail.md): the same setup, built around investors, customers and your team.
 
 ## See also
 
