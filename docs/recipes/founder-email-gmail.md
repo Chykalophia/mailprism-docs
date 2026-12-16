@@ -5,7 +5,7 @@ description: "A Gmail setup for founders: investors, customers and your team eac
 keywords: [founder email management gmail, how founders manage email, startup founder inbox, gmail for founders, track investor emails gmail, never miss an investor email, founder inbox zero gmail]
 glance:
   time: About 30 minutes
-  plan: "Every plan, Free included, no AI needed. Hiring, fundraising follow-ups and AI sorting need a paid plan"
+  plan: "Every plan, Free included, no AI needed. A paid plan adds room for more rules, like hiring and fundraising follow-ups, and AI sorting"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -73,8 +73,10 @@ some needs a home, and some needs to get out of the way:
 
 From the moment you connect Gmail, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications, on Free too: they go
-by Gmail's own inbox tabs, so they need no AI. Cold pitches and receipts need
-AI to spot, so those two filters act only on a paid plan. See
+by Gmail's own inbox tabs, so they need no AI. The **Cold Email** and
+**Receipts & Updates** filters need AI to spot that mail, so they act only on a
+plan that includes AI, with AI processing allowed, or for a Free member of a
+paid team, who uses that team's AI. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ### What fits your plan
@@ -246,9 +248,10 @@ nothing of you on **Awaiting Reply**, or resolve the conversation (see below).
 
 ## Never leave an investor waiting
 
-**Track Response Needed** is what turns the labels into a to-do list. Every
+**Track Response Needed** is what turns the labels into a to-do list. Each
 email your Investors and Customers rules catch goes on your **Needs Action**
-list, and from there MailPrism moves the conversation by who wrote last:
+list (with AI on, AI can place it first: see the plan notes below), and from
+there MailPrism moves the conversation by who wrote last:
 
 | What happens | Where the conversation goes |
 |--------------|-----------------------------|
@@ -332,9 +335,11 @@ one, and investors write to both. Pro connects up to 3 Gmail accounts, and
 each rule can run on all of them or on one, picked under **Apply to Account**.
 See **[Several Gmail accounts in one inbox](../account/multiple-gmail-accounts.md)**.
 
-**Replies with AI.** On a paid plan, AI can draft a reply for you to edit
-before you send it. Each reply MailPrism's AI writes spends one AI credit: 50 a
-month on Personal, 1,000 on Pro. See
+**Replies with AI.** On a plan that includes AI, with AI processing on, AI can
+draft a reply for you to edit before you send it. Each reply MailPrism's AI
+writes spends one AI credit: 50 a month on Personal, 1,000 on Pro. On Team, a
+reply written on your own AI key spends no credit
+(see **[Bring your own key](../ai/byok.md)**). See
 **[How to write email replies with AI in Gmail](../ai/write-email-replies-with-ai-gmail.md)**.
 
 ## Good to know
@@ -345,7 +350,9 @@ month on Personal, 1,000 on Pro. See
   once with **Also apply filter to matching conversations** ticked, then delete
   the filter in Gmail's settings. The
   **[client emails recipe](./organize-client-emails-gmail.md#way-1-a-gmail-filter)**
-  shows how.
+  shows how. A Gmail filter only adds the label: it doesn't track. An older
+  conversation that still needs an answer, track by hand from the inbox or
+  **Replies**, on every plan.
 - **Nothing is deleted.** The rules here label and track. Labelled the wrong
   email? Open **Analytics → Rule Logs** and find it. Where the entry offers
   **Undo**, it takes back that rule's label and star, for 48 hours by default.
@@ -378,7 +385,7 @@ offers. The private beta gives you 2 months of Pro free on yearly billing: a
 card is needed to start, and nothing is charged if you cancel within the first
 60 days. After that, Pro yearly carries on, with any first-year discount your
 invite includes. The founder price is 40% off Pro or Team for as long as your
-subscription stays active, on yearly billing only, for the first 100 accounts.
+subscription stays active, on yearly billing only, for the first 100 founders.
 See [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
 To compare Free with the paid plans first, see [Plans](../account/plans.md).
 
