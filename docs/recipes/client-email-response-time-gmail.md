@@ -272,14 +272,27 @@ shows, for the last 7, 30 or 90 days:
   tracking a conversation to your reply.
 - **Overdue**: conversations that have sat on **Needs Action** or **Awaiting
   Reply** for more than 24 hours. Click into **Replies** to clear them.
-- **Response Time Distribution**: how long resolved conversations took, from
-  when MailPrism started tracking them to when they were resolved: under an
-  hour, 1 to 4 hours, 4 to 24 hours, 1 to 3 days, or over 3 days.
+- **Response Time Distribution**: how long conversations took from start to
+  finish. Of the conversations MailPrism started tracking in the period you
+  picked, each resolved one counts once, by the time from when tracking
+  started to when it was resolved: under 1 hour, 1 to 4 hours, 4 to 24 hours,
+  1 to 3 days, or over 3 days. That's not the time to your reply: it includes
+  any time the conversation spent waiting on the client, and a conversation
+  still on **Needs Action** or **Awaiting Reply** isn't in it yet.
 - **Top Senders Requiring Response**: who's waiting on you, how many
   conversations each, and the oldest.
 
 Look once a week. If **Avg Response Time** is longer than your promise, or
 **Overdue** keeps climbing, either add a check-in time or change the promise.
+
+Read **Response Time Distribution** as a rough guide to how long a client's
+request stays open with you, not as a stopwatch on your replies. If most
+conversations land in **1 to 3 days** or **over 3 days** while your promise is
+one business day, check **Avg Response Time**: if that's within your promise,
+the slow part isn't your replies. It's the back-and-forth after you reply, or
+conversations that sat open until you resolved them without replying.
+Resolve a conversation as soon as nothing is left to do, so threads you've
+finished don't sit open and stretch the slower buckets.
 
 </Step>
 <Step
