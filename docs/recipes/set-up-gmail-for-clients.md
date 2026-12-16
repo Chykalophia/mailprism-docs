@@ -116,7 +116,8 @@ The full recipe, with what each pattern means, is in
 
 **Website leads.** Add one condition that only the form's mail meets:
 **From (Email)** · *Equals* · the address the form sends from, or
-**Subject** · *Contains* · the form's subject line, like `New enquiry`. If the
+**Subject** · *Starts With* · the start of the form's subject line, like
+`New enquiry`, so the client's replies (`Re: New enquiry`) don't count. If the
 form sends from the client's own address, use the subject, and leave **Run this
 rule on** at **Received and sent mail**. A form that sends through the client's
 own Gmail files each enquiry as sent mail too, and a rule set to **Received mail
