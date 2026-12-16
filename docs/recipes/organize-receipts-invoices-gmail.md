@@ -117,7 +117,7 @@ Open **Settings → Gmail Accounts** and click **Create Label** on the account.
 Type `Receipts & Invoices` as the **Label Name** and click **Create Label**. If it
 isn't in the rule's label list yet, click **Sync Labels** on the account. That
 goes for a label you made here with **Create Label** and for one you made in Gmail.
-If a rule page was already open, reload it before the new label shows in its list.
+If a rule page was already open, the new label shows only after a reload, which clears anything you haven't saved.
 
 </Step>
 <Step

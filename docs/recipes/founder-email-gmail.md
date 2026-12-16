@@ -116,7 +116,7 @@ Make three labels, `Investors`, `Customers` and `Team`, each with **Create
 Label**. A rule's **Apply Label** list shows the labels MailPrism has synced
 from Gmail. If a new label isn't in the list yet, click **Sync Labels** on the
 account. That goes for labels you made here with **Create Label** and for ones
-you made in Gmail. If a rule page was already open, reload it before the new label shows in its list.
+you made in Gmail. If a rule page was already open, the new label shows only after a reload, which clears anything you haven't saved.
 
 </Step>
 <Step
