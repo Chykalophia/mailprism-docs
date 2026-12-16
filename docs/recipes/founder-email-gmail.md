@@ -73,7 +73,11 @@ some needs a home, and some needs to get out of the way:
 
 From the moment you connect Gmail, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications, on Free too: they go
-by Gmail's own inbox tabs, so they need no AI. The **Cold Email** and
+by Gmail's own inbox tabs, so they need no AI. Without AI, as on Free, they sort
+only mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab.
+They leave alone mail Gmail marks important, mail from senders you already know
+(such as people you've emailed), and anything in your Primary or Updates tab, so
+a newsletter that lands in Primary stays in your inbox. The **Cold Email** and
 **Receipts & Updates** filters need AI to spot that mail, so they act only on a
 plan that includes AI, with AI processing allowed, or for a Free member of a
 paid team, who uses that team's AI. See
@@ -112,7 +116,7 @@ Make three labels, `Investors`, `Customers` and `Team`, each with **Create
 Label**. A rule's **Apply Label** list shows the labels MailPrism has synced
 from Gmail. If a new label isn't in the list yet, click **Sync Labels** on the
 account. That goes for labels you made here with **Create Label** and for ones
-you made in Gmail.
+you made in Gmail. If a rule page was already open, reload it before the new label shows in its list.
 
 </Step>
 <Step
@@ -258,7 +262,7 @@ there MailPrism moves the conversation by who wrote last:
 | An investor or customer emails you | <span class="mp-pill mp-pill--red">Needs Action</span>: your turn |
 | You reply | <span class="mp-pill mp-pill--amber">Awaiting Reply</span>: their turn |
 | They write back | <span class="mp-pill mp-pill--red">Needs Action</span> again |
-| You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists, until they write again |
+| You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists. With **Reopen on reply** on, it comes back when they write again |
 
 Open **Replies** in MailPrism's sidebar and pick a list in the filter at the
 top. **Needs Action** is every investor and customer conversation waiting on

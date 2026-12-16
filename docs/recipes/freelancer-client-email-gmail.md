@@ -109,7 +109,7 @@ Make one label for each retainer client, like `Clients/Acme`, and one called
 `Clients/Projects`, each with **Create Label**. A rule's **Apply Label** list
 only shows labels MailPrism has synced from Gmail. If a new label isn't in the
 list yet, click **Sync Labels** on the account. That goes for labels you made
-here with **Create Label** and for ones you made in Gmail.
+here with **Create Label** and for ones you made in Gmail. If a rule page was already open, reload it before the new label shows in its list.
 
 </Step>
 <Step
@@ -222,7 +222,7 @@ MailPrism moves the conversation by who wrote last:
 | A client emails you | <span class="mp-pill mp-pill--red">Needs Action</span>: your turn |
 | You reply | <span class="mp-pill mp-pill--amber">Awaiting Reply</span>: their turn |
 | The client writes back | <span class="mp-pill mp-pill--red">Needs Action</span> again |
-| You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists, until they write again |
+| You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists. With **Reopen on reply** on, it comes back when they write again |
 
 Open **Replies** in MailPrism's sidebar and pick a list in the filter at the
 top. **Needs Action** is every client conversation waiting on you. **Awaiting

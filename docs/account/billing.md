@@ -94,7 +94,9 @@ upgrade to.)
 MailPrism is in a private beta. An invite from the MailPrism team comes with one
 of two offers, never both: the **private beta** or the **founder price**. The
 page your invite link opens names your offer. Both offers are for **yearly
-billing only**.
+billing only**. You hold one offer at a time, but a private beta member can still
+move to the founder price during the free months: see
+[Switch from the private beta to the founder price](#switch-from-the-private-beta-to-the-founder-price).
 
 This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing?utm_source=docs-billing&utm_medium=guide)**
 has the regular prices, and once you've used your invite, the app's beta pricing
@@ -121,6 +123,22 @@ page shows your offer with its price.
 - **Cancelling ends it for good.** The founder price doesn't come back if you
   cancel.
 - **Limited to 100 founders**, and one founder slot per account or team.
+
+### Switch from the private beta to the founder price
+
+On the private beta's free months and want the founder price now? Open
+**Settings → Billing**. While founder places are left, a **Become a founder**
+card shows there for members on the private beta trial of Pro.
+
+1. Click **Switch to the founder price**. The card lists what happens and the
+   amount, before anything is charged.
+2. To switch, click **Pay … and become a founder**: the button shows the
+   amount. Or click **Keep my trial** to stay on the beta.
+
+When you switch, your trial ends that day, and your card on file is charged the
+first year of Pro at the founder price, then the same each year after. It's the
+same subscription, not a second one. The founder discount replaces the private
+beta's first-year discount, and the founder terms above apply from then on.
 
 ### Using your invite
 

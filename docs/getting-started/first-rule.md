@@ -31,7 +31,8 @@ condition **From contains `newsletter`**, add the actions **Apply label** and
 - A Gmail label called `Newsletters`. The action's label list only shows labels
   that already exist, so make it first under **Settings → Gmail Accounts →
   Create Label**. If it isn't in the list yet, click **Sync Labels** on the
-  account there so it shows up. That goes for a label made in Gmail too.
+  account there so it shows up. That goes for a label made in Gmail too. If the
+  rule page was already open, reload it before the label shows in its list.
 
 </BeforeYouStart>
 </Intro>
