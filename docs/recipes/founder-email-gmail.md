@@ -374,6 +374,7 @@ reply written on your own AI key spends no credit
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): more ready-made recipes for an inbox that is your business.
 - [How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md): get reminded when an investor or a lead hasn't replied.
 - [How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md): put the mail that matters at the top.
+- [How fast should you reply to client emails?](./client-email-response-time-gmail.md): set a reply time customers can count on, and keep it.
 
 ## See also
 

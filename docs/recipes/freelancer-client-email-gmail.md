@@ -330,6 +330,7 @@ chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders]
 - [How to organize receipts and invoices in Gmail](./organize-receipts-invoices-gmail.md): receipts and payment notices under one label.
 - [How to set up Gmail for a client](./set-up-gmail-for-clients.md): for web designers who set these rules up in a client's own Gmail.
 - [How to manage email in Gmail as a founder](./founder-email-gmail.md): the same setup, built around investors, customers and your team.
+- [How fast should you reply to client emails?](./client-email-response-time-gmail.md): pick a reply time, tell clients, and see how fast you really answer.
 
 ## See also
 
