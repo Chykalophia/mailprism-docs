@@ -315,6 +315,7 @@ Limits and prices for each are on
 
 - [How to organize client emails in Gmail](./organize-client-emails-gmail.md): the customer rule in full, with Gmail's filter way too.
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): more ready-made recipes for a small business inbox.
+- [How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md): the same ideas for your own inbox, with a label per client and no missed replies.
 - [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): the list of conversations waiting on your client.
 - [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): the page to send a client who can't find an email.
 

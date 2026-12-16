@@ -26,6 +26,7 @@ start there.
 | Recipe | What it does | Plan |
 |--------|--------------|------|
 | **[Client emails](./organize-client-emails-gmail.md)** | Labels and stars every email from your clients, with a label per client if you like | Every plan |
+| **[Client mail, the whole setup](./freelancer-client-email-gmail.md)** | A label per client, retainers and one-off projects apart, and a list of every client conversation waiting on you or on them | Every plan |
 | **[Receipts and invoices](./organize-receipts-invoices-gmail.md)** | Puts receipts, invoices and payment confirmations under one label for tax time | Every plan (AI catches more) |
 | **[Newsletters to read later](./newsletters-read-later-gmail.md)** | Moves the newsletters you like into a *Read Later* label, unread | Every plan |
 | **[Cold sales emails](./filter-cold-sales-emails-gmail.md)** | Moves cold pitches out of the inbox, or flags new senders on any plan | AI for the filter; every plan for the flag |
@@ -141,6 +142,7 @@ These longer guides cover the jobs around the recipes:
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): a heads-up for key clients, and quiet for the rest.
 - [How to unsubscribe from emails in Gmail](../inbox/unsubscribe-emails-gmail.md): stop the newsletters you never read.
 - [How to stop spam emails in Gmail](./stop-spam-emails-gmail.md): catch the fake follow-ups and repeat senders Gmail's filter lets through.
+- [How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md): a label per client, and a list of client conversations waiting on you.
 - [How to set up Gmail for a client](./set-up-gmail-for-clients.md): for web designers and agencies who set these recipes up for a client and hand them over.
 
 ## Try MailPrism
