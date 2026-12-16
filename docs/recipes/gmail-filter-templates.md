@@ -178,6 +178,9 @@ addresses, one email at a time.
 | **Know what's waiting on a reply** | It sees each email on its own, not the conversation. Gmail's nudges bring some unanswered emails back, but nothing keeps a list of what you owe people, or what they owe you |
 | **Undo what it did** | Gmail keeps no record of what a filter moved. Delete the filter and the filed mail stays filed |
 
+For each limit in detail, and the MailPrism plan that covers it, see
+**[Gmail filters not enough? What they can't do](../rules/gmail-filters-not-enough.md)**.
+
 ## How MailPrism handles those three
 
 MailPrism connects to your Gmail and runs **rules** on new mail: conditions and
