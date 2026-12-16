@@ -155,7 +155,7 @@ client's account it uses the client's own contacts.
 ## Preview each rule
 
 On each rule, go to the **Preview Rule** card and choose **Preview on Last 50
-Emails**. It shows which of your recent emails the rule would match, and
+Emails** (**Last 3** for a rule with an AI condition). It shows which of your recent emails the rule would match, and
 changes nothing. Your mail isn't the client's, so this checks that the rule
 is built right. The real check comes on the client's mail, at handover. See
 **[Testing rules](../rules/testing.md)**.
@@ -213,8 +213,9 @@ disconnect it there first.
 ## Walk through what runs straight away
 
 From the moment Gmail is connected, MailPrism's built-in filters label and
-archive newsletters, promotions and social notifications (and, on a plan with
-AI, receipts and cold outreach), and Spam Protection is on. Archived mail
+archive newsletters, promotions and social notifications (*Newsletters*,
+*Promotions*, *Social*). On a plan with AI, with AI processing allowed, two more
+act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too. Archived mail
 stays in Gmail under its label. Show the client the **Built-in** tab on the
 **Rules** page, and turn off any filter they'd rather not have. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
@@ -241,8 +242,11 @@ skipped.
 
 ## Preview on their mail, then switch on
 
-Open each imported rule and run **Preview on Last 50 Emails** again, now on the
-client's real mail. When it only catches what it should, switch the rule on.
+Open each imported rule and run the preview again (**Last 50**, or **Last 3**
+with an AI condition), now on the client's real mail. If the import said a rule
+**Now applies to all your accounts** and the client has more than one Gmail
+account, set **Apply to Account** to the right mailbox first. When it only
+catches what it should, switch the rule on.
 Rules act on mail that arrives from then on. To label mail the client already
 has, use a Gmail filter once, with **Also apply filter to matching
 conversations** ticked.
@@ -267,7 +271,7 @@ they work:
 | Gmail's left sidebar | The new labels. Clicking **Leads** or **Customers** lists that mail |
 | Gmail's inbox | Customer mail and leads starred. Notifications labelled. Newsletters and promotions no longer in the inbox, but in Gmail under their labels |
 | MailPrism, **Replies** | On a plan with AI: the conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan they can add a conversation themselves with **Track** |
-| MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo** takes back what the rule did, for 48 hours by default |
+| MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo**, where an entry offers it, takes back that rule's label, archive, read, star and importance changes, for 48 hours by default. It can't recall mail a rule sent or forwarded |
 
 More on the reply list in
 **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
@@ -279,10 +283,10 @@ in your own words, that answers these:
 
 | They'll ask | The answer |
 |-------------|-----------|
-| "An email didn't land in my inbox." | Search Gmail with `in:anywhere` and the sender's name, then look it up in **Rule Logs**. See **[Why did an email skip my inbox?](../help/email-skipped-inbox.md)** |
+| "An email didn't land in my inbox." | Search Gmail with `in:anywhere from:name@example.com`, with the sender's address in place of the example, then look it up in **Rule Logs**. See **[Why did an email skip my inbox?](../help/email-skipped-inbox.md)** |
 | "I have a new customer." | Add a condition to the **Customers** rule, or mark them trusted in **Contacts** if the rule uses **Trust Status** |
 | "A rule is doing something I don't want." | Switch it off on the **Rules** page. Nothing is deleted |
-| "Can I get it back?" | **Undo** in **Rule Logs**, within 48 hours by default. Mail sent to Spam comes back with Gmail's **Not spam** |
+| "Can I get it back?" | **Undo** in **Rule Logs**, where the entry offers it, within 48 hours by default. Mail in Spam comes back with Gmail's **Not spam**. If **Spam Protection** caught it (its card is in **Settings → Rule Defaults & Safety**), also mark the sender **Trusted (Allowlist)** in **Contacts** |
 | "Who do I ask?" | You. Put your name and how to reach you at the top of the note |
 
 ## Which plan for your client
@@ -290,7 +294,8 @@ in your own words, that answers these:
 The client picks and pays for their own plan. In short:
 
 - **Free** runs rules and three of the built-in filters, with no AI. Enough
-  for the three-rule setup above.
+  for the three-rule setup above. A Free member of a team whose owner pays
+  uses that team's AI.
 - **Personal** adds AI: sorting by what an email is about, the automatic
   **Needs Action** list, and AI help writing replies.
 - **Pro** gives more of everything, and up to 3 Gmail accounts, for a client
