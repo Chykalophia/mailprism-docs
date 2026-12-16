@@ -114,8 +114,10 @@ email it labelled.
 Open **Settings → Gmail Accounts** and click **Create Label** on the account.
 Type `Clients` as the **Label Name** and click **Create Label**. For a label per
 client, make those too, with `/` to nest them: `Clients/Acme` makes an *Acme*
-label inside *Clients*. (Made them in Gmail already? Click **Sync Labels** on the
-account if they aren't in the list yet.)
+label inside *Clients*. A rule's **Apply Label** list only shows labels MailPrism
+has synced from Gmail. If a new label isn't in the list yet, click **Sync Labels**
+on the account. That goes for labels you made here with **Create Label** and for
+ones you made in Gmail.
 
 </Step>
 <Step

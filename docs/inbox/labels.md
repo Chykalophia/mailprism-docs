@@ -24,7 +24,9 @@ Each label shows its color so it's easy to recognize. See
 :::note Creating a new label
 The picker shows the labels in your Gmail account. To create a brand-new label in
 MailPrism, go to **Settings → Gmail Accounts** and use **Create Label** on the account.
-(Labels you create in Gmail also appear here after they sync.)
+A new label shows here once it syncs. If it isn't in the list yet, click
+**Sync Labels** on the account. That goes for a label made with **Create Label**
+and for one made in Gmail.
 :::
 
 ## User labels vs. Gmail system labels
