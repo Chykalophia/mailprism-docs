@@ -126,7 +126,7 @@ can combine them:
 | Search | What it finds |
 |--------|---------------|
 | `label:clients is:unread` | Client mail you haven't opened yet |
-| `label:clients is:unread older_than:1d` | Unopened client mail that's more than a day old. It counts calendar days, so Friday's mail shows up on Saturday |
+| `label:clients is:unread older_than:1d` | Unopened client mail that's more than 24 hours old |
 | `is:starred label:clients` | Client mail you've starred and not yet dealt with, if you unstar each one when you've answered it |
 
 Gmail's `older_than:` counts in days, months or years (`1d`, `2m`, `1y`), not
@@ -293,9 +293,9 @@ responder**. Under **Business Hours**, set your **Start Time**, **End Time**,
 time zone and **Work Days**. Write the **Response Message**: `{business_hours}`
 puts your hours in it. Under **Workflow**, start with **Create draft for
 review** so you see each reply before it goes, then click **Save Changes**.
-Once the drafts read right, switch **Workflow** to **Send immediately**. It
-skips no-reply addresses, mailing lists and other automated mail, and
-answers each sender at most once a day. See
+Once the drafts read right, switch **Workflow** to **Send immediately** and
+click **Save Changes** again. It skips no-reply addresses, mailing lists and
+other automated mail, and answers each sender at most once a day. See
 **[Auto-responders](../tracking/auto-responders.md)**.
 
 </Step>
