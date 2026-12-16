@@ -146,6 +146,7 @@ These longer guides cover the jobs around the recipes:
 - [How to stop spam emails in Gmail](./stop-spam-emails-gmail.md): catch the fake follow-ups and repeat senders Gmail's filter lets through.
 - [How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md): a label per client, and a list of client conversations waiting on you.
 - [How to manage email in Gmail as a founder](./founder-email-gmail.md): investors, customers and your team apart, and every conversation that waits on you in one list.
+- [How fast should you reply to client emails?](./client-email-response-time-gmail.md): a reply time to promise clients, and how to keep it in Gmail.
 - [How to set up Gmail for a client](./set-up-gmail-for-clients.md): for web designers and agencies who set these recipes up for a client and hand them over.
 
 ## Try MailPrism
