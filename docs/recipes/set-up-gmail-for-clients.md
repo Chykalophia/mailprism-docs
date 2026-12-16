@@ -215,7 +215,9 @@ disconnect it there first.
 From the moment Gmail is connected, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications (*Newsletters*,
 *Promotions*, *Social*). On a plan with AI, with AI processing allowed, two more
-act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too. Archived mail
+act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too. The
+first check looks back about two days, so recent mail already in the inbox can
+be sorted, or caught by Spam Protection, as well. Archived mail
 stays in Gmail under its label. Show the client the **Built-in** tab on the
 **Rules** page, and turn off any filter they'd rather not have. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
