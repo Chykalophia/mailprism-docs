@@ -209,7 +209,7 @@ forwarding and trash can't be undone. See
 | Rule logs and undo | Yes | Yes | Yes | Yes |
 
 *With AI on* means AI processing is allowed in **Settings → Privacy → AI Data
-Processing**. A Free member of a team workspace whose owner is on a paid plan
+Processing**, and the month's AI analyses aren't used up. A Free member of a team workspace whose owner is on a paid plan
 uses that team's AI, as on the paid plans. Free covers 500 emails a month on
 one Gmail account. Prices, mail allowances
 and the rest are on **[Plans](../account/plans.md)**.
@@ -275,7 +275,8 @@ Emails**. When it only picks the mail you meant, click **Create Rule**. A new ru
 
 The next email that matches your rule gets the **Bills** label and shows under
 **Analytics → Rule Logs** with the rule that labelled it. With **AI Category**,
-that's any bill, whatever its subject says. With a sender condition, it's mail
+that's mail the AI reads as a bill, whatever its subject says. AI can misread
+an email now and then, so glance under the label for the first week. With a sender condition, it's mail
 from that sender. If
 the old Gmail filter now does the same job twice, delete it in Gmail's
 **Settings → Filters and Blocked Addresses**.
