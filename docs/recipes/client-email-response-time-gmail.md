@@ -289,7 +289,8 @@ Read **Response Time Distribution** as a rough guide to how long a client's
 request stays open with you, not as a stopwatch on your replies. If most
 conversations land in **1 to 3 days** or **over 3 days** while your promise is
 one business day, check **Avg Response Time**: if that's within your promise,
-the slow part is the back-and-forth after your reply, not the reply itself.
+the slow part isn't your replies. It's the back-and-forth after you reply, or
+conversations that sat open until you resolved them without replying.
 Resolve a conversation as soon as nothing is left to do, so threads you've
 finished don't sit open and stretch the slower buckets.
 
