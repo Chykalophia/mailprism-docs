@@ -90,6 +90,11 @@ const sidebars: SidebarsConfig = {
       items: [
         'recipes/gmail-filter-builder',
         'recipes/gmail-filter-templates',
+        'recipes/contact-form-emails-spam-gmail',
+        'recipes/calendly-booking-emails-gmail',
+        'recipes/google-docs-comments-gmail',
+        'recipes/email-attachments-gmail',
+        'recipes/large-emails-gmail',
         'recipes/organize-client-emails-gmail',
         'recipes/freelancer-client-email-gmail',
         'recipes/founder-email-gmail',

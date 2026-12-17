@@ -1,4 +1,5 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
+import {useLocation} from '@docusaurus/router';
 import {
   EMPTY_FILTER,
   buildFiltersXml,
@@ -10,6 +11,8 @@ import {
   type FilterSpec,
   type SizeOperator,
 } from './gmailFilters';
+import {readPrefill} from './prefill';
+import {RECIPES} from './recipes';
 import styles from './styles.module.css';
 import {trackFilterDownload} from './track';
 
@@ -22,13 +25,30 @@ const FILE_NAME = 'mailFilters.xml';
  * The Gmail filter builder. Everything stays in this page's memory: nothing is
  * sent, stored or put in an address. No <form> and no link carries what the
  * visitor types, so page analytics have nothing of it to pick up. A download
- * sends GA4 one event with the number of filters in the file (see track.ts).
+ * sends GA4 one event with the number of filters in the file and, when the
+ * visitor came from a recipe page, that recipe's name (see track.ts).
+ *
+ * A link can open the builder with one filter filled in, from the page
+ * address (see prefill.ts): the recipe pages do. The address is read, never
+ * written: what the visitor changes afterwards stays out of it.
  */
 export default function FilterBuilder() {
   const next = useRef(2);
   const [rows, setRows] = useState<Row[]>([{key: 1, spec: {...EMPTY_FILTER}}]);
   const [notice, setNotice] = useState('');
   const [focusKey, setFocusKey] = useState<number | null>(null);
+  const [recipe, setRecipe] = useState<string | null>(null);
+  const [prefilled, setPrefilled] = useState(false);
+  const {search} = useLocation();
+
+  // Fill the first filter from the address, once the page runs in the browser.
+  useEffect(() => {
+    const p = readPrefill(search);
+    setRecipe(p.recipe);
+    if (!p.filled) return;
+    setRows([{key: next.current++, spec: p.spec}]);
+    setPrefilled(true);
+  }, [search]);
 
   // After "Add another filter", move focus to the new filter's first box.
   useEffect(() => {
@@ -64,12 +84,23 @@ export default function FilterBuilder() {
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
     // Counts the download in GA4, with the number of filters and nothing typed.
-    trackFilterDownload(ready);
+    trackFilterDownload(ready, undefined, recipe);
     setNotice(`Downloaded ${FILE_NAME} with ${ready} filter${ready === 1 ? '' : 's'}.`);
   };
 
+  const recipeTitle = recipe ? RECIPES[recipe as keyof typeof RECIPES]?.title : undefined;
+
   return (
     <div className={styles.builder}>
+      {prefilled && (
+        <p className={styles.prefilled}>
+          {recipeTitle
+            ? `Filter 1 is filled in from the recipe \u201c${recipeTitle}\u201d.`
+            : 'Filter 1 is filled in from the link you followed.'}{' '}
+          Check each box and change what you like before you download: nothing reaches Gmail
+          until you import the file yourself.
+        </p>
+      )}
       {rows.map((r, i) => (
         <FilterCard
           key={r.key}

@@ -104,6 +104,16 @@
 .notes { background: var(--mp-tip-soft); color: var(--mp-tip); }
 .issues li, .notes li { margin: 0.15rem 0; }
 
+/* Shown when a link filled the first filter in (prefill.ts). */
+.prefilled {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--mp-radius);
+  background: var(--mp-tip-soft);
+  color: var(--mp-tip);
+  font-size: 0.92rem;
+}
+
 .primary, .secondary, .link {
   font: inherit;
   cursor: pointer;
@@ -160,4 +170,20 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* A recipe page's filter (RecipeFilter.tsx). */
+.recipe { margin: 1rem 0 1.5rem; }
+.recipe table { margin-bottom: 0.6rem; }
+.recipeSearch { font-size: 0.92rem; overflow-wrap: anywhere; }
+.recipeButton {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+/* Repeated class: outranks the site's `.markdown a:not(...)` link underline. */
+.recipe a.recipeButton.recipeButton.recipeButton.recipeButton,
+.recipe a.recipeButton.recipeButton.recipeButton.recipeButton:hover {
+  color: var(--mp-accent-on);
+  text-decoration: none;
 }
