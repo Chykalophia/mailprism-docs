@@ -17,6 +17,7 @@ import {
   isReady,
   problems,
   properties,
+  searchFault,
   searchQuery,
   warnings,
   type FilterSpec,
@@ -231,6 +232,91 @@ test('an unclosed quote in From or To keeps the filter out of the file', () => {
   assert.equal(isReady(f({to: '"Doe, Jane", a@x.com', star: true})), true);
   assert.equal(isReady(f({to: 'a@x.com "', star: true})), false);
   assert.equal(quoteCount('"a \\" b"'), 2);
+});
+
+const TEXT_FIELDS = [
+  ['from', 'From'],
+  ['to', 'To'],
+  ['subject', 'Subject'],
+  ['hasWords', 'Has the words'],
+  ['doesNotHave', 'Doesn\u2019t have'],
+] as const;
+
+/** A filter with this text in one field, plus enough to be ready otherwise. */
+const withText = (field: (typeof TEXT_FIELDS)[number][0], text: string): FilterSpec =>
+  f({hasAttachment: true, star: true, [field]: text});
+
+for (const [field, name] of TEXT_FIELDS) {
+  test(`a broken quote or bracket in \u201c${name}\u201d keeps the filter out of the file`, () => {
+    const cases: Array<[string, string]> = [
+      ['"order confirmation', `A quote mark in \u201c${name}\u201d isn\u2019t closed. Add the closing " or take the open one out.`],
+      ['(a OR b', `A ( in \u201c${name}\u201d isn\u2019t closed. Add the closing ) or take the ( out.`],
+      ['{a b', `A { in \u201c${name}\u201d isn\u2019t closed. Add the closing } or take the { out.`],
+      ['a OR b)', `A ) in \u201c${name}\u201d has no matching ( before it. Take the ) out, or put the words in quotes.`],
+      ['a b}', `A } in \u201c${name}\u201d has no matching { before it. Take the } out, or put the words in quotes.`],
+      ['{a (b} c)', `A } in \u201c${name}\u201d has no matching { before it. Take the } out, or put the words in quotes.`],
+      ['(a "b c) d', `A quote mark in \u201c${name}\u201d isn\u2019t closed. Add the closing " or take the open one out.`],
+    ];
+    for (const [text, message] of cases) {
+      const spec = withText(field, text);
+      assert.equal(isReady(spec), false, text);
+      assert.deepEqual(problems(spec), [message], text);
+      assert.equal(parse(buildFiltersXml([spec])).filters.length, 0, text);
+    }
+  });
+
+  test(`balanced quotes and brackets in \u201c${name}\u201d stay ready`, () => {
+    for (const text of [
+      '"order confirmation"',
+      '(a OR b) c',
+      '{a b} -c',
+      '{(a b) c} ("d e" OR f)',
+      '"(not a group"',
+      '"thanks :)"',
+      '"a \\" b"',
+      'plain words',
+    ]) {
+      const spec = withText(field, text);
+      assert.deepEqual(problems(spec), [], text);
+      assert.equal(parse(buildFiltersXml([spec])).filters.length, 1, text);
+    }
+  });
+}
+
+test('one broken filter is left out while the others still go in the file', () => {
+  const feed = parse(
+    buildFiltersXml([
+      f({subject: 'invoice', star: true}),
+      f({hasWords: '"order confirmation', star: true}),
+      f({doesNotHave: 'draft)', hasWords: 'paid', star: true}),
+      f({to: 'me@example.com', markRead: true}),
+    ]),
+  );
+  assert.deepEqual(
+    feed.filters.map((x) => x.props.subject ?? x.props.to),
+    ['invoice', 'me@example.com'],
+  );
+});
+
+test('each broken field gets its own message', () => {
+  assert.deepEqual(problems(f({subject: '"a', hasWords: '(b', star: true})), [
+    'A quote mark in \u201cSubject\u201d isn\u2019t closed. Add the closing " or take the open one out.',
+    'A ( in \u201cHas the words\u201d isn\u2019t closed. Add the closing ) or take the ( out.',
+  ]);
+});
+
+test('searchFault checks balance, not presence', () => {
+  assert.equal(searchFault(''), null);
+  assert.equal(searchFault('{a b} (c d) "e f"'), null);
+  assert.equal(searchFault('"a ) b"'), null);
+  assert.deepEqual(searchFault('"a'), {kind: 'quote'});
+  assert.deepEqual(searchFault('(a'), {kind: 'unclosed', bracket: '('});
+  assert.deepEqual(searchFault('a)'), {kind: 'stray', bracket: ')'});
+  assert.deepEqual(searchFault('(a}'), {kind: 'stray', bracket: '}'});
+  assert.deepEqual(searchFault('{a (b}'), {kind: 'stray', bracket: '}'});
+  // An escaped quote doesn't open or close a phrase.
+  assert.equal(searchFault('"a \\" b"'), null);
+  assert.equal(searchFault('a \\"'), null);
 });
 
 test('the search string matches the filter', () => {
