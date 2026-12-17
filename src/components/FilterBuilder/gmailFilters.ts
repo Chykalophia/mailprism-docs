@@ -113,10 +113,21 @@ export function cleanText(value: string): string {
   return xmlSafe(value).replace(/\s+/g, ' ').trim();
 }
 
+/** How many unescaped double quotes the text holds (a \" doesn't count). */
+export function quoteCount(value: string): number {
+  let count = 0;
+  let backslashes = 0;
+  for (const ch of value) {
+    if (ch === '"' && backslashes % 2 === 0) count += 1;
+    backslashes = ch === '\\' ? backslashes + 1 : 0;
+  }
+  return count;
+}
+
 /**
  * Senders or recipients typed with commas, semicolons or new lines between
- * them become Gmail's "a OR b". Text that already uses OR, braces or quotes is
- * left as typed.
+ * them become Gmail's "a OR b", but a comma inside a "quoted name" stays part
+ * of it. Text that already uses OR, braces or parentheses is left as typed.
  */
 export function addressList(value: string): string {
   const text = xmlSafe(value);
@@ -126,8 +137,10 @@ export function addressList(value: string): string {
   const parts: string[] = [];
   let current = '';
   let quoted = false;
+  let backslashes = 0;
   for (const ch of text) {
-    if (ch === '"') quoted = !quoted;
+    if (ch === '"' && backslashes % 2 === 0) quoted = !quoted;
+    backslashes = ch === '\\' ? backslashes + 1 : 0;
     if (!quoted && (ch === ',' || ch === ';' || ch === '\n')) {
       parts.push(current);
       current = '';
@@ -215,6 +228,14 @@ export function problems(spec: FilterSpec): string[] {
         ? 'Add something the email has, too. With only \u201cDoesn\u2019t have\u201d, the filter would catch almost all your email.'
         : 'Add at least one thing to match, like a sender or a word.',
     );
+  }
+  for (const [field, name] of [
+    [spec.from, 'From'],
+    [spec.to, 'To'],
+  ] as const) {
+    if (field && quoteCount(field) % 2 === 1) {
+      out.push(`A quote mark in \u201c${name}\u201d isn\u2019t closed. Add the closing " or take the open one out.`);
+    }
   }
   if (spec.applyLabel && !c.label) out.push('Type a name for the label.');
   if (c.label && RESERVED_LABELS.includes(c.label.toLowerCase())) {

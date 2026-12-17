@@ -10,6 +10,7 @@ import {
   EMPTY_FILTER,
   LONG_SEARCH,
   addressList,
+  quoteCount,
   buildFiltersXml,
   escapeXml,
   gmailSearchUrl,
@@ -218,6 +219,18 @@ test('senders separated by commas, semicolons or lines become an OR list', () =>
   assert.equal(addressList('"Doe, Jane"'), '"Doe, Jane"');
   assert.equal(addressList('boss@x.com, "Doe, Jane"'), 'boss@x.com OR "Doe, Jane"');
   assert.equal(addressList('"Doe, Jane"; a@x.com'), '"Doe, Jane" OR a@x.com');
+  // An escaped quote inside a quoted name doesn't end it.
+  assert.equal(addressList('"Jane \\" Doe, CFO", a@x.com'), '"Jane \\" Doe, CFO" OR a@x.com');
+});
+
+test('an unclosed quote in From or To keeps the filter out of the file', () => {
+  const spec = f({from: 'boss@x.com, "Doe, Jane, cfo@x.com', star: true});
+  assert.equal(isReady(spec), false);
+  assert.ok(problems(spec).some((p) => p.includes('From') && p.includes('closed')));
+  assert.equal(parse(buildFiltersXml([spec])).filters.length, 0);
+  assert.equal(isReady(f({to: '"Doe, Jane", a@x.com', star: true})), true);
+  assert.equal(isReady(f({to: 'a@x.com "', star: true})), false);
+  assert.equal(quoteCount('"a \\" b"'), 2);
 });
 
 test('the search string matches the filter', () => {
