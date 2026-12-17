@@ -11,6 +11,7 @@ import {
   type SizeOperator,
 } from './gmailFilters';
 import styles from './styles.module.css';
+import {trackFilterDownload} from './track';
 
 type Row = {key: number; spec: FilterSpec};
 
@@ -20,7 +21,8 @@ const FILE_NAME = 'mailFilters.xml';
 /**
  * The Gmail filter builder. Everything stays in this page's memory: nothing is
  * sent, stored or put in an address. No <form> and no link carries what the
- * visitor types, so page analytics have nothing of it to pick up.
+ * visitor types, so page analytics have nothing of it to pick up. A download
+ * sends GA4 one event with the number of filters in the file (see track.ts).
  */
 export default function FilterBuilder() {
   const next = useRef(2);
@@ -61,6 +63,8 @@ export default function FilterBuilder() {
     a.download = FILE_NAME;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    // Counts the download in GA4, with the number of filters and nothing typed.
+    trackFilterDownload(ready);
     setNotice(`Downloaded ${FILE_NAME} with ${ready} filter${ready === 1 ? '' : 's'}.`);
   };
 

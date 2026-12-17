@@ -98,6 +98,10 @@ so the same trick works there.
   takes your senders, words, attachments or the mail's age and writes the
   search, braces and all. Paste it into Gmail's search box and check the results, then click
   **Show search options** and **Create filter**.
+- **Several filters at once.** The free
+  **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)** on this site
+  takes a comma-separated list of senders, joins them with `OR` for you, and
+  saves all your filters in one file that Gmail imports.
 - **Mixing "any" and "all".** Words in other boxes all have to match. **From**
   `amy@example.com OR david@example.com` with **Subject** `invoice` finds
   invoices from either of them, not every email they send.
@@ -241,6 +245,7 @@ The next email from any address on your list gets the actions. In MailPrism,
 
 ## Related guides
 
+- [Gmail filter builder](../recipes/gmail-filter-builder.mdx): make your own Gmail filters, free, and download them as one file to import.
 - [How to automatically move emails to a folder in Gmail](./auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
 - [How to auto-reply to specific emails in Gmail](./auto-reply-specific-emails-gmail.md): answer only certain senders, automatically.
 - [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.

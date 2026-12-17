@@ -151,6 +151,11 @@ filter instead.
 - **A list of senders, one filter.** Type several addresses in **From** with
   `OR` between them. See
   **[One Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md)**.
+- **Several domains to block?** The free
+  **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)** on this site
+  makes one filter per domain: type `@example.com` in **From** and tick
+  **Delete it**. It saves them all in one file that Gmail imports. Check each
+  with **Try it in Gmail** first.
 
 ## Way 3: A MailPrism rule
 

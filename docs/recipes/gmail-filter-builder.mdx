@@ -1,8 +1,8 @@
 ---
-title: "Gmail Filter Builder: Make Filters and Download Them for Import"
-sidebar_label: Gmail filter builder
-description: "A free Gmail filter builder. Pick senders, words, attachments or size, choose what Gmail does (label, skip the inbox, mark read, star, delete), and download a mailFilters.xml file Gmail can import, plus the matching Gmail search. Runs in your browser, no sign-up."
-keywords: [gmail filter builder, gmail filter generator, create gmail filter, gmail filter xml, mailFilters.xml, import gmail filters, gmail filter maker, gmail search operators]
+title: "Free Gmail Filter Builder: Create and Import Filters"
+sidebar_label: Free Gmail filter builder
+description: "Free Gmail filter builder and generator. Pick senders, words or size, choose a label, archive, star or delete, and download one file Gmail imports. No sign-up."
+keywords: [free gmail filter builder, gmail filter builder, gmail filter generator, create gmail filter, gmail filter xml, mailFilters.xml, import gmail filters, gmail filter maker, gmail search operators]
 glance:
   time: 5 minutes
   plan: "Free, for any Gmail account. No sign-up"
@@ -10,8 +10,13 @@ glance:
 ---
 
 import FilterBuilder from '@site/src/components/FilterBuilder';
+import {structuredDataJson} from '@site/src/components/FilterBuilder/structuredData';
 
-# Gmail Filter Builder: Make Filters and Download Them for Import
+<head>
+  <script type="application/ld+json">{structuredDataJson()}</script>
+</head>
+
+# Free Gmail Filter Builder: Create and Import Filters
 
 Gmail's own filter box hides its options behind a small arrow in the search
 bar, and you make one filter at a time. This builder puts every condition and action on one page.
@@ -47,6 +52,12 @@ filter you see the same search in Gmail's own words: click **Try it in Gmail**
 to see which emails it catches before you import anything.
 
 <FilterBuilder />
+
+Gmail filters sort each email as it arrives and keep no record of what they
+did. **MailPrism** connects to your Gmail and runs rules on new mail, logs which
+rule acted on each email and why, and can undo a rule's labels for a while
+after it runs.
+**[See how MailPrism works](https://mailprism.ai/?utm_source=docs-gmail-filter-builder&utm_medium=guide&utm_content=builder)**
 
 **What each box does:**
 
