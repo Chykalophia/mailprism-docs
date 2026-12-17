@@ -55,3 +55,18 @@ test('the count is a whole number, never negative', () => {
   assert.deepEqual(downloadEventParams(-1), {filter_count: 0});
   assert.deepEqual(downloadEventParams(Number.NaN), {filter_count: 0});
 });
+
+test('names the recipe page the visitor came from, only if it is one of ours', () => {
+  const {calls, w} = fakeWindow(true);
+  assert.equal(trackFilterDownload(1, w, 'large-emails-gmail'), true);
+  assert.deepEqual(calls, [['event', DOWNLOAD_EVENT, {filter_count: 1, recipe: 'large-emails-gmail'}]]);
+  assert.deepEqual(downloadEventParams(1, 'someone@example.com'), {filter_count: 1});
+  assert.deepEqual(downloadEventParams(1, '<script>'), {filter_count: 1});
+  assert.deepEqual(downloadEventParams(1, null), {filter_count: 1});
+});
+
+test('a recipe name changes nothing about consent: no event after a withdrawal', () => {
+  const {calls, w} = fakeWindow(true, false);
+  assert.equal(trackFilterDownload(1, w, 'large-emails-gmail'), false);
+  assert.equal(calls.length, 0);
+});
