@@ -244,7 +244,7 @@ test('INDEXNOW_DISABLE=1 turns it off', async () => {
   assert.equal(h.fetch.calls.length, 0);
 });
 
-test('failures are logged and never thrown; only passing ones are tried again', async () => {
+test('failures are logged and never thrown; only a busy or unreachable IndexNow is tried again', async () => {
   const built = sitemap([[page('/new'), new Date(NOW).toISOString()]]);
   const live = sitemap([[page('/old'), null]]);
   for (const indexNowStatus of [400, 403, 422]) {
