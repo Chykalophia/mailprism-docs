@@ -31,17 +31,46 @@ test('each FAQ answer is the first paragraph under its question on the page, wor
   }
 });
 
-test('the prices are the ones the plans page states', () => {
-  const monthly = plans.split('\n').find((line) => line.startsWith('| **Price, billed monthly**'));
-  const yearly = plans.split('\n').find((line) => line.startsWith('| **Price, billed yearly**'));
-  assert.ok(monthly && yearly);
+/** The cells of a "| **label** | ... |" row of the plans table, by plan name. */
+function planRow(label: string): Record<string, string> {
+  const rows = plans.split('\n');
+  const header = rows.find((line) => line.startsWith('| | Free |'));
+  const row = rows.find((line) => line.startsWith(`| **${label}**`));
+  assert.ok(header && row, label);
+  const cells = (line: string) => line.split('|').slice(2, -1).map((cell) => cell.trim());
+  const names = cells(header);
+  const values = cells(row);
+  return Object.fromEntries(names.map((name, i) => [name, values[i]]));
+}
+
+test('each price is the one the plans page states in that plan\u2019s own column', () => {
+  const monthly = planRow('Price, billed monthly');
+  const yearly = planRow('Price, billed yearly');
   for (const p of PRICES) {
-    if (p.price === '0') continue;
-    const row = p.yearly ? yearly : monthly;
+    const plan = p.name.split(',')[0];
+    const cell = (p.yearly ? yearly : monthly)[plan];
+    assert.ok(cell, `${p.name} has a column`);
+    if (p.price === '0') {
+      assert.equal(cell, '$0', p.name);
+      continue;
+    }
     const said = p.perSeat ? `$${p.price} a seat a month` : `$${p.price} a month`;
-    assert.ok(row.includes(said), `${p.name}: ${said}`);
+    assert.ok(cell.startsWith(said), `${p.name}: ${said}, plans page says ${cell}`);
     assert.ok(page.includes(said), `about.mdx: ${said}`);
   }
+});
+
+test('the FAQPage markup holds exactly the FAQ, question for question', () => {
+  const data = JSON.parse(structuredDataJson());
+  const faqPage = data['@graph'].find((node: {'@type': string}) => node['@type'] === 'FAQPage');
+  assert.ok(faqPage);
+  assert.deepEqual(
+    faqPage.mainEntity.map((q: {name: string; acceptedAnswer: {text: string}}) => ({
+      question: q.name,
+      answer: q.acceptedAnswer.text,
+    })),
+    FAQ.map(({question, answer}) => ({question, answer})),
+  );
 });
 
 test('it claims no rating, review, user count or certification', () => {

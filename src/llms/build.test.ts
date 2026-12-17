@@ -42,13 +42,19 @@ test('every page the files name exists in docs/', () => {
   }
 });
 
-test('no page is listed whose canonical page is on mailprism.ai (kept out of the sitemap)', () => {
+test('no page is listed whose canonical page is elsewhere, or that the sitemap leaves out', () => {
   const config = read('docusaurus.config.ts');
   const block = config.match(/ignorePatterns: \[([^\]]*)\]/);
   assert.ok(block);
   const ignored = [...block[1].matchAll(/'\/([a-z0-9/-]+)'/g)].map((m) => m[1]);
   assert.ok(ignored.length > 0);
-  for (const id of namedIds()) assert.equal(ignored.includes(id), false, id);
+  for (const id of namedIds()) {
+    assert.equal(ignored.includes(id), false, `${id} is left out of the sitemap`);
+    const {sourcePath} = fakeDoc(id);
+    const source = read(sourcePath);
+    const canonical = source.match(/<link rel="canonical" href="([^"]+)"/);
+    assert.ok(!canonical || canonical[1].startsWith(SITE), `${id} has its canonical page at ${canonical?.[1]}`);
+  }
 });
 
 test('llms.txt follows the llmstxt.org shape: H1, summary quote, then link sections', () => {

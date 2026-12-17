@@ -37,7 +37,7 @@ export interface Section {
  * (docs/about.mdx), and the prices on the plans page (llms.test.ts checks them).
  */
 export const SUMMARY =
-  'MailPrism is an email assistant for Gmail and Google Workspace: rules that run on new mail, AI sorting, reply tracking and AI-written replies, for founders, freelancers and small teams. It has a Free plan with no AI; paid plans are $12 a month (Personal), $24 a month (Pro) and $22 a seat a month (Team), less when billed yearly. MailPrism is in an invite-only private beta for now, and joining the waitlist is free.';
+  "MailPrism is an email assistant for Gmail and Google Workspace: rules that run on new mail, AI sorting, reply tracking and AI-written replies, for founders, freelancers and small teams. It has a Free plan without AI (a Free member of a paid team's workspace uses that team's AI); paid plans are $12 a month (Personal), $24 a month (Pro) and $22 a seat a month (Team), less when billed yearly. MailPrism is in an invite-only private beta for now, and joining the waitlist is free.";
 
 export const DETAILS = [
   `This is MailPrism\u2019s help site. The product\u2019s website is https://mailprism.ai, with [the pricing page](${PRICING_URL}) and [the free waitlist](${WAITLIST_URL}). The app is at https://app.mailprism.ai.`,
