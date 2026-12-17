@@ -163,12 +163,17 @@ export async function fetchPreviousSitemap({fetchImpl = fetch, log = console.log
   }
 }
 
-/** Sends the addresses to IndexNow. Resolves to {sent, failed}; never throws. */
-export async function submit({urls, fetchImpl = fetch, log = console.log}) {
-  let sent = 0;
-  let failed = 0;
-  for (let i = 0; i < urls.length; i += MAX_URLS_PER_CALL) {
-    const urlList = urls.slice(i, i + MAX_URLS_PER_CALL);
+// A busy or failing IndexNow (HTTP 429 or 5xx, or no answer) is tried again
+// after these waits. The next deploy can't resend what failed: by then the
+// live sitemap already has the new dates.
+export const RETRY_DELAYS_MS = [5_000, 20_000];
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** One IndexNow call, tried again on a passing failure. Resolves to true if accepted. */
+async function sendBatch({urlList, fetchImpl, log, sleep}) {
+  for (let attempt = 0; ; attempt++) {
+    let retryable;
     try {
       const response = await fetchWithTimeout(fetchImpl, ENDPOINT, {
         method: 'POST',
@@ -177,20 +182,33 @@ export async function submit({urls, fetchImpl = fetch, log = console.log}) {
       });
       // 200: received. 202: received, key check still pending (normal the first time).
       if (response.status === 200 || response.status === 202) {
-        sent += urlList.length;
         log(`${PREFIX} IndexNow accepted ${urlList.length} page address(es) (HTTP ${response.status}).`);
-      } else {
-        failed += urlList.length;
-        let detail = '';
-        try {
-          detail = (await response.text()).replace(/\s+/g, ' ').slice(0, 200);
-        } catch {}
-        log(`${PREFIX} WARNING: IndexNow refused ${urlList.length} page address(es) (HTTP ${response.status})${detail ? `: ${detail}` : ''}`);
+        return true;
       }
+      let detail = '';
+      try {
+        detail = (await response.text()).replace(/\s+/g, ' ').slice(0, 200);
+      } catch {}
+      log(`${PREFIX} WARNING: IndexNow refused ${urlList.length} page address(es) (HTTP ${response.status})${detail ? `: ${detail}` : ''}`);
+      retryable = response.status === 429 || response.status >= 500;
     } catch (error) {
-      failed += urlList.length;
       log(`${PREFIX} WARNING: could not reach IndexNow: ${error?.message ?? error}`);
+      retryable = true;
     }
+    if (!retryable || attempt >= RETRY_DELAYS_MS.length) return false;
+    log(`${PREFIX} Trying again in ${RETRY_DELAYS_MS[attempt] / 1000} seconds.`);
+    await sleep(RETRY_DELAYS_MS[attempt]);
+  }
+}
+
+/** Sends the addresses to IndexNow. Resolves to {sent, failed}; never throws. */
+export async function submit({urls, fetchImpl = fetch, log = console.log, sleep = wait}) {
+  let sent = 0;
+  let failed = 0;
+  for (let i = 0; i < urls.length; i += MAX_URLS_PER_CALL) {
+    const urlList = urls.slice(i, i + MAX_URLS_PER_CALL);
+    if (await sendBatch({urlList, fetchImpl, log, sleep})) sent += urlList.length;
+    else failed += urlList.length;
   }
   return {sent, failed};
 }
@@ -205,6 +223,7 @@ export async function main({
   fetchImpl = fetch,
   run = runGit,
   log = console.log,
+  sleep = wait,
   now = Date.now(),
   read = (path) => readFile(path, 'utf8'),
   write = (path, text) => writeFile(path, text, 'utf8'),
@@ -264,7 +283,7 @@ export async function main({
     log(`${PREFIX} Dry run (INDEXNOW_DRY_RUN=1): nothing sent.`);
     return 'dry-run';
   }
-  const {sent, failed} = await submit({urls: changes.urls, fetchImpl, log});
+  const {sent, failed} = await submit({urls: changes.urls, fetchImpl, log, sleep});
   log(`${PREFIX} Done: ${sent} sent to IndexNow, ${failed} not sent.`);
   return failed === 0 ? 'sent' : 'failed';
 }

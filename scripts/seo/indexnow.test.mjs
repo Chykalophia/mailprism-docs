@@ -9,6 +9,7 @@ import {
   INDEXNOW_KEY,
   KEY_LOCATION,
   MAX_URLS_PER_CALL,
+  RETRY_DELAYS_MS,
   SITE_URL,
   isOwnUrl,
   main,
@@ -63,6 +64,7 @@ function harness({builtSitemap, run = fullClone, env = {VERCEL_ENV: 'production'
       fetchImpl: fetch.impl,
       run,
       log: (line) => lines.push(line),
+      sleep: async () => {},
       now: NOW,
       read: async (path) => {
         if (!(path in files)) throw new Error('ENOENT');
@@ -242,17 +244,42 @@ test('INDEXNOW_DISABLE=1 turns it off', async () => {
   assert.equal(h.fetch.calls.length, 0);
 });
 
-test('failures are logged and never thrown', async () => {
+test('failures are logged and never thrown; only passing ones are tried again', async () => {
   const built = sitemap([[page('/new'), new Date(NOW).toISOString()]]);
   const live = sitemap([[page('/old'), null]]);
-  for (const indexNowStatus of [400, 403, 422, 429, 500]) {
+  for (const indexNowStatus of [400, 403, 422]) {
     const h = harness({builtSitemap: built, liveSitemap: live, indexNowStatus});
     assert.equal(await h.go(), 'failed');
+    assert.equal(h.fetch.posts().length, 1, `HTTP ${indexNowStatus} is not tried again`);
     assert.ok(h.lines.some((l) => l.includes(`WARNING: IndexNow refused 2 page address(es) (HTTP ${indexNowStatus})`)));
+  }
+  for (const indexNowStatus of [429, 500, 503]) {
+    const h = harness({builtSitemap: built, liveSitemap: live, indexNowStatus});
+    assert.equal(await h.go(), 'failed');
+    assert.equal(h.fetch.posts().length, 1 + RETRY_DELAYS_MS.length, `HTTP ${indexNowStatus} is tried again`);
   }
   const down = harness({builtSitemap: built, liveSitemap: live, throwOn: ENDPOINT});
   assert.equal(await down.go(), 'failed');
+  assert.equal(down.fetch.posts().length, 1 + RETRY_DELAYS_MS.length);
   assert.ok(down.lines.some((l) => /could not reach IndexNow: network down/.test(l)));
+});
+
+test('a busy IndexNow that then accepts counts as sent', async () => {
+  const statuses = [429, 503, 202];
+  const waits = [];
+  const posts = [];
+  const result = await submit({
+    urls: [page('/a')],
+    log: () => {},
+    sleep: async (ms) => waits.push(ms),
+    fetchImpl: async (url, init) => {
+      posts.push(init);
+      return new Response('', {status: statuses.shift()});
+    },
+  });
+  assert.deepEqual(result, {sent: 1, failed: 0});
+  assert.equal(posts.length, 3);
+  assert.deepEqual(waits, RETRY_DELAYS_MS);
 });
 
 test('an unreadable live sitemap falls back to pages changed lately', async () => {
@@ -302,7 +329,7 @@ test('no sitemap in the build: skipped, nothing sent', async () => {
 test('more than 10,000 addresses go in several calls', async () => {
   const urls = Array.from({length: MAX_URLS_PER_CALL + 5}, (_, i) => page(`/p${i}`));
   const fetch = fakeFetch({indexNowStatus: 202});
-  const result = await submit({urls, fetchImpl: fetch.impl, log: () => {}});
+  const result = await submit({urls, fetchImpl: fetch.impl, log: () => {}, sleep: async () => {}});
   assert.deepEqual(result, {sent: urls.length, failed: 0});
   assert.deepEqual(
     fetch.posts().map((p) => JSON.parse(p.init.body).urlList.length),
