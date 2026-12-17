@@ -206,7 +206,7 @@ want it. If you changed a rule, its next run in the
 
 </DoneWhen>
 
-<JoinWaitlist />
+<JoinWaitlist audience="user" />
 
 :::tip Want mail to skip the inbox on purpose?
 Moving low-priority mail out of your inbox is what built-in filters and rules

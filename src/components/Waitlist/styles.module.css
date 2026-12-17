@@ -140,3 +140,17 @@
   white-space: nowrap;
   margin: 0 !important;
 }
+
+/* Until the inline form is on (copy.ts): the link to the marketing site's
+   form, drawn as the form's button. */
+.cta { margin: 0 !important; }
+a.button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--mp-accent-on);
+}
+a.button:hover { color: var(--mp-accent-on); text-decoration: none; }
+@media (max-width: 560px) {
+  a.button { width: 100%; justify-content: center; }
+}

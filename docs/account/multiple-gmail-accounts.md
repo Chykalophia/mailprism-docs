@@ -124,7 +124,7 @@ See **[Per-account sync](./gmail-connection.md#per-account-sync)**.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<JoinWaitlist audience="user" />
 
 :::tip What runs on a new account
 MailPrism's built-in filters aren't tied to one account, so they act on the
