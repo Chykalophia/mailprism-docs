@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {ensureFullHistory, fetchSources, isShallow, runGit} from './git-history.mjs';
+import {ensureFullHistory, fetchSources, firstError, isShallow, runGit} from './git-history.mjs';
 
 const git = (cwd, ...args) => execFileSync('git', args, {cwd, encoding: 'utf8'}).trim();
 
@@ -142,4 +142,13 @@ test('fetchSources only builds a GitHub address from safe Vercel values', () => 
     remote: 'https://github.com/Chykalophia/mailprism-docs.git',
     ref: undefined,
   });
+});
+
+test('firstError gives the reason git printed, in one line', () => {
+  // What Vercel's build machine printed: its clone has no origin remote.
+  const vercel =
+    "fatal: 'origin' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n";
+  assert.equal(firstError(vercel), "fatal: 'origin' does not appear to be a git repository");
+  assert.equal(firstError('timed out\n'), 'timed out');
+  assert.equal(firstError(''), 'unknown error');
 });

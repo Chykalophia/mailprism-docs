@@ -53,6 +53,12 @@ export function fetchSources(env) {
   return sources;
 }
 
+/** git's own "fatal:" line, or its last line: the reason, in one line. */
+export function firstError(stderr) {
+  const lines = String(stderr ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+  return lines.find((l) => /^(fatal|error):/.test(l)) ?? lines.at(-1) ?? 'unknown error';
+}
+
 /**
  * Makes the checkout at cwd a full clone if it is shallow. Resolves to one of
  * 'not-a-repo', 'full', 'unshallowed', 'still-shallow'. Never throws.
@@ -76,7 +82,7 @@ export async function ensureFullHistory({cwd = process.cwd(), env = process.env,
       log(`${PREFIX} Fetched the full git history from ${source.label} (${count.stdout.trim() || '?'} commits), so page dates are true.`);
       return 'unshallowed';
     }
-    log(`${PREFIX} Could not fetch history from ${source.label}: ${result.stderr.trim().split('\n').pop() || 'unknown error'}`);
+    log(`${PREFIX} Could not fetch history from ${source.label}: ${firstError(result.stderr)}`);
   }
   log(`${PREFIX} WARNING: the clone is still shallow. Page dates may be wrong; the sitemap will carry no <lastmod>.`);
   return 'still-shallow';
