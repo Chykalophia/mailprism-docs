@@ -43,8 +43,10 @@ it as important** and **Apply the label** with a label called *Leads*.
 <RecipeFilter id="contact-form-emails-spam-gmail" />
 
 **Check the subject first.** Most form tools put words like *form submission*
-in the subject, but yours may not. Open one of your form emails: if its subject
-has none of these words, put a word that's always in it in **Subject** instead.
+in the subject, but yours may not. WPForms, for one, starts its subjects with
+*New Entry*, which is too common a phrase to let past Spam on its own. Open one
+of your form emails: if its subject has none of these words, put a word that's
+always in it in **Subject** instead.
 Or, more exact still, put the address your form emails come from in **From**.
 
 **Keep it narrow.** **Never send it to Spam** means Gmail lets everything the

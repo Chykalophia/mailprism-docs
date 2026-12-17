@@ -16,9 +16,10 @@ sales call, or a client who wants to talk. It also looks just like every other
 automated email, so on a busy morning it's easy to skim right past.
 
 Calendly sends the host an email from `notifications@calendly.com` each time
-someone books, and Calendly's help says that email can't be turned off. That
-makes it easy to catch. This filter gives every one a star and a **Bookings**
-label.
+someone books, and
+[Calendly's help](https://calendly.com/help/calendly-scheduling-notifications)
+says that email can't be turned off. That makes it easy to catch. This filter
+gives every one a star and a **Bookings** label.
 
 <Intro>
 <InShort>

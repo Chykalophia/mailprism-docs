@@ -11,7 +11,7 @@ import {
   type FilterSpec,
   type SizeOperator,
 } from './gmailFilters';
-import {readPrefill} from './prefill';
+import {PREFILL_ANCHOR, prefillQuery, readPrefill} from './prefill';
 import {RECIPES} from './recipes';
 import styles from './styles.module.css';
 import {trackFilterDownload} from './track';
@@ -38,8 +38,10 @@ function prefillMessage(recipe: string | null): string {
  * track.ts).
  *
  * A link can open the builder with one filter filled in, from the page
- * address (see prefill.ts): the recipe pages do. The address is read, never
- * written: what the visitor changes afterwards stays out of it.
+ * address's fragment (see prefill.ts): the recipe pages do. The fragment is
+ * read, never written: what the visitor changes afterwards stays out of it.
+ * Page analytics record the page address without its fragment, so the
+ * filter a link carries never reaches them either.
  */
 export default function FilterBuilder() {
   const next = useRef(2);
@@ -50,13 +52,22 @@ export default function FilterBuilder() {
   // The filter filled in from the address, while it is still on the page.
   const [prefilledKey, setPrefilledKey] = useState<number | null>(null);
   const prefilledRef = useRef<number | null>(null);
-  const {search} = useLocation();
+  // The fragments' filters already put on the page, so going back to one,
+  // after a jump to a heading or to another link, doesn't undo the visitor's
+  // edits. Leaving the page starts afresh.
+  const appliedRef = useRef(new Set<string>());
+  const query = prefillQuery(useLocation().hash);
 
-  // Fill the first filter from the address, once the page runs in the browser.
-  // An address with no filter in it clears a filter an earlier address filled.
+  // Fill the first filter from the address's fragment, once the page runs in
+  // the browser. A fragment with no filter in it, like a jump to a heading on
+  // this page, leaves the builder as it is; a new link whose filter is empty
+  // clears a filter an earlier link filled. The recipe's name comes only with
+  // that recipe's own filter (readPrefill).
   useEffect(() => {
-    const p = readPrefill(search);
-    setRecipe(p.filled ? p.recipe : null);
+    if (query === '' || appliedRef.current.has(query)) return;
+    appliedRef.current.add(query);
+    const p = readPrefill(query);
+    setRecipe(p.recipe);
     if (!p.filled) {
       if (prefilledRef.current !== null) {
         prefilledRef.current = null;
@@ -71,7 +82,10 @@ export default function FilterBuilder() {
     setPrefilledKey(key);
     setRows([{key, spec: p.spec}]);
     setNotice(prefillMessage(p.recipe));
-  }, [search]);
+    // The fragment names no element the page can scroll to on its own: bring
+    // the builder's heading into view, as a plain #build-your-filters would.
+    document.getElementById(PREFILL_ANCHOR)?.scrollIntoView();
+  }, [query]);
 
   // After "Add another filter", move focus to the new filter's first box.
   useEffect(() => {
