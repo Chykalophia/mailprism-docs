@@ -20,7 +20,7 @@ const FETCH_TIMEOUT_MS = 120_000;
 export function runGit(args, {cwd = process.cwd(), timeout = FETCH_TIMEOUT_MS} = {}) {
   return new Promise((resolve) => {
     execFile('git', args, {cwd, timeout, maxBuffer: 10 * 1024 * 1024}, (error, stdout, stderr) => {
-      resolve({ok: !error, stdout: String(stdout ?? ''), stderr: String(stderr ?? error?.message ?? '')});
+      resolve({ok: !error, stdout: String(stdout ?? ''), stderr: String(stderr || error?.message || '')});
     });
   });
 }

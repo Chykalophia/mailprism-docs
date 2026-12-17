@@ -32,19 +32,19 @@ function setup() {
   return {dir, source, clone, cleanup: () => rmSync(dir, {recursive: true, force: true})};
 }
 
-const lastChange = (cwd, file) => git(cwd, 'log', '-1', '--format=%cI', '--', file);
+const lastChange = (cwd, file) => new Date(Number(git(cwd, 'log', '-1', '--format=%ct', '--', file)) * 1000).toISOString();
 
 test('a shallow clone gives an old page the wrong date; after the fetch it is true', async () => {
   const {clone, cleanup} = setup();
   try {
     assert.equal(await isShallow(runGit, clone), true);
     // The bug on Vercel today: the oldest fetched commit's date, not the page's own.
-    assert.equal(lastChange(clone, 'old-page.md'), '2026-10-01T12:00:00+00:00');
+    assert.equal(lastChange(clone, 'old-page.md'), '2026-10-01T12:00:00.000Z');
     const lines = [];
     const outcome = await ensureFullHistory({cwd: clone, env: {}, log: (l) => lines.push(l)});
     assert.equal(outcome, 'unshallowed');
     assert.equal(await isShallow(runGit, clone), false);
-    assert.equal(lastChange(clone, 'old-page.md'), '2026-01-01T12:00:00+00:00');
+    assert.equal(lastChange(clone, 'old-page.md'), '2026-01-01T12:00:00.000Z');
     assert.equal(git(clone, 'rev-list', '--count', 'HEAD'), '12');
     assert.match(lines.at(-1), /Fetched the full git history from origin \(12 commits\)/);
   } finally {
@@ -151,4 +151,10 @@ test('firstError gives the reason git printed, in one line', () => {
   assert.equal(firstError(vercel), "fatal: 'origin' does not appear to be a git repository");
   assert.equal(firstError('timed out\n'), 'timed out');
   assert.equal(firstError(''), 'unknown error');
+});
+
+test('runGit keeps the error message when git prints nothing', async () => {
+  const result = await runGit(['--version'], {cwd: '/nonexistent-dir-for-test'});
+  assert.equal(result.ok, false);
+  assert.notEqual(result.stderr, '');
 });

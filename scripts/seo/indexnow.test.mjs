@@ -309,3 +309,31 @@ test('more than 10,000 addresses go in several calls', async () => {
     [MAX_URLS_PER_CALL, 5],
   );
 });
+
+test('an empty build sitemap sends nothing, rather than every live page as removed', async () => {
+  const h = harness({builtSitemap: sitemap([]), liveSitemap: sitemap([[page('/a'), null], [page('/b'), null]])});
+  assert.equal(await h.go(), 'empty-sitemap');
+  assert.equal(h.fetch.posts().length, 0);
+});
+
+test('when git cannot say whether the clone is shallow, dates leave the sitemap', async () => {
+  const h = harness({
+    builtSitemap: sitemap([[page('/a'), new Date(NOW).toISOString()]]),
+    run: async () => ({ok: false, stdout: '', stderr: 'fatal: not a git repository'}),
+    env: {VERCEL_ENV: 'preview'},
+  });
+  assert.equal(await h.go(), 'not-production');
+  assert.doesNotMatch(h.files['/b/sitemap.xml'], /lastmod/);
+  assert.ok(h.lines.some((l) => /Git could not say/.test(l)));
+});
+
+test('a date in the future does not count as a recent change', () => {
+  const ahead = new Date(NOW + 3 * DAY).toISOString();
+  const next = parseSitemap(sitemap([[page('/ahead'), ahead]]));
+  assert.deepEqual(selectChanged({previous: null, next, now: NOW}).urls, []);
+  const previous = parseSitemap(sitemap([[page('/ahead'), null]]));
+  assert.deepEqual(selectChanged({previous, next, now: NOW}).urls, []);
+  // A few minutes ahead (clocks apart) still counts.
+  const soon = parseSitemap(sitemap([[page('/soon'), new Date(NOW + 5 * 60 * 1000).toISOString()]]));
+  assert.deepEqual(selectChanged({previous: null, next: soon, now: NOW}).urls, [page('/soon')]);
+});

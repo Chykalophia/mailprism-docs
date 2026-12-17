@@ -69,6 +69,12 @@ export function stripLastmod(xml) {
   return xml.replace(/<lastmod>[\s\S]*?<\/lastmod>/g, '');
 }
 
+// A date counts as recent if it lies in this window before now. The hour's
+// grace allows for clocks a little apart; a date further ahead is not trusted.
+function isRecent(ms, now, windowMs) {
+  return ms <= now + 60 * 60 * 1000 && now - ms <= windowMs;
+}
+
 function time(value) {
   if (!value) return null;
   const ms = Date.parse(value);
@@ -108,7 +114,7 @@ export function selectChanged({previous, next, now = Date.now(), datesTrue = tru
       const prevTime = time(previous.get(url));
       if (prevTime === null) {
         // The live sitemap has no date for it yet: send it only if it changed lately.
-        if (now - nextTime <= CATCH_UP_DAYS * DAY_MS) modified.push(url);
+        if (isRecent(nextTime, now, CATCH_UP_DAYS * DAY_MS)) modified.push(url);
       } else if (nextTime > prevTime) {
         modified.push(url);
       }
@@ -121,7 +127,7 @@ export function selectChanged({previous, next, now = Date.now(), datesTrue = tru
     if (datesTrue) {
       for (const [url, lastmod] of next) {
         const nextTime = time(lastmod);
-        if (nextTime !== null && now - nextTime <= FALLBACK_HOURS * 60 * 60 * 1000) modified.push(url);
+        if (nextTime !== null && isRecent(nextTime, now, FALLBACK_HOURS * 60 * 60 * 1000)) modified.push(url);
       }
     }
   }
@@ -212,12 +218,15 @@ export async function main({
     return 'no-sitemap';
   }
 
-  const datesTrue = (await isShallow(run)) !== true;
+  // Dates are trusted only from a full git history. A shallow clone gives
+  // wrong ones; if git can't say, they can't be checked either.
+  const shallow = await isShallow(run);
+  const datesTrue = shallow === false;
   if (!datesTrue && /<lastmod>/.test(xml)) {
     xml = stripLastmod(xml);
     try {
       await write(sitemapPath, xml);
-      log(`${PREFIX} The git clone is shallow, so page dates may be wrong: removed <lastmod> from the sitemap.`);
+      log(`${PREFIX} ${shallow ? 'The git clone is shallow' : 'Git could not say if the clone is shallow'}, so page dates may be wrong: removed <lastmod> from the sitemap.`);
     } catch (error) {
       log(`${PREFIX} WARNING: could not remove <lastmod> from the sitemap: ${error?.message ?? error}`);
     }
@@ -233,6 +242,11 @@ export async function main({
   }
 
   const next = parseSitemap(xml);
+  if (next.size === 0) {
+    // An empty sitemap would make every live page look removed.
+    log(`${PREFIX} Skipped: the build's sitemap lists no pages. Nothing sent.`);
+    return 'empty-sitemap';
+  }
   const previous = await fetchPreviousSitemap({fetchImpl, log});
   const changes = selectChanged({previous, next, now, datesTrue});
   log(
