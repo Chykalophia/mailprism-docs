@@ -89,6 +89,7 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'recipes/gmail-rules-for-freelancers'},
       items: [
         'recipes/gmail-filter-templates',
+        'recipes/gmail-filter-builder',
         'recipes/organize-client-emails-gmail',
         'recipes/freelancer-client-email-gmail',
         'recipes/founder-email-gmail',

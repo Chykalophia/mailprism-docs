@@ -23,7 +23,8 @@ That isn't a setup mistake. Gmail filters do one job well: match words and
 addresses on each new email and file it. This page says honestly what they're
 good at, where they stop, and what to add when you hit those limits. If you just
 want a solid set of filters first, start with the
-**[Gmail filter starter pack](../recipes/gmail-filter-templates.md)**.
+**[Gmail filter starter pack](../recipes/gmail-filter-templates.md)**, or make
+your own with the **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)**.
 
 <Intro>
 <InShort>
@@ -298,6 +299,7 @@ the old Gmail filter now does the same job twice, delete it in Gmail's
 ## Related guides
 
 - [Gmail filter starter pack](../recipes/gmail-filter-templates.md): ten ready-made Gmail filters to import.
+- [Gmail filter builder](../recipes/gmail-filter-builder.mdx): make your own Gmail filters and download them as one file to import.
 - [How to prioritize emails in Gmail](./prioritize-emails-gmail.md): put the people who matter at the top.
 - [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): Gmail's nudges, and MailPrism's Needs Action list.
 - [How to filter cold sales emails in Gmail](../recipes/filter-cold-sales-emails-gmail.md): keep pitches out of the inbox.

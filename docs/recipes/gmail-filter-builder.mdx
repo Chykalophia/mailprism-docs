@@ -1,0 +1,200 @@
+---
+title: "Gmail Filter Builder: Make Filters and Download Them for Import"
+sidebar_label: Gmail filter builder
+description: "A free Gmail filter builder. Pick senders, words, attachments or size, choose what Gmail does (label, skip the inbox, mark read, star, delete), and download a mailFilters.xml file Gmail can import, plus the matching Gmail search. Runs in your browser, no sign-up."
+keywords: [gmail filter builder, gmail filter generator, create gmail filter, gmail filter xml, mailFilters.xml, import gmail filters, gmail filter maker, gmail search operators]
+glance:
+  time: 5 minutes
+  plan: "Free, for any Gmail account. No sign-up"
+  where: [Gmail, Settings, Filters and Blocked Addresses]
+---
+
+import FilterBuilder from '@site/src/components/FilterBuilder';
+
+# Gmail Filter Builder: Make Filters and Download Them for Import
+
+Gmail's own filter box hides its options behind a small arrow in the search
+bar, and you make one filter at a time. This builder puts every condition and action on one page.
+Make as many filters as you need, check each one's search in Gmail, then
+download them all as one file and import it in a minute.
+
+It writes the same file Gmail writes when you export your filters
+(`mailFilters.xml`), so Gmail's **Import filters** button reads it like its own.
+
+<Intro>
+<InShort>
+
+Fill in what each filter should catch and what Gmail should do with it, then
+click **Download mailFilters.xml**. In Gmail, open **Settings → See all settings
+→ Filters and Blocked Addresses**, click **Import filters**, choose the file,
+click **Open file**, then **Create filters**.
+
+</InShort>
+<BeforeYouStart>
+
+- Gmail on a computer. Filters are imported in Gmail on the web, not in the
+  phone app. They then work everywhere, phone included.
+- An idea of the mail you want to sort. Open one or two of those emails and
+  copy the sender's address or a word from the subject.
+
+</BeforeYouStart>
+</Intro>
+
+## Build your filters
+
+Each filter needs at least one thing to match and one thing to do. Below each
+filter you see the same search in Gmail's own words: click **Try it in Gmail**
+to see which emails it catches before you import anything.
+
+<FilterBuilder />
+
+**What each box does:**
+
+- **From** and **To** take one address or several, separated by commas. The
+  file joins them with `OR`, which is how Gmail says "any of these". A domain on
+  its own, like `@client.com`, catches everyone there.
+- **Has the words** searches the whole email. It takes Gmail's search
+  operators too, like `"exact phrase"`, `OR`, or `list:` for a mailing list.
+- **Doesn't have** leaves out email with any of its words. In the search,
+  the builder writes it as `-{...}`, Gmail's way of saying "none of these".
+- **Size** is in whole megabytes, as in Gmail's own filter box.
+- **Delete it** sends the email to Trash, where Gmail deletes it for good after
+  30 days. Use **Try it in Gmail** first, so nothing you need goes there.
+
+There's no forwarding here on purpose: Gmail only forwards to an address you've
+confirmed in its settings, so a forwarding filter is best made in Gmail itself.
+
+## Import the file into Gmail
+
+<Steps id="import">
+<Step hint="Look in your Downloads folder.">
+
+## Find the file
+
+The download is called `mailFilters.xml` and is usually in your Downloads
+folder. If you downloaded more than once, your browser may have added a number
+to the name, like `mailFilters (1).xml`. That's fine.
+
+</Step>
+<Step hint="The tab is called Filters and Blocked Addresses.">
+
+## Open Gmail's filter settings
+
+1. In Gmail on a computer, click **Settings** (the gear at the top right).
+2. Click **See all settings**.
+3. Open the **Filters and Blocked Addresses** tab.
+
+</Step>
+<Step hint="Import filters is at the bottom of the tab.">
+
+## Import the file
+
+1. Scroll to the bottom and click **Import filters**.
+2. Choose `mailFilters.xml`.
+3. Click **Open file**. Gmail lists your filters with their searches.
+
+</Step>
+<Step hint="Leave the existing-email box unticked until you've watched a week.">
+
+## Create the filters
+
+1. Untick any filter you don't want.
+2. Leave **Apply new filters to existing email** unticked for now. Ticked, it
+   applies the filters to all your old mail in one go, and Gmail has no
+   one-click way to put it back.
+3. Click **Create filters**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+Your filters are listed in the **Filters and Blocked Addresses** tab, and new
+mail that matches them is labelled, starred or filed as you chose. If a label
+you named doesn't show in Gmail's left menu (click **More** if you don't see
+it), click **+** next to **Labels**, type exactly the same name, and click
+**Create**.
+
+</DoneWhen>
+
+**Good to know:**
+
+- **Change a filter later.** In **Filters and Blocked Addresses**, click
+  **edit** next to it, adjust the search, click **Continue**, then **Update
+  filter**.
+- **Remove one.** Tick it in the same tab and click **Delete**. Deleting a
+  filter doesn't move anything back: mail it filed stays under its label.
+- **Very long filters.** Google publishes no limit on a filter's length, but
+  very long ones can be refused. The builder warns you past about 1,500
+  characters; split the senders into two filters if it does.
+- **Want ready-made filters instead?** The
+  **[Gmail filter starter pack](./gmail-filter-templates.md)** has ten for
+  newsletters, receipts, shipping, social, notifications and more, in one file.
+
+## Where Gmail filters stop
+
+Filters are free and fast, and for mail you can describe by sender or words they
+do the job. They also have three hard limits, because a filter looks at one
+email at a time, by its words, addresses, attachments and size, and keeps no
+record of what it did.
+
+| A filter can't | Why it matters |
+|----------------|----------------|
+| **Track what's waiting on a reply** | It sees each email on its own, not the conversation. Nothing keeps a list of what you owe people, or what they owe you |
+| **Sort by what an email is** | It matches words. A bill without the word *invoice* slips past, and a client's message with an *unsubscribe* footer gets filed as a newsletter |
+| **Undo what it did** | Gmail keeps no record of which emails a filter moved. Delete the filter and the mail it filed stays filed |
+
+For each limit in detail, see
+**[Gmail filters not enough? What they can't do](../rules/gmail-filters-not-enough.md)**.
+
+## How MailPrism rules go further
+
+MailPrism connects to your Gmail and runs **rules** on new mail: conditions and
+actions, like a filter. Its labels are ordinary Gmail labels, so the filters you
+make here and MailPrism's rules work side by side.
+
+- **Rules check more, and combine conditions.** A condition can look at the sender, the
+  subject, the body and more, and you choose whether all, any or none of them
+  must match. Actions include **Apply Label**, **Archive** and **Track Response
+  Needed**. Every plan, Free included.
+- **Reply tracking.** **Replies** keeps a **Needs Action** list of
+  conversations waiting on you, and an **Awaiting Reply** list of the ones
+  waiting on someone else. A rule with **Track Response Needed** puts the
+  conversations it catches there, on every plan, unless the conversation is
+  already tracked in another state or you changed its tracking by hand. On a
+  plan with AI (and as a Free member of a team on a paid plan, which uses the
+  team's AI), and with AI on, new mail that asks something of you lands there
+  by itself. See
+  **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
+- **AI sorting by what an email is.** On Personal, Pro or Team (and as a Free
+  member of a team on a paid plan, which uses the team's AI), a rule can use
+  **AI Category**, like **Newsletter** or **Financial/Billing**, instead of
+  guessing from words, while AI is on in **Settings → Privacy → AI Data
+  Processing**. See the **[Conditions reference](../rules/conditions.md)**.
+- **A record you can undo.** **Analytics → Rule Logs** lists each email a rule
+  touched, which rule it was, and what it did. Where the entry offers **Undo**,
+  it takes back only what that rule changed, like its labels, star and archive,
+  within the undo window (48 hours by default). See
+  **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+
+<OpenInApp to="/rules/new">Open Create rule</OpenInApp>
+
+## Related guides
+
+- [Gmail filter starter pack](./gmail-filter-templates.md): ten ready-made Gmail filters to import.
+- [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): the `OR` list, step by step.
+- [Gmail filters for freelancers and founders](./gmail-rules-for-freelancers.md): ready-made recipes, each as a Gmail filter and a MailPrism rule.
+- [How to mark emails as read automatically in Gmail](../rules/mark-emails-as-read-automatically-gmail.md): keep notifications out of your unread count.
+
+## Try MailPrism
+
+MailPrism is in a private beta, by invite, and each invite carries one of two
+offers. The private beta gives you 2 months of Pro free on yearly billing: a
+card is needed to start, and nothing is charged if you cancel within the first
+60 days. After that, Pro yearly carries on, with any first-year discount your
+invite includes. The founder price is 40% off Pro or Team for as long as your
+subscription stays active, on yearly billing only, for the first 100 founders.
+See [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+To compare Free with the paid plans first, see [Plans](../account/plans.md).
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-gmail-filter-builder&utm_medium=guide#signup)**

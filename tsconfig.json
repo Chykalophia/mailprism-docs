@@ -2,7 +2,9 @@
   // This file is not used in compilation. It is here just for a nice editor experience.
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": "."
+    "baseUrl": ".",
+    // Lets node:test files import the TypeScript they test (npm test).
+    "allowImportingTsExtensions": true
   },
   "exclude": [".docusaurus", "build", "scripts"]
 }

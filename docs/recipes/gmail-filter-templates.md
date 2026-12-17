@@ -165,6 +165,10 @@ table, and click **Create**.
   [Gmail filter maker](https://mailprism.ai/tools/gmail-filter-maker?utm_source=docs-gmail-filter-templates&utm_medium=guide)
   writes a file like this one with your client domains and the tools you use. It
   runs in your browser, with no sign-up.
+- **Need a filter that isn't here?** The
+  **[Gmail filter builder](./gmail-filter-builder.mdx)** makes your own from
+  any sender, words, attachment or size, with the actions you pick, and
+  downloads them as one file to import the same way.
 
 ## What Gmail filters can't do
 
@@ -217,6 +221,7 @@ rule did to that email, for 48 hours by default. See
 
 ## Related guides
 
+- [Gmail filter builder](./gmail-filter-builder.mdx): make your own Gmail filters and download them as one file to import.
 - [Gmail filters for freelancers and founders](./gmail-rules-for-freelancers.md): the ready-made recipes, each as a Gmail filter and a MailPrism rule.
 - [How to keep newsletters out of your Gmail inbox](./newsletters-read-later-gmail.md): a narrower newsletter filter that names the senders.
 - [How to organize receipts and invoices in Gmail](./organize-receipts-invoices-gmail.md): the receipts filter, step by step.
