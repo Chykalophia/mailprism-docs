@@ -126,26 +126,42 @@ var currentPreferences = (${currentPreferences.toString()});
 // a withdrawal counts whichever of them iubenda calls: on the banner, in the
 // preferences panel behind the "Cookie preferences" link, by rejecting all, or
 // from a stored choice read when a page loads.
-//   'notNeeded': onPreferenceExpressedOrNotNeeded, as before: no preference
-//                means none is needed here, so analytics may run.
-//   'expressed': a choice was made; read it from iubenda if the callback
-//                passed none, and stay off if it can't be read.
+//   'notNeeded': onPreferenceExpressedOrNotNeeded. With no preference passed,
+//                the stored one decides; with none stored either, no consent
+//                is needed here, so analytics may run, as before.
+//   'expressed': a choice was made. The preference passed and the stored one
+//                must both allow it, where readable; with neither, stay off.
 //   'rejected':  stay off unless iubenda's stored choice grants Measurement.
+// __mpConsentExpressed tells track.ts that a choice exists, so a stored choice
+// it can't read at download time means no, not "none needed".
 function syncAnalyticsConsent(kind, preference) {
   var pref = preference && typeof preference === 'object' ? preference : null;
+  var stored = currentPreferences(window);
   var granted;
   if (kind === 'notNeeded') {
-    granted = analyticsConsentGranted(pref);
+    if (pref) window.__mpConsentExpressed = true;
+    granted = analyticsConsentGranted(pref || stored);
   } else {
-    if (!pref) pref = currentPreferences(window);
+    window.__mpConsentExpressed = true;
     if (kind === 'rejected') {
+      pref = stored || pref;
       granted = !!(pref && (pref.purposes ? pref.purposes['4'] === true : pref.consent === true));
     } else {
-      granted = !!pref && analyticsConsentGranted(pref);
+      granted = !!(pref || stored) &&
+        (!pref || analyticsConsentGranted(pref)) &&
+        (!stored || analyticsConsentGranted(stored));
     }
   }
   window.__mpAnalyticsConsent = granted;
   if (granted) loadAnalytics();
+}
+// The last object among a callback's arguments: onPreferenceChange may pass
+// the previous choice before the new one.
+function lastPreference(args) {
+  for (var i = args.length - 1; i >= 0; i--) {
+    if (args[i] && typeof args[i] === 'object') return args[i];
+  }
+  return null;
 }
 var _iub = _iub || [];
 _iub.csConfiguration = {
@@ -156,7 +172,7 @@ _iub.csConfiguration = {
     onPreferenceExpressedOrNotNeeded: function (preference) { syncAnalyticsConsent('notNeeded', preference); },
     onPreferenceExpressed: function (preference) { syncAnalyticsConsent('expressed', preference); },
     onPreferenceFirstExpressed: function (preference) { syncAnalyticsConsent('expressed', preference); },
-    onPreferenceChange: function (preference) { syncAnalyticsConsent('expressed', preference); },
+    onPreferenceChange: function () { syncAnalyticsConsent('expressed', lastPreference(arguments)); },
     onConsentRejected: function () { syncAnalyticsConsent('rejected'); },
     onConsentFirstRejected: function () { syncAnalyticsConsent('rejected'); }
   }

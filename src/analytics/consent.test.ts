@@ -69,6 +69,8 @@ const WITHDRAWAL_ROUTES: Array<[string, (cb: any) => void]> = [
   ['onPreferenceExpressed, with no argument', (cb) => cb.onPreferenceExpressed()],
   ['onPreferenceFirstExpressed (a preferences update)', (cb) => cb.onPreferenceFirstExpressed(WITHDRAWN)],
   ['onPreferenceChange, with no argument', (cb) => cb.onPreferenceChange()],
+  ['onPreferenceChange, with the previous and the new choice', (cb) => cb.onPreferenceChange(ACCEPT, WITHDRAWN)],
+  ['onPreferenceExpressedOrNotNeeded, with no argument', (cb) => cb.onPreferenceExpressedOrNotNeeded()],
   ['onConsentFirstRejected (reject all, later)', (cb) => cb.onConsentFirstRejected()],
   ['onConsentRejected', (cb) => cb.onConsentRejected()],
   ['no callback at all: only the stored choice changed', () => {}],
@@ -95,6 +97,35 @@ test('a withdrawal reported with no readable choice stays off (fails closed)', (
   p.callbacks.onConsentRejected();
   assert.equal(p.page.__mpAnalyticsConsent, false);
   assert.equal(p.download(), false);
+});
+
+test('onPreferenceChange with the previous and the new choice uses the new one', () => {
+  const p = loadPage();
+  p.callbacks.onPreferenceExpressedOrNotNeeded(ACCEPT);
+  p.page._iub.cs.api = {}; // stored choice unreadable: only the arguments count
+  p.callbacks.onPreferenceChange(ACCEPT, WITHDRAWN);
+  assert.equal(p.page.__mpAnalyticsConsent, false);
+  p.callbacks.onPreferenceChange(WITHDRAWN, ACCEPT);
+  assert.equal(p.page.__mpAnalyticsConsent, true);
+});
+
+test('a passed yes does not override a stored no', () => {
+  const p = loadPage();
+  p.callbacks.onPreferenceExpressedOrNotNeeded(ACCEPT);
+  p.iubenda.stored = WITHDRAWN;
+  p.callbacks.onPreferenceExpressed(ACCEPT);
+  assert.equal(p.page.__mpAnalyticsConsent, false);
+  assert.equal(p.download(), false);
+});
+
+test('after a choice, a stored choice that cannot be read at download time counts as no', () => {
+  const p = loadPage();
+  p.iubenda.stored = ACCEPT;
+  p.callbacks.onPreferenceExpressedOrNotNeeded(ACCEPT);
+  assert.equal(p.download(), true);
+  p.page._iub.cs.api = {getPreferences: () => { throw new Error('storage blocked'); }};
+  assert.equal(p.download(), false);
+  assert.equal(p.downloadEvents().length, 1);
 });
 
 test('a rejection of other purposes keeps Measurement when the visitor granted it', () => {

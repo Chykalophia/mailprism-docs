@@ -7,7 +7,8 @@
  * (both set by consent.ts), so nothing waits in the queue for a later yes, and
  * a later no stops it, even though GA4 stays loaded on the page. As a second
  * guard it asks iubenda for the visitor's stored choice at the moment of the
- * download, so a withdrawal counts even if no consent callback has run since.
+ * download, so a withdrawal counts even if no consent callback has run since;
+ * after a choice was made, a stored choice it can't read counts as no.
  * On previews and in development there is no gtag at all, and this does nothing.
  */
 
@@ -25,6 +26,7 @@ type AnalyticsWindow = {
   gtag?: (...args: unknown[]) => void;
   __mpAnalyticsLoaded?: boolean;
   __mpAnalyticsConsent?: boolean;
+  __mpConsentExpressed?: boolean;
   _iub?: unknown;
 };
 
@@ -38,7 +40,8 @@ export function trackFilterDownload(
   if (!w || w.__mpAnalyticsLoaded !== true || w.__mpAnalyticsConsent !== true) return false;
   if (typeof w.gtag !== 'function') return false;
   const stored = currentPreferences(w);
-  if (stored && !analyticsConsentGranted(stored)) return false;
+  // Once the visitor has made a choice, one that can't be read counts as no.
+  if (stored ? !analyticsConsentGranted(stored) : w.__mpConsentExpressed === true) return false;
   try {
     w.gtag('event', DOWNLOAD_EVENT, downloadEventParams(filterCount));
     return true;
