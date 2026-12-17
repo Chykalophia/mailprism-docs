@@ -24,7 +24,7 @@ Spam, stars them, and files them under a **Leads** label so they stand out.
 
 Click **Open this filter in the free builder** below, download the file and
 import it in Gmail. Or in Gmail, click **Show search options**, put
-`"form submission" OR "new submission" OR "new entry" OR "contact form"` in **Subject**, click
+`"form submission" OR "new submission" OR "contact form"` in **Subject**, click
 **Create filter**, and tick **Never send it to Spam**, **Star it**, **Always mark
 it as important** and **Apply the label** with a label called *Leads*.
 
@@ -43,8 +43,10 @@ it as important** and **Apply the label** with a label called *Leads*.
 <RecipeFilter id="contact-form-emails-spam-gmail" />
 
 **Check the subject first.** Most form tools put words like *form submission*
-or *new entry* (the WPForms default) in the subject, but yours may not. Open one of your form emails: if its subject
-has none of these words, put a word that's always in it in **Subject** instead.
+in the subject, but yours may not. WPForms, for one, starts its subjects with
+*New Entry*, which is too common a phrase to let past Spam on its own. Open one
+of your form emails: if its subject has none of these words, put a word that's
+always in it in **Subject** instead.
 Or, more exact still, put the address your form emails come from in **From**.
 
 **Keep it narrow.** **Never send it to Spam** means Gmail lets everything the
@@ -64,7 +66,7 @@ each one and click **Not spam**.
 ## Search for your form emails
 
 1. In Gmail, click **Show search options** at the right of the search box.
-2. In **Subject**, type `"form submission" OR "new submission" OR "new entry" OR "contact form"`,
+2. In **Subject**, type `"form submission" OR "new submission" OR "contact form"`,
    or the words your own form emails use.
 3. Click **Search** and check that only form emails show up.
 

@@ -242,7 +242,7 @@ test('hostile values next to a recipe name keep no name and stay plain text', ()
       // filter: Delete is never read, and a dropped value only matters where
       // the recipe uses that field.
       const own = {...EMPTY_FILTER, ...RECIPES[slug].spec};
-      const same = JSON.stringify(p.spec) === JSON.stringify(own);
+      const same = (Object.keys(EMPTY_FILTER) as Array<keyof FilterSpec>).every((k) => p.spec[k] === own[k]);
       assert.equal(p.recipe, same ? slug : null, `${slug} ${JSON.stringify(extra).slice(0, 40)}`);
       if ('from' in extra) {
         assert.equal(p.spec.from, script);
@@ -301,7 +301,7 @@ test('every recipe is ready, deletes nothing, and reads back from its own link',
 
 test('the recipes\u2019 Gmail searches', () => {
   const s = (slug: keyof typeof RECIPES) => searchQuery({...EMPTY_FILTER, ...RECIPES[slug].spec});
-  assert.equal(s('contact-form-emails-spam-gmail'), 'subject:("form submission" OR "new submission" OR "new entry" OR "contact form")');
+  assert.equal(s('contact-form-emails-spam-gmail'), 'subject:("form submission" OR "new submission" OR "contact form")');
   assert.equal(s('calendly-booking-emails-gmail'), 'from:(notifications@calendly.com)');
   assert.equal(s('google-docs-comments-gmail'), 'from:(comments-noreply@docs.google.com)');
   assert.equal(s('email-attachments-gmail'), '-{unsubscribe filename:ics} has:attachment');

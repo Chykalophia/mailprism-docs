@@ -26,7 +26,7 @@ export const RECIPES = {
     title: 'Keep contact form emails out of Spam',
     summary: 'Never sends form submissions to Spam, and labels and stars them',
     spec: {
-      subject: '"form submission" OR "new submission" OR "new entry" OR "contact form"',
+      subject: '"form submission" OR "new submission" OR "contact form"',
       applyLabel: true,
       label: 'Leads',
       star: true,
