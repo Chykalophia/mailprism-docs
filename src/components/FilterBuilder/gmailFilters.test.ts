@@ -216,6 +216,8 @@ test('senders separated by commas, semicolons or lines become an OR list', () =>
   assert.equal(addressList('a@x.com OR b@y.com'), 'a@x.com OR b@y.com');
   assert.equal(addressList('{a@x.com b@y.com}'), '{a@x.com b@y.com}');
   assert.equal(addressList('"Doe, Jane"'), '"Doe, Jane"');
+  assert.equal(addressList('boss@x.com, "Doe, Jane"'), 'boss@x.com OR "Doe, Jane"');
+  assert.equal(addressList('"Doe, Jane"; a@x.com'), '"Doe, Jane" OR a@x.com');
 });
 
 test('the search string matches the filter', () => {

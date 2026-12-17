@@ -120,12 +120,26 @@ export function cleanText(value: string): string {
  */
 export function addressList(value: string): string {
   const text = xmlSafe(value);
-  if (/[{}()"]|\bOR\b/.test(text)) return cleanText(text);
-  const parts = text
-    .split(/[,;\n]+/)
+  // Grouped or already-joined input is left as typed.
+  if (/[{}()]|\bOR\b/.test(text)) return cleanText(text);
+  // Split on commas, semicolons and new lines, but not inside "quoted names".
+  const parts: string[] = [];
+  let current = '';
+  let quoted = false;
+  for (const ch of text) {
+    if (ch === '"') quoted = !quoted;
+    if (!quoted && (ch === ',' || ch === ';' || ch === '\n')) {
+      parts.push(current);
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  parts.push(current);
+  return parts
     .map((p) => cleanText(p))
-    .filter(Boolean);
-  return parts.join(' OR ');
+    .filter(Boolean)
+    .join(' OR ');
 }
 
 /** Escapes text for an XML attribute in single or double quotes. */
