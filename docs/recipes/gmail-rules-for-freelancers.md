@@ -67,7 +67,10 @@ Good to know before you start:
   [Gmail search builder](https://mailprism.ai/tools/gmail-search-builder?utm_source=docs-gmail-rules-for-freelancers&utm_medium=guide). Both run in your browser, with no sign-up.
   Or start from the **[Gmail filter starter pack](./gmail-filter-templates.md)**:
   ten ready-made filters in one file, for newsletters, receipts, shipping,
-  social, notifications, calendar replies and more.
+  social, notifications, calendar replies and more. For filters of your own
+  design, the **[Gmail filter builder](./gmail-filter-builder.mdx)** on this
+  site takes any senders, words, attachment or size and downloads them as one
+  file to import.
 
 ## Notifications from tools
 

@@ -1,0 +1,334 @@
+import React, {useEffect, useId, useRef, useState} from 'react';
+import {
+  EMPTY_FILTER,
+  buildFiltersXml,
+  gmailSearchUrl,
+  isReady,
+  problems,
+  searchQuery,
+  warnings,
+  type FilterSpec,
+  type SizeOperator,
+} from './gmailFilters';
+import styles from './styles.module.css';
+
+type Row = {key: number; spec: FilterSpec};
+
+/** Gmail's own name for the file it exports, so the import screen looks familiar. */
+const FILE_NAME = 'mailFilters.xml';
+
+/**
+ * The Gmail filter builder. Everything stays in this page's memory: nothing is
+ * sent, stored or put in an address. No <form> and no link carries what the
+ * visitor types, so page analytics have nothing of it to pick up.
+ */
+export default function FilterBuilder() {
+  const next = useRef(2);
+  const [rows, setRows] = useState<Row[]>([{key: 1, spec: {...EMPTY_FILTER}}]);
+  const [notice, setNotice] = useState('');
+  const [focusKey, setFocusKey] = useState<number | null>(null);
+
+  // After "Add another filter", move focus to the new filter's first box.
+  useEffect(() => {
+    if (focusKey === null) return;
+    document.getElementById(`fb-${focusKey}-from`)?.focus();
+    setFocusKey(null);
+  }, [focusKey]);
+
+  const update = (key: number, change: Partial<FilterSpec>) =>
+    setRows((rs) => rs.map((r) => (r.key === key ? {...r, spec: {...r.spec, ...change}} : r)));
+  const add = () => {
+    const key = next.current++;
+    setRows((rs) => [...rs, {key, spec: {...EMPTY_FILTER}}]);
+    setNotice(`Filter ${rows.length + 1} added.`);
+    setFocusKey(key);
+  };
+  const remove = (key: number, n: number) => {
+    setRows((rs) => rs.filter((r) => r.key !== key));
+    setNotice(`Filter ${n} removed.`);
+  };
+
+  const ready = rows.filter((r) => isReady(r.spec)).length;
+  const download = () => {
+    const xml = buildFiltersXml(rows.map((r) => r.spec));
+    const url = URL.createObjectURL(new Blob([xml], {type: 'application/xml'}));
+    // A link that isn't on the page: click tracking never sees it.
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = FILE_NAME;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setNotice(`Downloaded ${FILE_NAME} with ${ready} filter${ready === 1 ? '' : 's'}.`);
+  };
+
+  return (
+    <div className={styles.builder}>
+      {rows.map((r, i) => (
+        <FilterCard
+          key={r.key}
+          id={r.key}
+          n={i + 1}
+          spec={r.spec}
+          onChange={(c) => update(r.key, c)}
+          onRemove={rows.length > 1 ? () => remove(r.key, i + 1) : undefined}
+        />
+      ))}
+
+      <button type="button" className={styles.secondary} onClick={add}>
+        + Add another filter
+      </button>
+
+      <section className={styles.result} aria-labelledby="fb-result-title">
+        <h3 id="fb-result-title" className={styles.resultTitle}>
+          Your filter file
+        </h3>
+        <p className={styles.resultLine}>
+          {ready === 0
+            ? 'No filter is ready yet. Each filter needs something to match and something to do.'
+            : `${ready} of ${rows.length} filter${rows.length === 1 ? '' : 's'} ready to go in the file.`}
+          {ready > 0 && ready < rows.length && ' The others are left out until they\u2019re finished.'}
+        </p>
+        <button type="button" className={styles.primary} onClick={download} disabled={ready === 0}>
+          Download {FILE_NAME}
+        </button>
+        <p className={styles.privacy}>
+          This builder runs in your browser. What you type isn&rsquo;t sent to MailPrism or anyone
+          else, and isn&rsquo;t saved: reload the page and it&rsquo;s gone.
+        </p>
+      </section>
+      <p className={styles.srOnly} role="status" aria-live="polite">
+        {notice}
+      </p>
+    </div>
+  );
+}
+
+type CardProps = {
+  id: number;
+  n: number;
+  spec: FilterSpec;
+  onChange: (change: Partial<FilterSpec>) => void;
+  onRemove?: () => void;
+};
+
+function FilterCard({id, n, spec, onChange, onRemove}: CardProps) {
+  const base = `fb-${id}`;
+  const query = searchQuery(spec);
+  const issues = problems(spec);
+  const notes = warnings(spec);
+  const touched = JSON.stringify(spec) !== JSON.stringify(EMPTY_FILTER);
+
+  return (
+    <section className={styles.card} aria-labelledby={`${base}-title`}>
+      <div className={styles.cardHead}>
+        <h3 id={`${base}-title`} className={styles.cardTitle}>
+          Filter {n}
+          {isReady(spec) ? (
+            <span className="mp-pill mp-pill--green">Ready</span>
+          ) : (
+            <span className="mp-pill mp-pill--gray">Not ready</span>
+          )}
+        </h3>
+        {onRemove && (
+          <button type="button" className={styles.link} onClick={onRemove}>
+            Remove filter {n}
+          </button>
+        )}
+      </div>
+
+      <fieldset className={styles.group}>
+        <legend>Match email that</legend>
+        <Text id={`${base}-from`} label="From" value={spec.from} onChange={(v) => onChange({from: v})}
+          hint="Addresses or domains, separated by commas: boss@example.com, @client.com" />
+        <Text id={`${base}-to`} label="To" value={spec.to} onChange={(v) => onChange({to: v})}
+          hint="Useful for an alias or a shared address: billing@yourcompany.com" />
+        <Text id={`${base}-subject`} label="Subject" value={spec.subject} onChange={(v) => onChange({subject: v})}
+          hint="Words in the subject line: invoice" />
+        <Text id={`${base}-has`} label="Has the words" value={spec.hasWords} onChange={(v) => onChange({hasWords: v})}
+          hint={'Anywhere in the email. Use quotes for a phrase: "order confirmation"'} />
+        <Text id={`${base}-not`} label={"Doesn\u2019t have"} value={spec.doesNotHave}
+          onChange={(v) => onChange({doesNotHave: v})}
+          hint="Email with any of these words is left out: receipt invoice" />
+        <div className={styles.inline}>
+          <Check id={`${base}-att`} label="Has attachment" checked={spec.hasAttachment}
+            onChange={(v) => onChange({hasAttachment: v})} />
+        </div>
+        <div className={styles.sizeRow}>
+          <label htmlFor={`${base}-sizeop`} className={styles.label}>
+            Size
+          </label>
+          <select
+            id={`${base}-sizeop`}
+            className={styles.select}
+            value={spec.sizeOperator}
+            onChange={(e) => onChange({sizeOperator: e.target.value as SizeOperator})}
+          >
+            <option value="">Any size</option>
+            <option value="larger">Larger than</option>
+            <option value="smaller">Smaller than</option>
+          </select>
+          {spec.sizeOperator && (
+            <>
+              <input
+                id={`${base}-size`}
+                className={styles.number}
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={spec.sizeMb}
+                onChange={(e) => onChange({sizeMb: e.target.value})}
+                aria-label="Size in MB"
+              />
+              <span aria-hidden="true">MB</span>
+            </>
+          )}
+        </div>
+      </fieldset>
+
+      <fieldset className={styles.group}>
+        <legend>Then</legend>
+        <div className={styles.checks}>
+          <div className={styles.wide}>
+            <Check id={`${base}-labelon`} label="Apply the label" checked={spec.applyLabel}
+              onChange={(v) => onChange({applyLabel: v})} />
+            {spec.applyLabel && (
+              <div className={styles.nested}>
+                <Text id={`${base}-label`} label="Label name" value={spec.label}
+                  onChange={(v) => onChange({label: v})}
+                  hint="A slash makes a nested label: Clients/Acme" />
+              </div>
+            )}
+          </div>
+          <Check id={`${base}-archive`} label="Skip the Inbox (Archive it)" checked={spec.skipInbox}
+            onChange={(v) => onChange({skipInbox: v})} />
+          <Check id={`${base}-read`} label="Mark as read" checked={spec.markRead}
+            onChange={(v) => onChange({markRead: v})} />
+          <Check id={`${base}-star`} label="Star it" checked={spec.star} onChange={(v) => onChange({star: v})} />
+          <Check id={`${base}-important`} label="Always mark it as important" checked={spec.markImportant}
+            onChange={(v) => onChange({markImportant: v})} />
+          <Check id={`${base}-spam`} label="Never send it to Spam" checked={spec.neverSpam}
+            onChange={(v) => onChange({neverSpam: v})} />
+          <Check id={`${base}-delete`} label="Delete it" checked={spec.delete}
+            onChange={(v) => onChange({delete: v})} />
+        </div>
+      </fieldset>
+
+      {query && <SearchBox base={base} spec={spec} query={query} />}
+
+      {touched && issues.length > 0 && (
+        <ul className={styles.issues} aria-label={`What filter ${n} still needs`}>
+          {issues.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+      {notes.length > 0 && (
+        <ul className={styles.notes} aria-label={`Notes on filter ${n}`}>
+          {notes.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function SearchBox({base, spec, query}: {base: string; spec: FilterSpec; query: string}) {
+  const [copied, setCopied] = useState(false);
+  const outId = `${base}-search`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(query);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // No clipboard access: select the text so the visitor can copy it.
+      const el = document.getElementById(outId);
+      const range = document.createRange();
+      if (el) {
+        range.selectNodeContents(el);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+      }
+    }
+  };
+  // window.open, not a link: the search never appears in a link on the page.
+  const tryIt = () => window.open(gmailSearchUrl(spec), '_blank', 'noopener,noreferrer');
+
+  return (
+    <div className={styles.search}>
+      <p className={styles.label} id={`${outId}-label`}>
+        The same search in Gmail
+      </p>
+      <code id={outId} className={styles.query} aria-labelledby={`${outId}-label`}>
+        {query}
+      </code>
+      <div className={styles.searchActions}>
+        <button type="button" className={styles.secondary} onClick={copy}>
+          {copied ? 'Copied' : 'Copy search'}
+        </button>
+        <button type="button" className={styles.secondary} onClick={tryIt}>
+          Try it in Gmail
+          <span className={styles.srOnly}> (opens in a new tab)</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Text({
+  id,
+  label,
+  value,
+  onChange,
+  hint,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  hint?: string;
+}) {
+  const hintId = useId();
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id} className={styles.label}>
+        {label}
+      </label>
+      <input
+        id={id}
+        className={styles.input}
+        type="text"
+        autoComplete="off"
+        spellCheck={false}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-describedby={hint ? hintId : undefined}
+      />
+      {hint && (
+        <p id={hintId} className={styles.hint}>
+          {hint}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Check({
+  id,
+  label,
+  checked,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <label htmlFor={id} className={styles.check}>
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>{label}</span>
+    </label>
+  );
+}

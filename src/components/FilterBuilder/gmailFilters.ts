@@ -1,0 +1,311 @@
+/**
+ * Builds Gmail filters: the file Gmail's "Import filters" accepts
+ * (mailFilters.xml) and the matching Gmail search string.
+ *
+ * The file is the Atom feed Gmail itself writes under Settings → Filters and
+ * Blocked Addresses → Export: one <entry> per filter, each a list of
+ * <apps:property name="…" value="…"/>. Property names and values follow
+ * Gmail's own exports as recorded by three public tools that write files Gmail
+ * imports: gmailctl (Go), gmail-britta (Ruby) and gmail_filter_manager
+ * (Python), whose test file is a real Gmail export.
+ *
+ * Everything here is pure and runs in the browser: nothing is sent anywhere.
+ * No forwarding: this page never writes forwardTo.
+ */
+
+export type SizeOperator = '' | 'larger' | 'smaller';
+
+/** One filter as the visitor fills it in. */
+export type FilterSpec = {
+  from: string;
+  to: string;
+  subject: string;
+  hasWords: string;
+  doesNotHave: string;
+  hasAttachment: boolean;
+  sizeOperator: SizeOperator;
+  /** Whole megabytes, as typed. Used only with a sizeOperator. */
+  sizeMb: string;
+  skipInbox: boolean;
+  markRead: boolean;
+  star: boolean;
+  applyLabel: boolean;
+  label: string;
+  delete: boolean;
+  neverSpam: boolean;
+  markImportant: boolean;
+};
+
+export const EMPTY_FILTER: FilterSpec = {
+  from: '',
+  to: '',
+  subject: '',
+  hasWords: '',
+  doesNotHave: '',
+  hasAttachment: false,
+  sizeOperator: '',
+  sizeMb: '',
+  skipInbox: false,
+  markRead: false,
+  star: false,
+  applyLabel: false,
+  label: '',
+  delete: false,
+  neverSpam: false,
+  markImportant: false,
+};
+
+/** Gmail's own label names, which a filter can't create as a label of yours. */
+export const RESERVED_LABELS = [
+  'inbox',
+  'starred',
+  'snoozed',
+  'important',
+  'sent',
+  'sent mail',
+  'scheduled',
+  'drafts',
+  'all mail',
+  'spam',
+  'trash',
+  'bin',
+  'chats',
+];
+
+/**
+ * Searches longer than this may be refused or cut by Gmail. Google publishes
+ * no limit; reports put it between 1,500 and 2,000 characters, so warn early.
+ */
+export const LONG_SEARCH = 1500;
+
+/** Characters XML 1.0 does not allow at all, even escaped. Lone surrogates are handled below. */
+// eslint-disable-next-line no-control-regex
+const INVALID_XML_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
+
+/** Drops characters XML refuses, including halves of broken emoji (lone surrogates). */
+function xmlSafe(value: string): string {
+  let out = '';
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(i + 1);
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        out += value[i] + value[i + 1];
+        i++;
+      }
+      continue;
+    }
+    if (code >= 0xdc00 && code <= 0xdfff) continue;
+    out += value[i];
+  }
+  return out.replace(INVALID_XML_CHARS, '');
+}
+
+/** One line of text: no characters XML refuses, runs of white space made one space, trimmed. */
+export function cleanText(value: string): string {
+  return xmlSafe(value).replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Senders or recipients typed with commas, semicolons or new lines between
+ * them become Gmail's "a OR b". Text that already uses OR, braces or quotes is
+ * left as typed.
+ */
+export function addressList(value: string): string {
+  const text = xmlSafe(value);
+  if (/[{}()"]|\bOR\b/.test(text)) return cleanText(text);
+  const parts = text
+    .split(/[,;\n]+/)
+    .map((p) => cleanText(p))
+    .filter(Boolean);
+  return parts.join(' OR ');
+}
+
+/** Escapes text for an XML attribute in single or double quotes. */
+export function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/** The size as a whole number of megabytes, or null if it isn't one. */
+export function sizeValue(spec: FilterSpec): number | null {
+  if (!spec.sizeOperator) return null;
+  const text = spec.sizeMb.trim();
+  if (!/^\d{1,4}$/.test(text)) return null;
+  const n = Number(text);
+  return n >= 1 ? n : null;
+}
+
+type Clean = {
+  from: string;
+  to: string;
+  subject: string;
+  hasWords: string;
+  doesNotHave: string;
+  label: string;
+};
+
+function clean(spec: FilterSpec): Clean {
+  return {
+    from: addressList(spec.from),
+    to: addressList(spec.to),
+    subject: cleanText(spec.subject),
+    hasWords: cleanText(spec.hasWords),
+    doesNotHave: cleanText(spec.doesNotHave),
+    label: spec.applyLabel ? cleanText(spec.label) : '',
+  };
+}
+
+function hasCondition(spec: FilterSpec, c: Clean): boolean {
+  return Boolean(
+    c.from || c.to || c.subject || c.hasWords || spec.hasAttachment || sizeValue(spec) !== null,
+  );
+}
+
+function hasAction(spec: FilterSpec, c: Clean): boolean {
+  return Boolean(
+    spec.skipInbox ||
+      spec.markRead ||
+      spec.star ||
+      c.label ||
+      spec.delete ||
+      spec.neverSpam ||
+      spec.markImportant,
+  );
+}
+
+/**
+ * What stops this filter from going in the file, in plain words. An empty
+ * list means it is ready.
+ */
+export function problems(spec: FilterSpec): string[] {
+  const c = clean(spec);
+  const out: string[] = [];
+  if (spec.sizeOperator && sizeValue(spec) === null) {
+    out.push('Type the size as a whole number of MB, like 10.');
+  }
+  if (!hasCondition(spec, c)) {
+    out.push(
+      c.doesNotHave
+        ? 'Add something the email has, too. With only \u201cDoesn\u2019t have\u201d, the filter would catch almost all your email.'
+        : 'Add at least one thing to match, like a sender or a word.',
+    );
+  }
+  if (spec.applyLabel && !c.label) out.push('Type a name for the label.');
+  if (c.label && RESERVED_LABELS.includes(c.label.toLowerCase())) {
+    out.push(`\u201c${c.label}\u201d is one of Gmail\u2019s own names. Pick another label name.`);
+  }
+  if (!hasAction(spec, c) && !(spec.applyLabel && !c.label)) {
+    out.push('Pick at least one thing for Gmail to do.');
+  }
+  return out;
+}
+
+/** Things worth knowing that don't stop the filter. */
+export function warnings(spec: FilterSpec): string[] {
+  const out: string[] = [];
+  if (spec.delete) {
+    out.push('Delete sends matching email to Trash, which Gmail empties after 30 days.');
+  }
+  if (searchQuery(spec).length > LONG_SEARCH) {
+    out.push(
+      'This search is very long. Gmail may refuse it: split the senders or words into two filters.',
+    );
+  }
+  return out;
+}
+
+export function isReady(spec: FilterSpec): boolean {
+  return problems(spec).length === 0;
+}
+
+/**
+ * The Gmail search that matches the same email, as Gmail shows it for a
+ * filter: from:(…) to:(…) subject:(…) words -{…} has:attachment larger:10M.
+ */
+export function searchQuery(spec: FilterSpec): string {
+  const c = clean(spec);
+  const parts: string[] = [];
+  if (c.from) parts.push(`from:(${c.from})`);
+  if (c.to) parts.push(`to:(${c.to})`);
+  if (c.subject) parts.push(`subject:(${c.subject})`);
+  if (c.hasWords) parts.push(c.hasWords);
+  if (c.doesNotHave) parts.push(`-{${c.doesNotHave}}`);
+  if (spec.hasAttachment) parts.push('has:attachment');
+  const size = sizeValue(spec);
+  if (size !== null) parts.push(`${spec.sizeOperator === 'smaller' ? 'smaller' : 'larger'}:${size}M`);
+  return parts.join(' ');
+}
+
+/** A Gmail web address that runs the search, to check what it catches. */
+export function gmailSearchUrl(spec: FilterSpec): string {
+  return `https://mail.google.com/mail/u/0/#search/${encodeURIComponent(searchQuery(spec))}`;
+}
+
+/** [name, value] pairs for one filter, in the order Gmail writes them. */
+export function properties(spec: FilterSpec): Array<[string, string]> {
+  const c = clean(spec);
+  const out: Array<[string, string]> = [];
+  if (c.from) out.push(['from', c.from]);
+  if (c.to) out.push(['to', c.to]);
+  if (c.subject) out.push(['subject', c.subject]);
+  if (c.hasWords) out.push(['hasTheWord', c.hasWords]);
+  if (c.doesNotHave) out.push(['doesNotHaveTheWord', c.doesNotHave]);
+  if (spec.hasAttachment) out.push(['hasAttachment', 'true']);
+  if (c.label) out.push(['label', c.label]);
+  if (spec.skipInbox) out.push(['shouldArchive', 'true']);
+  if (spec.markRead) out.push(['shouldMarkAsRead', 'true']);
+  if (spec.star) out.push(['shouldStar', 'true']);
+  if (spec.delete) out.push(['shouldTrash', 'true']);
+  if (spec.neverSpam) out.push(['shouldNeverSpam', 'true']);
+  if (spec.markImportant) out.push(['shouldAlwaysMarkAsImportant', 'true']);
+  // Gmail's own export always carries an operator and a unit, and the size
+  // only when the filter has one: s_sl is "greater than", s_ss "less than",
+  // s_smb megabytes.
+  const size = sizeValue(spec);
+  if (size !== null) out.push(['size', String(size)]);
+  out.push(['sizeOperator', spec.sizeOperator === 'smaller' ? 's_ss' : 's_sl']);
+  out.push(['sizeUnit', 's_smb']);
+  return out;
+}
+
+/** Gmail's timestamps carry no milliseconds: 2026-12-17T01:22:54Z. */
+function stamp(now: Date): string {
+  return now.toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+/**
+ * The whole mailFilters.xml for the filters that are ready, in the order
+ * given. Filters that aren't ready are left out.
+ */
+export function buildFiltersXml(specs: FilterSpec[], now: Date = new Date()): string {
+  const ready = specs.filter(isReady);
+  const when = stamp(now);
+  const base = now.getTime();
+  const lines: string[] = [
+    "<?xml version='1.0' encoding='UTF-8'?><feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>",
+    '\t<title>Mail Filters</title>',
+    `\t<id>tag:mail.google.com,2008:filters:${ready.map((_, i) => base + i).join(',')}</id>`,
+    `\t<updated>${when}</updated>`,
+  ];
+  ready.forEach((spec, i) => {
+    lines.push(
+      '\t<entry>',
+      "\t\t<category term='filter'></category>",
+      '\t\t<title>Mail Filter</title>',
+      `\t\t<id>tag:mail.google.com,2008:filter:${base + i}</id>`,
+      `\t\t<updated>${when}</updated>`,
+      '\t\t<content></content>',
+    );
+    for (const [name, value] of properties(spec)) {
+      lines.push(`\t\t<apps:property name='${name}' value='${escapeXml(value)}'/>`);
+    }
+    lines.push('\t</entry>');
+  });
+  lines.push('</feed>', '');
+  return lines.join('\n');
+}
