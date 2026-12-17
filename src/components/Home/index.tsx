@@ -120,6 +120,10 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className={styles.note}>
+            New to MailPrism? <Link to="/about">MailPrism at a glance</Link> says what it does, who it&rsquo;s for and
+            what it costs.
+          </p>
           <p className={styles.note}>Guides have a Step by step view that ticks off each step as you go.</p>
         </section>
 

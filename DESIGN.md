@@ -184,3 +184,18 @@ These are requirements, not suggestions.
 - **Never publish unverified specifics.** Prices, quotas, and limits live on the
   live pricing/billing pages — link to them rather than hardcoding numbers that go
   stale or wrong.
+
+## 8. Pages for AI assistants
+
+- **`/about` (MailPrism at a glance)** answers what people ask an assistant
+  before they try MailPrism. Each answer opens with one plain paragraph that
+  says the whole answer; that paragraph is also the page's FAQ structured data
+  (`src/components/About/structuredData.ts`), and a test fails if the two
+  differ. Change both together.
+- **`/llms.txt` and `/llms-full.txt`** are written at build time
+  (`src/llms/`): an index of the best pages, with each page's own title and
+  description, and the full text of the key pages. To list a new page, add its
+  doc id to `SECTIONS` (or `FULL_TEXT_IDS`) in `src/llms/build.ts`. A page that
+  doesn't exist fails the build.
+- Claim only what ships, as everywhere: no certifications, ratings or user
+  counts.
