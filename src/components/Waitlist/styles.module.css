@@ -20,7 +20,8 @@
   color: var(--mp-accent);
 }
 
-.title {
+/* An h3, styled here rather than as the page's own headings (.markdown h3). */
+.box .title {
   margin: 0 0 0.35rem !important;
   font-size: calc(1.15rem * var(--mp-read-scale, 1));
   font-weight: 650;

@@ -70,7 +70,7 @@ export function analyticsConsentGranted(
  * The visitor's stored choice as iubenda holds it right now, from its public
  * JS API (_iub.cs.api.getPreferences()), or null when iubenda hasn't loaded,
  * offers no such call or fails. Used by the consent callbacks below and, at the
- * moment of a download, by FilterBuilder/track.ts.
+ * moment of an event, by analytics/events.ts.
  *
  * Kept free of outside references and of TypeScript-only syntax in its body:
  * consentScript() inlines it with toString().
@@ -120,7 +120,7 @@ function loadAnalytics() {
   document.head.appendChild(ga);
 }
 var currentPreferences = (${currentPreferences.toString()});
-// The visitor's current choice, kept for page events (FilterBuilder/track.ts):
+// The visitor's current choice, kept for page events (analytics/events.ts):
 // a later "no" turns them off even though GA4 stays loaded. Every callback
 // iubenda documents for a choice, a change of it or a rejection lands here, so
 // a withdrawal counts whichever of them iubenda calls: on the banner, in the
@@ -132,14 +132,15 @@ var currentPreferences = (${currentPreferences.toString()});
 //   'expressed': a choice was made. The preference passed and the stored one
 //                must both allow it, where readable; with neither, stay off.
 //   'rejected':  stay off unless iubenda's stored choice grants Measurement.
-// __mpConsentExpressed tells track.ts that a choice exists, so a stored choice
-// it can't read at download time means no, not "none needed".
+// __mpConsentExpressed tells analytics/events.ts that a choice exists (passed
+// or stored), so a stored choice it can't read at event time means no, not
+// "none needed".
 function syncAnalyticsConsent(kind, preference) {
   var pref = preference && typeof preference === 'object' ? preference : null;
   var stored = currentPreferences(window);
   var granted;
   if (kind === 'notNeeded') {
-    if (pref) window.__mpConsentExpressed = true;
+    if (pref || stored) window.__mpConsentExpressed = true;
     granted = analyticsConsentGranted(pref || stored);
   } else {
     window.__mpConsentExpressed = true;

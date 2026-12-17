@@ -91,9 +91,9 @@ export default function JoinWaitlist() {
         <Icon name="mail" size={15} />
         Free waitlist
       </p>
-      <p id={titleId} className={styles.title}>
+      <h3 id={titleId} className={styles.title}>
         Get your invite to MailPrism
-      </p>
+      </h3>
       <p className={styles.lead}>
         MailPrism connects to your Gmail, runs your rules on new mail, and keeps track of the emails
         waiting on a reply. Joining the waitlist is free, with no card. We&rsquo;ll email

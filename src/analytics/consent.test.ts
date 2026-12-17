@@ -128,6 +128,16 @@ test('after a choice, a stored choice that cannot be read at download time count
   assert.equal(p.downloadEvents().length, 1);
 });
 
+test('reload with a stored choice and no preference passed: one that later cannot be read counts as no', () => {
+  const p = loadPage(ACCEPT);
+  p.callbacks.onPreferenceExpressedOrNotNeeded(undefined);
+  assert.equal(p.page.__mpConsentExpressed, true);
+  assert.equal(p.download(), true);
+  p.page._iub.cs.api = {getPreferences: () => { throw new Error('storage blocked'); }};
+  assert.equal(p.download(), false);
+  assert.equal(p.downloadEvents().length, 1);
+});
+
 test('a rejection of other purposes keeps Measurement when the visitor granted it', () => {
   const p = loadPage();
   const measurementOnly = {consent: false, purposes: {'1': true, '4': true, '5': false}};
