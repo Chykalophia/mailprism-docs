@@ -245,6 +245,8 @@ on the action. In MailPrism,
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. To clear what's

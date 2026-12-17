@@ -198,6 +198,8 @@ with the rule that answered it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **It won't argue with robots.** **Create Draft Reply** and **Send

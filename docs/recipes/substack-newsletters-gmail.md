@@ -98,6 +98,8 @@ without showing in your inbox.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 MailPrism can do the same with a rule on every plan, Free included (**Match**

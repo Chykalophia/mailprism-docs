@@ -206,6 +206,8 @@ want it. If you changed a rule, its next run in the
 
 </DoneWhen>
 
+<JoinWaitlist audience="user" />
+
 :::tip Want mail to skip the inbox on purpose?
 Moving low-priority mail out of your inbox is what built-in filters and rules
 are for. The difference is that MailPrism tells you which rule did it and why,

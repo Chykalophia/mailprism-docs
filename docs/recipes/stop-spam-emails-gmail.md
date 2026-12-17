@@ -223,6 +223,8 @@ reason.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **Who it never catches.** A **Trusted** contact, mail from your own connected

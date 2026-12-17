@@ -173,6 +173,8 @@ shows how much of your limit is used.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **No attachments.** The **Forward Email** action sends the text of each email,

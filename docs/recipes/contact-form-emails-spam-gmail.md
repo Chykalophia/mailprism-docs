@@ -91,6 +91,8 @@ Addresses**, and the next form email lands in your inbox with a star and the
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 A Gmail filter gets the enquiry to your inbox. It can't tell you which ones

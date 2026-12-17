@@ -97,6 +97,8 @@ Addresses**, and your DocuSign and Dropbox Sign emails show a star and the
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 MailPrism can match the same senders with a rule on every plan, Free included

@@ -234,6 +234,8 @@ caught it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **New mail only.** A rule acts on emails as they arrive. For mail you already

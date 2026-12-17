@@ -99,6 +99,8 @@ Addresses**, and your tax form emails show a star and the **Taxes** label.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 MailPrism can do the same with a rule on every plan, Free included (**Match**

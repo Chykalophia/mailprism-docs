@@ -211,6 +211,8 @@ of you on **Awaiting Reply**, or resolve the conversation (see below).
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Never miss a client's reply
 
 **Track Response Needed** is what turns the labels into a to-do list. Every

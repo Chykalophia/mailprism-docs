@@ -142,6 +142,8 @@ try does with your key.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## How BYOK works in MailPrism
 
 MailPrism is an app for Gmail that sorts your mail with rules and AI, tracks

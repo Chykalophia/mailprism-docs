@@ -85,6 +85,8 @@ Addresses**, and the **Attachments** label holds your emails with files.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 MailPrism has a **Has Attachment** condition for its rules, on every plan, Free

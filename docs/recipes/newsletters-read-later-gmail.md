@@ -185,6 +185,8 @@ lists each one, with the rule that moved it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know:**
 
 - **The built-in filter files the rest.** From the moment you connect, MailPrism's

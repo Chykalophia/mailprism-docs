@@ -173,6 +173,8 @@ summary on top whenever AI can run for it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **One email, not the whole thread.** Each summary is about a single email,

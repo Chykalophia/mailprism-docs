@@ -147,6 +147,8 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **What Trusted does in MailPrism:**
 
 | | Trusted sender |

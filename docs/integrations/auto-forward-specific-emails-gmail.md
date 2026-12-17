@@ -177,6 +177,8 @@ much of your limit is used.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **No attachments.** MailPrism's **Forward Email** action sends the email
