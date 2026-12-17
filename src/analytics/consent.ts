@@ -104,7 +104,10 @@ _iub.csConfiguration = {
   lang: 'en',
   callback: {
     onPreferenceExpressedOrNotNeeded: function (preference) {
-      if (analyticsConsentGranted(preference)) loadAnalytics();
+      // The visitor's current choice, kept for page events (FilterBuilder/track.ts):
+      // a later "no" turns them off even though GA4 stays loaded.
+      window.__mpAnalyticsConsent = analyticsConsentGranted(preference);
+      if (window.__mpAnalyticsConsent) loadAnalytics();
     }
   }
 };

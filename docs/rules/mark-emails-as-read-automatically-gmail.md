@@ -159,8 +159,8 @@ Swap the example addresses for real ones.
   filter.
 - **Several senders or kinds of mail?** The free
   **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)** on this site
-  makes one filter per kind of mail, with **Mark as read** ticked, and saves
-  them all in one file that Gmail imports.
+  makes one filter per kind of mail. Tick **Mark as read** on each one, and it
+  saves them all in one file that Gmail imports.
 - **Edit or delete it later** under **Settings → See all settings → Filters and
   Blocked Addresses**.
 

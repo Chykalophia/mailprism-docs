@@ -93,8 +93,9 @@ save with the rule switched on.
   from **Show search options**.
 - **Moving several kinds of mail?** The free
   **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)** on this site
-  makes a filter for each, with **Apply the label** and **Skip the Inbox**
-  ticked as you choose, and saves them all in one file that Gmail imports.
+  makes a filter for each. Tick **Apply the label** and **Skip the Inbox
+  (Archive it)** on each one, and it saves them all in one file that Gmail
+  imports.
 - **Only you see labels.** Google notes that labels are different from folders:
   the people you write to don't get them.
 - **Changing it later.** Your filters are under **Settings → See all settings →

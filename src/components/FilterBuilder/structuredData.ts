@@ -2,7 +2,8 @@
  * Structured data (schema.org JSON-LD) for the Gmail filter builder page, so
  * search engines can read it as a free web tool. Every field states a fact
  * about the builder itself: free, in the browser, no sign-up. No rating,
- * review or download count goes here, since none is collected.
+ * review or usage count goes here: there are no reviews, and the download
+ * count in GA4 (track.ts) is ours to read, not a public claim.
  */
 
 export const BUILDER_URL = 'https://docs.mailprism.ai/recipes/gmail-filter-builder';

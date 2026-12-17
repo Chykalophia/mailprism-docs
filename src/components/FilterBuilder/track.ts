@@ -3,8 +3,9 @@
  *
  * The event carries one number, how many filters went into the file, and
  * nothing the visitor typed: no address, word, subject or label. It is sent
- * only once GA4 has loaded, which consent.ts allows only with the visitor's
- * consent where that is needed, so nothing waits in the queue for a later yes.
+ * only while GA4 is loaded and the visitor's current choice allows analytics
+ * (both set by consent.ts), so nothing waits in the queue for a later yes, and
+ * a later no stops it, even though GA4 stays loaded on the page.
  * On previews and in development there is no gtag at all, and this does nothing.
  */
 
@@ -19,6 +20,7 @@ export function downloadEventParams(filterCount: number): {filter_count: number}
 type AnalyticsWindow = {
   gtag?: (...args: unknown[]) => void;
   __mpAnalyticsLoaded?: boolean;
+  __mpAnalyticsConsent?: boolean;
 };
 
 /** Sends the download event if GA4 is loaded; otherwise does nothing. Never throws. */
@@ -28,7 +30,8 @@ export function trackFilterDownload(
     ? undefined
     : (window as unknown as AnalyticsWindow),
 ): boolean {
-  if (!w || w.__mpAnalyticsLoaded !== true || typeof w.gtag !== 'function') return false;
+  if (!w || w.__mpAnalyticsLoaded !== true || w.__mpAnalyticsConsent !== true) return false;
+  if (typeof w.gtag !== 'function') return false;
   try {
     w.gtag('event', DOWNLOAD_EVENT, downloadEventParams(filterCount));
     return true;

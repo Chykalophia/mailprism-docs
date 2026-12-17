@@ -2,9 +2,16 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DOWNLOAD_EVENT, downloadEventParams, trackFilterDownload} from './track.ts';
 
-function fakeWindow(loaded: boolean) {
+function fakeWindow(loaded: boolean, consent = loaded) {
   const calls: unknown[][] = [];
-  return {calls, w: {__mpAnalyticsLoaded: loaded, gtag: (...args: unknown[]) => calls.push(args)}};
+  return {
+    calls,
+    w: {
+      __mpAnalyticsLoaded: loaded,
+      __mpAnalyticsConsent: consent,
+      gtag: (...args: unknown[]) => calls.push(args),
+    },
+  };
 }
 
 test('sends one event with only the filter count once GA4 has loaded', () => {
@@ -23,13 +30,23 @@ test('sends nothing before GA4 has loaded, as before consent', () => {
   assert.equal(calls.length, 0);
 });
 
+test('sends nothing after the visitor withdraws consent, though GA4 stays loaded', () => {
+  const {calls, w} = fakeWindow(true, false);
+  assert.equal(trackFilterDownload(2, w), false);
+  assert.equal(calls.length, 0);
+});
+
 test('does nothing without gtag or a window, as on previews and at build time', () => {
-  assert.equal(trackFilterDownload(1, {__mpAnalyticsLoaded: true}), false);
+  assert.equal(trackFilterDownload(1, {__mpAnalyticsLoaded: true, __mpAnalyticsConsent: true}), false);
   assert.equal(trackFilterDownload(1, undefined), false);
 });
 
 test('a failing gtag never breaks the download', () => {
-  const w = {__mpAnalyticsLoaded: true, gtag: () => { throw new Error('blocked'); }};
+  const w = {
+    __mpAnalyticsLoaded: true,
+    __mpAnalyticsConsent: true,
+    gtag: () => { throw new Error('blocked'); },
+  };
   assert.equal(trackFilterDownload(1, w), false);
 });
 
