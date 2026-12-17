@@ -21,17 +21,6 @@ type Row = {key: number; spec: FilterSpec};
 /** Gmail's own name for the file it exports, so the import screen looks familiar. */
 const FILE_NAME = 'mailFilters.xml';
 
-/**
- * The Gmail filter builder. Everything stays in this page's memory: nothing is
- * sent, stored or put in an address. No <form> and no link carries what the
- * visitor types, so page analytics have nothing of it to pick up. A download
- * sends GA4 one event with the number of filters in the file and, when the
- * visitor came from a recipe page, that recipe's name (see track.ts).
- *
- * A link can open the builder with one filter filled in, from the page
- * address (see prefill.ts): the recipe pages do. The address is read, never
- * written: what the visitor changes afterwards stays out of it.
- */
 /** What the page says, and the status region announces, after a prefill. */
 function prefillMessage(recipe: string | null): string {
   const title = recipe ? RECIPES[recipe as keyof typeof RECIPES]?.title : undefined;
@@ -40,6 +29,18 @@ function prefillMessage(recipe: string | null): string {
     : 'Filter 1 is filled in from the link you followed.';
 }
 
+/**
+ * The Gmail filter builder. Everything stays in this page's memory: nothing is
+ * sent, stored or put in an address. No <form> and no link carries what the
+ * visitor types, so page analytics have nothing of it to pick up. A download
+ * sends GA4 one event with the number of filters in the file and, while the
+ * filter a recipe page filled in is still there, that recipe's name (see
+ * track.ts).
+ *
+ * A link can open the builder with one filter filled in, from the page
+ * address (see prefill.ts): the recipe pages do. The address is read, never
+ * written: what the visitor changes afterwards stays out of it.
+ */
 export default function FilterBuilder() {
   const next = useRef(2);
   const [rows, setRows] = useState<Row[]>([{key: 1, spec: {...EMPTY_FILTER}}]);
@@ -55,7 +56,7 @@ export default function FilterBuilder() {
   // An address with no filter in it clears a filter an earlier address filled.
   useEffect(() => {
     const p = readPrefill(search);
-    setRecipe(p.recipe);
+    setRecipe(p.filled ? p.recipe : null);
     if (!p.filled) {
       if (prefilledRef.current !== null) {
         prefilledRef.current = null;
@@ -95,6 +96,11 @@ export default function FilterBuilder() {
     addButton.current?.focus();
   };
 
+  // The notice, and the recipe on the download count, last only while the
+  // filled-in filter is still there (it is always Filter 1). Edits to it keep
+  // both: the visitor still started from that recipe.
+  const showPrefilled = prefilledKey !== null && rows.some((r) => r.key === prefilledKey);
+
   const ready = rows.filter((r) => isReady(r.spec)).length;
   const download = () => {
     const xml = buildFiltersXml(rows.map((r) => r.spec));
@@ -106,12 +112,9 @@ export default function FilterBuilder() {
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
     // Counts the download in GA4, with the number of filters and nothing typed.
-    trackFilterDownload(ready, undefined, recipe);
+    trackFilterDownload(ready, undefined, showPrefilled ? recipe : null);
     setNotice(`Downloaded ${FILE_NAME} with ${ready} filter${ready === 1 ? '' : 's'}.`);
   };
-
-  // Shown only while the filled-in filter is still there (it is always Filter 1).
-  const showPrefilled = prefilledKey !== null && rows.some((r) => r.key === prefilledKey);
 
   return (
     <div className={styles.builder}>

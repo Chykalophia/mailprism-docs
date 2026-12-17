@@ -47,7 +47,7 @@ The emails stay in your inbox; the label is for finding them later.
 - **Only PDFs.** Put `filename:pdf` in **Has the words**. Gmail's
   `filename:` finds attachments by name or file type.
 - **Only from clients.** Put your clients' addresses or domains in **From**, like
-  `@acme.com, @studio.example`, and you get a client files label.
+  `@acme.com OR @studio.example`, and you get a client files label.
 - **Leave out more.** Words in **Doesn't have** keep an email out if it has
   any of them. A client email that happens to say *unsubscribe* gets left out
   too, so check the label now and then.
