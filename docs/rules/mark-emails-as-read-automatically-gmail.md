@@ -157,6 +157,10 @@ Swap the example addresses for real ones.
   writes one from plain choices, like senders, subject words or attachments.
   Paste it into Gmail's search box and check the results before you make the
   filter.
+- **Several senders or kinds of mail?** The free
+  **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)** on this site
+  makes one filter per kind of mail, with **Mark as read** ticked, and saves
+  them all in one file that Gmail imports.
 - **Edit or delete it later** under **Settings → See all settings → Filters and
   Blocked Addresses**.
 

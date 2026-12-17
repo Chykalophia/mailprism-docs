@@ -91,6 +91,10 @@ save with the rule switched on.
   writes the search from plain choices, like senders, subject words or
   attachments. Paste it into Gmail's search box, check the results, and carry on
   from **Show search options**.
+- **Moving several kinds of mail?** The free
+  **[Gmail filter builder](../recipes/gmail-filter-builder.mdx)** on this site
+  makes a filter for each, with **Apply the label** and **Skip the Inbox**
+  ticked as you choose, and saves them all in one file that Gmail imports.
 - **Only you see labels.** Google notes that labels are different from folders:
   the people you write to don't get them.
 - **Changing it later.** Your filters are under **Settings → See all settings →
@@ -243,6 +247,7 @@ MailPrism rules for the emails that words alone can't pick out.
 ## Related guides
 
 - [How to make one Gmail filter for multiple email addresses](./gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
+- [Gmail filter builder](../recipes/gmail-filter-builder.mdx): make your own Gmail filters, free, and download them as one file to import.
 - [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a missing email and stop it happening again.
 - [How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md): send chosen emails on to another address.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.

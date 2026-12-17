@@ -1,0 +1,38 @@
+/**
+ * Counts filter-file downloads in the help site's Google Analytics (GA4).
+ *
+ * The event carries one number, how many filters went into the file, and
+ * nothing the visitor typed: no address, word, subject or label. It is sent
+ * only once GA4 has loaded, which consent.ts allows only with the visitor's
+ * consent where that is needed, so nothing waits in the queue for a later yes.
+ * On previews and in development there is no gtag at all, and this does nothing.
+ */
+
+export const DOWNLOAD_EVENT = 'filter_file_download';
+
+/** What the download event sends: the filter count, as a whole number. */
+export function downloadEventParams(filterCount: number): {filter_count: number} {
+  const n = Number.isFinite(filterCount) ? Math.max(0, Math.floor(filterCount)) : 0;
+  return {filter_count: n};
+}
+
+type AnalyticsWindow = {
+  gtag?: (...args: unknown[]) => void;
+  __mpAnalyticsLoaded?: boolean;
+};
+
+/** Sends the download event if GA4 is loaded; otherwise does nothing. Never throws. */
+export function trackFilterDownload(
+  filterCount: number,
+  w: AnalyticsWindow | undefined = typeof window === 'undefined'
+    ? undefined
+    : (window as unknown as AnalyticsWindow),
+): boolean {
+  if (!w || w.__mpAnalyticsLoaded !== true || typeof w.gtag !== 'function') return false;
+  try {
+    w.gtag('event', DOWNLOAD_EVENT, downloadEventParams(filterCount));
+    return true;
+  } catch {
+    return false;
+  }
+}

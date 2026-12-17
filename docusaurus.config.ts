@@ -168,6 +168,7 @@ const config: Config = {
             {label: 'Getting Started', to: '/getting-started/quick-start'},
             {label: 'Rules & Automation', to: '/rules/overview'},
             {label: 'AI Features', to: '/ai/overview'},
+            {label: 'Free Gmail filter builder', to: '/recipes/gmail-filter-builder'},
             {label: 'FAQ', to: '/help/faq'},
           ],
         },
