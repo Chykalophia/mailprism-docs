@@ -131,11 +131,14 @@ const CLOSERS: Record<string, string> = {')': '(', '}': '{'};
 export type SearchFault =
   | {kind: 'quote'}
   | {kind: 'unclosed'; bracket: string}
-  | {kind: 'stray'; bracket: string};
+  | {kind: 'stray'; bracket: string}
+  | {kind: 'mismatch'; bracket: string; opener: string};
 
 /**
  * Whether a field's text would break the Gmail search it goes into: a double
- * quote that isn't closed, or a ( or { without its partner. Gmail uses
+ * quote that isn't closed, a ( or { that isn't closed, a ) or } with
+ * nothing to close, or a closer that doesn't match the opener before it,
+ * as in (a}. Gmail uses
  * (a b) to group and {a b} for "any of", so brackets are fine when they
  * pair up; inside a "quoted phrase" they are plain text. A \" doesn't count,
  * as in quoteCount. Returns the first fault found, or null.
@@ -150,7 +153,9 @@ export function searchFault(value: string): SearchFault | null {
     } else if (!quoted && ch in OPENERS) {
       open.push(ch);
     } else if (!quoted && ch in CLOSERS) {
-      if (open.pop() !== CLOSERS[ch]) return {kind: 'stray', bracket: ch};
+      const opener = open.pop();
+      if (opener === undefined) return {kind: 'stray', bracket: ch};
+      if (opener !== CLOSERS[ch]) return {kind: 'mismatch', bracket: ch, opener};
     }
     backslashes = ch === '\\' ? backslashes + 1 : 0;
   }
@@ -166,6 +171,9 @@ function faultMessage(fault: SearchFault, name: string): string {
   }
   if (fault.kind === 'unclosed') {
     return `A ${fault.bracket} in \u201c${name}\u201d isn\u2019t closed. Add the closing ${OPENERS[fault.bracket]} or take the ${fault.bracket} out.`;
+  }
+  if (fault.kind === 'mismatch') {
+    return `The ${fault.bracket} in \u201c${name}\u201d doesn\u2019t match the ${fault.opener} before it. Put the brackets in order, or put the words in quotes.`;
   }
   return `A ${fault.bracket} in \u201c${name}\u201d has no matching ${CLOSERS[fault.bracket]} before it. Take the ${fault.bracket} out, or put the words in quotes.`;
 }

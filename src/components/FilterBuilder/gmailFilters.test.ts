@@ -254,7 +254,8 @@ for (const [field, name] of TEXT_FIELDS) {
       ['{a b', `A { in \u201c${name}\u201d isn\u2019t closed. Add the closing } or take the { out.`],
       ['a OR b)', `A ) in \u201c${name}\u201d has no matching ( before it. Take the ) out, or put the words in quotes.`],
       ['a b}', `A } in \u201c${name}\u201d has no matching { before it. Take the } out, or put the words in quotes.`],
-      ['{a (b} c)', `A } in \u201c${name}\u201d has no matching { before it. Take the } out, or put the words in quotes.`],
+      ['{a (b} c)', `The } in \u201c${name}\u201d doesn\u2019t match the ( before it. Put the brackets in order, or put the words in quotes.`],
+      ['(a}', `The } in \u201c${name}\u201d doesn\u2019t match the ( before it. Put the brackets in order, or put the words in quotes.`],
       ['(a "b c) d', `A quote mark in \u201c${name}\u201d isn\u2019t closed. Add the closing " or take the open one out.`],
     ];
     for (const [text, message] of cases) {
@@ -312,8 +313,9 @@ test('searchFault checks balance, not presence', () => {
   assert.deepEqual(searchFault('"a'), {kind: 'quote'});
   assert.deepEqual(searchFault('(a'), {kind: 'unclosed', bracket: '('});
   assert.deepEqual(searchFault('a)'), {kind: 'stray', bracket: ')'});
-  assert.deepEqual(searchFault('(a}'), {kind: 'stray', bracket: '}'});
-  assert.deepEqual(searchFault('{a (b}'), {kind: 'stray', bracket: '}'});
+  assert.deepEqual(searchFault('(a}'), {kind: 'mismatch', bracket: '}', opener: '('});
+  assert.deepEqual(searchFault('{a (b}'), {kind: 'mismatch', bracket: '}', opener: '('});
+  assert.deepEqual(searchFault('(a) b)'), {kind: 'stray', bracket: ')'});
   // An escaped quote doesn't open or close a phrase.
   assert.equal(searchFault('"a \\" b"'), null);
   assert.equal(searchFault('a \\"'), null);
