@@ -92,8 +92,9 @@ Addresses**, and your Calendly emails show a star and the **Bookings** label.
 
 MailPrism does the same with a rule on every plan, Free included (**From
 (Email)** *equals* `notifications@calendly.com`, then **Apply Label** and **Add
-Star**), and its rule log shows each email the rule labelled, with undo for the
-labels it added.
+Star**). Its rule log shows each email the rule labelled and, where the entry
+offers **Undo**, takes back the label and star that rule added, within the undo
+window.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-calendly-booking-emails-gmail&utm_medium=guide&utm_content=recipe)**
 
 ## Related guides

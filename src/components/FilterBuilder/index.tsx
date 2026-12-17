@@ -32,22 +32,44 @@ const FILE_NAME = 'mailFilters.xml';
  * address (see prefill.ts): the recipe pages do. The address is read, never
  * written: what the visitor changes afterwards stays out of it.
  */
+/** What the page says, and the status region announces, after a prefill. */
+function prefillMessage(recipe: string | null): string {
+  const title = recipe ? RECIPES[recipe as keyof typeof RECIPES]?.title : undefined;
+  return title
+    ? `Filter 1 is filled in from the recipe \u201c${title}\u201d.`
+    : 'Filter 1 is filled in from the link you followed.';
+}
+
 export default function FilterBuilder() {
   const next = useRef(2);
   const [rows, setRows] = useState<Row[]>([{key: 1, spec: {...EMPTY_FILTER}}]);
   const [notice, setNotice] = useState('');
   const [focusKey, setFocusKey] = useState<number | null>(null);
   const [recipe, setRecipe] = useState<string | null>(null);
-  const [prefilled, setPrefilled] = useState(false);
+  // The filter filled in from the address, while it is still on the page.
+  const [prefilledKey, setPrefilledKey] = useState<number | null>(null);
+  const prefilledRef = useRef<number | null>(null);
   const {search} = useLocation();
 
   // Fill the first filter from the address, once the page runs in the browser.
+  // An address with no filter in it clears a filter an earlier address filled.
   useEffect(() => {
     const p = readPrefill(search);
     setRecipe(p.recipe);
-    if (!p.filled) return;
-    setRows([{key: next.current++, spec: p.spec}]);
-    setPrefilled(true);
+    if (!p.filled) {
+      if (prefilledRef.current !== null) {
+        prefilledRef.current = null;
+        setPrefilledKey(null);
+        setRows([{key: next.current++, spec: {...EMPTY_FILTER}}]);
+        setNotice('');
+      }
+      return;
+    }
+    const key = next.current++;
+    prefilledRef.current = key;
+    setPrefilledKey(key);
+    setRows([{key, spec: p.spec}]);
+    setNotice(prefillMessage(p.recipe));
   }, [search]);
 
   // After "Add another filter", move focus to the new filter's first box.
@@ -88,17 +110,15 @@ export default function FilterBuilder() {
     setNotice(`Downloaded ${FILE_NAME} with ${ready} filter${ready === 1 ? '' : 's'}.`);
   };
 
-  const recipeTitle = recipe ? RECIPES[recipe as keyof typeof RECIPES]?.title : undefined;
+  // Shown only while the filled-in filter is still there (it is always Filter 1).
+  const showPrefilled = prefilledKey !== null && rows.some((r) => r.key === prefilledKey);
 
   return (
     <div className={styles.builder}>
-      {prefilled && (
+      {showPrefilled && (
         <p className={styles.prefilled}>
-          {recipeTitle
-            ? `Filter 1 is filled in from the recipe \u201c${recipeTitle}\u201d.`
-            : 'Filter 1 is filled in from the link you followed.'}{' '}
-          Check each box and change what you like before you download: nothing reaches Gmail
-          until you import the file yourself.
+          {prefillMessage(recipe)} Check each box and change what you like before you download:
+          nothing reaches Gmail until you import the file yourself.
         </p>
       )}
       {rows.map((r, i) => (

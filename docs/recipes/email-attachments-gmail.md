@@ -1,7 +1,7 @@
 ---
 title: "How to Label Emails With Attachments in Gmail"
 sidebar_label: Emails with attachments
-description: "One Gmail filter that labels every email that comes with a file, leaving out newsletters and calendar invites, so the contract or brief a client sent is one click away. Open it ready-made in the free filter builder, or make it by hand."
+description: "One Gmail filter that labels every email that comes with a file, leaving out mail that says unsubscribe and calendar invites, so the contract or brief a client sent is one click away. Open it ready-made in the free filter builder, or make it by hand."
 keywords: [gmail filter emails with attachments, label emails with attachments gmail, gmail has attachment filter, find attachments in gmail, gmail filter pdf attachments]
 glance:
   time: 5 minutes

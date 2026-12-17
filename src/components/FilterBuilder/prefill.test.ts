@@ -155,7 +155,8 @@ test('size needs larger or smaller and a whole number of MB from 1 to 9999', () 
     [readPrefill('?size=larger&mb=10').spec.sizeOperator, readPrefill('?size=larger&mb=10').spec.sizeMb],
     ['larger', '10'],
   );
-  assert.equal(readPrefill('?size=SMALLER&mb=007').spec.sizeMb, '7');
+  const small = readPrefill('?size=SMALLER&mb=007').spec;
+  assert.deepEqual([small.sizeOperator, small.sizeMb], ['smaller', '7']);
   for (const search of [
     '?size=larger',
     '?mb=10',

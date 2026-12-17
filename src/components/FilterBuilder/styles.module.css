@@ -181,7 +181,8 @@
   align-items: center;
   text-decoration: none;
 }
-/* Repeated class: outranks the site's `.markdown a:not(...)` link underline. */
+/* Repeated class: (0,5,1) outranks the site's `.markdown a:not(...)` underline,
+   (0,4,1). The reading option that underlines every link still wins (!important). */
 .recipe a.recipeButton.recipeButton.recipeButton.recipeButton,
 .recipe a.recipeButton.recipeButton.recipeButton.recipeButton:hover {
   color: var(--mp-accent-on);

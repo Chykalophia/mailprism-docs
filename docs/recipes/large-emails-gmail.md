@@ -46,10 +46,14 @@ The filter only labels. It deletes nothing, and the emails stay where they are.
 **Clearing space:**
 
 1. Open the **Large emails** label, or search `larger:10M` for the ones from
-   before the filter.
+   before the filter. That search leaves out Spam and Trash: add `in:anywhere`
+   in front of it to see those too.
 2. Save any file you want to keep, then delete the emails you don't need.
+   Deleting from the list trashes the whole conversation, replies included, so
+   open any conversation you're unsure about first.
 3. Deleted mail sits in Trash, and still counts, until Gmail empties it after
    30 days. To free the space now, open **Trash** and click **Empty Trash now**.
+   That deletes everything in Trash for good, so look through it first.
 
 **Pick your size.** `10` MB catches the big ones. Try `5` for more, in the
 builder or in Gmail's **Size** box: it takes whole megabytes.
@@ -91,7 +95,8 @@ Addresses**, and the **Large emails** label lists your emails over 10 MB.
 Straight answer: MailPrism's rules don't look at an email's size, so for this
 one a Gmail filter is the right tool. Where MailPrism helps is the sorting a
 filter can't do: a list of the conversations waiting on you, and a log of which
-rule did what to each email, with undo.
+rule did what to each email, with **Undo** on entries that offer it, within the
+undo window.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-large-emails-gmail&utm_medium=guide&utm_content=recipe)**
 
 ## Related guides

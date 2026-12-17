@@ -94,8 +94,9 @@ Addresses**, and the next form email lands in your inbox with a star and the
 A Gmail filter gets the enquiry to your inbox. It can't tell you which ones
 you still haven't answered. MailPrism can do the same match with a rule on every
 plan, Free included (**Subject** *contains* your form's words, then **Apply
-Label**, **Add Star** and **Track Response Needed**), and each enquiry then waits
-on its **Needs Action** list until you reply. Keep this filter too: what goes to
+Label** and **Track Response Needed**), and each enquiry then waits on its
+**Needs Action** list until you reply, unless that conversation is already
+tracked in another state or you changed its tracking by hand. Keep this filter too: what goes to
 Spam is Gmail's call, and MailPrism has no "never send to Spam" action.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-contact-form-emails-spam-gmail&utm_medium=guide&utm_content=recipe)**
 
