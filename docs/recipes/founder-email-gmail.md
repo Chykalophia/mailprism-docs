@@ -250,6 +250,8 @@ nothing of you on **Awaiting Reply**, or resolve the conversation (see below).
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Never leave an investor waiting
 
 **Track Response Needed** is what turns the labels into a to-do list. Each

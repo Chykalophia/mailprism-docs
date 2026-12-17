@@ -89,6 +89,8 @@ Addresses**, and your Calendly emails show a star and the **Bookings** label.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 MailPrism does the same with a rule on every plan, Free included (**From

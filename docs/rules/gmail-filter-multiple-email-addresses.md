@@ -217,6 +217,8 @@ The next email from any address on your list gets the actions. In MailPrism,
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **Add someone later.** Open the rule, choose **Edit**, and add one more

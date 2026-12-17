@@ -96,6 +96,8 @@ Addresses**, and the next invitation lands in your inbox with a star and the
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 MailPrism can catch Google Calendar invitations with a rule on every plan, Free

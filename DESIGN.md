@@ -128,6 +128,9 @@ Other components:
 
 - `<OpenInApp to="/settings/security">Open</OpenInApp>`: an inline deep link chip.
 - `<Screenshot src=… srcDark=… alt=… caption=… />`: a framed screenshot.
+- `<JoinWaitlist />`: the free waitlist form. On the filter builder, recipes and
+  Gmail guides, right after `<DoneWhen>`. It posts to the app's waitlist and counts
+  each signup under its page (`utm_source=docs-<file name>`).
 - `<span class="mp-pill mp-pill--green">Positive</span>`: status pills
   (`violet`, `blue`, `green`, `amber`, `red`, `gray`).
 

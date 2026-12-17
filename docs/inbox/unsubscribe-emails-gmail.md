@@ -211,6 +211,8 @@ Their mail stops once they've processed it, which can take a day or two.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **Old emails stay.** Like Gmail, unsubscribing stops new mail and leaves what

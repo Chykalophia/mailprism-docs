@@ -270,6 +270,8 @@ enquiry from their website arrives starred, with the **Leads** label.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## What your client sees
 
 Most of it shows up in Gmail itself, so the client doesn't have to change how

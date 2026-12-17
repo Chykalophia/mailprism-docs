@@ -137,6 +137,8 @@ notifications OR notification` in **From**, and **Apply the label** ticked. Want
 too? See
 **[How to mark emails as read automatically in Gmail](../rules/mark-emails-as-read-automatically-gmail.md)**.
 
+<JoinWaitlist />
+
 ## More for the same inbox
 
 These longer guides cover the jobs around the recipes:

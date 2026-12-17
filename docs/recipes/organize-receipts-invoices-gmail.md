@@ -191,6 +191,8 @@ In Gmail, click the label in the left sidebar to see them all. In MailPrism,
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know:**
 
 - **New mail only.** A MailPrism rule labels emails as they arrive. For the

@@ -162,6 +162,8 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **It stops on a reply.** A reminder or nudge ends as soon as someone other than

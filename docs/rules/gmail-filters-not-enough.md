@@ -284,6 +284,8 @@ the old Gmail filter now does the same job twice, delete it in Gmail's
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Good to know
 
 - **Rules act on new mail.** Like a Gmail filter without **Also apply filter

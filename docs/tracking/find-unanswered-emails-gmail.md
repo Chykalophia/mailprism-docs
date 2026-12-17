@@ -192,6 +192,8 @@ leaves the list without you doing anything more.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **The automatic list needs AI.** MailPrism's AI decides which new emails ask

@@ -206,6 +206,8 @@ thread, only when you click **Send**.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **It's on plans with AI.** The Free plan has no AI, unless you're a member of a

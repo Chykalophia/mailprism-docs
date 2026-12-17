@@ -93,6 +93,8 @@ your inbox.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 A phrase filter only knows the words. MailPrism can match the same words with a

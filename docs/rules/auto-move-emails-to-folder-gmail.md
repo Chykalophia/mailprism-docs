@@ -211,6 +211,8 @@ In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **You can put it back.** Open **Analytics → Rule Logs**, find the email, and

@@ -115,6 +115,8 @@ set on the Spam Protection card.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Way 2: Flag first-time senders (any plan)
 
 Without AI, nothing can tell a pitch from a new client by reading it. What

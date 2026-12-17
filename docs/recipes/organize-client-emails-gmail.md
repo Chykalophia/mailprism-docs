@@ -194,6 +194,8 @@ each one, with the rule that labelled it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know:**
 
 - **New client? One line.** Add a condition to the rule, or mark them trusted in

@@ -201,6 +201,8 @@ shows, and the nudges stop when they reply. To see every running nudge, open
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **It goes to one person.** A nudge goes to the first address in the original

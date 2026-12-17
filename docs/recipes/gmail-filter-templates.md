@@ -152,6 +152,8 @@ table, and click **Create**.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know:**
 
 - **Change one later.** In **Filters and Blocked Addresses**, click **edit** next

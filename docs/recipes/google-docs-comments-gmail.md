@@ -86,6 +86,8 @@ Addresses**, and your comment emails carry the **Doc comments** label.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 A filter files every comment the same way, whether it asks you something or

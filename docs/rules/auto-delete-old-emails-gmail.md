@@ -202,6 +202,8 @@ the rule that moved it.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 **Good to know about MailPrism's way:**
 
 - **New mail only.** The rule plans its checks as emails arrive, so mail that was

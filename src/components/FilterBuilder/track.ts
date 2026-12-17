@@ -4,17 +4,12 @@
  * The event carries one number, how many filters went into the file, and,
  * when the visitor came from one of our recipe pages, that recipe's name from
  * our own list (recipes.ts). Nothing the visitor typed goes in: no address,
- * word, subject or label, and no name from the address that isn't ours. It is sent
- * only while GA4 is loaded and the visitor's current choice allows analytics
- * (both set by consent.ts), so nothing waits in the queue for a later yes, and
- * a later no stops it, even though GA4 stays loaded on the page. As a second
- * guard it asks iubenda for the visitor's stored choice at the moment of the
- * download, so a withdrawal counts even if no consent callback has run since;
- * after a choice was made, a stored choice it can't read counts as no.
- * On previews and in development there is no gtag at all, and this does nothing.
+ * word, subject or label, and no name from the address that isn't ours. The
+ * consent guard is in analytics/events.ts: it sends only while GA4 is loaded
+ * and the visitor's current choice allows analytics.
  */
 
-import {analyticsConsentGranted, currentPreferences} from '../../analytics/consent.ts';
+import {type AnalyticsWindow, pageWindow, sendAnalyticsEvent} from '../../analytics/events.ts';
 import {isRecipeSlug} from './recipes.ts';
 
 export const DOWNLOAD_EVENT = 'filter_file_download';
@@ -31,31 +26,11 @@ export function downloadEventParams(
   return isRecipeSlug(recipe) ? {filter_count: n, recipe} : {filter_count: n};
 }
 
-type AnalyticsWindow = {
-  gtag?: (...args: unknown[]) => void;
-  __mpAnalyticsLoaded?: boolean;
-  __mpAnalyticsConsent?: boolean;
-  __mpConsentExpressed?: boolean;
-  _iub?: unknown;
-};
-
 /** Sends the download event if GA4 is loaded; otherwise does nothing. Never throws. */
 export function trackFilterDownload(
   filterCount: number,
-  w: AnalyticsWindow | undefined = typeof window === 'undefined'
-    ? undefined
-    : (window as unknown as AnalyticsWindow),
+  w: AnalyticsWindow | undefined = pageWindow(),
   recipe: string | null = null,
 ): boolean {
-  if (!w || w.__mpAnalyticsLoaded !== true || w.__mpAnalyticsConsent !== true) return false;
-  if (typeof w.gtag !== 'function') return false;
-  const stored = currentPreferences(w);
-  // Once the visitor has made a choice, one that can't be read counts as no.
-  if (stored ? !analyticsConsentGranted(stored) : w.__mpConsentExpressed === true) return false;
-  try {
-    w.gtag('event', DOWNLOAD_EVENT, downloadEventParams(filterCount, recipe));
-    return true;
-  } catch {
-    return false;
-  }
+  return sendAnalyticsEvent(DOWNLOAD_EVENT, downloadEventParams(filterCount, recipe), w);
 }

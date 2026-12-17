@@ -90,6 +90,8 @@ Addresses**, and the **Large emails** label lists your emails over 10 MB.
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Where MailPrism fits
 
 Straight answer: MailPrism's rules don't look at an email's size, so for this

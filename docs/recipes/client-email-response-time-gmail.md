@@ -323,6 +323,8 @@ on. After a week,
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 ## Reply faster when you do reply
 
 - **Quick replies.** Save your holding reply under **Settings → Email

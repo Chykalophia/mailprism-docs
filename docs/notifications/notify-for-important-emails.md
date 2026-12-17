@@ -122,6 +122,8 @@ matched and has a **View rule** button. See
 
 </DoneWhen>
 
+<JoinWaitlist />
+
 <Screenshot
   src="/img/screens/emails/rule-notification.webp"
   alt="A rule notification email: Rule Triggered, the rule name, the matched email's subject, the actions taken, a View rule button, and a footer explaining why you got it"
