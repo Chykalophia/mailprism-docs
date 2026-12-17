@@ -77,6 +77,11 @@ const config: Config = {
         sitemap: {
           changefreq: 'weekly',
           priority: 0.5,
+          // Each page's last git commit, as on its "Last updated" line. On
+          // Vercel, scripts/seo/git-history.mjs fetches the full history first,
+          // or these dates would be wrong; scripts/seo/indexnow.mjs compares
+          // them with the live sitemap to tell search engines what changed.
+          lastmod: 'datetime',
           // These guides name a mailprism.ai guide as their canonical page, so
           // they stay out of this sitemap: one page per topic for search engines.
           ignorePatterns: [
