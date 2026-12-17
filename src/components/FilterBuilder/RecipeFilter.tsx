@@ -1,17 +1,19 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import {EMPTY_FILTER, searchQuery, sizeValue, type FilterSpec} from './gmailFilters';
-import {prefillSearch} from './prefill';
+import {prefillFragment} from './prefill';
 import {RECIPES, type RecipeSlug} from './recipes';
 import styles from './styles.module.css';
 
-/** The builder page, and the heading its builder sits under. */
+/** The builder page. */
 const BUILDER_PATH = '/recipes/gmail-filter-builder';
-const BUILDER_ANCHOR = '#build-your-filters';
 
-/** The link that opens the builder with this recipe's filter filled in. */
+/**
+ * The link that opens the builder with this recipe's filter filled in. The
+ * filter goes in the fragment, which page analytics never record (prefill.ts).
+ */
 export function builderHref(slug: RecipeSlug): string {
-  return `${BUILDER_PATH}${prefillSearch(RECIPES[slug].spec, slug)}${BUILDER_ANCHOR}`;
+  return `${BUILDER_PATH}${prefillFragment(RECIPES[slug].spec, slug)}`;
 }
 
 /** What the filter does, in the words of Gmail's own filter box. */
@@ -72,7 +74,14 @@ export default function RecipeFilter({id}: {id: RecipeSlug}) {
       <p className={styles.recipeSearch}>
         The same search in Gmail: <code>{searchQuery(spec)}</code>
       </p>
-      <Link className={`${styles.primary} ${styles.recipeButton}`} to={builderHref(id)}>
+      {/* The fragment carries the filter, so it names no heading: the anchor
+          check would flag it. The page itself is linked, and checked, from
+          every recipe's Related guides. */}
+      <Link
+        className={`${styles.primary} ${styles.recipeButton}`}
+        to={builderHref(id)}
+        data-noBrokenLinkCheck
+      >
         Open this filter in the free builder
       </Link>
     </div>

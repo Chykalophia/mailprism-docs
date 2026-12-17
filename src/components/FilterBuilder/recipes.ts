@@ -3,7 +3,8 @@
  * with a button that opens the builder with that filter filled in.
  *
  * The key of each recipe is its page's slug. It names the page in the
- * builder's address (?recipe=…) and in the download count (track.ts), and it
+ * builder's address (#build-your-filters?recipe=…) and in the download count
+ * (track.ts), and it
  * matches the page's utm_source=docs-<slug> on links to mailprism.ai.
  *
  * Every value here is a plain FilterSpec field, so it goes through the same
@@ -25,7 +26,7 @@ export const RECIPES = {
     title: 'Keep contact form emails out of Spam',
     summary: 'Never sends form submissions to Spam, and labels and stars them',
     spec: {
-      subject: '"form submission" OR "new submission" OR "contact form"',
+      subject: '"form submission" OR "new submission" OR "new entry" OR "contact form"',
       applyLabel: true,
       label: 'Leads',
       star: true,

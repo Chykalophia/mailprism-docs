@@ -17,7 +17,15 @@ import {
   searchQuery,
   type FilterSpec,
 } from './gmailFilters.ts';
-import {MAX_FIELD, MAX_LABEL, prefillSearch, readPrefill} from './prefill.ts';
+import {
+  MAX_FIELD,
+  MAX_LABEL,
+  PREFILL_ANCHOR,
+  prefillFragment,
+  prefillQuery,
+  prefillSearch,
+  readPrefill,
+} from './prefill.ts';
 import {RECIPES, RECIPE_SLUGS, isRecipeSlug} from './recipes.ts';
 
 /** Every apps:property of a mailFilters.xml, read with a strict XML parser. */
@@ -181,12 +189,83 @@ test('a label naming one of Gmail\u2019s own boxes is kept but stops the filter,
 });
 
 test('the recipe name counts only if it is one of ours', () => {
-  assert.equal(readPrefill('?recipe=large-emails-gmail').recipe, 'large-emails-gmail');
+  const large = prefillSearch(RECIPES['large-emails-gmail'].spec);
+  assert.equal(readPrefill(`${large}&recipe=large-emails-gmail`).recipe, 'large-emails-gmail');
   for (const v of ['nope', 'LARGE-EMAILS-GMAIL', ' large-emails-gmail x', '__proto__', 'constructor', 'toString', '<b>x</b>']) {
-    assert.equal(readPrefill(q({recipe: v})).recipe, null, v);
+    assert.equal(readPrefill(`${large}&${q({recipe: v}).slice(1)}`).recipe, null, v);
   }
-  // A recipe name alone fills nothing in.
+  // A recipe name alone fills nothing in, and so names no recipe.
   assert.equal(readPrefill('?recipe=large-emails-gmail').filled, false);
+  assert.equal(readPrefill('?recipe=large-emails-gmail').recipe, null);
+});
+
+test('a recipe name with another filter keeps no name', () => {
+  // The case a separate review found: our name on a never-Spam filter for an outside sender.
+  const hostile = readPrefill('?recipe=large-emails-gmail&from=evil@x.com&nospam=1&important=1');
+  assert.equal(hostile.filled, true);
+  assert.equal(hostile.spec.from, 'evil@x.com');
+  assert.equal(hostile.recipe, null);
+
+  for (const slug of RECIPE_SLUGS) {
+    const own = RECIPES[slug].spec;
+    const changes: Array<Partial<FilterSpec>> = [
+      {from: 'evil@x.com'},
+      {subject: 'invoice'},
+      {neverSpam: !(own as Partial<FilterSpec>).neverSpam},
+      {skipInbox: true},
+      {label: 'Other'},
+      {sizeOperator: 'smaller', sizeMb: '1'},
+    ];
+    for (const change of changes) {
+      const p = readPrefill(prefillSearch({...own, ...change}, slug));
+      assert.equal(p.filled, true, `${slug} ${JSON.stringify(change)}`);
+      assert.equal(p.recipe, null, `${slug} ${JSON.stringify(change)}`);
+    }
+    // One recipe's name on another recipe's filter keeps no name either.
+    for (const other of RECIPE_SLUGS) {
+      if (other === slug) continue;
+      assert.equal(readPrefill(prefillSearch(RECIPES[other].spec, slug)).recipe, null, `${slug} on ${other}`);
+    }
+    // Delete, which a link can't tick, doesn't stop a real recipe link from matching.
+    assert.equal(readPrefill(`${prefillSearch(own, slug)}&delete=1`).recipe, slug);
+  }
+});
+
+test('hostile values next to a recipe name keep no name and stay plain text', () => {
+  const script = '<script>alert(1)</script>';
+  for (const slug of RECIPE_SLUGS) {
+    for (const extra of [{from: script}, {subject: 'x'.repeat(MAX_FIELD + 1)}, {mb: '99999', size: 'larger'}, {delete: '1'}]) {
+      // The hostile value comes first: the first value of a key is the one that counts.
+      const p = readPrefill(`?${new URLSearchParams(extra).toString()}&${prefillSearch(RECIPES[slug].spec, slug).slice(1)}`);
+      assert.equal(p.spec.delete, false);
+      // The name stays only if what the link filled in is still the recipe's own
+      // filter: Delete is never read, and a dropped value only matters where
+      // the recipe uses that field.
+      const own = {...EMPTY_FILTER, ...RECIPES[slug].spec};
+      const same = JSON.stringify(p.spec) === JSON.stringify(own);
+      assert.equal(p.recipe, same ? slug : null, `${slug} ${JSON.stringify(extra).slice(0, 40)}`);
+      if ('from' in extra) {
+        assert.equal(p.spec.from, script);
+        assert.equal(p.recipe, null);
+      }
+      if ('delete' in extra) assert.equal(p.recipe, slug);
+    }
+  }
+});
+
+test('the builder reads its filter from the fragment, never the query string', () => {
+  const fragment = prefillFragment(RECIPES['calendly-booking-emails-gmail'].spec, 'calendly-booking-emails-gmail');
+  assert.ok(fragment.startsWith(`#${PREFILL_ANCHOR}?`));
+  const p = readPrefill(prefillQuery(fragment));
+  assert.equal(p.recipe, 'calendly-booking-emails-gmail');
+  assert.equal(p.spec.from, 'notifications@calendly.com');
+  // Without its "#" too, as some routers give it.
+  assert.equal(prefillQuery(fragment.slice(1)), prefillQuery(fragment));
+  // A plain jump to a heading, another heading, or no fragment: no filter.
+  for (const hash of ['', '#', `#${PREFILL_ANCHOR}`, '#import-the-file-into-gmail', '#import-the-file-into-gmail?from=a@b.c', `#x${PREFILL_ANCHOR}?from=a@b.c`]) {
+    assert.equal(prefillQuery(hash), '', hash);
+    assert.equal(readPrefill(prefillQuery(hash)).filled, false, hash);
+  }
 });
 
 test('prototype-like keys change nothing', () => {
@@ -212,7 +291,7 @@ test('every recipe is ready, deletes nothing, and reads back from its own link',
     assert.equal(spec.delete, false, slug);
     assert.ok(isRecipeSlug(slug));
     assert.match(slug, /^[a-z0-9-]+$/);
-    const back = readPrefill(prefillSearch(RECIPES[slug].spec, slug));
+    const back = readPrefill(prefillQuery(prefillFragment(RECIPES[slug].spec, slug)));
     assert.equal(back.recipe, slug);
     assert.equal(back.filled, true);
     assert.deepEqual(back.spec, spec, slug);
@@ -222,7 +301,7 @@ test('every recipe is ready, deletes nothing, and reads back from its own link',
 
 test('the recipes\u2019 Gmail searches', () => {
   const s = (slug: keyof typeof RECIPES) => searchQuery({...EMPTY_FILTER, ...RECIPES[slug].spec});
-  assert.equal(s('contact-form-emails-spam-gmail'), 'subject:("form submission" OR "new submission" OR "contact form")');
+  assert.equal(s('contact-form-emails-spam-gmail'), 'subject:("form submission" OR "new submission" OR "new entry" OR "contact form")');
   assert.equal(s('calendly-booking-emails-gmail'), 'from:(notifications@calendly.com)');
   assert.equal(s('google-docs-comments-gmail'), 'from:(comments-noreply@docs.google.com)');
   assert.equal(s('email-attachments-gmail'), '-{unsubscribe filename:ics} has:attachment');

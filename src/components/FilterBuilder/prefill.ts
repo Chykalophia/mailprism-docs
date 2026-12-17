@@ -2,7 +2,13 @@
  * Fills the Gmail filter builder from its page address, so a link can open it
  * with one filter already set up: the recipe pages use this.
  *
- *   /recipes/gmail-filter-builder?recipe=large-emails-gmail&size=larger&mb=10&label=Large%20emails
+ *   /recipes/gmail-filter-builder#build-your-filters?recipe=large-emails-gmail&size=larger&mb=10&label=Large%20emails
+ *
+ * The filter rides in the address's fragment (after #), not its query string.
+ * Browsers never send the fragment to a server or in a Referer, and Google
+ * Analytics leaves it out of the page address it records (page_location), so
+ * whatever a link puts in the filter stays out of page views as well as out of
+ * server logs. A query string on the builder is ignored.
  *
  * Everything read here is treated like text a visitor typed: it becomes a
  * plain string in a FilterSpec and goes through the same cleaning, checks and
@@ -15,13 +21,15 @@
  *   filter never comes out different from what the link said;
  * - check boxes are on only for 1 or true;
  * - "Delete it" is never read from an address: a link can't tick it for you;
- * - the recipe name counts only if it is one of ours (RECIPE_SLUGS).
+ * - the recipe name counts only if it is one of ours (RECIPE_SLUGS) and the
+ *   address fills in exactly that recipe's filter: a hand-made link can't
+ *   pass another filter off as ours, on the page or in the download count.
  *
  * Pure: no window, no React. Runs in node:test (npm test).
  */
 
 import {EMPTY_FILTER, cleanText, type FilterSpec, type SizeOperator} from './gmailFilters.ts';
-import {isRecipeSlug} from './recipes.ts';
+import {RECIPES, isRecipeSlug, type RecipeSlug} from './recipes.ts';
 
 /** The address keys the builder reads, and the field each one fills. */
 export const PREFILL_KEYS = {
@@ -43,6 +51,9 @@ export const PREFILL_KEYS = {
 
 /** The recipe name's key: it says which recipe page the visitor came from. */
 export const RECIPE_KEY = 'recipe';
+
+/** The builder's heading anchor, which a prefill fragment starts with. */
+export const PREFILL_ANCHOR = 'build-your-filters';
 
 /** Longest text a field may take from an address. Longer is dropped. */
 export const MAX_FIELD = 500;
@@ -79,17 +90,8 @@ function checkValue(raw: string): boolean {
   return v === '1' || v === 'true';
 }
 
-/**
- * Reads a filter from a page address's query string (window.location.search,
- * with or without its leading "?"). Unknown keys are ignored.
- */
-export function readPrefill(search: string): Prefill {
-  let params: URLSearchParams;
-  try {
-    params = new URLSearchParams(search);
-  } catch {
-    return {spec: {...EMPTY_FILTER}, recipe: null, filled: false};
-  }
+/** The filter a set of address keys describes, cleaned as typed input. */
+function readSpec(params: URLSearchParams): FilterSpec {
   const spec: FilterSpec = {...EMPTY_FILTER};
 
   for (const key of TEXT_KEYS) {
@@ -112,16 +114,57 @@ export function readPrefill(search: string): Prefill {
 
   // Never from an address: a link can't make the builder delete mail.
   spec.delete = false;
+  return spec;
+}
 
+/** Whether two filters are the same in every field. */
+function sameSpec(a: FilterSpec, b: FilterSpec): boolean {
+  return (Object.keys(EMPTY_FILTER) as Array<keyof FilterSpec>).every((k) => a[k] === b[k]);
+}
+
+/** A recipe's filter exactly as its own link fills it in. */
+function recipeSpec(slug: RecipeSlug): FilterSpec {
+  return readSpec(new URLSearchParams(prefillSearch(RECIPES[slug].spec)));
+}
+
+/**
+ * Reads a filter from a query string ("?from=…", with or without its "?"):
+ * the part of the builder's fragment after PREFILL_ANCHOR (see prefillQuery).
+ * Unknown keys are ignored.
+ */
+export function readPrefill(search: string): Prefill {
+  let params: URLSearchParams;
+  try {
+    params = new URLSearchParams(search);
+  } catch {
+    return {spec: {...EMPTY_FILTER}, recipe: null, filled: false};
+  }
+  const spec = readSpec(params);
+  const filled = !sameSpec(spec, EMPTY_FILTER);
+
+  // The recipe's name counts only when the link filled in that recipe's own
+  // filter, field for field. Any other filter keeps no name.
   const recipeRaw = first(params, RECIPE_KEY).trim();
-  const recipe = isRecipeSlug(recipeRaw) ? recipeRaw : null;
-  const filled = JSON.stringify(spec) !== JSON.stringify(EMPTY_FILTER);
+  const recipe =
+    filled && isRecipeSlug(recipeRaw) && sameSpec(spec, recipeSpec(recipeRaw)) ? recipeRaw : null;
   return {spec, recipe, filled};
 }
 
 /**
- * The query string ("?…") that opens the builder with this filter, for a
- * recipe's button. Only fields that are set go in; Delete is never written.
+ * The prefill part of the builder's fragment ("#build-your-filters?from=…"),
+ * as a query string for readPrefill, or '' when the fragment holds none.
+ * Takes location.hash, with or without its "#".
+ */
+export function prefillQuery(hash: string): string {
+  const fragment = hash.startsWith('#') ? hash.slice(1) : hash;
+  const prefix = `${PREFILL_ANCHOR}?`;
+  return fragment.startsWith(prefix) ? fragment.slice(prefix.length) : '';
+}
+
+/**
+ * The query string ("?…") of a filter: the builder's fragment carries it after
+ * PREFILL_ANCHOR (see prefillFragment). Only fields that are set go in; Delete
+ * is never written.
  */
 export function prefillSearch(spec: Partial<FilterSpec>, recipe?: string): string {
   const params = new URLSearchParams();
@@ -140,4 +183,12 @@ export function prefillSearch(spec: Partial<FilterSpec>, recipe?: string): strin
   }
   const query = params.toString();
   return query ? `?${query}` : '';
+}
+
+/**
+ * The fragment ("#build-your-filters?…") that opens the builder with this
+ * filter filled in, for a recipe's button.
+ */
+export function prefillFragment(spec: Partial<FilterSpec>, recipe?: string): string {
+  return `#${PREFILL_ANCHOR}${prefillSearch(spec, recipe)}`;
 }
