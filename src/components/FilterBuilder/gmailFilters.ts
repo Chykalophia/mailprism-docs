@@ -124,6 +124,60 @@ export function quoteCount(value: string): number {
   return count;
 }
 
+const OPENERS: Record<string, string> = {'(': ')', '{': '}'};
+const CLOSERS: Record<string, string> = {')': '(', '}': '{'};
+
+/** What is wrong with a field's search text: see searchFault. */
+export type SearchFault =
+  | {kind: 'quote'}
+  | {kind: 'unclosed'; bracket: string}
+  | {kind: 'stray'; bracket: string}
+  | {kind: 'mismatch'; bracket: string; opener: string};
+
+/**
+ * Whether a field's text would break the Gmail search it goes into: a double
+ * quote that isn't closed, a ( or { that isn't closed, a ) or } with
+ * nothing to close, or a closer that doesn't match the opener before it,
+ * as in (a}. Gmail uses
+ * (a b) to group and {a b} for "any of", so brackets are fine when they
+ * pair up; inside a "quoted phrase" they are plain text. A \" doesn't count,
+ * as in quoteCount. Returns the first fault found, or null.
+ */
+export function searchFault(value: string): SearchFault | null {
+  const open: string[] = [];
+  let quoted = false;
+  let backslashes = 0;
+  for (const ch of value) {
+    if (ch === '"' && backslashes % 2 === 0) {
+      quoted = !quoted;
+    } else if (!quoted && ch in OPENERS) {
+      open.push(ch);
+    } else if (!quoted && ch in CLOSERS) {
+      const opener = open.pop();
+      if (opener === undefined) return {kind: 'stray', bracket: ch};
+      if (opener !== CLOSERS[ch]) return {kind: 'mismatch', bracket: ch, opener};
+    }
+    backslashes = ch === '\\' ? backslashes + 1 : 0;
+  }
+  if (quoted) return {kind: 'quote'};
+  if (open.length) return {kind: 'unclosed', bracket: open[open.length - 1]};
+  return null;
+}
+
+/** The plain-words problem for a field's search fault, naming the field. */
+function faultMessage(fault: SearchFault, name: string): string {
+  if (fault.kind === 'quote') {
+    return `A quote mark in \u201c${name}\u201d isn\u2019t closed. Add the closing " or take the open one out.`;
+  }
+  if (fault.kind === 'unclosed') {
+    return `A ${fault.bracket} in \u201c${name}\u201d isn\u2019t closed. Add the closing ${OPENERS[fault.bracket]} or take the ${fault.bracket} out.`;
+  }
+  if (fault.kind === 'mismatch') {
+    return `The ${fault.bracket} in \u201c${name}\u201d doesn\u2019t match the ${fault.opener} before it. Put the brackets in order, or put the words in quotes.`;
+  }
+  return `A ${fault.bracket} in \u201c${name}\u201d has no matching ${CLOSERS[fault.bracket]} before it. Take the ${fault.bracket} out, or put the words in quotes.`;
+}
+
 /**
  * Senders or recipients typed with commas, semicolons or new lines between
  * them become Gmail's "a OR b", but a comma inside a "quoted name" stays part
@@ -229,13 +283,17 @@ export function problems(spec: FilterSpec): string[] {
         : 'Add at least one thing to match, like a sender or a word.',
     );
   }
+  // Every text field goes into the Gmail search, so each must have its
+  // quotes closed and its brackets paired, or Gmail may misread the search.
   for (const [field, name] of [
     [spec.from, 'From'],
     [spec.to, 'To'],
+    [spec.subject, 'Subject'],
+    [spec.hasWords, 'Has the words'],
+    [spec.doesNotHave, 'Doesn\u2019t have'],
   ] as const) {
-    if (field && quoteCount(field) % 2 === 1) {
-      out.push(`A quote mark in \u201c${name}\u201d isn\u2019t closed. Add the closing " or take the open one out.`);
-    }
+    const fault = searchFault(xmlSafe(field));
+    if (fault) out.push(faultMessage(fault, name));
   }
   if (spec.applyLabel && !c.label) out.push('Type a name for the label.');
   if (c.label && RESERVED_LABELS.includes(c.label.toLowerCase())) {
