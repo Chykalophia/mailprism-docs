@@ -246,6 +246,9 @@ test('problems name what is missing', () => {
   assert.deepEqual(problems(f({from: 'a@x.com', applyLabel: true, label: 'Inbox'})), [
     '\u201cInbox\u201d is one of Gmail\u2019s own names. Pick another label name.',
   ]);
+  assert.deepEqual(problems(f({from: 'a@x.com', applyLabel: true, label: 'Promotions'})), [
+    '\u201cPromotions\u201d is one of Gmail\u2019s own names. Pick another label name.',
+  ]);
   assert.deepEqual(problems(f({from: 'a@x.com', star: true, sizeOperator: 'larger', sizeMb: '2.5'})), [
     'Type the size as a whole number of MB, like 10.',
   ]);

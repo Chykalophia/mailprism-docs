@@ -354,8 +354,10 @@ reply written on your own AI key spends no credit
   once with **Also apply filter to matching conversations** ticked, then delete
   the filter in Gmail's settings. The
   **[client emails recipe](./organize-client-emails-gmail.md#way-1-a-gmail-filter)**
-  shows how, and the **[Gmail filter builder](./gmail-filter-builder.mdx)**
-  writes such a filter for you to import. A Gmail filter only adds the label: it doesn't track. An older
+  shows how. The **[Gmail filter builder](./gmail-filter-builder.mdx)** can
+  write the filter as a file to import: tick **Apply new filters to existing
+  email** on Gmail's import screen. A Gmail filter only adds the label: it
+  doesn't track. An older
   conversation that still needs an answer, track by hand from the inbox or
   **Replies**, on every plan.
 - **Nothing is deleted.** The rules here label and track. Labelled the wrong

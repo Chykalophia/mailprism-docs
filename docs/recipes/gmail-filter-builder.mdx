@@ -134,8 +134,9 @@ it), click **+** next to **Labels**, type exactly the same name, and click
 ## Where Gmail filters stop
 
 Filters are free and fast, and for mail you can describe by sender or words they
-do the job. They also have three hard limits, because a filter only ever matches
-words and addresses, one email at a time.
+do the job. They also have three hard limits, because a filter looks at one
+email at a time, by its words, addresses, attachments and size, and keeps no
+record of what it did.
 
 | A filter can't | Why it matters |
 |----------------|----------------|
@@ -152,22 +153,25 @@ MailPrism connects to your Gmail and runs **rules** on new mail: conditions and
 actions, like a filter. Its labels are ordinary Gmail labels, so the filters you
 make here and MailPrism's rules work side by side.
 
-- **Rules check more, and combine it.** A condition can look at the sender, the
+- **Rules check more, and combine conditions.** A condition can look at the sender, the
   subject, the body and more, and you choose whether all, any or none of them
   must match. Actions include **Apply Label**, **Archive** and **Track Response
   Needed**. Every plan, Free included.
 - **Reply tracking.** **Replies** keeps a **Needs Action** list of
   conversations waiting on you, and an **Awaiting Reply** list of the ones
   waiting on someone else. A rule with **Track Response Needed** puts the
-  conversations it catches there, on every plan. On a plan with AI, new mail
-  that asks something of you lands there by itself. See
+  conversations it catches there, on every plan, unless the conversation is
+  already tracked in another state or you changed its tracking by hand. On a
+  plan with AI, new mail that asks something of you lands there by itself. See
   **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
-- **AI sorting by what an email is.** On Personal, Pro or Team, a rule can use
+- **AI sorting by what an email is.** On Personal, Pro or Team (and as a Free
+  member of a team on a paid plan, which uses the team's AI), a rule can use
   **AI Category**, like **Newsletter** or **Financial/Billing**, instead of
   guessing from words. See the **[Conditions reference](../rules/conditions.md)**.
 - **A record you can undo.** **Analytics → Rule Logs** lists each email a rule
   touched, which rule it was, and what it did. Where the entry offers **Undo**,
-  it takes back that rule's labels, star and archive. See
+  it takes back only what that rule changed, like its labels, star and archive,
+  within the undo window (48 hours by default). See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 
 <OpenInApp to="/rules/new">Open Create rule</OpenInApp>

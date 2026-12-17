@@ -43,9 +43,12 @@ export default function FilterBuilder() {
     setNotice(`Filter ${rows.length + 1} added.`);
     setFocusKey(key);
   };
+  const addButton = useRef<HTMLButtonElement>(null);
   const remove = (key: number, n: number) => {
     setRows((rs) => rs.filter((r) => r.key !== key));
     setNotice(`Filter ${n} removed.`);
+    // The removed card took focus with it: put it on a control that stays.
+    addButton.current?.focus();
   };
 
   const ready = rows.filter((r) => isReady(r.spec)).length;
@@ -74,7 +77,7 @@ export default function FilterBuilder() {
         />
       ))}
 
-      <button type="button" className={styles.secondary} onClick={add}>
+      <button type="button" ref={addButton} className={styles.secondary} onClick={add}>
         + Add another filter
       </button>
 
@@ -92,8 +95,10 @@ export default function FilterBuilder() {
           Download {FILE_NAME}
         </button>
         <p className={styles.privacy}>
-          This builder runs in your browser. What you type isn&rsquo;t sent to MailPrism or anyone
-          else, and isn&rsquo;t saved: reload the page and it&rsquo;s gone.
+          This builder runs in your browser. It doesn&rsquo;t send what you type to MailPrism or
+          anyone else, and doesn&rsquo;t keep it: reload the page and it&rsquo;s gone. The file
+          you download stays on your computer, and &ldquo;Try it in Gmail&rdquo; opens the search
+          in your own Gmail, at Google.
         </p>
       </section>
       <p className={styles.srOnly} role="status" aria-live="polite">

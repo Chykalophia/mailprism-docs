@@ -70,6 +70,13 @@ export const RESERVED_LABELS = [
   'trash',
   'bin',
   'chats',
+  'unread',
+  // Inbox categories.
+  'primary',
+  'social',
+  'promotions',
+  'updates',
+  'forums',
 ];
 
 /**
