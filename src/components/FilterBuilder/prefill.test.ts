@@ -212,7 +212,7 @@ test('a recipe name with another filter keeps no name', () => {
       {from: 'evil@x.com'},
       {subject: 'invoice'},
       {neverSpam: !(own as Partial<FilterSpec>).neverSpam},
-      {skipInbox: true},
+      {skipInbox: !(own as Partial<FilterSpec>).skipInbox},
       {label: 'Other'},
       {sizeOperator: 'smaller', sizeMb: '1'},
     ];
@@ -284,7 +284,7 @@ test('Try it in Gmail encodes whatever came from the address', () => {
 });
 
 test('every recipe is ready, deletes nothing, and reads back from its own link', () => {
-  assert.equal(RECIPE_SLUGS.length, 5);
+  assert.equal(RECIPE_SLUGS.length, 10);
   for (const slug of RECIPE_SLUGS) {
     const spec: FilterSpec = {...EMPTY_FILTER, ...RECIPES[slug].spec};
     assert.equal(isReady(spec), true, `${slug}: ${problems(spec).join(' ')}`);
@@ -306,4 +306,21 @@ test('the recipes\u2019 Gmail searches', () => {
   assert.equal(s('google-docs-comments-gmail'), 'from:(comments-noreply@docs.google.com)');
   assert.equal(s('email-attachments-gmail'), '-{unsubscribe filename:ics} has:attachment');
   assert.equal(s('large-emails-gmail'), 'larger:10M');
+  assert.equal(
+    s('meeting-invites-gmail'),
+    'filename:invite.ics -subject:(Accepted OR Declined OR "Tentatively accepted")',
+  );
+  assert.equal(s('docusign-emails-gmail'), 'from:(docusign.net OR noreply@mail.hellosign.com)');
+  assert.equal(
+    s('tax-forms-gmail'),
+    'subject:(1099 OR "W-9" OR W9 OR "tax form" OR "tax forms" OR "tax document" OR "tax documents")',
+  );
+  assert.equal(
+    s('substack-newsletters-gmail'),
+    'from:(@substack.com) -{subject:("sign in" OR "sign-in" OR "log in" OR login OR verify OR code)}',
+  );
+  assert.equal(
+    s('guest-post-pitches-gmail'),
+    '"guest post" OR "sponsored post" OR backlink OR backlinks OR "link insertion" OR "link exchange"',
+  );
 });
