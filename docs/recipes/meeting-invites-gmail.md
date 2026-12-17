@@ -98,9 +98,12 @@ Addresses**, and the next invitation lands in your inbox with a star and the
 
 ## Where MailPrism fits
 
-MailPrism can match the same mail with a rule on every plan, Free included
-(**Match** *ALL*: **Subject** *contains* `invitation:` and **Has Attachment**
-*is true*, then **Apply Label** and **Add Star**). Its rule log shows each email
+MailPrism can catch Google Calendar invitations with a rule on every plan, Free
+included (**Match** *ALL*: **Subject** *contains* `invitation:` and **Has
+Attachment** *is true*, then **Apply Label**, with a label you've made in Gmail,
+and **Add Star**). It checks the subject rather than the file's name, so it is
+close to the Gmail filter, not the same: try it on a few invites and replies
+first. Its rule log shows each email
 the rule labelled and, where the entry offers **Undo**, takes back the label and
 star that rule added, within the undo window.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-meeting-invites-gmail&utm_medium=guide&utm_content=recipe)**

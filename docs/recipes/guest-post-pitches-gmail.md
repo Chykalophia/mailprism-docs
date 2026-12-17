@@ -96,12 +96,14 @@ your inbox.
 ## Where MailPrism fits
 
 A phrase filter only knows the words. MailPrism can match the same words with a
-rule on every plan, Free included (**Match** *ANY*: **Body** *contains* `guest
-post`, **Body** *contains* `backlink`, and so on, one condition each, then
-**Apply Label** and **Archive**). Its rule log shows each email a rule moved
-and, where the entry offers **Undo**, puts it back, within the undo window. On Personal, Pro
-or Team (and as a Free member of a team on a paid plan), with AI on, **AI
-Category** *equals* **Cold Email** catches pitches whatever words they use.
+rule on every plan, Free included (**Match** *ANY*: **Subject** *contains*
+`guest post`, **Body** *contains* `guest post`, and so on, a Subject and a Body
+condition for each phrase, then **Apply Label**, with a label you've made in
+Gmail, and **Archive**). Its rule log shows each email a rule moved and, where
+the entry offers **Undo**, takes back the label and archive that rule did,
+within the undo window. On Personal, Pro or Team (and as a Free member of a team
+on a paid plan), with AI processing on in **Settings → Privacy → AI Data Processing**, **AI Category** *equals* **Cold Email** catches
+pitches whatever words they use.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-guest-post-pitches-gmail&utm_medium=guide&utm_content=recipe)**
 
 ## Related guides

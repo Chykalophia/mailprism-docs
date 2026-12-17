@@ -62,7 +62,8 @@ label keeps it.
   label too. If that happens often, put `unsubscribe` in **Doesn't have**.
 - **Signed online?** A W-9 a client sends through DocuSign or Dropbox Sign may
   not say *W-9* in the subject. The [e-signature filter](./docusign-emails-gmail.md)
-  catches those.
+  catches those sent from DocuSign's and Dropbox Sign's own addresses. If a
+  client's requests come from their own domain, add that address to its **From**.
 
 ## Make it by hand in Gmail
 
@@ -102,8 +103,9 @@ Addresses**, and your tax form emails show a star and the **Taxes** label.
 
 MailPrism can do the same with a rule on every plan, Free included (**Match**
 *ANY*: **Subject** *contains* `1099`, **Subject** *contains* `W-9`, and so on,
-one condition each, then **Apply Label** and **Add Star**). On Personal, Pro or
-Team (and as a Free member of a team on a paid plan), with AI on, you can add
+one condition each, then **Apply Label**, with a label you've made in Gmail,
+and **Add Star**). On Personal, Pro or Team (and as a Free member of a team on a
+paid plan), with AI processing on in **Settings → Privacy → AI Data Processing**, you can add
 **AI Category** *equals* **Financial/Billing**, which catches money mail by what
 it's about, whatever its subject says.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-tax-forms-gmail&utm_medium=guide&utm_content=recipe)**

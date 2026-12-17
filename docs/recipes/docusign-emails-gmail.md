@@ -101,9 +101,9 @@ Addresses**, and your DocuSign and Dropbox Sign emails show a star and the
 
 MailPrism can match the same senders with a rule on every plan, Free included
 (**Match** *ANY*: **From (Email)** *contains* `docusign.net`, and **From
-(Email)** *equals* `noreply@mail.hellosign.com`, then **Apply Label** and **Add
-Star**). On Personal, Pro or Team (and as a Free member of a team on a paid
-plan), with AI on, the condition **AI: Requires External Action** *is true*
+(Email)** *equals* `noreply@mail.hellosign.com`, then **Apply Label**, with a
+label you've made in Gmail, and **Add Star**). On Personal, Pro or Team (and as
+a Free member of a team on a paid plan), with AI processing on in **Settings → Privacy → AI Data Processing**, the condition **AI: Requires External Action** *is true*
 picks out email that asks you to do something outside your inbox, like signing,
 whichever tool sent it.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-docusign-emails-gmail&utm_medium=guide&utm_content=recipe)**

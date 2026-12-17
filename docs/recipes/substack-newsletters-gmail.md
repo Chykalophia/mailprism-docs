@@ -100,12 +100,16 @@ without showing in your inbox.
 
 ## Where MailPrism fits
 
-MailPrism can do the same with a rule on every plan, Free included (**From
-(Email)** *matches regex* `@substack\.com$`, then **Apply Label** and
-**Archive**). On Personal, Pro or Team (and as a Free member of a team on a paid
-plan), with AI on, **AI Category** *equals* **Newsletter** catches newsletters by
-what they are, from any platform. Its rule log shows each email a rule moved
-and, where the entry offers **Undo**, puts it back, within the undo window.
+MailPrism can do the same with a rule on every plan, Free included (**Match**
+*ALL*: **From (Email)** *matches regex* `@substack\.com$`, and **Subject**
+*does not contain* `sign in`, `sign-in`, `log in`, `login`, `verify` and `code`,
+one condition each,
+then **Apply Label**, with a label you've made in Gmail, and **Archive**). On
+Personal, Pro or Team (and as a Free member of a team on a paid plan),
+with AI processing on in **Settings → Privacy → AI Data Processing**, **AI Category** *equals* **Newsletter** catches newsletters by what
+they are, from any platform. Its rule log shows each email a rule moved and,
+where the entry offers **Undo**, takes back the label and archive that rule
+did, within the undo window.
 **[See how MailPrism works](https://mailprism.ai/?utm_source=docs-substack-newsletters-gmail&utm_medium=guide&utm_content=recipe)**
 
 ## Related guides
