@@ -66,6 +66,28 @@ export function analyticsConsentGranted(
   return true;
 }
 
+/**
+ * The visitor's stored choice as iubenda holds it right now, from its public
+ * JS API (_iub.cs.api.getPreferences()), or null when iubenda hasn't loaded,
+ * offers no such call or fails. Used by the consent callbacks below and, at the
+ * moment of a download, by FilterBuilder/track.ts.
+ *
+ * Kept free of outside references and of TypeScript-only syntax in its body:
+ * consentScript() inlines it with toString().
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function currentPreferences(w: any): IubendaPreference | null {
+  try {
+    var iub = w && w._iub;
+    var api = iub && iub.cs && iub.cs.api;
+    if (!api || typeof api.getPreferences !== 'function') return null;
+    var pref = api.getPreferences();
+    return pref && typeof pref === 'object' ? pref : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 /** The inline script: consent defaults, the GA4 loader and iubenda's configuration. */
 export function consentScript(): string {
   return `
@@ -97,18 +119,46 @@ function loadAnalytics() {
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
   document.head.appendChild(ga);
 }
+var currentPreferences = (${currentPreferences.toString()});
+// The visitor's current choice, kept for page events (FilterBuilder/track.ts):
+// a later "no" turns them off even though GA4 stays loaded. Every callback
+// iubenda documents for a choice, a change of it or a rejection lands here, so
+// a withdrawal counts whichever of them iubenda calls: on the banner, in the
+// preferences panel behind the "Cookie preferences" link, by rejecting all, or
+// from a stored choice read when a page loads.
+//   'notNeeded': onPreferenceExpressedOrNotNeeded, as before: no preference
+//                means none is needed here, so analytics may run.
+//   'expressed': a choice was made; read it from iubenda if the callback
+//                passed none, and stay off if it can't be read.
+//   'rejected':  stay off unless iubenda's stored choice grants Measurement.
+function syncAnalyticsConsent(kind, preference) {
+  var pref = preference && typeof preference === 'object' ? preference : null;
+  var granted;
+  if (kind === 'notNeeded') {
+    granted = analyticsConsentGranted(pref);
+  } else {
+    if (!pref) pref = currentPreferences(window);
+    if (kind === 'rejected') {
+      granted = !!(pref && (pref.purposes ? pref.purposes['4'] === true : pref.consent === true));
+    } else {
+      granted = !!pref && analyticsConsentGranted(pref);
+    }
+  }
+  window.__mpAnalyticsConsent = granted;
+  if (granted) loadAnalytics();
+}
 var _iub = _iub || [];
 _iub.csConfiguration = {
   siteId: ${IUBENDA_SITE_ID},
   cookiePolicyId: ${IUBENDA_POLICY_ID},
   lang: 'en',
   callback: {
-    onPreferenceExpressedOrNotNeeded: function (preference) {
-      // The visitor's current choice, kept for page events (FilterBuilder/track.ts):
-      // a later "no" turns them off even though GA4 stays loaded.
-      window.__mpAnalyticsConsent = analyticsConsentGranted(preference);
-      if (window.__mpAnalyticsConsent) loadAnalytics();
-    }
+    onPreferenceExpressedOrNotNeeded: function (preference) { syncAnalyticsConsent('notNeeded', preference); },
+    onPreferenceExpressed: function (preference) { syncAnalyticsConsent('expressed', preference); },
+    onPreferenceFirstExpressed: function (preference) { syncAnalyticsConsent('expressed', preference); },
+    onPreferenceChange: function (preference) { syncAnalyticsConsent('expressed', preference); },
+    onConsentRejected: function () { syncAnalyticsConsent('rejected'); },
+    onConsentFirstRejected: function () { syncAnalyticsConsent('rejected'); }
   }
 };
 `;
