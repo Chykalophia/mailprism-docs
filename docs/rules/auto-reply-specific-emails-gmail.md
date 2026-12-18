@@ -207,7 +207,7 @@ with the rule that answered it.
   or mailing-list posts, so two auto-replies can't keep writing to each other.
   The rule's other actions, like adding a label, still run on those emails.
 - **One reply per email.** A rule answers each email once, even if Gmail hands it
-  over twice. MailPrism also sends at most 3 automatic emails to any one address
+  over twice. MailPrism also sends at most 3 automatic replies to any one address
   in 24 hours.
 - **A doubtful AI reply waits for you.** Before **Send Auto-Reply** sends a reply
   the AI wrote, MailPrism checks it. If it names an email address that isn't in

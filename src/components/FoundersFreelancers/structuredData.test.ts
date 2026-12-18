@@ -77,7 +77,7 @@ test('AI replies are drafts you send, or sent by a rule you set up, with its gua
   assert.ok(answer);
   assert.match(answer.answer, /Create Draft Reply/);
   assert.match(answer.answer, /Send Auto-Reply action sends the reply for you, and you don't see it first/);
-  assert.match(answer.answer, /at most 3 automatic emails to any one address in 24 hours/);
+  assert.match(answer.answer, /at most 3 automatic replies to any one address in 24 hours/);
   assert.match(answer.answer, /kept as a draft for you instead of sent/);
 });
 
