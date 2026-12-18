@@ -215,7 +215,8 @@ shows, and the nudges stop when they reply. To see every running nudge, open
   the nudges, an out-of-office auto-reply included. Your own emails in the
   thread don't count. You can also pause or cancel it from the **Nudge** button.
 - **Some emails never get one.** MailPrism won't nudge a no-reply or automated
-  address, and sends at most three automatic emails a day to any one address.
+  address, and sends at most 3 automatic replies and follow-ups to any one
+  address in 24 hours.
 - **Not AI-written.** Follow-ups come from the built-in messages. The
   **AI-generated messages** switch in **Quick Nudge Setup** doesn't change that
   today: **Settings → Nudge Flows** lists AI-written follow-ups as not available
