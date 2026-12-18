@@ -12,6 +12,10 @@
  * each page carries exactly one Organization and one WebSite record
  * (brand.test.ts checks the built pages).
  *
+ * The Organization names its parent company, Chykalophia, as the marketing
+ * site's record does; that inline parent is the only other Organization
+ * object on a page.
+ *
  * Facts only: names, addresses and the logo this site ships. No sameAs: neither
  * site links to a profile of the brand's own (social or directory) yet; add
  * one here when a page of ours links to it.
@@ -34,6 +38,17 @@ export const WEBSITE_ID = `${DOCS_URL}/#website`;
 /** 180 x 180 PNG in static/img; Google wants a logo of at least 112 px. */
 export const LOGO_URL = `${DOCS_URL}/img/apple-touch-icon.png`;
 
+/**
+ * The company behind MailPrism, word for word as the marketing site's
+ * Organization record gives it (MailPrism-Marketing, src/lib/seo.ts), so the
+ * two records match. Described inline, with no @id of its own.
+ */
+export const PARENT_ORGANIZATION = {
+  '@type': 'Organization',
+  name: 'Chykalophia',
+  url: 'https://chykalophia.com',
+} as const;
+
 export const brandStructuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -44,6 +59,7 @@ export const brandStructuredData = {
       alternateName: BRAND_ALTERNATE_NAME,
       url: MARKETING_URL,
       logo: LOGO_URL,
+      parentOrganization: PARENT_ORGANIZATION,
     },
     {
       '@type': 'WebSite',
