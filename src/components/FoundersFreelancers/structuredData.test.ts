@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {FAQ, faqStructuredDataJson} from './structuredData.ts';
+import {FAQ, faqStructuredDataJson, scriptSafeJson} from './structuredData.ts';
 
 const page = readFileSync(new URL('../../../docs/founders-and-freelancers.mdx', import.meta.url), 'utf8');
 const plans = readFileSync(new URL('../../../docs/account/plans.md', import.meta.url), 'utf8');
@@ -64,12 +64,12 @@ test('every price the page states is the one the plans page states', () => {
 });
 
 test('wherever it says Free has no AI, it says a paid team\u2019s Free members use that team\u2019s AI', () => {
-  const noAi = FAQ.filter((entry) => /no AI reads your mail|Free plan runs up to 3 rules with no AI/.test(entry.answer));
-  assert.ok(noAi.length > 0);
-  assert.match(body, /Free member of a paid team|team workspace whose owner is on a paid plan/);
-  const safe = FAQ.find((entry) => entry.question.startsWith('Is my clients'));
-  assert.ok(safe);
-  assert.match(safe.answer, /unless you're a member of a team workspace whose owner is on a paid plan/);
+  const noAi = FAQ.filter((entry) => /\bFree\b[^.]*\bno AI\b|no AI reads your mail/.test(entry.answer));
+  assert.ok(noAi.length >= 2);
+  for (const entry of noAi) {
+    assert.match(entry.answer, /paid team|team workspace whose owner is on a paid plan/, entry.question);
+  }
+  assert.match(body, /A Free plan runs\s+rules without AI \(a paid team's Free members use its AI\)/);
 });
 
 test('AI replies are drafts you send, or sent by a rule you set up, with its guards named', () => {
@@ -92,6 +92,11 @@ test('it claims no rating, review, user count, certification, time saved or sign
   }
 });
 
-test('it cannot close the script tag it sits in', () => {
+test('it cannot close the script tag it sits in, and reads back as written', () => {
   assert.equal(faqStructuredDataJson().includes('<'), false);
+  const value = {text: 'a </script><b> tag'};
+  const json = scriptSafeJson(value);
+  assert.equal(json.includes('<'), false);
+  assert.deepEqual(JSON.parse(json), value);
+  assert.deepEqual(JSON.parse(faqStructuredDataJson()).mainEntity.length, FAQ.length);
 });

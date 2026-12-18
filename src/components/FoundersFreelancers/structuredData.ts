@@ -21,7 +21,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I stop drowning in client email?",
     answer:
-      "Move the mail that isn't from clients out of your inbox, and keep one list of the conversations that are waiting on you. MailPrism does both in Gmail. From the moment you connect, its built-in filters label and archive newsletters, promotions and social notifications, and on Personal and up, with AI processing allowed, receipts and updates and cold outreach too. Your own rules label and star client mail so it stands out, and reply tracking lists each conversation that needs your answer. Archived mail stays in Gmail under its label, so nothing is lost.",
+      "Move the mail that isn't from clients out of your inbox, and keep one list of the conversations that are waiting on you. MailPrism does both in Gmail. From the moment you connect, its built-in filters label and archive newsletters, promotions and social notifications, and on Personal and up, with AI processing allowed, Receipts & Updates and Cold Email too. Your own rules label and star client mail so it stands out, and reply tracking lists each conversation that needs your answer. Archived mail stays in Gmail under its label, so nothing is lost.",
   },
   {
     question: "How do I triage my inbox when I work alone?",
@@ -36,12 +36,12 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How can I reply faster without sounding like a bot?",
     answer:
-      "Let AI write the first draft in your own style, then change what you'd say differently before you send it. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, MailPrism writes a reply to the email you're answering into the reply box. A writing profile sets its tone, formality and length, and can learn from the mail you've sent. For answers you give again and again, a quick reply inserts saved text with a shortcut, and an AI template writes a reply that fits each email. Each reply MailPrism's AI writes uses one AI credit: Personal has 50 a month, Pro 1,000.",
+      "Let AI write the first draft in your own style, then change what you'd say differently before you send it. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, MailPrism writes a reply to the email you're answering into the reply box. A writing profile sets its tone, formality and length, and can learn from the mail you've sent. For answers you give again and again, a quick reply inserts saved text with a shortcut, and an AI template writes a reply that fits each email. Each reply MailPrism's AI writes uses one AI credit: Personal has 50 a month, Pro 1,000. A reply written on your own AI key, on Team, uses none.",
   },
   {
     question: "Can AI answer my email for me?",
     answer:
-      "Yes, if you set it up, and it's safest to start with drafts. A rule with the Create Draft Reply action puts an AI-written reply in the email's Gmail thread, and nothing goes out until you send it. A rule with the Send Auto-Reply action sends the reply for you, and you don't see it first. MailPrism guards those sends: its reply actions skip auto-replies, out-of-office notes, mailing-list posts and no-reply addresses, so two auto-replies can't keep writing to each other; an AI-written reply that names an email address from outside the conversation, or repeats your own instructions word for word, is kept as a draft for you instead of sent; and MailPrism sends at most 3 automatic emails to any one address in 24 hours. AI-written replies need Personal and up, or a paid team's workspace, with AI processing allowed.",
+      "Yes, if you set it up, and it's safest to start with drafts. A rule with the Create Draft Reply action and an AI template, or AI Generated (no template), puts an AI-written reply in the email's Gmail thread, and nothing goes out until you send it. A rule with the Send Auto-Reply action sends the reply for you, and you don't see it first. MailPrism guards those sends: its reply actions skip auto-replies, out-of-office notes, mailing-list posts and no-reply addresses, so two auto-replies can't keep writing to each other; an AI-written reply that names an email address from outside the conversation, or repeats your own instructions word for word, is kept as a draft for you instead of sent; and MailPrism sends at most 3 automatic emails to any one address in 24 hours. AI-written replies need Personal and up, or a paid team's workspace, with AI processing allowed.",
   },
   {
     question: "How do I follow up when a client goes quiet?",
@@ -56,7 +56,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Is my clients' email safe with MailPrism?",
     answer:
-      "MailPrism connects through Google's own sign-in (OAuth), so it never sees your Google password, and your mail stays in Gmail. On the Free plan no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan. On Personal, Pro and Team, while AI processing is allowed, an email's subject, sender, recipients and body text go to Google Gemini, with OpenAI as the fallback, and the providers don't use it to train their models. You can turn AI off in Settings, Privacy, AI Data Processing at any time.",
+      "MailPrism connects through Google's own sign-in (OAuth), so it never sees your Google password, and your mail stays in Gmail. On the Free plan no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan. On Personal, Pro and Team, while AI processing is allowed, an email's subject, sender, recipients and body text go to Google Gemini, with OpenAI as the fallback, and the providers don't use it to train their models. On Team you can run AI on your own OpenAI or Anthropic key instead. You can turn AI off in Settings, Privacy, AI Data Processing at any time.",
   },
   {
     question: "Can I try it today?",
@@ -79,7 +79,12 @@ export const foundersStructuredData = {
   })),
 } as const;
 
+/** JSON for a <script type="application/ld+json">: any "<" is written as \u003c, so it can't close the tag. */
+export function scriptSafeJson(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 /** The JSON for the page's <script type="application/ld+json">, safe to inline in HTML. */
 export function faqStructuredDataJson(): string {
-  return JSON.stringify(foundersStructuredData).replace(/</g, '\\u003c');
+  return scriptSafeJson(foundersStructuredData);
 }
