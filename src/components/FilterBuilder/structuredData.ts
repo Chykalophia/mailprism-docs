@@ -6,6 +6,8 @@
  * count in GA4 (track.ts) is ours to read, not a public claim.
  */
 
+import {ORGANIZATION_ID} from '../../seo/brand.ts';
+
 export const BUILDER_URL = 'https://docs.mailprism.ai/recipes/gmail-filter-builder';
 
 export const filterBuilderStructuredData = {
@@ -27,7 +29,8 @@ export const filterBuilderStructuredData = {
     'Download every filter in one mailFilters.xml file for Gmail\u2019s Import filters',
     'See each filter as a Gmail search and try it in Gmail first',
   ],
-  publisher: {'@type': 'Organization', name: 'MailPrism', url: 'https://mailprism.ai'},
+  // The site-wide Organization (src/seo/brand.ts), by reference: one per page.
+  publisher: {'@id': ORGANIZATION_ID},
 } as const;
 
 /** The JSON for the page's <script type="application/ld+json">, safe to inline in HTML. */
