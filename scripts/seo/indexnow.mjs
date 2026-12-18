@@ -323,7 +323,11 @@ export async function main({
  * Sends every page of the live sitemap, once the live site serves this key.
  * For the first send after a new key. Resolves to an outcome word; never throws.
  */
-export async function sendLive({fetchImpl = fetch, log = console.log, sleep = wait} = {}) {
+export async function sendLive({env = process.env, fetchImpl = fetch, log = console.log, sleep = wait} = {}) {
+  if (env.INDEXNOW_DISABLE === '1') {
+    log(`${PREFIX} Skipped: INDEXNOW_DISABLE=1. Nothing sent.`);
+    return 'disabled';
+  }
   if (await liveKeyIsNew({fetchImpl, log})) {
     log(`${PREFIX} The live site doesn't serve the key file ${KEY_LOCATION} yet: nothing sent.`);
     return 'key-not-live';
@@ -331,6 +335,10 @@ export async function sendLive({fetchImpl = fetch, log = console.log, sleep = wa
   const live = await fetchPreviousSitemap({fetchImpl, log});
   if (!live) return 'no-sitemap';
   const urls = [...new Set([...live.keys()].filter((url) => isOwnUrl(url)))].sort();
+  if (env.INDEXNOW_DRY_RUN === '1') {
+    log(`${PREFIX} Dry run (INDEXNOW_DRY_RUN=1): would send all ${urls.length} live page(s); nothing sent.`);
+    return 'dry-run';
+  }
   log(`${PREFIX} Sending all ${urls.length} live page(s).`);
   const {sent, failed} = await submit({urls, fetchImpl, log, sleep});
   log(`${PREFIX} Done: ${sent} sent to IndexNow, ${failed} not sent.`);

@@ -386,11 +386,16 @@ test('sendLive sends every live page once the key is live, and nothing before', 
     ['https://elsewhere.example/x', null],
   ]);
   const ready = fakeFetch({liveSitemap: live, indexNowStatus: 202});
-  assert.equal(await sendLive({fetchImpl: ready.impl, log: () => {}, sleep: async () => {}}), 'sent');
+  assert.equal(await sendLive({env: {}, fetchImpl: ready.impl, log: () => {}, sleep: async () => {}}), 'sent');
   assert.deepEqual(JSON.parse(ready.posts()[0].init.body).urlList, [page('/a'), page('/b')]);
   const early = fakeFetch({liveSitemap: live, liveKeyStatus: 404});
-  assert.equal(await sendLive({fetchImpl: early.impl, log: () => {}, sleep: async () => {}}), 'key-not-live');
+  assert.equal(await sendLive({env: {}, fetchImpl: early.impl, log: () => {}, sleep: async () => {}}), 'key-not-live');
   assert.equal(early.posts().length, 0);
+  for (const [env, outcome] of [[{INDEXNOW_DISABLE: '1'}, 'disabled'], [{INDEXNOW_DRY_RUN: '1'}, 'dry-run']]) {
+    const f = fakeFetch({liveSitemap: live});
+    assert.equal(await sendLive({env, fetchImpl: f.impl, log: () => {}, sleep: async () => {}}), outcome);
+    assert.equal(f.posts().length, 0);
+  }
 });
 
 test('a live key file that cannot be read changes nothing', async () => {
