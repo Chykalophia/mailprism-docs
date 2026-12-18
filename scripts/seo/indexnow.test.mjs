@@ -12,6 +12,7 @@ import {
   RETRY_DELAYS_MS,
   SITE_URL,
   isOwnUrl,
+  liveKeyIsNew,
   main,
   parseSitemap,
   selectChanged,
@@ -36,7 +37,7 @@ function sitemap(entries) {
 const page = (path) => `${SITE_URL}${path}`;
 
 /** A fake fetch: serves the live sitemap and records IndexNow calls. */
-function fakeFetch({liveSitemap, liveStatus = 200, indexNowStatus = 200, throwOn} = {}) {
+function fakeFetch({liveSitemap, liveStatus = 200, indexNowStatus = 200, throwOn, liveKey = INDEXNOW_KEY, liveKeyStatus = 200} = {}) {
   const calls = [];
   const impl = async (url, init = {}) => {
     calls.push({url, init});
@@ -44,6 +45,7 @@ function fakeFetch({liveSitemap, liveStatus = 200, indexNowStatus = 200, throwOn
     if (url === `${SITE_URL}/sitemap.xml`) {
       return new Response(liveSitemap ?? '', {status: liveStatus});
     }
+    if (url === KEY_LOCATION) return new Response(liveKey, {status: liveKeyStatus});
     if (url === ENDPOINT) return new Response('', {status: indexNowStatus});
     throw new Error(`unexpected fetch ${url}`);
   };
@@ -363,4 +365,35 @@ test('a date in the future does not count as a recent change', () => {
   // A few minutes ahead (clocks apart) still counts.
   const soon = parseSitemap(sitemap([[page('/soon'), new Date(NOW + 5 * 60 * 1000).toISOString()]]));
   assert.deepEqual(selectChanged({previous: null, next: soon, now: NOW}).urls, [page('/soon')]);
+});
+
+test('a new key (the live site lacks its file) sends every page once, removed ones too', async () => {
+  const built = sitemap([
+    [page('/same'), '2026-11-12T15:09:27.000Z'],
+    [page('/new'), new Date(NOW).toISOString()],
+  ]);
+  const live = sitemap([
+    [page('/same'), '2026-11-12T15:09:27.000Z'],
+    [page('/gone'), '2026-11-12T15:09:27.000Z'],
+  ]);
+  for (const options of [{liveKeyStatus: 404}, {liveKey: 'some-older-key'}]) {
+    const h = harness({builtSitemap: built, liveSitemap: live, ...options});
+    assert.equal(await h.go(), 'sent');
+    assert.deepEqual(JSON.parse(h.fetch.posts()[0].init.body).urlList, [page('/gone'), page('/new'), page('/same')]);
+    assert.ok(h.lines.some((l) => /since the IndexNow key is new/.test(l)));
+  }
+});
+
+test('a live key file that cannot be read changes nothing', async () => {
+  const built = sitemap([
+    [page('/same'), '2026-11-12T15:09:27.000Z'],
+    [page('/new'), new Date(NOW).toISOString()],
+  ]);
+  const live = sitemap([[page('/same'), '2026-11-12T15:09:27.000Z']]);
+  for (const options of [{liveKeyStatus: 500}, {throwOn: KEY_LOCATION}]) {
+    const h = harness({builtSitemap: built, liveSitemap: live, ...options});
+    assert.equal(await h.go(), 'sent');
+    assert.deepEqual(JSON.parse(h.fetch.posts()[0].init.body).urlList, [page('/new')]);
+  }
+  assert.equal(await liveKeyIsNew({fetchImpl: async () => new Response(INDEXNOW_KEY), log: () => {}}), false);
 });

@@ -26,7 +26,10 @@ export const SITE_URL = 'https://docs.mailprism.ai';
 export const HOST = new URL(SITE_URL).host;
 // IndexNow keys are public by design: the same key is served as a text file at
 // the site root (static/<key>.txt), which proves we own the host.
-export const INDEXNOW_KEY = '3a71ddc49bd4fb08cfc74d30d1f5f583';
+// Replaced 18 Dec 2026: from 17 Dec IndexNow refused every call with the old
+// key (HTTP 403 UserForbiddedToAccessSite), though its file was served. A new
+// key gets a fresh check; the first deploy with it sends every page again.
+export const INDEXNOW_KEY = '3846f764d0cd72f5804f6daac813fd13';
 export const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 export const ENDPOINT = 'https://api.indexnow.org/indexnow';
 // The protocol allows up to 10,000 addresses per call.
@@ -139,6 +142,23 @@ export function selectChanged({previous, next, now = Date.now(), datesTrue = tru
 
 async function fetchWithTimeout(fetchImpl, url, init = {}) {
   return fetchImpl(url, {...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
+}
+
+/**
+ * True when the live site (the previous production deploy) plainly doesn't
+ * serve this build's key file: the key is new, so IndexNow has heard of none
+ * of our pages under it. False when it serves it, or when that can't be told.
+ */
+export async function liveKeyIsNew({fetchImpl = fetch, log = console.log} = {}) {
+  try {
+    const response = await fetchWithTimeout(fetchImpl, KEY_LOCATION, {headers: {'cache-control': 'no-cache'}});
+    if (response.status === 404) return true;
+    if (!response.ok) return false;
+    return (await response.text()).trim() !== INDEXNOW_KEY;
+  } catch (error) {
+    log(`${PREFIX} Could not read the live key file: ${error?.message ?? error}`);
+    return false;
+  }
 }
 
 /** The live sitemap's entries, or null when it can't be read. */
@@ -267,7 +287,18 @@ export async function main({
     return 'empty-sitemap';
   }
   const previous = await fetchPreviousSitemap({fetchImpl, log});
-  const changes = selectChanged({previous, next, now, datesTrue});
+  let changes = selectChanged({previous, next, now, datesTrue});
+  if (await liveKeyIsNew({fetchImpl, log})) {
+    // A new key: send every page, since none was accepted under it yet.
+    const added = [...new Set([...next.keys()].filter((url) => isOwnUrl(url)))].sort();
+    changes = {
+      added,
+      modified: [],
+      removed: changes.removed,
+      basis: 'all of them, since the IndexNow key is new',
+      urls: [...new Set([...added, ...changes.removed])].sort(),
+    };
+  }
   log(
     `${PREFIX} ${changes.urls.length} changed page(s), ${changes.basis}: ` +
       `${changes.added.length} new, ${changes.modified.length} updated, ${changes.removed.length} removed.`,
