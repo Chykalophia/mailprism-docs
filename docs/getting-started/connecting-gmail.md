@@ -116,6 +116,21 @@ Each Gmail mailbox can be active in only one MailPrism workspace at a time. If a
 account is already connected elsewhere, disconnect it there first.
 :::
 
+## Who can see an account you connect
+
+A Gmail account you connect goes into your own workspace (the oldest one you own,
+not one you joined as a member), and it starts out set to **Workspace**: everyone in
+that workspace gets **Read only** access to it unless you change that. They see its
+address and labels when they build a rule, and if they open a link to the account's
+page, they see the rules that use it and its recent rule activity. It doesn't appear
+in their own **Settings → Gmail Accounts** list, which shows only the accounts each
+person connected. On Free and Personal you're the only person in your workspace, so
+this only matters once you invite a teammate or an assistant on Pro or Team. To keep
+an account to yourself, open **Settings → Gmail Accounts**, click the account, and
+choose **Private** under **Visibility & Access**. Then only you and the people you add
+under **Individual Access** can see it. Only the person who connected an account can
+change this. More on sharing: **[Sharing an account](../account/gmail-connection.md#sharing-an-account-workspaces)**.
+
 ## Per-account sync
 
 Each connected account has its own **Sync** toggle under **Settings → Gmail Accounts → Sync

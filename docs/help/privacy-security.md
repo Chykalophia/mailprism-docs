@@ -17,6 +17,11 @@ to the exact settings.
 - Your Gmail **access tokens are stored encrypted**.
 - You can revoke access anytime from **Settings → Gmail Accounts** or from your
   **[Google account permissions](https://myaccount.google.com/permissions)**.
+- A Gmail account you connect is shared with **everyone in your workspace** by
+  default, with **Read only** access. If you've invited teammates, you can make it
+  **Private** under **Settings → Gmail Accounts** → the account → **Visibility &
+  Access**. See
+  **[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
 
 ### What MailPrism can and can't do
 
