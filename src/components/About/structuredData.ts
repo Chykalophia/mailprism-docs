@@ -47,7 +47,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'Is there a free plan?',
     answer:
-      "Yes. Free costs nothing and needs no card. It runs up to 3 rules of your own and three built-in filters (promotions, social notifications and newsletters) on 1 Gmail account and 500 emails a month, with no AI. AI sorting, AI-written replies and a reply list that fills itself start on Personal; on Free you add conversations to tracking yourself. A Free member of a team workspace whose owner is on a paid plan uses that team's AI.",
+      "Yes. Free costs nothing and needs no card. It runs up to 3 rules of your own and three built-in filters (promotions, social notifications and newsletters) on 1 Gmail account and 500 emails a month, with no AI. AI sorting, AI-written replies and a reply list that fills itself start on Personal, while AI processing is allowed; on Free, your own rules (with Track Response Needed) and Track add conversations to the reply list. A Free member of a team workspace whose owner is on a paid plan uses that team's AI.",
   },
   {
     question: 'Can I sign up today?',

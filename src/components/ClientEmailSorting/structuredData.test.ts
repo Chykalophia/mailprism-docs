@@ -99,15 +99,22 @@ test('the reply cap reads as replies and follow-ups to one address, never "3 aut
   assert.doesNotMatch(body.replace(/\s+/g, ' '), /3 automatic emails/i);
 });
 
-test('a client rule\u2019s tracking puts client mail on Needs Action on every plan; AI never keeps it off', () => {
+test('a client rule\u2019s tracking puts client mail on Needs Action on every plan; on paid plans AI\u2019s state stands', () => {
   // In the app, Track Response Needed sets Needs Action and the AI's
   // "no action owed" verdict leaves no state, so the rule wins (#118 check).
+  // But where state evaluation does set a state, it beats the rule's
+  // (state-rule-resolver.ts): a CC-only email expecting a reply goes to
+  // Awaiting Reply (cc-tracking.evaluator.ts). So no "the rule decides, whatever AI makes of it".
   const all = [body, ...FAQ.map((f) => f.answer)].join('\n').replace(/\s+/g, ' ');
   assert.ok(!/asks nothing of you on \*{0,2}Awaiting Reply/.test(all), 'no claim that AI leaves a client email on Awaiting Reply');
   assert.ok(!/under \*{0,2}Needs ?Action\*{0,2} when it asks/.test(all), 'no plan-dependent Needs Action in Done when');
+  assert.ok(!/whatever AI makes of/i.test(all), 'no claim that the rule overrides AI on every plan');
+  assert.ok(!/same on every plan/.test(all), 'tracking is not the same on every plan');
   assert.ok(/\*\*Replies\*\* under \*\*Needs Action\*\*, on every plan/.test(all));
+  assert.ok(/only CC'd on, where the client expects a reply from someone else, can go to \*{0,2}Awaiting Reply/.test(all));
   const answer = FAQ.find((f) => f.question === 'How do I know which client emails still need my reply?');
-  assert.ok(answer && /goes on Needs Action/.test(answer.answer) && /same on every plan/.test(answer.answer));
+  assert.ok(answer && /goes on Needs Action/.test(answer.answer) && /works on every plan, Free included/.test(answer.answer));
+  assert.ok(answer && /CC'd on/.test(answer.answer) && /Awaiting Reply\.$/.test(answer.answer));
 });
 
 test('undo is 48 hours by default, and only rule logs undo', () => {
@@ -142,4 +149,24 @@ test('it cannot close the script tag it sits in, and reads back as written', () 
   assert.equal(json.includes('<'), false);
   assert.deepEqual(JSON.parse(json), value);
   assert.equal(JSON.parse(faqStructuredDataJson()).mainEntity.length, FAQ.length);
+});
+
+test('the plans page says rule and manual tracking work on Free, and what spends AI credits', () => {
+  // free-plan-scope.ts: Track Response Needed and Track work on Free; only AI
+  // adding new mail to tracking needs a paid plan. credits.ts: only
+  // generate-email-reply (compose, rules, Enhance, template preview) spends a
+  // credit; smart fields are filled in by that reply (no extraction call).
+  const flat = plans.replace(/\s+/g, ' ');
+  assert.match(plans, /\*\*Reply tracking\*\* by your rules and by hand \| Yes \| Yes \| Yes \| Yes \|/);
+  assert.match(plans, /\*\*AI that adds new mail to reply tracking\*\* \(while AI processing is allowed\) \| No \| Yes \| Yes \| Yes \|/);
+  assert.match(flat, /\*\*Reply tracking works\.\*\* A rule with the action \*\*Track Response Needed\*\*/);
+  assert.doesNotMatch(flat, /reply tracking that decides on its own/);
+  for (const way of ['in the compose box', 'a rule has AI write', '**Enhance**', '**Preview** of an AI template']) {
+    assert.ok(flat.includes(way), way);
+  }
+  assert.match(flat, /smart fields are filled in by the reply it writes, so they spend no credit of their own/);
+  // The exceptions: only MailPrism's own AI writing a reply spends a credit.
+  assert.match(flat, /Credits are spent only when MailPrism's AI writes a reply, one credit each time/);
+  assert.match(flat, /Sorting, summaries and AI rule conditions spend no credits/);
+  assert.match(flat, /A reply written on your own AI key \(on Team\) spends no credit/);
 });
