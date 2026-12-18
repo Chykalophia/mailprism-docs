@@ -89,7 +89,10 @@ const config: Config = {
           lastmod: 'datetime',
           // These guides name a mailprism.ai guide as their canonical page, so
           // they stay out of this sitemap: one page per topic for search engines.
+          // /search is the site's own search box, not a help page; it is
+          // marked noindex (src/theme/SearchPage), and named here too.
           ignorePatterns: [
+            '/search',
             '/tracking/find-unanswered-emails-gmail',
             '/ai/email-summaries-gmail',
             '/tracking/gmail-follow-up-reminders',
