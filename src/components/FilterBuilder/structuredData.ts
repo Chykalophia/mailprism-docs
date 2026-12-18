@@ -11,10 +11,11 @@ export const BUILDER_URL = 'https://docs.mailprism.ai/recipes/gmail-filter-build
 export const filterBuilderStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Gmail Filter Builder',
+  name: 'Gmail Filter Generator',
+  alternateName: ['Gmail Filter Builder', 'Gmail Filter Maker'],
   url: BUILDER_URL,
   description:
-    'A free Gmail filter builder. Choose senders, recipients, subject words, attachments or size, pick what Gmail does with the email, and download a mailFilters.xml file that Gmail imports, with the matching Gmail search for each filter.',
+    'A free Gmail filter generator. Make many filters at once: choose senders, recipients, subject words, attachments or size, pick what Gmail does with the email, and download a mailFilters.xml file that Gmail imports, with the matching Gmail search for each filter.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
   browserRequirements: 'Runs in a web browser with JavaScript. No sign-up.',
