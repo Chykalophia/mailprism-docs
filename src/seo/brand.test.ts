@@ -10,6 +10,7 @@ import {
   LOGO_URL,
   MARKETING_URL,
   ORGANIZATION_ID,
+  PARENT_ORGANIZATION,
   WEBSITE_ID,
   brandHeadTag,
   brandStructuredDataJson,
@@ -48,6 +49,19 @@ test('the brand record names MailPrism both ways and points at both sites', () =
   assert.deepEqual(site.publisher, {'@id': ORGANIZATION_ID});
   assert.equal(BRAND_NAME, 'MailPrism');
   assert.equal(BRAND_ALTERNATE_NAME, 'Mail Prism');
+});
+
+// The marketing site's Organization (MailPrism-Marketing, src/lib/seo.ts) names
+// this parent, inline and with no @id; keep the two records equal.
+test('the Organization names Chykalophia as its parent, as the marketing site does', () => {
+  const all = nodes(JSON.parse(brandStructuredDataJson()));
+  const [org] = ofType(all, 'Organization');
+  assert.deepEqual(org.parentOrganization, {
+    '@type': 'Organization',
+    name: 'Chykalophia',
+    url: 'https://chykalophia.com',
+  });
+  assert.deepEqual(org.parentOrganization, PARENT_ORGANIZATION);
 });
 
 // The marketing site (Chykalophia/MailPrism-Marketing, src/lib/seo.ts) uses
@@ -125,9 +139,12 @@ test(
     assert.ok(pages.length > 100, `${pages.length} pages`);
     for (const page of pages) {
       const html = readFileSync(page, 'utf8');
-      const scripts = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+      const scripts = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
       const all = scripts.flatMap(([, json]) => nodes(JSON.parse(json)));
-      const orgs = ofType(all, 'Organization');
+      // The brand's parent company, nested inside its record, isn't a second
+      // description of the brand: leave it out of the count.
+      const parents = new Set(all.map((n) => n.parentOrganization).filter(Boolean));
+      const orgs = ofType(all, 'Organization').filter((n) => !parents.has(n));
       const sites = ofType(all, 'WebSite');
       const where = page.slice(buildDir.length);
       assert.equal(orgs.length, 1, `${where}: ${orgs.length} Organization records`);
