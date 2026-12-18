@@ -197,3 +197,15 @@ test('the client email sorting guide is listed with the Gmail guides, and its fu
   // Its FAQ questions come through as headings an assistant can quote.
   assert.ok(full.includes('### Do I need AI to sort client email?'));
 });
+
+test('the email tools comparison is listed with the Gmail guides, after the Superhuman page, and its full text is in llms-full.txt', () => {
+  const id = 'help/gmail-email-tools-compared';
+  const guides = SECTIONS.find((section) => section.title === 'Free Gmail tools and guides');
+  assert.ok(guides);
+  assert.equal(guides.ids.indexOf(id), guides.ids.indexOf('help/superhuman-alternative-gmail') + 1);
+  assert.ok(FULL_TEXT_IDS.includes(id));
+  const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath));
+  assert.ok(full.includes(`Source: ${SITE}/${id}`));
+  assert.ok(full.includes('# Gmail Email Tools Compared'));
+  assert.ok(full.includes('### Is MailPrism a good SaneBox alternative?'));
+});
