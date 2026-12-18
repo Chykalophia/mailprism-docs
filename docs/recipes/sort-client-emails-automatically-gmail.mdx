@@ -85,7 +85,8 @@ whether AI helps:
 
 Built-in filters don't count toward your rules. AI analyses pay for AI sorting;
 AI credits pay for AI-written replies, one credit for each reply MailPrism's AI
-writes (a reply written on your own AI key, on Team, uses none). A Free member of a
+writes (a reply written on your own AI key, on Team, uses none), and for other AI
+writing such as template smart fields. A Free member of a
 team workspace whose owner is on a paid plan uses that team's AI. Prices and
 everything else are on **[Plans](../account/plans.md)**.
 
@@ -141,7 +142,7 @@ reload, which clears anything you haven't saved.
 
 ## Make a rule for each client
 
-Go to **Rules → Create rule**, choose **Rule builder**, and name the rule after
+Go to **Rules → Create Rule**, choose **Rule builder**, and name the rule after
 the client, like *Client: Acme*. Set **Match** to **ANY** and add a condition for
 each address the client writes from:
 
@@ -205,8 +206,7 @@ to find one email. How far back the log goes depends on your plan. See
 <DoneWhen>
 
 The next email from a client arrives in your inbox with their label, and shows in
-**Replies**: on Free under **Needs Action**; on a plan with AI, under **Needs
-Action** when it asks something of you. Newsletters and notifications skip your inbox
+**Replies** under **Needs Action**, on every plan. Newsletters and notifications skip your inbox
 and wait under their own labels. **Analytics → Rule Logs** lists each email, with
 the rule that acted on it.
 
@@ -244,14 +244,14 @@ MailPrism's sidebar:
 | The client writes back | <span class="mp-pill mp-pill--red">Needs Action</span> again |
 | You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists |
 
-On Free, no AI reads your mail (unless you're a Free member of a team workspace
-whose owner is on a paid plan), so every email a client rule catches goes on
-**Needs Action**, a quick "thanks!" too. Resolve those with one click. Mail your
-rules don't catch can still be added by hand with **Track**, on every plan.
+A client rule's tracking puts every email from that client on **Needs Action**,
+a quick "thanks!" too, on every plan: the rule decides, whatever AI makes of the
+email. Resolve those with one click. Mail your rules don't catch can still be
+added by hand with **Track**, on every plan.
 
-On Personal and up, while AI processing is allowed, AI reads each new email. It
-can leave a reply that asks nothing of you on **Awaiting Reply**, and it adds mail
-that needs you from people your rules don't know yet, like a new lead. See
+On Personal and up, while AI processing is allowed, AI also reads each new email
+and adds conversations that need you from people your rules don't know yet, like
+a new lead. See
 **[Response tracking](../tracking/overview.md)**.
 
 When a client has gone quiet, open the conversation on **Awaiting Reply** and use
@@ -296,7 +296,7 @@ Undo it from the rule log. Undo takes back what that rule did to the email, such
 
 ### How do I know which client emails still need my reply?
 
-Add Track Response Needed to each client rule. Each email from that client is then tracked in MailPrism's Replies: on Needs Action while the next reply is yours, and on Awaiting Reply once you answer. This works on every plan; on Free, every client email goes on Needs Action. On Personal and up, with AI processing allowed, AI also reads new mail: it can leave a reply that asks nothing of you on Awaiting Reply, and adds conversations that need you from people your rules don't know yet.
+Add Track Response Needed to each client rule. Each email from that client then goes on Needs Action in MailPrism's Replies, a quick "thanks!" too, and the conversation moves to Awaiting Reply once you answer. This works the same on every plan, Free included. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people your rules don't know yet.
 
 ### Can MailPrism write replies to my clients?
 

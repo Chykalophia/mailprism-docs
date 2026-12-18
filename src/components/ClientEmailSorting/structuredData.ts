@@ -41,7 +41,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I know which client emails still need my reply?",
     answer:
-      "Add Track Response Needed to each client rule. Each email from that client is then tracked in MailPrism's Replies: on Needs Action while the next reply is yours, and on Awaiting Reply once you answer. This works on every plan; on Free, every client email goes on Needs Action. On Personal and up, with AI processing allowed, AI also reads new mail: it can leave a reply that asks nothing of you on Awaiting Reply, and adds conversations that need you from people your rules don't know yet.",
+      "Add Track Response Needed to each client rule. Each email from that client then goes on Needs Action in MailPrism's Replies, a quick \"thanks!\" too, and the conversation moves to Awaiting Reply once you answer. This works the same on every plan, Free included. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people your rules don't know yet.",
   },
   {
     question: "Can MailPrism write replies to my clients?",

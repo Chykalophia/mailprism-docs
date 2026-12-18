@@ -99,6 +99,17 @@ test('the reply cap reads as replies and follow-ups to one address, never "3 aut
   assert.doesNotMatch(body.replace(/\s+/g, ' '), /3 automatic emails/i);
 });
 
+test('a client rule\u2019s tracking puts client mail on Needs Action on every plan; AI never keeps it off', () => {
+  // In the app, Track Response Needed sets Needs Action and the AI's
+  // "no action owed" verdict leaves no state, so the rule wins (#118 check).
+  const all = [body, ...FAQ.map((f) => f.answer)].join('\n').replace(/\s+/g, ' ');
+  assert.ok(!/asks nothing of you on \*{0,2}Awaiting Reply/.test(all), 'no claim that AI leaves a client email on Awaiting Reply');
+  assert.ok(!/under \*{0,2}Needs ?Action\*{0,2} when it asks/.test(all), 'no plan-dependent Needs Action in Done when');
+  assert.ok(/\*\*Replies\*\* under \*\*Needs Action\*\*, on every plan/.test(all));
+  const answer = FAQ.find((f) => f.question === 'How do I know which client emails still need my reply?');
+  assert.ok(answer && /goes on Needs Action/.test(answer.answer) && /same on every plan/.test(answer.answer));
+});
+
 test('undo is 48 hours by default, and only rule logs undo', () => {
   assert.match(body.replace(/\s+/g, ' '), /48 hours by default/);
   assert.doesNotMatch(body, /Why\?\*\* button|"Why\?" button/);
