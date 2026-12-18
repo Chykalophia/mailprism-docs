@@ -1,0 +1,341 @@
+---
+title: "How to Sort Client Emails Automatically in Gmail"
+sidebar_label: Sort client email automatically
+description: "For freelancers and small founders: sort client email in Gmail automatically, so it never gets buried under newsletters and notifications. Built-in filters move the noise out, a rule per client labels their mail, the rule log shows which rule acted and why, and Undo takes a mistake back."
+keywords: [sort client emails automatically gmail, automatically sort client emails, organize client emails automatically, gmail sort emails by client, client emails buried in gmail, gmail rules for clients, auto label client emails gmail, freelancer email sorting]
+glance:
+  time: About 20 minutes
+  plan: "Every plan, Free included, no AI needed. AI sorting and AI replies need Personal and up"
+  where: [Rules, Built-in, Create rule, Rule Logs, Replies]
+  app: /rules/new
+  appLabel: Open Create rule
+---
+
+import {faqStructuredDataJson} from '@site/src/components/ClientEmailSorting/structuredData';
+
+<head>
+  <script type="application/ld+json">{faqStructuredDataJson()}</script>
+</head>
+
+# How to Sort Client Emails Automatically in Gmail
+
+A client writes "can you send the final files today?", and by the time you look,
+it sits under a webinar invite, three shipping updates and a newsletter you never
+read. Nothing was lost. It was just buried.
+
+This guide sets up Gmail so that sorting happens as mail arrives, with no sorting
+by hand. The noise goes out of your inbox under its own labels. Every client's
+mail gets a label of its own and lands on a list of conversations waiting on you.
+And when something lands in the wrong place, you can see which rule put it there,
+and take it back.
+
+<Intro>
+<InShort>
+
+1. Leave MailPrism's **built-in filters** on (**Rules → Built-in**). They label
+   and archive newsletters, promotions and social notifications.
+2. Make a label for your clients, like **Clients**, or one per client, like
+   **Clients/Acme**.
+3. Make a rule per client: **From (Email)** · *Matches Regex* · `@acme\.com$`,
+   with **Apply Label** and **Track Response Needed**.
+4. Check **Analytics → Rule Logs** to see which rule acted on each email. Undo a
+   mistake there, within 48 hours by default.
+5. Work from **Replies**: **Needs Action** is your turn, **Awaiting Reply** is
+   the client's.
+
+</InShort>
+<BeforeYouStart>
+
+- Your Gmail or Google Workspace account connected to MailPrism. See
+  **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
+- Each client's email address, or their company domain (the part after the @,
+  like `acme.com`).
+- Ten minutes to look over the result the next day, in the rule log.
+
+</BeforeYouStart>
+</Intro>
+
+## What happens to each email
+
+Once this is set up, each new email goes one of three ways:
+
+| The email | What sorts it | Where it ends up |
+|---|---|---|
+| A newsletter, a promotion, a social notification | A built-in filter | Out of your inbox, under *Newsletters*, *Promotions* or *Social* in Gmail |
+| A receipt, an update from a tool, a cold pitch | A built-in filter, on a plan with AI | Out of your inbox, under *Receipts & Updates* or *Cold Email* |
+| Mail from a client | Your client rule | In your inbox, with the client's label, and on **Needs Action** |
+| Anything else | None of these | Stays in your inbox |
+
+Archiving deletes nothing. The mail stays in Gmail under its label and in **All
+Mail**, so you can still search for it.
+
+### What fits your plan
+
+Your plan sets how many rules you can have, how many actions each rule runs, and
+whether AI helps:
+
+| Plan | Your own rules | Actions in a rule | Built-in filters that sort | AI |
+|---|---|---|---|---|
+| **Free** | 3 | 2 | Newsletters, promotions, social | None |
+| **Personal** | 5 | 3 | All five | 3,500 AI analyses and 50 AI credits a month |
+| **Pro** | 20 | 10 | All five | 13,000 AI analyses and 1,000 AI credits a month |
+| **Team** | Unlimited | Unlimited | All five | Pro's allowance per seat, shared |
+
+Built-in filters don't count toward your rules. AI analyses pay for AI sorting;
+AI credits pay for AI-written replies, one credit a reply. A Free member of a
+team workspace whose owner is on a paid plan uses that team's AI. Prices and
+everything else are on **[Plans](../account/plans.md)**.
+
+On Free, three client rules with two actions each fit: two clients of their own
+and one shared rule for the rest, each with a label and tracking.
+
+## Set it up
+
+<Steps id="setup">
+<Step
+  app="/rules"
+  shot="/img/screens/rules/hub-builtin.webp"
+  shotAlt="The Rules page on its Built-in tab, with a switch for each built-in filter"
+  hint="All five start switched on when you connect Gmail.">
+
+## Check the built-in filters
+
+Open **Rules** and click the **Built-in** tab. Five filters started when you
+connected Gmail: newsletters, promotions, social, receipts and updates, and cold
+email. Each one labels and archives the mail it catches.
+
+On Free, the newsletters, promotions and social filters sort mail from Gmail's own
+inbox tabs (Gmail's Forums tab counts as newsletters), with no AI. The receipts
+and updates and cold email filters need AI analysis, so they sort mail on
+Personal and up, while AI processing is allowed. A client who emails you an
+invoice can land under *Receipts & Updates* on a plan with AI. If you'd rather
+keep those in your inbox, switch that filter off here.
+
+</Step>
+<Step
+  app="/settings/gmail"
+  shot="/img/screens/account/gmail-account.webp"
+  shotAlt="Gmail Accounts settings, with the Create Label button on the account row"
+  spot={{x: 77.2, y: 33, w: 7.6, h: 3.6}}
+  hint="Use / to nest a label: Clients/Acme.">
+
+## Make the labels
+
+Open **Settings → Gmail Accounts** and click **Create Label** on the account.
+Make `Clients`, or one label per client, nested with `/`: `Clients/Acme`,
+`Clients/Studio`. A rule's **Apply Label** list only shows labels MailPrism has
+synced from Gmail. If a new label isn't in the list yet, click **Sync Labels** on
+the account. If a rule page was already open, the new label shows only after a
+reload, which clears anything you haven't saved.
+
+</Step>
+<Step
+  app="/rules/new"
+  shot="/img/screens/rules/builder.webp"
+  shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
+  spot={{x: 88.6, y: 7.6, w: 8.9, h: 4.6}}
+  hint="Choose Rule builder at the top right.">
+
+## Make a rule for each client
+
+Go to **Rules → Create rule**, choose **Rule builder**, and name the rule after
+the client, like *Client: Acme*. Set **Match** to **ANY** and add a condition for
+each address the client writes from:
+
+| You want | Condition |
+|----------|-----------|
+| Everyone at the client's company | **From (Email)** · *Matches Regex* · `@acme\.com$` |
+| One person | **From (Email)** · *Equals* · `jane@acme.com` |
+
+In the company pattern, `\.` means a real dot and `$` means "ends here", so
+`@acme.com.evil.net` doesn't slip through. When you click away from the box, it
+may say "Enter a valid email address" under a pattern like this. Ignore that: the
+rule saves, and the pattern matches. A client who writes from a personal address,
+like `@gmail.com`, needs the *Equals* line with their full address.
+
+Under **Actions**, add:
+
+1. **Apply Label** → **Clients/Acme**
+2. **Track Response Needed**
+
+On Personal and up, add **Add Star** as a third action if you like client mail
+starred. Leave out **Archive**: client mail belongs in your inbox. None of these
+use AI, so they work on Free. Every field is in the
+**[Conditions reference](../rules/conditions.md)**.
+
+For clients without a rule of their own, make one shared rule, *Clients*, with a
+line for each of them and **Apply Label** → **Clients**.
+
+</Step>
+<Step hint="A preview never runs the actions, so nothing changes.">
+
+## Preview, then save
+
+Go to the **Preview Rule** card and choose **Preview on Last 50 Emails**. It
+shows which recent emails the rule would have caught, and changes nothing. When it
+picks only that client's mail, click **Create Rule**. A new rule starts switched
+on and acts on mail that arrives from then on. See
+**[Testing rules](../rules/testing.md)**.
+
+</Step>
+<Step
+  app="/dashboard/rule-logs"
+  shot="/img/screens/analytics/rule-logs.webp"
+  shotAlt="Rule Logs: total executions, matched, actions executed and undone, filters, and execution history entries with Undo buttons"
+  hint="Search by subject or sender, then expand the entry.">
+
+## Read the rule log
+
+The next day, open **Analytics → Rule Logs**. Each entry is one email the rules
+ran on, built-in filters included, with how many rules matched. Click an entry to
+see, for each rule, the conditions that matched, the ones that didn't, and the
+actions it ran. When AI was involved, the entry also shows the AI's
+classification, a confidence figure and its reasoning. Search by sender or subject
+to find one email. How far back the log goes depends on your plan. See
+**[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next email from a client arrives in your inbox with their label, and shows in
+**Replies** under **Needs Action**. Newsletters and notifications skip your inbox
+and wait under their own labels. **Analytics → Rule Logs** lists each email, with
+the rule that acted on it.
+
+</DoneWhen>
+
+<JoinWaitlist />
+
+## When an email lands in the wrong place
+
+Every rule makes a mistake now and then: a client who sends from a newsletter
+tool, a notification that comes from a client's own domain. Find the email in
+**Analytics → Rule Logs** and use one of the two buttons on its entry:
+
+- **Undo** takes back what that rule did to the email: its label, archive, star,
+  read or unread, and importance. It leaves alone what other rules did, and
+  anything you changed yourself since.
+- **Undo + leave sender out** does the same, and stops that rule acting on that
+  sender again. Use it when a built-in filter archived a client's mail.
+
+Undo works for **48 hours by default**. A workspace owner or admin can set it to
+24, 48 or 72 hours in **Settings → Rule Defaults & Safety → Undo Settings**. It
+can't take back mail a rule sent, forwarded, trashed or moved to Spam, so a run
+that did any of those shows no **Undo**. Tracking states and drafts stay as they
+are.
+
+## Work from the reply lists
+
+**Track Response Needed** turns the labels into a to-do list. Open **Replies** in
+MailPrism's sidebar:
+
+| What happens | Where the conversation goes |
+|--------------|-----------------------------|
+| A client emails you | <span class="mp-pill mp-pill--red">Needs Action</span>: your turn |
+| You reply | <span class="mp-pill mp-pill--amber">Awaiting Reply</span>: their turn |
+| The client writes back | <span class="mp-pill mp-pill--red">Needs Action</span> again |
+| You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists |
+
+On Free, no AI reads your mail (unless you're a Free member of a team workspace
+whose owner is on a paid plan), so every email a client rule catches goes on
+**Needs Action**, a quick "thanks!" too. Resolve those with one click. Mail your
+rules don't catch can still be added by hand with **Track**, on every plan.
+
+On Personal and up, while AI processing is allowed, AI reads each new email. It
+can leave a reply that asks nothing of you on **Awaiting Reply**, and it adds mail
+that needs you from people your rules don't know yet, like a new lead. See
+**[Response tracking](../tracking/overview.md)**.
+
+When a client has gone quiet, open the conversation on **Awaiting Reply** and use
+**Nudge** to send a follow-up on a schedule you pick. It stops when they write
+back. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
+
+## Let AI draft the reply
+
+On Personal and up, and for a Free member of a paid team, while AI processing is
+allowed, MailPrism writes replies for you:
+
+- **One reply at a time.** Open the email, click **Reply**, then **Templates →
+  Ask AI**. Type what you want to say, like *"yes, Friday works"*, and click
+  **Generate**. Edit the draft and send it. See
+  **[How to write email replies with AI](../ai/write-email-replies-with-ai-gmail.md)**.
+- **From a rule.** Add **Create Draft Reply** with an AI template to a client
+  rule, and a draft waits in the Gmail thread for you to check and send. **Send
+  Auto-Reply** sends it without your look first, so start with drafts.
+
+Each reply MailPrism's AI writes uses one AI credit: Personal has 50 a month, Pro
+1,000. Automatic replies and follow-ups are capped at 3 to any one address in 24
+hours. See **[Writing profiles](../ai/writing-profiles.md)** to make the drafts
+sound like you.
+
+## Questions and answers
+
+### Can Gmail sort client emails automatically without an app?
+
+Partly. A Gmail filter can label and star mail from a client's address or domain as it arrives, one filter per search. Gmail doesn't show which filter acted on an email, has no undo for a filter's work, and doesn't keep a list of the client emails you still owe an answer. MailPrism adds those: a rule log for every email a rule touched, Undo, and reply tracking.
+
+### Do I need AI to sort client email?
+
+No. A rule that matches a client's address or domain uses no AI, so it works on MailPrism's Free plan: up to 3 rules with 2 actions each, such as a label and reply tracking. The newsletters, promotions and social filters sort from Gmail's own tabs, also without AI. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. AI sorting of receipts, updates and cold email starts on Personal, at $12 a month ($9 a month billed yearly).
+
+### How do I see why an email was labelled or archived?
+
+Open Analytics, then Rule Logs, in MailPrism, and search for the email by sender or subject. Its entry shows each rule that ran on it, built-in filters included, which conditions matched and which didn't, and the actions each rule took. When AI was involved, it also shows the AI's classification, confidence and reasoning.
+
+### What if a rule sorts a client email the wrong way?
+
+Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. Undo + leave sender out also stops that rule acting on that sender again. Mail a rule sent, forwarded, trashed or moved to Spam can't be undone.
+
+### How do I know which client emails still need my reply?
+
+Add Track Response Needed to each client rule. Every email from that client then goes on the Needs Action list in MailPrism's Replies, and moves to Awaiting Reply when you answer. This works on every plan. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people your rules don't know yet.
+
+### Can MailPrism write replies to my clients?
+
+Yes, on Personal and up, or in a paid team's workspace, while AI processing is allowed. Click Reply, then Templates and Ask AI, and MailPrism drafts a reply for you to edit and send; a rule can also leave a draft in the thread, or send a reply for you. Each AI-written reply uses one AI credit: Personal has 50 a month, Pro 1,000. Automatic replies and follow-ups are capped at 3 to any one address in 24 hours.
+
+### Which plan do I need?
+
+Free sorts client mail with up to 3 rules and no AI (a Free member of a paid team uses its AI). Personal, at $12 a month ($9 a month billed yearly), adds AI sorting with 3,500 AI analyses and 50 AI credits a month, and 5 rules. Pro, at $24 a month ($19 a month billed yearly), has 20 rules, 13,000 AI analyses and 1,000 AI credits a month, and up to 3 Gmail accounts. MailPrism works with Gmail and Google Workspace only.
+
+## Good to know
+
+- **New client? One line.** Add a condition to the shared rule, or make the
+  client a rule of their own if your plan has room.
+- **Rules act on new mail.** For client mail you already have, a Gmail filter
+  with **Also apply filter to matching conversations** ticked labels it once. The
+  **[client emails recipe](./organize-client-emails-gmail.md#way-1-a-gmail-filter)**
+  shows how.
+- **Turning a filter off doesn't bring mail back.** It stops the filter from then
+  on. To return mail it archived, use **Undo** within the window, or move it back
+  in Gmail.
+- **Free covers 500 emails a month.** When the month's allowance runs out,
+  MailPrism stops processing new mail until the next month starts. Your mail still
+  arrives in Gmail as usual.
+
+## Related guides
+
+- [Email for founders and freelancers](../founders-and-freelancers.mdx): the questions a one-person inbox raises, and what MailPrism does for each.
+- [How to organize client emails in Gmail](./organize-client-emails-gmail.md): one rule that labels and stars all client mail, with Gmail's filter way too.
+- [How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md): retainer and project clients, invoices, and waiting on a client.
+- [How to filter cold sales emails](./filter-cold-sales-emails-gmail.md): keep pitches out of the way.
+- [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find what moved it.
+
+## See also
+
+- [Rule logs and undo](../analytics/rule-logs-and-undo.md): every entry, and what Undo can and can't take back.
+- [What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect): the built-in filters.
+- [Actions reference](../rules/actions.md): every action a rule can run.
+- [Plans](../account/plans.md): rules, actions and AI on each plan.
+
+## Try MailPrism
+
+MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
+billing. A card is needed to start, and nothing is charged if you cancel within
+the first 60 days. After that, Pro yearly carries on, with any first-year discount
+your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+To compare Free with the paid plans first, see [Plans](../account/plans.md).
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-sort-client-emails-automatically-gmail&utm_medium=guide#signup)**

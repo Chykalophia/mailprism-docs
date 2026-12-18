@@ -1,0 +1,132 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {FAQ, PAGE_URL, faqStructuredDataJson, scriptSafeJson} from './structuredData.ts';
+
+const page = readFileSync(new URL('../../../docs/recipes/sort-client-emails-automatically-gmail.mdx', import.meta.url), 'utf8');
+const plans = readFileSync(new URL('../../../docs/account/plans.md', import.meta.url), 'utf8');
+const sidebars = readFileSync(new URL('../../../sidebars.ts', import.meta.url), 'utf8');
+const founders = readFileSync(new URL('../../../docs/founders-and-freelancers.mdx', import.meta.url), 'utf8');
+const body = page.replace(/^---\n[\s\S]*?\n---\n/, '');
+
+/** The page's "Questions and answers" section, up to the next "## " heading. */
+const faqSection = (() => {
+  const start = body.indexOf('\n## Questions and answers\n');
+  assert.ok(start !== -1, 'the page has a Questions and answers section');
+  const rest = body.slice(start + 1);
+  const end = rest.indexOf('\n## ', 1);
+  return end === -1 ? rest : rest.slice(0, end);
+})();
+
+/** The first paragraph under a "### question" heading, as plain text. */
+function firstParagraph(question: string): string | null {
+  const lines = faqSection.split('\n');
+  const start = lines.indexOf(`### ${question}`);
+  if (start === -1) return null;
+  const paragraph: string[] = [];
+  for (const line of lines.slice(start + 1)) {
+    if (line.trim() === '') {
+      if (paragraph.length) break;
+      continue;
+    }
+    paragraph.push(line.trim());
+  }
+  return paragraph
+    .join(' ')
+    .replace(/\*\*/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+}
+
+test('each FAQ answer is the first paragraph under its question on the page, word for word', () => {
+  for (const {question, answer} of FAQ) {
+    assert.equal(firstParagraph(question), answer, question);
+  }
+});
+
+test('every question heading in the section is in the FAQ, in page order', () => {
+  const headings = [...faqSection.matchAll(/^### (.+\?)$/gm)].map((m) => m[1]);
+  assert.ok(headings.length >= 5);
+  assert.deepEqual(headings, FAQ.map((entry) => entry.question));
+});
+
+test('the FAQPage markup holds exactly the FAQ, question for question, at the page\u2019s own address', () => {
+  const data = JSON.parse(faqStructuredDataJson());
+  assert.equal(data['@type'], 'FAQPage');
+  assert.equal(data.url, PAGE_URL);
+  assert.equal(PAGE_URL, 'https://docs.mailprism.ai/recipes/sort-client-emails-automatically-gmail');
+  assert.deepEqual(
+    data.mainEntity.map((q: {name: string; acceptedAnswer: {text: string}}) => ({
+      question: q.name,
+      answer: q.acceptedAnswer.text,
+    })),
+    FAQ.map(({question, answer}) => ({question, answer})),
+  );
+});
+
+test('every price and plan limit the page states is the one the plans page states', () => {
+  const said = [...body.matchAll(/\$\d+ a month/g)].map((m) => m[0]);
+  assert.ok(said.length >= 4);
+  for (const price of said) assert.ok(plans.includes(price), price);
+  for (const [monthly, yearly] of [
+    ['$12 a month', '$9 a month'],
+    ['$24 a month', '$19 a month'],
+  ]) {
+    if (body.includes(monthly)) assert.ok(body.includes(`${monthly} (${yearly} billed yearly)`), monthly);
+  }
+  // AI analyses (sorting) and AI credits (replies) as the plans table has them.
+  assert.match(plans, /\*\*AI analyses a month\*\*[^|]*\| None \| 3,500 \| 13,000 \|/);
+  assert.match(plans, /\*\*AI credits a month\*\*[^|]*\| None \| 50 \| 1,000 \|/);
+  assert.match(body, /\| \*\*Personal\*\* \| 5 \| 3 \| All five \| 3,500 AI analyses and 50 AI credits a month \|/);
+  assert.match(body, /\| \*\*Pro\*\* \| 20 \| 10 \| All five \| 13,000 AI analyses and 1,000 AI credits a month \|/);
+  assert.match(plans, /\*\*Your own rules\*\* \| 3 \| 5 \| 20 \| Unlimited \|/);
+  assert.match(plans, /\*\*Actions in one rule\*\* \| 2 \| 3 \| 10 \| Unlimited \|/);
+});
+
+test('wherever it says Free has no AI, it says a paid team\u2019s Free members use that team\u2019s AI', () => {
+  const noAi = FAQ.filter((entry) => /\bFree\b[^.]*\bno AI\b|no AI reads your mail|uses no AI/.test(entry.answer));
+  assert.ok(noAi.length >= 2);
+  for (const entry of noAi) {
+    assert.match(entry.answer, /paid team|team workspace whose owner is on a paid plan/, entry.question);
+  }
+});
+
+test('the reply cap reads as replies and follow-ups to one address, never "3 automatic emails"', () => {
+  const capLines = [...body.matchAll(/[^.]*\b3\b[^.]*24\s+hours[^.]*\./g)].map((m) => m[0].replace(/\s+/g, ' '));
+  assert.ok(capLines.length >= 1);
+  for (const line of capLines) {
+    assert.match(line, /Automatic replies and follow-ups are capped at 3 to any one address in 24 hours/);
+  }
+  assert.doesNotMatch(body.replace(/\s+/g, ' '), /3 automatic emails/i);
+});
+
+test('undo is 48 hours by default, and only rule logs undo', () => {
+  assert.match(body.replace(/\s+/g, ' '), /48 hours by default/);
+  assert.doesNotMatch(body, /Why\?\*\* button|"Why\?" button/);
+});
+
+test('it claims no rating, review, user count, certification, time saved or sign-up date', () => {
+  const json = faqStructuredDataJson();
+  for (const word of ['aggregateRating', 'review', 'interactionStatistic', 'SOC', 'HIPAA', 'open source', 'self-host', 'zero-knowledge']) {
+    assert.equal(json.includes(word), false, word);
+  }
+  for (const text of [page, json]) {
+    assert.doesNotMatch(text, /SOC ?2|HIPAA|open[- ]source|self[- ]host|zero[- ]knowledge|CASA/i);
+    assert.doesNotMatch(text, /hours? (a|per) week|\bJan(uary)?\b|Product Hunt|testimonial/i);
+  }
+});
+
+test('the page sits in the sidebar beside the other client guides, and the founders page links it', () => {
+  const id = "'recipes/sort-client-emails-automatically-gmail'";
+  assert.ok(sidebars.includes(id));
+  assert.ok(sidebars.indexOf(id) > sidebars.indexOf("'recipes/organize-client-emails-gmail'"));
+  assert.ok(founders.includes('](./recipes/sort-client-emails-automatically-gmail.mdx)'));
+});
+
+test('it cannot close the script tag it sits in, and reads back as written', () => {
+  assert.equal(faqStructuredDataJson().includes('<'), false);
+  const value = {text: 'a </script><b> tag'};
+  const json = scriptSafeJson(value);
+  assert.equal(json.includes('<'), false);
+  assert.deepEqual(JSON.parse(json), value);
+  assert.equal(JSON.parse(faqStructuredDataJson()).mainEntity.length, FAQ.length);
+});

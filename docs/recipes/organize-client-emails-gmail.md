@@ -230,6 +230,7 @@ go every month, the rule with **Trust Status** saves you editing filters.
 
 ## Related guides
 
+- [How to sort client emails automatically in Gmail](./sort-client-emails-automatically-gmail.mdx): the built-in filters, a rule per client, the rule log and Undo, together.
 - [How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md): the whole setup, with a label per client and a list of client conversations waiting on you.
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): the other ready-made recipes.
 - [How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md): put client mail at the top of the inbox.

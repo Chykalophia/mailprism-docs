@@ -327,6 +327,7 @@ chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders]
 
 ## Related guides
 
+- [How to sort client emails automatically in Gmail](./sort-client-emails-automatically-gmail.mdx): the built-in filters, a rule per client, the rule log and Undo, together.
 - [How to organize client emails in Gmail](./organize-client-emails-gmail.md): the single client rule, with Gmail's filter way too.
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): more ready-made recipes for an inbox that is your business.
 - [How to organize receipts and invoices in Gmail](./organize-receipts-invoices-gmail.md): receipts and payment notices under one label.

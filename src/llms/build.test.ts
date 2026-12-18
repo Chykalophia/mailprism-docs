@@ -184,3 +184,16 @@ test('the founders and freelancers page is listed under Start here, right after 
   assert.ok(full.includes(`Source: ${SITE}/founders-and-freelancers`));
   assert.ok(full.includes('# Email for Founders and Freelancers'));
 });
+
+test('the client email sorting guide is listed with the Gmail guides, and its full text is in llms-full.txt', () => {
+  const id = 'recipes/sort-client-emails-automatically-gmail';
+  const guides = SECTIONS.find((section) => section.title === 'Free Gmail tools and guides');
+  assert.ok(guides);
+  assert.ok(guides.ids.includes(id));
+  assert.ok(FULL_TEXT_IDS.includes(id));
+  const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath));
+  assert.ok(full.includes(`Source: ${SITE}/${id}`));
+  assert.ok(full.includes('# How to Sort Client Emails Automatically in Gmail'));
+  // Its FAQ questions come through as headings an assistant can quote.
+  assert.ok(full.includes('### Do I need AI to sort client email?'));
+});
