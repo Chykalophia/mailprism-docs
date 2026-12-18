@@ -47,6 +47,8 @@ shared by the whole team, with unlimited rules.
 | **Emails processed a month** | 500 | 2,500 | 10,000 | 10,000 per seat, shared |
 | **AI analyses a month** (AI sorting) | None | 3,500 | 13,000 | 13,000 per seat, shared |
 | **AI credits a month** (AI-written replies) | None | 50 | 1,000 | 1,000 per seat, shared |
+| **Reply tracking** by your rules and by hand | Yes | Yes | Yes | Yes |
+| **AI that adds new mail to reply tracking** | No | Yes | Yes | Yes |
 | **Gmail accounts** | 1 | 1 | 3 | Up to 25 |
 | **People in your workspace** | Just you | Just you | Up to 3 | Up to 25 (2 to 25 seats) |
 | **Bring your own AI key** | No | No | No | Yes |
@@ -71,11 +73,16 @@ They label and archive that mail, so it skips your inbox and stays in Gmail
 under its label. Built-in filters don't count toward your 3 rules. See
 [What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect).
 
+**Reply tracking works.** A rule with the action **Track Response Needed** puts
+each email it matches on **Needs Action** in **Replies**, and your reply moves the
+conversation to **Awaiting Reply**. You can also add any conversation by hand with
+**Track**. Neither uses AI. See [Response tracking](../tracking/overview.md).
+
 **What Free doesn't do.** These need AI, so they start on Personal:
 
 - the **cold outreach** and **receipts and updates** built-in filters;
-- reply tracking that decides on its own which conversations **need your reply**
-  and which are **waiting** on someone else;
+- AI that reads new mail and adds the conversations that **need your reply**, or
+  are **waiting** on someone else, to reply tracking by itself, with no rule;
 - AI rule conditions, AI summaries, and AI help writing replies.
 
 Free covers **500 emails a month** on **1 Gmail account**. When a plan's monthly
@@ -105,8 +112,17 @@ Personal is for one person on one Gmail account who wants AI to do the sorting.
 
 AI analyses and AI credits are two separate allowances. Every request MailPrism's
 own AI handles counts as an analysis, sorting and replies alike. Credits are spent
-only by replies MailPrism's AI writes, one each, so a reply counts against both. A
-reply written on your own AI key (on Team) spends no credit.
+only when MailPrism's AI writes a reply, one credit each time, so a reply counts
+against both. That covers every way a reply gets written:
+
+- a reply AI drafts for you in the compose box;
+- a reply a rule has AI write, whether it's left as a draft or sent;
+- **Enhance**, which rewrites one of your quick replies;
+- **Preview** of an AI template, which writes a sample reply.
+
+An AI template's smart fields are filled in by the reply it writes, so they spend
+no credit of their own. Sorting, summaries and AI rule conditions spend no
+credits. A reply written on your own AI key (on Team) spends no credit.
 
 ## What Pro adds
 

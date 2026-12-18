@@ -281,7 +281,7 @@ they work:
 |-------|---------------|
 | Gmail's left sidebar | The new labels. Clicking **Leads** or **Customers** lists that mail |
 | Gmail's inbox | Customer mail and leads starred. Notifications labelled. Newsletters and promotions no longer in the inbox, but in Gmail under their labels |
-| MailPrism, **Replies** | On a plan with AI: the conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan they can add a conversation themselves with **Track** |
+| MailPrism, **Replies** | The conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan, a rule with **Track Response Needed** adds conversations, and they can add one themselves with **Track**. On a plan with AI, AI also adds new mail that needs them |
 | MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo**, where an entry offers it, takes back that rule's label, archive, read, star and importance changes, for 48 hours by default. It can't recall mail a rule sent or forwarded |
 
 More on the reply list in

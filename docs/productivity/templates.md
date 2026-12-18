@@ -47,7 +47,8 @@ compose box. Slash commands open a quick menu right at your cursor — see
 
 Next to each quick reply is an **Enhance** button. It rewrites the snippet with AI —
 handy for tightening wording or adjusting tone — and you review the result before it
-replaces your text. This needs [AI features](../ai/overview.md) turned on.
+replaces your text. This needs [AI features](../ai/overview.md) turned on, and
+each Enhance on MailPrism's own AI spends one AI credit, like an AI-written reply.
 
 ## AI templates
 
@@ -78,14 +79,15 @@ A template's prompt can include **smart fields** — AI-powered variables writte
 `{{FIELD_NAME}}`. For each one you define a **field name**, a **type** (Text, List,
 Number, Yes/No, or Date), and an **AI instruction** telling the AI what to pull from
 the email (for example, *"Extract the meeting date mentioned in the email"*). The AI
-fills the field in when it generates the reply.
+fills the field in when it generates the reply, so smart fields spend no AI credit
+beyond the one that reply spends.
 
 ### Enable, disable, and preview
 
 | Control | What it does |
 |---------|--------------|
 | **Toggle (on/off)** | Enable a template for quick access, or disable it without deleting it. |
-| **Preview** | Test the template against a real email to see what it would produce, before you rely on it. |
+| **Preview** | Test the template against a real email to see what it would produce, before you rely on it. Each preview is an AI-written reply, so on MailPrism's own AI it spends one AI credit. |
 | **Customize** | On a system template, makes an editable copy you can change. |
 | **Edit** | Change one of your own (or customized) templates. |
 
