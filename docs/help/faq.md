@@ -224,6 +224,14 @@ Both are configurable and use a `@Nudge` Gmail label. See
 Yes — workspaces support members, roles, and invitations. See
 **[Workspaces & teams](../account/workspaces-and-teams.md)**.
 
+### Can my teammates see my Gmail account?
+
+By default, yes. A newly connected account is set to **Workspace**, so everyone in
+your workspace can see it and its recent rule activity, with **Read only** access.
+To keep it to yourself, open **Settings → Gmail Accounts**, click the account, and
+choose **Private** under **Visibility & Access**. See
+**[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
+
 ### Can I change plans?
 
 From **Free**, yes: use **Upgrade** under **Settings → Billing**. From a paid plan,

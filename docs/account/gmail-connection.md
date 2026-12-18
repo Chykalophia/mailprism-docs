@@ -120,7 +120,9 @@ features that use it. You can review or revoke all access anytime from your
 ## Sharing an account (workspaces)
 
 If you work in a team, an account's **detail page** lets the owner control who can
-use it.
+use it. A newly connected account starts out as **Workspace**, with **Read only**
+access for every member, until you change it. See
+**[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
 
 - **Visibility & Access** — make the account **Private** (only you and people you
   grant) or **Workspace** (visible to all members), and set the default access

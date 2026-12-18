@@ -84,6 +84,14 @@ badge. Roles control what a member can do:
 | <span class="mp-pill mp-pill--amber">Editor</span> | Create and edit rules, and view history. Cannot manage the team, accounts, or delete rules. |
 | <span class="mp-pill mp-pill--gray">Viewer</span> | Read-only access to rules and history. |
 
+:::note Who sees each Gmail account
+A member's role doesn't decide which Gmail accounts they see: each account's own
+**Visibility & Access** setting does. A newly connected account is visible to every
+member, Viewers included, with **Read only** access, until the person who connected
+it makes it **Private**. See
+**[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
+:::
+
 ### Changing a role or removing a member
 
 Open the **⋯** menu next to any non-owner member to:
