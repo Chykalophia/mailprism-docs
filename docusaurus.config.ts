@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {consentHeadTags, isTrackingEnvironment} from './src/analytics/consent';
 import llmsTxtPlugin from './src/llms/plugin';
+import {brandHeadTag} from './src/seo/brand';
 
 // GA4 and the consent banner, as on mailprism.ai. Off on Vercel previews and in
 // development (`npm start`). VERCEL_ENV is set during Vercel builds.
@@ -51,6 +52,9 @@ const config: Config = {
       attributes: {},
       innerHTML: `(function(){try{var o=JSON.parse(localStorage.getItem('mp-reading')||'{}'),d=document.documentElement;var a={size:['s','l','xl'],spacing:['roomy','airy'],font:['lexend','hyperlegible'],links:['underline'],extras:['hide'],motion:['reduce'],contrast:['high']};Object.keys(a).forEach(function(k){if(a[k].indexOf(o[k])>-1)d.setAttribute('data-mp-'+k,o[k]);});}catch(e){}})();`,
     },
+    // Who makes MailPrism and what this site is, on every page, so search
+    // engines tie "MailPrism" and "Mail Prism" to our sites (src/seo/brand.ts).
+    brandHeadTag(),
     ...consentHeadTags(TRACKING_ENABLED),
   ],
 

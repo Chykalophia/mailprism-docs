@@ -11,6 +11,8 @@
  * count, certification or time-saved claim goes here.
  */
 
+import {ORGANIZATION_ID} from '../../seo/brand.ts';
+
 export const ABOUT_URL = 'https://docs.mailprism.ai/about';
 
 export interface FaqEntry {
@@ -120,7 +122,8 @@ export const aboutStructuredData = {
         'Several Gmail accounts in one inbox',
       ],
       offers: PRICES.map(offer),
-      publisher: {'@type': 'Organization', name: 'MailPrism', url: 'https://mailprism.ai'},
+      // The site-wide Organization (src/seo/brand.ts), by reference: one per page.
+      publisher: {'@id': ORGANIZATION_ID},
     },
     {
       '@type': 'FAQPage',
