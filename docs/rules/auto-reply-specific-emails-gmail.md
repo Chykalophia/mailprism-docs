@@ -207,8 +207,13 @@ with the rule that answered it.
   or mailing-list posts, so two auto-replies can't keep writing to each other.
   The rule's other actions, like adding a label, still run on those emails.
 - **One reply per email.** A rule answers each email once, even if Gmail hands it
-  over twice. MailPrism also limits how many automatic replies one address can
-  get from you in a day.
+  over twice. MailPrism also sends at most 3 automatic emails to any one address
+  in 24 hours.
+- **A doubtful AI reply waits for you.** Before **Send Auto-Reply** sends a reply
+  the AI wrote, MailPrism checks it. If it names an email address that isn't in
+  the email it answers, in your own addresses or in your reply settings, or
+  repeats a run of your own instructions word for word, it's saved as a draft in
+  the thread for you to read instead.
 - **Forged senders get nothing.** When Gmail can't confirm an email really came
   from the address it shows, **Send Auto-Reply** doesn't answer it, so a faked
   sender can't make your account write to a stranger.
