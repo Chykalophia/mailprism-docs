@@ -76,6 +76,7 @@ export const SECTIONS: readonly Section[] = [
       'recipes/gmail-filter-builder',
       'recipes/gmail-filter-templates',
       'recipes/gmail-rules-for-freelancers',
+      'recipes/sort-client-emails-automatically-gmail',
       'help/superhuman-alternative-gmail',
     ],
   },
@@ -89,6 +90,7 @@ export const SECTIONS: readonly Section[] = [
 export const FULL_TEXT_IDS: readonly string[] = [
   'about',
   'founders-and-freelancers',
+  'recipes/sort-client-emails-automatically-gmail',
   'account/plans',
   'help/faq',
   'getting-started/quick-start',

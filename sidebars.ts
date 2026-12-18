@@ -103,6 +103,7 @@ const sidebars: SidebarsConfig = {
         'recipes/substack-newsletters-gmail',
         'recipes/guest-post-pitches-gmail',
         'recipes/organize-client-emails-gmail',
+        'recipes/sort-client-emails-automatically-gmail',
         'recipes/freelancer-client-email-gmail',
         'recipes/founder-email-gmail',
         'recipes/client-email-response-time-gmail',
