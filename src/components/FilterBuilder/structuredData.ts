@@ -12,7 +12,7 @@ export const filterBuilderStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Gmail Filter Generator',
-  alternateName: ['Gmail Filter Builder', 'Gmail Filter Maker'],
+  alternateName: 'Gmail Filter Builder',
   url: BUILDER_URL,
   description:
     'A free Gmail filter generator. Make many filters at once: choose senders, recipients, subject words, attachments or size, pick what Gmail does with the email, and download a mailFilters.xml file that Gmail imports, with the matching Gmail search for each filter.',
