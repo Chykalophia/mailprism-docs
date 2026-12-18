@@ -2,6 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {consentHeadTags, isTrackingEnvironment} from './src/analytics/consent';
+import llmsTxtPlugin from './src/llms/plugin';
 
 // GA4 and the consent banner, as on mailprism.ai. Off on Vercel previews and in
 // development (`npm start`). VERCEL_ENV is set during Vercel builds.
@@ -98,6 +99,10 @@ const config: Config = {
     ],
   ],
 
+  // llms.txt and llms-full.txt at the site's root, for AI assistants
+  // (src/llms/build.ts says which pages they name).
+  plugins: [llmsTxtPlugin],
+
   themes: [
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
@@ -174,6 +179,7 @@ const config: Config = {
         {
           title: 'Documentation',
           items: [
+            {label: 'MailPrism at a glance', to: '/about'},
             {label: 'Getting Started', to: '/getting-started/quick-start'},
             {label: 'Rules & Automation', to: '/rules/overview'},
             {label: 'AI Features', to: '/ai/overview'},

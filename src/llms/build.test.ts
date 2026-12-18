@@ -1,0 +1,150 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {
+  type DocInfo,
+  FULL_TEXT_IDS,
+  SECTIONS,
+  SITE,
+  SUMMARY,
+  llmsFullTxt,
+  llmsTxt,
+  namedIds,
+  plainMarkdown,
+} from './build.ts';
+
+const root = new URL('../../', import.meta.url);
+const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
+
+/** A doc as the plugin would hand it in: its id is its path under docs/. */
+function fakeDoc(id: string): DocInfo {
+  const md = `docs/${id}.md`;
+  const mdx = `docs/${id}.mdx`;
+  const sourcePath = existsSync(new URL(md, root)) ? md : mdx;
+  return {
+    id,
+    title: `Title of ${id}`,
+    description: `What ${id} covers.`,
+    permalink: id === 'about' ? '/about' : `/${id}`,
+    sourcePath,
+  };
+}
+
+/** Every doc under docs/, as the plugin hands them in (links resolve against all of them). */
+const allDocs: DocInfo[] = (readdirSync(new URL('docs/', root), {recursive: true}) as string[])
+  .filter((path) => /\.mdx?$/.test(path))
+  .map((path) => fakeDoc(path.replace(/\.mdx?$/, '')));
+
+test('every page the files name exists in docs/', () => {
+  for (const id of namedIds()) {
+    const found = existsSync(new URL(`docs/${id}.md`, root)) || existsSync(new URL(`docs/${id}.mdx`, root));
+    assert.ok(found, id);
+  }
+});
+
+test('no page is listed whose canonical page is elsewhere, or that the sitemap leaves out', () => {
+  const config = read('docusaurus.config.ts');
+  const block = config.match(/ignorePatterns: \[([^\]]*)\]/);
+  assert.ok(block);
+  const ignored = [...block[1].matchAll(/'\/([a-z0-9/-]+)'/g)].map((m) => m[1]);
+  assert.ok(ignored.length > 0);
+  for (const id of namedIds()) {
+    assert.equal(ignored.includes(id), false, `${id} is left out of the sitemap`);
+    const {sourcePath} = fakeDoc(id);
+    const source = read(sourcePath);
+    const canonical = source.match(/<link rel="canonical" href="([^"]+)"/);
+    assert.ok(!canonical || canonical[1].startsWith(SITE), `${id} has its canonical page at ${canonical?.[1]}`);
+  }
+});
+
+test('llms.txt follows the llmstxt.org shape: H1, summary quote, then link sections', () => {
+  const docs = namedIds().map(fakeDoc);
+  const text = llmsTxt(docs);
+  const lines = text.split('\n');
+  assert.equal(lines[0], '# MailPrism');
+  assert.equal(lines[2], `> ${SUMMARY}`);
+  assert.equal((text.match(/^# /gm) ?? []).length, 1);
+  for (const section of SECTIONS) assert.ok(lines.includes(`## ${section.title}`), section.title);
+  assert.ok(text.includes(`- [Title of account/plans](${SITE}/account/plans): What account/plans covers.`));
+  assert.ok(text.includes(`(${SITE}/about)`));
+});
+
+test('a missing page fails, rather than writing a broken link', () => {
+  const docs = namedIds()
+    .filter((id) => id !== 'help/faq')
+    .map(fakeDoc);
+  assert.throws(() => llmsTxt(docs), /help\/faq/);
+});
+
+test('the summary states the prices the plans page states, and no claim MailPrism can\u2019t back', () => {
+  const plans = read('docs/account/plans.md');
+  for (const said of ['$12 a month', '$24 a month', '$22 a seat a month']) {
+    assert.ok(SUMMARY.includes(said), said);
+    assert.ok(plans.includes(said), said);
+  }
+  assert.doesNotMatch(SUMMARY, /SOC ?2|HIPAA|open[- ]source|self[- ]host|zero[- ]knowledge/i);
+});
+
+test('llms-full.txt holds the key pages as plain Markdown, with full links', () => {
+  const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath));
+  for (const id of FULL_TEXT_IDS) assert.ok(full.includes(`Source: ${SITE}${fakeDoc(id).permalink}`), id);
+  // No layout components, imports or structured data left in it.
+  assert.doesNotMatch(full, /<(Intro|InShort|BeforeYouStart|Steps|Step|DoneWhen|JoinWaitlist|head)\b/);
+  assert.doesNotMatch(full, /^import /m);
+  assert.doesNotMatch(full, /application\/ld\+json/);
+  assert.doesNotMatch(full, /\]\(\.\.?\//);
+  assert.ok(full.includes(`](${SITE}/account/plans)`));
+  // The waitlist box becomes its link.
+  assert.ok(full.includes('[Join the free waitlist](https://mailprism.ai/?utm_source=docs-llms&utm_medium=guide#signup)'));
+  // The facts page's answers come through as text.
+  assert.ok(full.includes('MailPrism works with Gmail and Google Workspace accounts only.'));
+});
+
+test('a multi-line component tag is dropped whole, and code blocks are kept as written', () => {
+  const source = [
+    '---',
+    'title: T',
+    '---',
+    '# Page',
+    '',
+    '<Steps>',
+    '<Step',
+    '  app="/settings/x"',
+    '  spot={{x: 1, y: 2}}',
+    '  hint="Press it.">',
+    '',
+    '## Do it',
+    '',
+    'Press <span class="mp-pill">Save</span>, see [rules](../rules/overview.md#a).',
+    '',
+    '</Step>',
+    '</Steps>',
+    '',
+    ':::note Good to know',
+    'It works.',
+    ':::',
+    '',
+    '```html',
+    '<Step keep="me">',
+    '```',
+  ].join('\n');
+  const bySource = new Map([['docs/rules/overview.md', fakeDoc('rules/overview')]]);
+  const out = plainMarkdown(source, 'docs/help/page.md', bySource);
+  assert.equal(
+    out,
+    [
+      '# Page',
+      '',
+      '## Do it',
+      '',
+      `Press Save, see [rules](${SITE}/rules/overview#a).`,
+      '',
+      '**Good to know**',
+      'It works.',
+      '',
+      '```html',
+      '<Step keep="me">',
+      '```',
+    ].join('\n'),
+  );
+});
