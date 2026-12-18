@@ -137,7 +137,8 @@ opened matters to you, that's a reason to stay with Superhuman.
 ### AI help, and a plan without AI
 
 MailPrism's AI can sort mail by what it's about, judge whether an email needs
-you, summarize, and draft replies you edit before sending. See
+you, summarize, and write replies: drafts you edit before sending, or replies
+that a rule you set up sends for you. See
 **[AI features](../ai/overview.md)**. AI starts on the Personal plan: Personal
 includes 50 AI credits a month and Pro 1,000, and each reply MailPrism's AI
 writes uses one. The Free plan has no AI, unless you're a member of a team whose owner is

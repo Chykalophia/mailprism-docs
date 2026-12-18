@@ -22,7 +22,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'What does MailPrism do?',
     answer:
-      "MailPrism connects to your Gmail account and works on your mail as it arrives. It runs rules you set (when an email matches your conditions, it runs your actions), and keeps track of which conversations need your reply and which are waiting on someone else. On a paid plan, yours or your team's, and while AI processing is allowed, it also sorts mail with AI, adds new mail that needs you to that list by itself, and drafts replies with AI that you edit before you send. Your mail stays in Gmail, so you can keep using Gmail as usual.",
+      "MailPrism connects to your Gmail account and works on your mail as it arrives. It runs rules you set (when an email matches your conditions, it runs your actions), and keeps track of which conversations need your reply and which are waiting on someone else. On a paid plan, yours or your team's, and while AI processing is allowed, it also sorts mail with AI, adds new mail that needs you to that list by itself, and writes replies with AI: drafts you edit before you send, or replies that a rule you set up sends for you. Your mail stays in Gmail, so you can keep using Gmail as usual.",
   },
   {
     question: 'Who is MailPrism for?',
@@ -116,7 +116,7 @@ export const aboutStructuredData = {
         'Built-in filters for newsletters, promotions and social notifications on every plan; for receipts and updates, and cold outreach, on paid plans with AI processing allowed',
         'Reply tracking: which conversations need your reply and which are waiting on someone else (every plan; AI adds new mail on paid plans, and for Free members of a paid team, while AI processing is allowed)',
         'AI sorting by category, urgency and sentiment (paid plans, and Free members of a paid team, while AI processing is allowed)',
-        'AI-written reply drafts that you edit before sending (paid plans, and Free members of a paid team, while AI processing is allowed)',
+        'AI-written replies: drafts that you edit before sending, or replies that a rule you set up sends for you (paid plans, and Free members of a paid team, while AI processing is allowed)',
         'Several Gmail accounts in one inbox',
       ],
       offers: PRICES.map(offer),
