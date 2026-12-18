@@ -26,7 +26,12 @@ export const SITE_URL = 'https://docs.mailprism.ai';
 export const HOST = new URL(SITE_URL).host;
 // IndexNow keys are public by design: the same key is served as a text file at
 // the site root (static/<key>.txt), which proves we own the host.
-export const INDEXNOW_KEY = '3a71ddc49bd4fb08cfc74d30d1f5f583';
+// Replaced 18 Dec 2026: from 17 Dec IndexNow refused every call with the old
+// key (HTTP 403 UserForbiddedToAccessSite), though its file was served by
+// then. Its first call went out during the build that added the file, before
+// the file was live. A deploy whose key the live site doesn't serve yet now
+// sends nothing; see main() and sendLive().
+export const INDEXNOW_KEY = '3846f764d0cd72f5804f6daac813fd13';
 export const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 export const ENDPOINT = 'https://api.indexnow.org/indexnow';
 // The protocol allows up to 10,000 addresses per call.
@@ -139,6 +144,35 @@ export function selectChanged({previous, next, now = Date.now(), datesTrue = tru
 
 async function fetchWithTimeout(fetchImpl, url, init = {}) {
   return fetchImpl(url, {...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)});
+}
+
+/**
+ * What the live site (the previous production deploy) serves at this build's
+ * key file: 'match' when it serves this key, 'new' when it plainly doesn't
+ * (404 or another key), 'unknown' when that can't be told.
+ */
+export async function liveKeyState({fetchImpl = fetch, log = console.log} = {}) {
+  try {
+    const response = await fetchWithTimeout(fetchImpl, KEY_LOCATION, {headers: {'cache-control': 'no-cache'}});
+    if (response.status === 404) return 'new';
+    if (!response.ok) {
+      log(`${PREFIX} Could not read the live key file (HTTP ${response.status}).`);
+      return 'unknown';
+    }
+    return (await response.text()).trim() === INDEXNOW_KEY ? 'match' : 'new';
+  } catch (error) {
+    log(`${PREFIX} Could not read the live key file: ${error?.message ?? error}`);
+    return 'unknown';
+  }
+}
+
+/**
+ * True when the live site plainly doesn't serve this build's key file, so the
+ * key is new and its file not live yet. False when it serves it, or when that
+ * can't be told.
+ */
+export async function liveKeyIsNew(options = {}) {
+  return (await liveKeyState(options)) === 'new';
 }
 
 /** The live sitemap's entries, or null when it can't be read. */
@@ -267,6 +301,15 @@ export async function main({
     return 'empty-sitemap';
   }
   const previous = await fetchPreviousSitemap({fetchImpl, log});
+  if (await liveKeyIsNew({fetchImpl, log})) {
+    // This build brings a new key, and its file goes live only after the
+    // build. A call now would make IndexNow check a key file that isn't there
+    // yet and refuse the key. Send nothing; once this deploy is live, run
+    //   INDEXNOW_SEND_LIVE=1 node scripts/seo/indexnow.mjs
+    // to send every live page under the new key.
+    log(`${PREFIX} The live site doesn't serve this build's key file yet (a new key): nothing sent. After this deploy, send every page with INDEXNOW_SEND_LIVE=1 node scripts/seo/indexnow.mjs`);
+    return 'new-key';
+  }
   const changes = selectChanged({previous, next, now, datesTrue});
   log(
     `${PREFIX} ${changes.urls.length} changed page(s), ${changes.basis}: ` +
@@ -288,9 +331,39 @@ export async function main({
   return failed === 0 ? 'sent' : 'failed';
 }
 
+/**
+ * Sends every page of the live sitemap, once the live site serves this key.
+ * For the first send after a new key. Resolves to an outcome word; never throws.
+ */
+export async function sendLive({env = process.env, fetchImpl = fetch, log = console.log, sleep = wait} = {}) {
+  if (env.INDEXNOW_DISABLE === '1') {
+    log(`${PREFIX} Skipped: INDEXNOW_DISABLE=1. Nothing sent.`);
+    return 'disabled';
+  }
+  // Send only once the live site is confirmed to serve this key: a call
+  // before that would make IndexNow refuse it.
+  const keyState = await liveKeyState({fetchImpl, log});
+  if (keyState !== 'match') {
+    log(`${PREFIX} The live site isn't confirmed to serve the key file ${KEY_LOCATION}: nothing sent.`);
+    return keyState === 'new' ? 'key-not-live' : 'key-unknown';
+  }
+  const live = await fetchPreviousSitemap({fetchImpl, log});
+  if (!live) return 'no-sitemap';
+  const urls = [...new Set([...live.keys()].filter((url) => isOwnUrl(url)))].sort();
+  if (env.INDEXNOW_DRY_RUN === '1') {
+    log(`${PREFIX} Dry run (INDEXNOW_DRY_RUN=1): would send all ${urls.length} live page(s); nothing sent.`);
+    return 'dry-run';
+  }
+  log(`${PREFIX} Sending all ${urls.length} live page(s).`);
+  const {sent, failed} = await submit({urls, fetchImpl, log, sleep});
+  log(`${PREFIX} Done: ${sent} sent to IndexNow, ${failed} not sent.`);
+  return failed === 0 ? 'sent' : 'failed';
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
-    await main();
+    if (process.env.INDEXNOW_SEND_LIVE === '1') await sendLive();
+    else await main();
   } catch (error) {
     console.log(`${PREFIX} WARNING: skipped after an unexpected error: ${error?.message ?? error}`);
   }
