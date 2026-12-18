@@ -147,20 +147,32 @@ async function fetchWithTimeout(fetchImpl, url, init = {}) {
 }
 
 /**
- * True when the live site (the previous production deploy) plainly doesn't
- * serve this build's key file, so the key is new and its file not live yet.
- * False when it serves it, or when that can't be told.
+ * What the live site (the previous production deploy) serves at this build's
+ * key file: 'match' when it serves this key, 'new' when it plainly doesn't
+ * (404 or another key), 'unknown' when that can't be told.
  */
-export async function liveKeyIsNew({fetchImpl = fetch, log = console.log} = {}) {
+export async function liveKeyState({fetchImpl = fetch, log = console.log} = {}) {
   try {
     const response = await fetchWithTimeout(fetchImpl, KEY_LOCATION, {headers: {'cache-control': 'no-cache'}});
-    if (response.status === 404) return true;
-    if (!response.ok) return false;
-    return (await response.text()).trim() !== INDEXNOW_KEY;
+    if (response.status === 404) return 'new';
+    if (!response.ok) {
+      log(`${PREFIX} Could not read the live key file (HTTP ${response.status}).`);
+      return 'unknown';
+    }
+    return (await response.text()).trim() === INDEXNOW_KEY ? 'match' : 'new';
   } catch (error) {
     log(`${PREFIX} Could not read the live key file: ${error?.message ?? error}`);
-    return false;
+    return 'unknown';
   }
+}
+
+/**
+ * True when the live site plainly doesn't serve this build's key file, so the
+ * key is new and its file not live yet. False when it serves it, or when that
+ * can't be told.
+ */
+export async function liveKeyIsNew(options = {}) {
+  return (await liveKeyState(options)) === 'new';
 }
 
 /** The live sitemap's entries, or null when it can't be read. */
@@ -328,9 +340,12 @@ export async function sendLive({env = process.env, fetchImpl = fetch, log = cons
     log(`${PREFIX} Skipped: INDEXNOW_DISABLE=1. Nothing sent.`);
     return 'disabled';
   }
-  if (await liveKeyIsNew({fetchImpl, log})) {
-    log(`${PREFIX} The live site doesn't serve the key file ${KEY_LOCATION} yet: nothing sent.`);
-    return 'key-not-live';
+  // Send only once the live site is confirmed to serve this key: a call
+  // before that would make IndexNow refuse it.
+  const keyState = await liveKeyState({fetchImpl, log});
+  if (keyState !== 'match') {
+    log(`${PREFIX} The live site isn't confirmed to serve the key file ${KEY_LOCATION}: nothing sent.`);
+    return keyState === 'new' ? 'key-not-live' : 'key-unknown';
   }
   const live = await fetchPreviousSitemap({fetchImpl, log});
   if (!live) return 'no-sitemap';

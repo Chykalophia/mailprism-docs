@@ -391,6 +391,11 @@ test('sendLive sends every live page once the key is live, and nothing before', 
   const early = fakeFetch({liveSitemap: live, liveKeyStatus: 404});
   assert.equal(await sendLive({env: {}, fetchImpl: early.impl, log: () => {}, sleep: async () => {}}), 'key-not-live');
   assert.equal(early.posts().length, 0);
+  for (const options of [{liveKeyStatus: 500}, {throwOn: KEY_LOCATION}]) {
+    const unsure = fakeFetch({liveSitemap: live, ...options});
+    assert.equal(await sendLive({env: {}, fetchImpl: unsure.impl, log: () => {}, sleep: async () => {}}), 'key-unknown');
+    assert.equal(unsure.posts().length, 0);
+  }
   for (const [env, outcome] of [[{INDEXNOW_DISABLE: '1'}, 'disabled'], [{INDEXNOW_DRY_RUN: '1'}, 'dry-run']]) {
     const f = fakeFetch({liveSitemap: live});
     assert.equal(await sendLive({env, fetchImpl: f.impl, log: () => {}, sleep: async () => {}}), outcome);
