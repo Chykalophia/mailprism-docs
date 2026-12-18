@@ -124,6 +124,10 @@ export default function Home() {
             New to MailPrism? <Link to="/about">MailPrism at a glance</Link> says what it does, who it&rsquo;s for and
             what it costs.
           </p>
+          <p className={styles.note}>
+            Working alone? <Link to="/founders-and-freelancers">Email for founders and freelancers</Link> answers
+            the questions a one-person inbox raises.
+          </p>
           <p className={styles.note}>Guides have a Step by step view that ticks off each step as you go.</p>
         </section>
 

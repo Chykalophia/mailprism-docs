@@ -4,6 +4,7 @@ const sidebars: SidebarsConfig = {
   docs: [
     'index',
     'about',
+    'founders-and-freelancers',
     {
       type: 'category',
       label: 'Getting Started',

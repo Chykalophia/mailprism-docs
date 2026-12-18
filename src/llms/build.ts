@@ -48,7 +48,7 @@ export const DETAILS = [
 export const SECTIONS: readonly Section[] = [
   {
     title: 'Start here',
-    ids: ['about', 'account/plans', 'help/faq', 'getting-started/quick-start'],
+    ids: ['about', 'founders-and-freelancers', 'account/plans', 'help/faq', 'getting-started/quick-start'],
   },
   {
     title: 'Gmail connection, privacy and security',
@@ -88,6 +88,7 @@ export const SECTIONS: readonly Section[] = [
 /** The pages whose full text goes into llms-full.txt, in this order. */
 export const FULL_TEXT_IDS: readonly string[] = [
   'about',
+  'founders-and-freelancers',
   'account/plans',
   'help/faq',
   'getting-started/quick-start',
