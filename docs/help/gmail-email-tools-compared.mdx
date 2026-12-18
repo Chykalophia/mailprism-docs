@@ -60,7 +60,7 @@ What it says about MailPrism matches the app as it is today.
 | **SaneBox** | Sorts mail into folders it learns | Gmail, Microsoft 365, iCloud, Yahoo, any IMAP and more | Snack, from $5.42 a month billed annually | 7-day free trial |
 | **Fyxer** | AI assistant: labels, drafts, meeting notes | Gmail, Google Workspace, Outlook | Pro, $37 a seat a month billed annually, or $49 monthly | 7-day free trial, then a Free plan that doesn't sort mail |
 | **Shortwave** | AI email app | Gmail and Google Workspace | Business, $30 a seat a month | 14-day free trial |
-| **MailPrism** | Rules, AI and reply tracking on your Gmail | Gmail and Google Workspace | Personal, $12 a month, or $9 a month billed yearly | Free plan, with no AI of its own |
+| **MailPrism** | Rules, AI and reply tracking on your Gmail | Gmail and Google Workspace | Personal, $12 a month, or $9 a month billed yearly | Free plan, with no AI unless you're on a paid team |
 
 Sources for each row are in its section below. Superhuman has a page of its own:
 **[A Superhuman alternative for Gmail](./superhuman-alternative-gmail.md)**.
@@ -93,7 +93,7 @@ rank a sender by your history with them. Gmail's nudges suggest a few emails to
 answer, but it keeps no list of every conversation still waiting on you or on
 the other side. Gmail also doesn't show which filter acted on an
 email, and has no undo for a filter's work. MailPrism's rules add who a sender
-is to you, and on a plan with AI, what the email is about; every action shows
+is to you, and, where AI is on (a paid plan, or a paid team's workspace), what the email is about; every action shows
 in a rule log, with **Undo** for 48 hours by default; and reply tracking keeps a
 **Needs Action** list of conversations waiting on you. See
 **[Gmail filters not enough?](../rules/gmail-filters-not-enough.md)** for the
@@ -226,7 +226,7 @@ MailPrism works on your Gmail account in the background, so you can keep Gmail
 and its phone apps. MailPrism's rules act on your Gmail with a log and **Undo**,
 it keeps a **Needs Action** and **Awaiting Reply** list of conversations, and
 its nudges send follow-ups that stop when someone replies. And it costs less for
-one person: $12 a month for Personal, or a Free plan with no AI of its own.
+one person: $12 a month for Personal, or a Free plan, which has no AI unless you're on a paid team.
 
 **Who should pick Shortwave:** anyone who wants a new email app with AI built in,
 rather than help for the Gmail they already use.
@@ -242,25 +242,31 @@ member a month, billed annually. We compare it in full, with sources, in
 
 MailPrism connects to your Gmail and works on new mail as it arrives. You keep
 using Gmail, or MailPrism's own inbox in your browser. It has no desktop or
-app-store apps.
+app-store apps. Below, **AI features** means Personal, Pro or Team while AI
+processing is allowed (it's on unless you turn it off), or a Free member of a
+paid team's workspace, who uses that team's AI.
 
 - **Rules** match on sender, subject, words, attachments, the time, your history
-  with the sender, or, on a plan with AI, what the email is about; then label,
+  with the sender, or, with AI features, what the email is about; then label,
   archive, star, forward, draft or send a reply, unsubscribe, or start reply
   tracking. See [How rules work](../rules/overview.md).
 - **A record of every action.** **Analytics → Rule Logs** shows each email a
-  rule acted on, which rule, and why it matched. **Undo** reverses the Gmail
-  changes for 48 hours by default; a reply, forward or other email that was sent
+  rule acted on, which rule, and why it matched. **Undo** reverses a rule's
+  Gmail changes for 48 hours by default. A run that sent a reply, forwarded,
+  unsubscribed, or moved mail to Trash or Spam has no Undo, since sent mail
   can't be recalled. See [Rule logs and undo](../analytics/rule-logs-and-undo.md).
 - **Built-in filters** label and archive newsletters, promotions and social
-  notifications on every plan, and receipts and cold outreach on Personal and up.
+  notifications on every plan; the **Receipts & Updates** and **Cold Email**
+  filters also act with AI features.
 - **Reply tracking** shows whose turn it is in each tracked conversation. On
-  Free, you add conversations with **Track** or a rule; on Personal and up, AI
-  adds new mail that needs you while AI processing is allowed.
+  Free, you add conversations with **Track** or a rule; with AI features, AI
+  also adds new mail that needs you.
 - **Nudges** send follow-ups from your own Gmail on a schedule you set, and stop
   when someone replies. See [Nudges and reminders](../tracking/nudges-and-reminders.md).
-- **AI-written replies** in your style, as drafts or sent by a rule you set up.
-  Each uses one AI credit: Personal has 50 a month, Pro 1,000.
+- **AI-written replies** in your style, with AI features, as drafts or sent by
+  a rule you set up. Each reply MailPrism's own AI writes uses one AI credit:
+  Personal has 50 a month, Pro 1,000. A reply written on your own AI key (on
+  Team) spends no credit.
 
 **What MailPrism doesn't do:** Outlook or other providers, read receipts,
 scheduled send, meeting notes, or desktop and phone apps of its own.

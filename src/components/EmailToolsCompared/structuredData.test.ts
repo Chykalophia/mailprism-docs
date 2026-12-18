@@ -78,7 +78,7 @@ test('MailPrism\u2019s prices are its list prices, each monthly price with its y
   // AI-written replies: 50 credits on Personal, 1,000 on Pro, as the plans page says.
   assert.match(plans, /\*\*50 a month\*\*/);
   assert.match(plans, /\*\*1,000 AI credits\*\*/);
-  assert.match(flat, /Each uses one AI credit: Personal has 50 a month, Pro 1,000\./);
+  assert.match(flat, /Each reply MailPrism's own AI writes uses one AI credit: Personal has 50 a month, Pro 1,000\./);
 });
 
 test('the founder offer reads as the billing page has it: 40% off Pro or Team, yearly, 100 founders, no refund promise', () => {
@@ -93,7 +93,19 @@ test('wherever it says Free has no AI, it says a paid team\u2019s members use th
   assert.ok(noAi.length >= 2);
   for (const entry of noAi) assert.match(entry.answer, /paid team/, entry.question);
   assert.match(flat, /Its Free plan has no AI, unless you're a member of a paid team's workspace\./);
-  assert.doesNotMatch(flat, /Free plan,? without AI/);
+  assert.doesNotMatch(flat, /Free plan,? without AI|no AI of its own/);
+  // Every sentence or table cell on the page that puts Free beside "no AI" names the paid-team exception.
+  const pieces = flat.split(/(?<=[.!?|])\s+/).filter((piece) => /\bFree\b/.test(piece) && /\bno AI\b/.test(piece));
+  assert.ok(pieces.length >= 4);
+  for (const piece of pieces) assert.match(piece, /paid team/, piece);
+});
+
+test('AI features are qualified: paid plans with AI processing allowed, or a paid team\u2019s Free members', () => {
+  assert.match(flat, /\*\*AI features\*\* means Personal, Pro or Team while AI processing is allowed \(it's on unless you turn it off\), or a Free member of a paid team's workspace, who uses that team's AI\./);
+  assert.doesNotMatch(flat, /on a plan with AI\b|on Personal and up/);
+  assert.match(flat, /\*\*Receipts & Updates\*\* and \*\*Cold Email\*\* filters also act with AI features/);
+  assert.match(flat, /A reply written on your own AI key \(on Team\) spends no credit\./);
+  assert.ok(plans.includes('A reply written on your own AI key (on Team) spends no credit.'));
 });
 
 test('it says MailPrism is Gmail only, and never that it works with Outlook', () => {
@@ -102,9 +114,11 @@ test('it says MailPrism is Gmail only, and never that it works with Outlook', ()
   assert.doesNotMatch(flat, /MailPrism (also )?(works|supports)[^.]*Outlook/);
 });
 
-test('undo is 48 hours by default, and sent mail can\u2019t be recalled', () => {
+test('undo is 48 hours by default, and runs that send, forward, unsubscribe or trash have none', () => {
   assert.match(flat, /48 hours by default/);
-  assert.match(flat, /can't be recalled/);
+  assert.match(flat, /A run that sent a reply, forwarded, unsubscribed, or moved mail to Trash or Spam has no Undo/);
+  const undoDoc = readFileSync(new URL('../../../docs/analytics/rule-logs-and-undo.md', import.meta.url), 'utf8');
+  assert.match(undoDoc, /\*\*Move to Trash\*\*, \*\*Move to Spam\*\*, \*\*Send Auto-Reply\*\*, \*\*Forward Email\*\*, \*\*Unsubscribe from Sender\*\*/);
 });
 
 test('every claim about another tool links to that tool\u2019s own site, and the page dates them', () => {
