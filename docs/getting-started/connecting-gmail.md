@@ -173,8 +173,8 @@ account. You'll be asked to confirm.
 One exception: if the same Gmail address is still connected elsewhere in MailPrism,
 such as in another workspace (even with its sync turned off), MailPrism keeps its
 Google access, because removing it would cut off that connection too. The access
-goes once you disconnect the address there as well, or remove it from Google as
-below. Turning an account's sync off never removes Google access.
+goes once you disconnect the address everywhere else in MailPrism, or remove it
+from Google as below. Turning an account's sync off never removes Google access.
 
 **From Google:** open
 **[myaccount.google.com/permissions](https://myaccount.google.com/permissions)**,

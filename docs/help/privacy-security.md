@@ -16,9 +16,10 @@ to the exact settings.
   window, and MailPrism **never sees or stores your Google password**.
 - Your Gmail **access tokens are stored encrypted**.
 - You can revoke access anytime from **Settings → Gmail Accounts** or from your
-  **[Google account permissions](https://myaccount.google.com/permissions)**. If the
-  same address is still connected elsewhere in MailPrism, such as in another
-  workspace, Google access stays until you disconnect it there too (see
+  **[Google account permissions](https://myaccount.google.com/permissions)**.
+  Disconnecting in MailPrism keeps Google access while the same address is still
+  connected elsewhere in MailPrism, such as in another workspace; removing access
+  at Google always ends it (see
   **[Disconnecting](../getting-started/connecting-gmail.md#disconnecting)**).
 - A Gmail account you connect is shared with **everyone in your workspace** by
   default, with **Read only** access. If you've invited teammates, you can make it
