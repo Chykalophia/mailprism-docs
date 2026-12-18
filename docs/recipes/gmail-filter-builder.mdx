@@ -1,8 +1,8 @@
 ---
-title: "Free Gmail Filter Builder: Create and Import Filters"
-sidebar_label: Free Gmail filter builder
-description: "Free Gmail filter builder and generator. Pick senders, words or size, choose a label, archive, star or delete, and download one file Gmail imports. No sign-up."
-keywords: [free gmail filter builder, gmail filter builder, gmail filter generator, create gmail filter, gmail filter xml, mailFilters.xml, import gmail filters, gmail filter maker, gmail search operators]
+title: "Free Gmail Filter Generator: Create Filters in Bulk"
+sidebar_label: Free Gmail filter generator
+description: "Free Gmail filter generator. Make many filters at once by sender, words or size, then download one XML file that Gmail imports. No sign-up, no add-on."
+keywords: [gmail filter generator, free gmail filter generator, gmail filter builder, create gmail filters in bulk, gmail filter for multiple senders, gmail filter xml, mailFilters.xml, import filters into gmail, gmail search operators]
 glance:
   time: 5 minutes
   plan: "Free, for any Gmail account. No sign-up"
@@ -16,15 +16,19 @@ import {structuredDataJson} from '@site/src/components/FilterBuilder/structuredD
   <script type="application/ld+json">{structuredDataJson()}</script>
 </head>
 
-# Free Gmail Filter Builder: Create and Import Filters
+# Free Gmail Filter Generator: Create Filters in Bulk
 
-Gmail's own filter box hides its options behind a small arrow in the search
-bar, and you make one filter at a time. This builder puts every condition and action on one page.
-Make as many filters as you need, check each one's search in Gmail, then
-download them all as one file and import it in a minute.
+Make Gmail filters without Gmail's one-at-a-time filter box. This free Gmail
+filter generator puts every condition and action on one page: type the
+senders, words or size to catch, choose what Gmail should do with the email,
+and add as many filters as you need. Each filter shows its search in Gmail's
+own words, so you can try it in Gmail before you import anything.
 
-It writes the same file Gmail writes when you export your filters
-(`mailFilters.xml`), so Gmail's **Import filters** button reads it like its own.
+Then download them all as one `mailFilters.xml` file, the same XML file Gmail
+writes when you export your filters, and Gmail's **Import filters** button
+creates them in one go. It's free, with no sign-up and no add-on: the generator
+never connects to your Gmail account, and nothing you type is sent to us or
+stored.
 
 <Intro>
 <InShort>
@@ -157,6 +161,55 @@ it), click **+** next to **Labels**, type exactly the same name, and click
 - **Want ready-made filters instead?** The
   **[Gmail filter starter pack](./gmail-filter-templates.md)** has ten for
   newsletters, receipts, shipping, social, notifications and more, in one file.
+
+## Questions about Gmail filters
+
+### How do I make one Gmail filter for many senders?
+
+Type every address in **From**, separated by commas, like
+`anna@client.com, billing@client.com, @agency.com`. The generator joins them
+with `OR`, so the filter's search reads
+`from:(anna@client.com OR billing@client.com OR @agency.com)` and catches mail
+from any of them. A domain on its own, like `@agency.com`, catches everyone
+there. See
+**[How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md)**.
+
+### How do I create Gmail filters in bulk?
+
+Click **+ Add another filter** for each one you need. Every finished filter,
+with something to match and something to do, goes into the same
+`mailFilters.xml` file, and Gmail imports them all at once, listing each
+one so you can untick any you don't want. For ten ready-made filters in one
+file, see the **[Gmail filter starter pack](./gmail-filter-templates.md)**.
+
+### How do I import filters into Gmail?
+
+In Gmail on a computer, open **Settings → See all settings → Filters and
+Blocked Addresses**, click **Import filters** at the bottom, choose the file,
+click **Open file**, then **Create filters**. The steps are above, under
+[Import the file into Gmail](#import-the-file-into-gmail).
+
+### What is a Gmail filter XML file?
+
+It's the file Gmail uses to export and import filters, usually called
+`mailFilters.xml`. Each filter in it holds its search and its actions, like the
+label to apply. The generator writes that format for you, so you never edit
+XML by hand. To keep a copy of the filters you already have, tick them in
+**Filters and Blocked Addresses** and click **Export**.
+
+### Will the filters sort email I already have?
+
+Only if you tick **Apply new filters to existing email** when you import.
+Left unticked, the filters act on new mail as it arrives. Try each search in
+Gmail first, since Gmail has no one-click way to undo a filter run on old mail.
+
+### Does the generator read my Gmail?
+
+No. It never signs in to Gmail or asks for access to your account. It builds
+the file in your browser, and nothing you type is sent to us or stored.
+The only time a filter's senders and words leave your computer is when you
+click **Try it in Gmail**: that opens the filter's search in your own Gmail,
+where Google sees it like any search you run there.
 
 ## Where Gmail filters stop
 
