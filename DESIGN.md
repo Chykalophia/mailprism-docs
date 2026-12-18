@@ -192,6 +192,10 @@ These are requirements, not suggestions.
   says the whole answer; that paragraph is also the page's FAQ structured data
   (`src/components/About/structuredData.ts`), and a test fails if the two
   differ. Change both together.
+- **`/founders-and-freelancers` (Email for founders and freelancers)** answers
+  what a founder or freelancer asks about a one-person inbox, in the same
+  shape: each question's first paragraph is also its FAQ structured data
+  (`src/components/FoundersFreelancers/structuredData.ts`), checked by a test.
 - **`/llms.txt` and `/llms-full.txt`** are written at build time
   (`src/llms/`): an index of the best pages, with each page's own title and
   description, and the full text of the key pages. To list a new page, add its

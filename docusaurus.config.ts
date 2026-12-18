@@ -180,6 +180,7 @@ const config: Config = {
           title: 'Documentation',
           items: [
             {label: 'MailPrism at a glance', to: '/about'},
+            {label: 'For founders and freelancers', to: '/founders-and-freelancers'},
             {label: 'Getting Started', to: '/getting-started/quick-start'},
             {label: 'Rules & Automation', to: '/rules/overview'},
             {label: 'AI Features', to: '/ai/overview'},

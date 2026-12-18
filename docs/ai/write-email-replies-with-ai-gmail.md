@@ -1,7 +1,7 @@
 ---
 title: "How to Write Email Replies with AI in Gmail"
 sidebar_label: Write replies with AI in Gmail
-description: "Let AI draft your Gmail replies: Gemini's Help me write, Smart Reply and Smart Compose, step by step, or a MailPrism draft in your own writing style that you edit before it goes."
+description: "Let AI draft your Gmail replies: Gemini's Help me write, Smart Reply and Smart Compose, step by step, or, on MailPrism's paid plans, a draft in your own writing style that you edit before it goes, or an AI reply that a rule you set up sends for you."
 glance:
   time: 5 minutes
   plan: "MailPrism's way: Personal and up"

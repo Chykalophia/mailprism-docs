@@ -166,3 +166,21 @@ test('a multi-line component tag is dropped whole, and code blocks are kept as w
     ].join('\n'),
   );
 });
+
+test('the AI replies guide\u2019s one-line summary, which llms.txt lists, names replies a rule sends', () => {
+  const source = read('docs/ai/write-email-replies-with-ai-gmail.md');
+  const description = source.match(/^description: "(.+)"$/m);
+  assert.ok(description);
+  assert.match(description[1], /a rule you set up sends/);
+  assert.doesNotMatch(description[1], /that you edit before it goes\."?$/);
+});
+
+test('the founders and freelancers page is listed under Start here, right after the facts page, and its full text is in llms-full.txt', () => {
+  const start = SECTIONS.find((section) => section.title === 'Start here');
+  assert.ok(start);
+  assert.equal(start.ids.indexOf('founders-and-freelancers'), start.ids.indexOf('about') + 1);
+  assert.ok(FULL_TEXT_IDS.includes('founders-and-freelancers'));
+  const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath));
+  assert.ok(full.includes(`Source: ${SITE}/founders-and-freelancers`));
+  assert.ok(full.includes('# Email for Founders and Freelancers'));
+});
