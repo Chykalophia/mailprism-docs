@@ -22,7 +22,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'What does MailPrism do?',
     answer:
-      'MailPrism connects to your Gmail account and works on your mail as it arrives. It runs rules you set (when an email matches your conditions, it runs your actions). On paid plans it also sorts mail with AI, keeps track of which conversations need your reply and which are waiting on someone else, and drafts replies with AI that you edit before you send. Your mail stays in Gmail, so you can keep using Gmail as usual.',
+      "MailPrism connects to your Gmail account and works on your mail as it arrives. It runs rules you set (when an email matches your conditions, it runs your actions). On a paid plan, yours or your team's, it also sorts mail with AI, keeps track of which conversations need your reply and which are waiting on someone else, and drafts replies with AI that you edit before you send. Your mail stays in Gmail, so you can keep using Gmail as usual.",
   },
   {
     question: 'Who is MailPrism for?',
@@ -114,9 +114,9 @@ export const aboutStructuredData = {
       featureList: [
         'Rules that label, archive, star, forward, reply to or unsubscribe from matching mail',
         'Built-in filters for newsletters, promotions and social notifications on every plan; for receipts and updates, and cold outreach, on paid plans with AI processing allowed',
-        'Reply tracking: which conversations need your reply and which are waiting on someone else (paid plans)',
-        'AI sorting by category, urgency and sentiment (paid plans)',
-        'AI-written reply drafts that you edit before sending (paid plans)',
+        'Reply tracking: which conversations need your reply and which are waiting on someone else (paid plans, and Free members of a paid team)',
+        'AI sorting by category, urgency and sentiment (paid plans, and Free members of a paid team)',
+        'AI-written reply drafts that you edit before sending (paid plans, and Free members of a paid team)',
         'Several Gmail accounts in one inbox',
       ],
       offers: PRICES.map(offer),
