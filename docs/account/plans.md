@@ -48,7 +48,7 @@ shared by the whole team, with unlimited rules.
 | **AI analyses a month** (AI sorting) | None | 3,500 | 13,000 | 13,000 per seat, shared |
 | **AI credits a month** (AI-written replies) | None | 50 | 1,000 | 1,000 per seat, shared |
 | **Reply tracking** by your rules and by hand | Yes | Yes | Yes | Yes |
-| **AI that adds new mail to reply tracking** | No | Yes | Yes | Yes |
+| **AI that adds new mail to reply tracking** (while AI processing is allowed) | No | Yes | Yes | Yes |
 | **Gmail accounts** | 1 | 1 | 3 | Up to 25 |
 | **People in your workspace** | Just you | Just you | Up to 3 | Up to 25 (2 to 25 seats) |
 | **Bring your own AI key** | No | No | No | Yes |
