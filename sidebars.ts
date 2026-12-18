@@ -278,6 +278,7 @@ const sidebars: SidebarsConfig = {
         'help/troubleshooting',
         'help/email-skipped-inbox',
         'help/superhuman-alternative-gmail',
+        'help/gmail-email-tools-compared',
         'help/privacy-security',
         'help/glossary',
         'help/contact-support',
