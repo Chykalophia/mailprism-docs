@@ -123,6 +123,16 @@ test('undo is 48 hours by default, and runs that send, forward, unsubscribe or t
   assert.match(undoDoc, /\*\*Move to Trash\*\*, \*\*Move to Spam\*\*, \*\*Send Auto-Reply\*\*, \*\*Forward Email\*\*, \*\*Unsubscribe from Sender\*\*/);
 });
 
+test('every mention of MailPrism\u2019s Undo is limited to runs that can be reversed', () => {
+  const allowed = /can be reversed|has no Undo|\*\*Undo\*\* reverses|Rule logs and undo|no undo for a filter|let you undo it/i;
+  const sentences = flat.split(/(?<=[.;])\s+/).filter((s) => /\bundo\b/i.test(s) && !/announcing-scheduled-send-and-undo-send/.test(s));
+  assert.ok(sentences.length >= 8, `expected the page's Undo mentions, found ${sentences.length}`);
+  for (const s of sentences) assert.match(s, allowed, s);
+  for (const { answer } of FAQ) {
+    if (/\bUndo\b/.test(answer)) assert.match(answer, /Undo for runs that can be reversed/, answer);
+  }
+});
+
 test('every claim about another tool links to that tool\u2019s own site, and the page dates them', () => {
   const hosts = new Set(
     [...body.matchAll(/\]\((https:\/\/[^)]+)\)/g)]

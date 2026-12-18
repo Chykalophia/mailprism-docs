@@ -21,17 +21,17 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Is MailPrism a good SaneBox alternative?",
     answer:
-      "It is if your mail is on Gmail and you want rules you can read instead of a filter that learns. SaneBox moves mail into folders by learning from where you drag it, and works with almost any provider. MailPrism runs rules you write on your Gmail, shows each action in a rule log with Undo, tracks which conversations wait on your reply, and sends follow-ups. If you're not on Gmail, SaneBox is the better pick.",
+      "It is if your mail is on Gmail and you want rules you can read instead of a filter that learns. SaneBox moves mail into folders by learning from where you drag it, and works with almost any provider. MailPrism runs rules you write on your Gmail, shows each action in a rule log, with Undo for runs that can be reversed, tracks which conversations wait on your reply, and sends follow-ups. If you're not on Gmail, SaneBox is the better pick.",
   },
   {
     question: "Is MailPrism a good Fyxer alternative?",
     answer:
-      "It is if you're on Gmail, want to decide how your mail is sorted, and don't need meeting notes. Fyxer sorts into fixed categories and drafts replies and follow-ups for you to send, on Gmail and Outlook, from $37 a seat a month billed annually. MailPrism lets you write rules and, on Pro and Team, your own AI categories, logs every action with Undo, and can send follow-ups for you, from $12 a month.",
+      "It is if you're on Gmail, want to decide how your mail is sorted, and don't need meeting notes. Fyxer sorts into fixed categories and drafts replies and follow-ups for you to send, on Gmail and Outlook, from $37 a seat a month billed annually. MailPrism lets you write rules and, on Pro and Team, your own AI categories, logs every action, with Undo for runs that can be reversed, and can send follow-ups for you, from $12 a month.",
   },
   {
     question: "Is MailPrism a good Shortwave alternative?",
     answer:
-      "It is if you want to keep Gmail rather than switch to a new email app. Shortwave is an AI email app for Gmail and Google Workspace accounts, with its own inbox, scheduled send and read statuses. MailPrism works on your Gmail in the background: rules with a log and Undo, reply tracking, and follow-ups, with a Free plan that has no AI unless you're on a paid team, and paid plans from $12 a month.",
+      "It is if you want to keep Gmail rather than switch to a new email app. Shortwave is an AI email app for Gmail and Google Workspace accounts, with its own inbox, scheduled send and read statuses. MailPrism works on your Gmail in the background: rules with a log (and Undo for runs that can be reversed), reply tracking, and follow-ups, with a Free plan that has no AI unless you're on a paid team, and paid plans from $12 a month.",
   },
   {
     question: "Are Gmail's own filters enough?",
