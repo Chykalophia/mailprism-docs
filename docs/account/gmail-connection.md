@@ -192,7 +192,10 @@ your rules and settings are all kept.
 ## Disconnecting
 
 To stop MailPrism from accessing an account, click **Disconnect** on its row and
-confirm. Its rules stop running on it.
+confirm. Its rules stop running on it. If the same address is still connected
+elsewhere in MailPrism, such as in another workspace (even with sync off), MailPrism
+keeps its Google access until you disconnect it everywhere else, or remove it from
+Google as below.
 
 **Disconnect** in MailPrism removes the account from MailPrism, so there is no
 **Reconnect** for it afterwards. To use it again, click **Connect Account** and

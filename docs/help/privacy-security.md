@@ -17,6 +17,10 @@ to the exact settings.
 - Your Gmail **access tokens are stored encrypted**.
 - You can revoke access anytime from **Settings → Gmail Accounts** or from your
   **[Google account permissions](https://myaccount.google.com/permissions)**.
+  Disconnecting in MailPrism keeps Google access while the same address is still
+  connected elsewhere in MailPrism, such as in another workspace; removing access
+  at Google always ends it (see
+  **[Disconnecting](../getting-started/connecting-gmail.md#disconnecting)**).
 - A Gmail account you connect is shared with **everyone in your workspace** by
   default, with **Read only** access. If you've invited teammates, you can make it
   **Private** under **Settings → Gmail Accounts** → the account → **Visibility &
@@ -123,7 +127,8 @@ Full walkthrough: **[Account & Security](../account/account-security.md)**.
 - **Delete your account** — remove your account and its data, with a typed
   confirmation to prevent accidents. See
   **[Delete your account](../account/account-security.md#delete-your-account)**.
-- **Disconnect Gmail** — immediately stop all access. See
+- **Disconnect Gmail** — immediately stop all access, unless the same address is
+  still connected elsewhere in MailPrism. See
   **[Disconnecting](../getting-started/connecting-gmail.md#disconnecting)**.
 
 :::warning Deletion is permanent
