@@ -15,6 +15,7 @@ import {
   liveKeyIsNew,
   main,
   parseSitemap,
+  sendLive,
   selectChanged,
   stripLastmod,
   submit,
@@ -367,21 +368,29 @@ test('a date in the future does not count as a recent change', () => {
   assert.deepEqual(selectChanged({previous: null, next: soon, now: NOW}).urls, [page('/soon')]);
 });
 
-test('a new key (the live site lacks its file) sends every page once, removed ones too', async () => {
-  const built = sitemap([
-    [page('/same'), '2026-11-12T15:09:27.000Z'],
-    [page('/new'), new Date(NOW).toISOString()],
-  ]);
-  const live = sitemap([
-    [page('/same'), '2026-11-12T15:09:27.000Z'],
-    [page('/gone'), '2026-11-12T15:09:27.000Z'],
-  ]);
+test('a new key (the live site lacks its file) sends nothing during the build', async () => {
+  const built = sitemap([[page('/new'), new Date(NOW).toISOString()]]);
+  const live = sitemap([[page('/old'), null]]);
   for (const options of [{liveKeyStatus: 404}, {liveKey: 'some-older-key'}]) {
     const h = harness({builtSitemap: built, liveSitemap: live, ...options});
-    assert.equal(await h.go(), 'sent');
-    assert.deepEqual(JSON.parse(h.fetch.posts()[0].init.body).urlList, [page('/gone'), page('/new'), page('/same')]);
-    assert.ok(h.lines.some((l) => /since the IndexNow key is new/.test(l)));
+    assert.equal(await h.go(), 'new-key');
+    assert.equal(h.fetch.posts().length, 0);
+    assert.ok(h.lines.some((l) => /INDEXNOW_SEND_LIVE=1/.test(l)));
   }
+});
+
+test('sendLive sends every live page once the key is live, and nothing before', async () => {
+  const live = sitemap([
+    [page('/b'), null],
+    [page('/a'), '2026-11-12T15:09:27.000Z'],
+    ['https://elsewhere.example/x', null],
+  ]);
+  const ready = fakeFetch({liveSitemap: live, indexNowStatus: 202});
+  assert.equal(await sendLive({fetchImpl: ready.impl, log: () => {}, sleep: async () => {}}), 'sent');
+  assert.deepEqual(JSON.parse(ready.posts()[0].init.body).urlList, [page('/a'), page('/b')]);
+  const early = fakeFetch({liveSitemap: live, liveKeyStatus: 404});
+  assert.equal(await sendLive({fetchImpl: early.impl, log: () => {}, sleep: async () => {}}), 'key-not-live');
+  assert.equal(early.posts().length, 0);
 });
 
 test('a live key file that cannot be read changes nothing', async () => {

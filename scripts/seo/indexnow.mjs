@@ -27,8 +27,10 @@ export const HOST = new URL(SITE_URL).host;
 // IndexNow keys are public by design: the same key is served as a text file at
 // the site root (static/<key>.txt), which proves we own the host.
 // Replaced 18 Dec 2026: from 17 Dec IndexNow refused every call with the old
-// key (HTTP 403 UserForbiddedToAccessSite), though its file was served. A new
-// key gets a fresh check; the first deploy with it sends every page again.
+// key (HTTP 403 UserForbiddedToAccessSite), though its file was served by
+// then. Its first call went out during the build that added the file, before
+// the file was live. A deploy whose key the live site doesn't serve yet now
+// sends nothing; see main() and sendLive().
 export const INDEXNOW_KEY = '3846f764d0cd72f5804f6daac813fd13';
 export const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 export const ENDPOINT = 'https://api.indexnow.org/indexnow';
@@ -146,8 +148,8 @@ async function fetchWithTimeout(fetchImpl, url, init = {}) {
 
 /**
  * True when the live site (the previous production deploy) plainly doesn't
- * serve this build's key file: the key is new, so IndexNow has heard of none
- * of our pages under it. False when it serves it, or when that can't be told.
+ * serve this build's key file, so the key is new and its file not live yet.
+ * False when it serves it, or when that can't be told.
  */
 export async function liveKeyIsNew({fetchImpl = fetch, log = console.log} = {}) {
   try {
@@ -287,18 +289,16 @@ export async function main({
     return 'empty-sitemap';
   }
   const previous = await fetchPreviousSitemap({fetchImpl, log});
-  let changes = selectChanged({previous, next, now, datesTrue});
   if (await liveKeyIsNew({fetchImpl, log})) {
-    // A new key: send every page, since none was accepted under it yet.
-    const added = [...new Set([...next.keys()].filter((url) => isOwnUrl(url)))].sort();
-    changes = {
-      added,
-      modified: [],
-      removed: changes.removed,
-      basis: 'all of them, since the IndexNow key is new',
-      urls: [...new Set([...added, ...changes.removed])].sort(),
-    };
+    // This build brings a new key, and its file goes live only after the
+    // build. A call now would make IndexNow check a key file that isn't there
+    // yet and refuse the key. Send nothing; once this deploy is live, run
+    //   INDEXNOW_SEND_LIVE=1 node scripts/seo/indexnow.mjs
+    // to send every live page under the new key.
+    log(`${PREFIX} The live site doesn't serve this build's key file yet (a new key): nothing sent. After this deploy, send every page with INDEXNOW_SEND_LIVE=1 node scripts/seo/indexnow.mjs`);
+    return 'new-key';
   }
+  const changes = selectChanged({previous, next, now, datesTrue});
   log(
     `${PREFIX} ${changes.urls.length} changed page(s), ${changes.basis}: ` +
       `${changes.added.length} new, ${changes.modified.length} updated, ${changes.removed.length} removed.`,
@@ -319,9 +319,28 @@ export async function main({
   return failed === 0 ? 'sent' : 'failed';
 }
 
+/**
+ * Sends every page of the live sitemap, once the live site serves this key.
+ * For the first send after a new key. Resolves to an outcome word; never throws.
+ */
+export async function sendLive({fetchImpl = fetch, log = console.log, sleep = wait} = {}) {
+  if (await liveKeyIsNew({fetchImpl, log})) {
+    log(`${PREFIX} The live site doesn't serve the key file ${KEY_LOCATION} yet: nothing sent.`);
+    return 'key-not-live';
+  }
+  const live = await fetchPreviousSitemap({fetchImpl, log});
+  if (!live) return 'no-sitemap';
+  const urls = [...new Set([...live.keys()].filter((url) => isOwnUrl(url)))].sort();
+  log(`${PREFIX} Sending all ${urls.length} live page(s).`);
+  const {sent, failed} = await submit({urls, fetchImpl, log, sleep});
+  log(`${PREFIX} Done: ${sent} sent to IndexNow, ${failed} not sent.`);
+  return failed === 0 ? 'sent' : 'failed';
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
-    await main();
+    if (process.env.INDEXNOW_SEND_LIVE === '1') await sendLive();
+    else await main();
   } catch (error) {
     console.log(`${PREFIX} WARNING: skipped after an unexpected error: ${error?.message ?? error}`);
   }
