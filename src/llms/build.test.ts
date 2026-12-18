@@ -100,6 +100,24 @@ test('llms-full.txt holds the key pages as plain Markdown, with full links', () 
   assert.ok(full.includes('MailPrism works with Gmail and Google Workspace accounts only.'));
 });
 
+test('AI replies are drafts you edit, or sent by a rule you set up: never "always edited first"', () => {
+  // A rule's Send Auto-Reply action can send an AI-written reply with no look
+  // from the user first, so the files assistants read must not say every AI
+  // reply is edited before it goes.
+  const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath)).replace(/\s+/g, ' ');
+  for (const claim of [
+    /drafts replies with AI that you edit before you send/,
+    /which you edit before they go/,
+    /AI drafts a reply you edit before you send it\./,
+  ]) {
+    assert.doesNotMatch(full, claim);
+  }
+  for (const id of ['about', 'account/plans']) {
+    const page = plainMarkdown(read(fakeDoc(id).sourcePath), fakeDoc(id).sourcePath, new Map()).replace(/\s+/g, ' ');
+    assert.match(page, /a rule you set up sends|set a rule to send them/, id);
+  }
+});
+
 test('a multi-line component tag is dropped whole, and code blocks are kept as written', () => {
   const source = [
     '---',

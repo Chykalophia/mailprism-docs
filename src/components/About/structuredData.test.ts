@@ -73,6 +73,18 @@ test('the FAQPage markup holds exactly the FAQ, question for question', () => {
   );
 });
 
+test('the markup says a rule can send AI replies, not that you edit every one first', () => {
+  const data = JSON.parse(structuredDataJson());
+  const app = data['@graph'].find((node: {'@type': string}) => node['@type'] === 'SoftwareApplication');
+  const replies = app.featureList.find((feature: string) => feature.startsWith('AI-written replies'));
+  assert.ok(replies);
+  assert.match(replies, /a rule you set up sends/);
+  const what = FAQ.find((entry) => entry.question === 'What does MailPrism do?');
+  assert.ok(what);
+  assert.match(what.answer, /a rule you set up sends/);
+  assert.doesNotMatch(structuredDataJson(), /drafts replies with AI that you edit before you send|reply drafts that you edit before sending/);
+});
+
 test('it claims no rating, review, user count or certification', () => {
   const json = structuredDataJson();
   for (const word of ['aggregateRating', 'review', 'interactionStatistic', 'SOC', 'HIPAA', 'open source', 'self-host', 'zero-knowledge']) {

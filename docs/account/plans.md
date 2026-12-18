@@ -96,8 +96,9 @@ Personal is for one person on one Gmail account who wants AI to do the sorting.
   included, and AI can sort mail into categories and judge whether an email needs
   you. That uses **AI analyses**: **3,500 a month**. See
   [Email classification](../ai/classification.md).
-- **AI-written replies.** AI drafts a reply you edit before you send it. Each
-  reply MailPrism's AI writes uses one **AI credit**: **50 a month**. See
+- **AI-written replies.** AI drafts a reply for you to edit before you send it,
+  or a rule you set up sends the reply for you. Each reply MailPrism's AI writes
+  uses one **AI credit**: **50 a month**. See
   [How to write email replies with AI in Gmail](../ai/write-email-replies-with-ai-gmail.md).
 - **5 rules**, up to **3 actions** each.
 - **2,500 emails a month**, on **1 Gmail account**.
