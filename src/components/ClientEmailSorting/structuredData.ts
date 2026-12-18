@@ -26,7 +26,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Do I need AI to sort client email?",
     answer:
-      "No. A rule that matches a client's address or domain uses no AI, so it works on MailPrism's Free plan: up to 3 rules with 2 actions each, such as a label and reply tracking. The newsletters, promotions and social filters sort from Gmail's own tabs, also without AI. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. AI sorting of receipts, updates and cold email starts on Personal, at $12 a month ($9 a month billed yearly).",
+      "No. A rule that matches a client's address or domain uses no AI, so it works on MailPrism's Free plan: up to 3 rules with 2 actions each, such as a label and reply tracking. The newsletters, promotions and social filters sort from Gmail's own tabs, also without AI. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. AI sorting by the Receipts & Updates and Cold Email filters starts on Personal, at $12 a month ($9 a month billed yearly), while AI processing is allowed.",
   },
   {
     question: "How do I see why an email was labelled or archived?",
@@ -41,12 +41,12 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I know which client emails still need my reply?",
     answer:
-      "Add Track Response Needed to each client rule. Every email from that client then goes on the Needs Action list in MailPrism's Replies, and moves to Awaiting Reply when you answer. This works on every plan. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people your rules don't know yet.",
+      "Add Track Response Needed to each client rule. Each email from that client is then tracked in MailPrism's Replies: on Needs Action while the next reply is yours, and on Awaiting Reply once you answer. This works on every plan; on Free, every client email goes on Needs Action. On Personal and up, with AI processing allowed, AI also reads new mail: it can leave a reply that asks nothing of you on Awaiting Reply, and adds conversations that need you from people your rules don't know yet.",
   },
   {
     question: "Can MailPrism write replies to my clients?",
     answer:
-      "Yes, on Personal and up, or in a paid team's workspace, while AI processing is allowed. Click Reply, then Templates and Ask AI, and MailPrism drafts a reply for you to edit and send; a rule can also leave a draft in the thread, or send a reply for you. Each AI-written reply uses one AI credit: Personal has 50 a month, Pro 1,000. Automatic replies and follow-ups are capped at 3 to any one address in 24 hours.",
+      "Yes, on Personal and up, or in a paid team's workspace, while AI processing is allowed. Click Reply, then Templates and Ask AI, and MailPrism drafts a reply for you to edit and send; a rule can also leave a draft in the thread, or send a reply for you. Each reply MailPrism's AI writes uses one AI credit: Personal has 50 a month, Pro 1,000, and a reply written on your own AI key, on Team, uses none. Automatic replies and follow-ups are capped at 3 to any one address in 24 hours.",
   },
   {
     question: "Which plan do I need?",

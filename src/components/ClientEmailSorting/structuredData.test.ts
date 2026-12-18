@@ -118,7 +118,9 @@ test('it claims no rating, review, user count, certification, time saved or sign
 test('the page sits in the sidebar beside the other client guides, and the founders page links it', () => {
   const id = "'recipes/sort-client-emails-automatically-gmail'";
   assert.ok(sidebars.includes(id));
-  assert.ok(sidebars.indexOf(id) > sidebars.indexOf("'recipes/organize-client-emails-gmail'"));
+  const anchor = sidebars.indexOf("'recipes/organize-client-emails-gmail'");
+  assert.notEqual(anchor, -1, 'the client emails recipe is in the sidebar');
+  assert.ok(sidebars.indexOf(id) > anchor);
   assert.ok(founders.includes('](./recipes/sort-client-emails-automatically-gmail.mdx)'));
 });
 

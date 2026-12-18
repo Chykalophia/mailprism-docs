@@ -63,10 +63,12 @@ Once this is set up, each new email goes one of three ways:
 |---|---|---|
 | A newsletter, a promotion, a social notification | A built-in filter | Out of your inbox, under *Newsletters*, *Promotions* or *Social* in Gmail |
 | A receipt, an update from a tool, a cold pitch | A built-in filter, on a plan with AI | Out of your inbox, under *Receipts & Updates* or *Cold Email* |
-| Mail from a client | Your client rule | In your inbox, with the client's label, and on **Needs Action** |
+| Mail from a client | Your client rule | In your inbox, with the client's label, and tracked in **Replies** |
 | Anything else | None of these | Stays in your inbox |
 
-Archiving deletes nothing. The mail stays in Gmail under its label and in **All
+On a plan with AI, a receipt or invoice a client sends can still be filed under
+*Receipts & Updates*; step 1 shows how to switch that filter off. Archiving
+deletes nothing. The mail stays in Gmail under its label and in **All
 Mail**, so you can still search for it.
 
 ### What fits your plan
@@ -82,7 +84,8 @@ whether AI helps:
 | **Team** | Unlimited | Unlimited | All five | Pro's allowance per seat, shared |
 
 Built-in filters don't count toward your rules. AI analyses pay for AI sorting;
-AI credits pay for AI-written replies, one credit a reply. A Free member of a
+AI credits pay for AI-written replies, one credit for each reply MailPrism's AI
+writes (a reply written on your own AI key, on Team, uses none). A Free member of a
 team workspace whose owner is on a paid plan uses that team's AI. Prices and
 everything else are on **[Plans](../account/plans.md)**.
 
@@ -163,8 +166,10 @@ starred. Leave out **Archive**: client mail belongs in your inbox. None of these
 use AI, so they work on Free. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
 
-For clients without a rule of their own, make one shared rule, *Clients*, with a
-line for each of them and **Apply Label** → **Clients**.
+For clients without a rule of their own, make one shared rule, *Clients*, with
+**Match** set to **ANY**, a line for each of them, and **Apply Label** →
+**Clients**. With **ALL**, an email would have to come from every client at once,
+and the rule would never match.
 
 </Step>
 <Step hint="A preview never runs the actions, so nothing changes.">
@@ -200,7 +205,8 @@ to find one email. How far back the log goes depends on your plan. See
 <DoneWhen>
 
 The next email from a client arrives in your inbox with their label, and shows in
-**Replies** under **Needs Action**. Newsletters and notifications skip your inbox
+**Replies**: on Free under **Needs Action**; on a plan with AI, under **Needs
+Action** when it asks something of you. Newsletters and notifications skip your inbox
 and wait under their own labels. **Analytics → Rule Logs** lists each email, with
 the rule that acted on it.
 
@@ -266,7 +272,7 @@ allowed, MailPrism writes replies for you:
   Auto-Reply** sends it without your look first, so start with drafts.
 
 Each reply MailPrism's AI writes uses one AI credit: Personal has 50 a month, Pro
-1,000. Automatic replies and follow-ups are capped at 3 to any one address in 24
+1,000. A reply written on your own AI key, on Team, uses none. Automatic replies and follow-ups are capped at 3 to any one address in 24
 hours. See **[Writing profiles](../ai/writing-profiles.md)** to make the drafts
 sound like you.
 
@@ -278,7 +284,7 @@ Partly. A Gmail filter can label and star mail from a client's address or domain
 
 ### Do I need AI to sort client email?
 
-No. A rule that matches a client's address or domain uses no AI, so it works on MailPrism's Free plan: up to 3 rules with 2 actions each, such as a label and reply tracking. The newsletters, promotions and social filters sort from Gmail's own tabs, also without AI. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. AI sorting of receipts, updates and cold email starts on Personal, at $12 a month ($9 a month billed yearly).
+No. A rule that matches a client's address or domain uses no AI, so it works on MailPrism's Free plan: up to 3 rules with 2 actions each, such as a label and reply tracking. The newsletters, promotions and social filters sort from Gmail's own tabs, also without AI. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. AI sorting by the Receipts & Updates and Cold Email filters starts on Personal, at $12 a month ($9 a month billed yearly), while AI processing is allowed.
 
 ### How do I see why an email was labelled or archived?
 
@@ -290,11 +296,11 @@ Undo it from the rule log. Undo takes back what that rule did to the email, such
 
 ### How do I know which client emails still need my reply?
 
-Add Track Response Needed to each client rule. Every email from that client then goes on the Needs Action list in MailPrism's Replies, and moves to Awaiting Reply when you answer. This works on every plan. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people your rules don't know yet.
+Add Track Response Needed to each client rule. Each email from that client is then tracked in MailPrism's Replies: on Needs Action while the next reply is yours, and on Awaiting Reply once you answer. This works on every plan; on Free, every client email goes on Needs Action. On Personal and up, with AI processing allowed, AI also reads new mail: it can leave a reply that asks nothing of you on Awaiting Reply, and adds conversations that need you from people your rules don't know yet.
 
 ### Can MailPrism write replies to my clients?
 
-Yes, on Personal and up, or in a paid team's workspace, while AI processing is allowed. Click Reply, then Templates and Ask AI, and MailPrism drafts a reply for you to edit and send; a rule can also leave a draft in the thread, or send a reply for you. Each AI-written reply uses one AI credit: Personal has 50 a month, Pro 1,000. Automatic replies and follow-ups are capped at 3 to any one address in 24 hours.
+Yes, on Personal and up, or in a paid team's workspace, while AI processing is allowed. Click Reply, then Templates and Ask AI, and MailPrism drafts a reply for you to edit and send; a rule can also leave a draft in the thread, or send a reply for you. Each reply MailPrism's AI writes uses one AI credit: Personal has 50 a month, Pro 1,000, and a reply written on your own AI key, on Team, uses none. Automatic replies and follow-ups are capped at 3 to any one address in 24 hours.
 
 ### Which plan do I need?
 
