@@ -116,8 +116,10 @@ test('it says MailPrism is Gmail only, and never that it works with Outlook', ()
 
 test('undo is 48 hours by default, and runs that send, forward, unsubscribe or trash have none', () => {
   assert.match(flat, /48 hours by default/);
-  assert.match(flat, /A run that sent a reply, forwarded, unsubscribed, or moved mail to Trash or Spam has no Undo/);
+  assert.match(flat, /A run that sent a reply, forwarded, unsubscribed, or moved mail to Trash or Spam has no Undo, since sent mail can't be recalled/);
+  assert.match(flat, /a draft it wrote, a notification it sent and reply tracking stay/);
   const undoDoc = readFileSync(new URL('../../../docs/analytics/rule-logs-and-undo.md', import.meta.url), 'utf8');
+  assert.match(undoDoc, /\*\*Create Draft Reply\*\*, \*\*Send Me a Notification Email\*\*, tracking actions/);
   assert.match(undoDoc, /\*\*Move to Trash\*\*, \*\*Move to Spam\*\*, \*\*Send Auto-Reply\*\*, \*\*Forward Email\*\*, \*\*Unsubscribe from Sender\*\*/);
 });
 
