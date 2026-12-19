@@ -19,8 +19,8 @@ how you use your email, and you can teach it, or tell it outright which people
 always count.
 
 This page shows Gmail's own way, a Gmail filter for the people who matter most,
-and a MailPrism rule that also catches a client's whole company, your trusted
-contacts, or anything urgent.
+and a MailPrism rule that also catches a client's whole company, or anything
+urgent.
 
 <Intro>
 <InShort>
@@ -34,7 +34,7 @@ addresses in **From**, click **Create filter**, and tick **Always mark it as
 important** and **Star it**.
 
 **In MailPrism:** go to **Rules → Create rule → Rule builder**, add a **From
-(Email)** or **Trust Status** condition, and add **Mark as Important** and **Add
+(Email)** condition, and add **Mark as Important** and **Add
 Star**. Preview it, then click **Create Rule**.
 
 </InShort>
@@ -143,8 +143,8 @@ tells Gmail outright: these people are always important.
 A rule marks an email important and stars it the moment it arrives, so it sits
 at the top of Gmail's **Important first**, **Starred first** and **Priority
 Inbox** views. It uses the same importance marker and star as Gmail. Unlike a
-filter, it can pick mail by more than an address: everyone you've marked as
-trusted in MailPrism, or anything MailPrism's AI reads as urgent.
+filter, it can pick mail by more than an address, like anything MailPrism's AI
+reads as urgent.
 
 <Steps id="mailprism">
 <Step
@@ -163,16 +163,16 @@ Go to **Rules → Create rule**, choose **Rule builder**, and name the rule, lik
 |----------------|-----------|
 | One person | **From (Email)** · *equals* · `anna@clientco.com` |
 | Everyone at a client's company | **From (Email)** · *matches regex* · `@(.*\.)?clientco\.com$` |
-| Everyone you've marked as trusted | **Trust Status** · *equals* · **Trusted contact** |
 | Anything urgent, from anyone | **AI Urgency** · *equals* · **High** |
 
 For several of these in one rule, add one condition each and set **Match** to
 **ANY**. In the company pattern, `\.` means a real dot, `$` means "ends here",
 and `(.*\.)?` also lets in addresses at a subdomain, like `@eu.clientco.com`.
 
-To mark someone as trusted, open them in **Contacts**, click **Edit**, and set
-**Status** to **Trusted (Allowlist)**. See
-**[Categories & relationships](../contacts/categories-and-relationships.md)**.
+Leave **Trust Status** out of this rule. It counts a sender as trusted when
+anyone in your **Contacts** at the same email domain is trusted, so one trusted
+client or friend at `gmail.com` would put every Gmail sender on top. See
+**[Conditions](./conditions.md#sender-relationship)**.
 
 **AI Urgency** needs a plan that includes AI, with AI processing allowed in
 **Settings → Privacy → AI Data Processing**. The Free plan has no AI, unless
@@ -245,9 +245,8 @@ caught it.
   also click the link above the list to select every match. Then click **More**
   (the three dots) above the list and choose **Mark as important** for
   **Important first**, or **Add star** for **Starred first**.
-- **New clients get in on their own.** With a **Trust Status** condition, mark a
-  new client as trusted in **Contacts** and the rule picks them up. No need to
-  edit the rule.
+- **New client? One line.** Add a condition with their address, or their
+  company's pattern, to the rule.
 - **Pair it with Gmail's inbox type.** The rule does the marking; Gmail's
   **Inbox type** setting from Way 1 does the sorting. Set both.
 
@@ -255,16 +254,16 @@ caught it.
 
 | | Gmail inbox type | Gmail filter | MailPrism rule |
 |---|---|---|---|
-| Decides what's important | Gmail's guess, which you can teach | The addresses you typed | Addresses, a company, trusted contacts, or AI urgency |
-| A new client who's written once | May miss them | Only once you add them | Once you mark them trusted |
+| Decides what's important | Gmail's guess, which you can teach | The addresses you typed | Addresses, a company, or AI urgency |
+| A new client who's written once | May miss them | Only once you add them | Only once you add them |
 | Mail already in your inbox | Sorted too | Can mark it too | New mail only |
 | Shows what it marked | No | No | Rule Logs, with the rule |
 | Set up in | Gmail | Gmail on a computer | MailPrism |
 
 For most inboxes, start with Gmail's **Important first**. If a client's email
-still slips past, add a filter for the people you know. When your client list
-keeps changing, or you want anything urgent on top whoever sent it, use a
-MailPrism rule.
+still slips past, add a filter for the people you know. When you want anything
+urgent on top whoever sent it, or a record of what was marked, use a MailPrism
+rule.
 
 ## Related guides
 

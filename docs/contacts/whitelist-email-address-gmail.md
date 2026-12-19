@@ -155,7 +155,7 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
 |---|---|
 | **Spam Protection** | Never catches them |
 | **Domain Legitimacy Gate** (off unless you turn it on) | Lets them through |
-| **Rules** | Can pick them with the **Trust Status** condition, set to **Trusted contact** |
+| **Rules** | The **Trust Status** condition matches them, and everyone else at their email domain, `gmail.com` included |
 
 **Good to know about MailPrism's way:**
 
@@ -181,10 +181,13 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
 
 ## Put trusted senders first
 
-Trusted keeps them out of Spam. To also have their mail stand out, make a rule
-with the condition **Trust Status** · *equals* · **Trusted contact** and the
-actions **Mark as Important** and **Add Star**. A new client you mark as trusted
-gets picked up with no change to the rule. See
+Trusted keeps MailPrism's **Spam Protection** off them. To also have their mail
+stand out, make a rule that names them with **From (Email)**: *equals* their full
+address, or *matches regex* `@clientco\.com$` for everyone at a company. Add the
+actions **Mark as Important** and **Add Star**. Leave **Trust Status** out of
+this rule: it counts a sender as trusted when anyone in your **Contacts** at the
+same email domain is trusted, so trusting one person at `gmail.com` would star
+every Gmail sender. See
 **[How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md)**.
 
 ## Which way to use
@@ -194,12 +197,11 @@ gets picked up with no change to the rule. See
 | Keeps out of Gmail's Spam | Yes, new mail | That one email | No |
 | Keeps out of MailPrism's Spam Protection | No | Yes, for a MailPrism catch | Yes |
 | A whole company | `@clientco.com` in **From** | No | **Domain**, except free email providers |
-| Rules can use it | No | No | **Trust Status** condition |
+| Rules can use it | No | No | **Trust Status**, which reaches their whole email domain |
 | Set up in | Gmail on a computer | Gmail | MailPrism |
 
 For most people, do both: a Gmail filter with **Never send it to Spam** keeps
-Gmail's filter off them, and **Trusted (Allowlist)** keeps MailPrism's off them
-and lets your rules put them first.
+Gmail's filter off them, and **Trusted (Allowlist)** keeps MailPrism's off them.
 
 ## Related guides
 

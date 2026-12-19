@@ -70,7 +70,7 @@ Use **From (Email)** to match a precise address and ignore the display name. Use
 |-------|------------|-----------|
 | **Sender History** | How well you know this sender (see values below) | equals · does not equal |
 | **Is Known Contact** | Whether the sender exists in your contacts | is true · is false |
-| **Trust Status** | The sender's trust level in your contacts (see values below) | equals · does not equal |
+| **Trust Status** | The trust level of the sender, or of anyone at their email domain, in your contacts (see values below) | equals · does not equal |
 
 **Sender History** values:
 
@@ -85,10 +85,24 @@ Use **From (Email)** to match a precise address and ignore the display name. Use
 <span class="mp-pill mp-pill--red">Blocked sender</span> (`denylist`)
 <span class="mp-pill mp-pill--gray">Not specified</span> (`normal`)
 
-Mail from a blocked sender never reaches your rules: MailPrism stops before any
-rule runs, and archives the email if you screened that sender out. So a rule
-that needs **Trust Status** to equal **Blocked sender** never matches. Use
-**Trusted contact** or **Not specified** instead.
+**Trust Status** goes by the sender's email domain, not only by their own entry
+in **Contacts**:
+
+- **Trusted contact**: the sender, or anyone else in your contacts at the same
+  domain, is **Trusted (Allowlist)**. Trust `jane@acme.com`, and everyone who
+  writes from `acme.com` matches. Free email providers count too: trust one
+  friend at `gmail.com`, and every Gmail sender matches.
+- **Blocked sender**: nobody in your contacts at that domain is trusted, and
+  somebody at it is **Blocked (Denylist)**. Mail from the blocked sender
+  themselves never reaches your rules: MailPrism stops before any rule runs,
+  and archives the email if you screened that sender out. So this matches only
+  the other people at that domain: block one Gmail address, and every other
+  Gmail sender matches.
+- **Not specified**: neither of those.
+
+To pick out particular people, like your clients, use **From (Email)** instead:
+*equals* their full address, or *matches regex* `@acme\.com$` for everyone at
+a company.
 
 → More on relationships: **[Contacts](../contacts/categories-and-relationships.md)**
 

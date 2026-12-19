@@ -157,12 +157,11 @@ Make one more rule, *Project clients*, with **Match** set to **ANY**. Add a
 line for each project client, the same way as above, and the same two actions
 with **Apply Label** → **Clients/Projects**.
 
-If your trusted contacts are all clients, one line can cover them instead:
-**Trust Status** · *Equals* · **Trusted contact**. A new client then gets in when
-you open them in **Contacts**, click **Edit**, and set **Status** to **Trusted
-(Allowlist)**. Use it only if your trusted list is clients alone, because it
-labels everyone on it. Keep your retainer clients out of this rule, so their mail
-carries only their own label.
+Keep your retainer clients out of this rule, so their mail carries only their
+own label. And leave **Trust Status** out of client rules: it counts a sender as
+trusted when anyone in your **Contacts** at the same email domain is trusted. One
+trusted client or friend at `gmail.com` would bring every Gmail sender into the
+rule. A line per client names exactly who's in.
 
 None of these conditions use AI. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
@@ -206,8 +205,8 @@ resolved conversation back too.
 The next email from a client arrives with their label. On Free, it shows in
 **Replies** under **Needs Action**; when you answer it, it moves to **Awaiting
 Reply**, and when the client writes back, it returns to **Needs Action**. On a
-plan with AI, AI reads the email first and may leave a reply that asks nothing
-of you on **Awaiting Reply**, or resolve the conversation (see below).
+plan with AI, the rule still puts the client's reply back on **Needs Action**,
+a quick "thanks!" too, apart from the few AI sorts itself (see below).
 
 </DoneWhen>
 
@@ -244,11 +243,13 @@ How much MailPrism decides for you depends on your plan:
   the paid plans below). Every email from a client puts the
   conversation on **Needs Action**, a quick "thanks!" too. Resolve those
   yourself: it takes one click, and nothing waits on you by mistake.
-- **On Personal and up, with AI processing on,** AI reads each new email. It
-  can tell that a reply asks nothing of you and leave the conversation on
-  **Awaiting Reply**, or, when the reply just wraps things up, mark it
-  resolved. Either way, the rule's tracking step is skipped for that email.
-  It also adds mail that needs you from people your rules don't know yet, like a new lead. See
+- **On Personal and up, with AI processing on,** AI reads each new email as
+  well, and your client rules still put every email they catch on **Needs
+  Action**, a quick "thanks!" too. Resolve those with one click. Only where AI
+  itself puts the conversation somewhere else does its call stand: an email
+  you're only CC'd on, where the client expects a reply from someone else, can
+  go to **Awaiting Reply**. AI also adds mail that needs you from people your
+  rules don't know yet, like a new lead. See
   **[Tracking modes](../tracking/modes.md)**.
 
 Something that isn't from a client still needs an answer? Track it by hand
@@ -303,13 +304,11 @@ chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders]
 ## Good to know
 
 - **New client? One line.** A new retainer client gets a label and a rule of
-  their own. A new project client is one more line in the project rule, or one
-  click in **Contacts** if the rule uses **Trust Status**.
+  their own. A new project client is one more line in the project rule.
 - **Retainer ended?** Switch the client's rule off on the **Rules** page, or
   delete it. A switched-off rule still counts toward your plan's rule limit, so
   on Free, delete it when you need the slot for a new client. A project is
-  over? Take that client's line out of the project rule. If the rule uses **Trust Status**, open the client in **Contacts**,
-  click **Edit**, and set **Status** back to **Normal**. Either way, their old
+  over? Take that client's line out of the project rule. Either way, their old
   mail keeps its label.
 - **Rules act on new mail.** For client mail you already have, make a Gmail
   filter once with **Also apply filter to matching conversations** ticked, then
