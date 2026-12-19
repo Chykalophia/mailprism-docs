@@ -52,7 +52,7 @@ AI is powerful but not perfect — sarcasm, edge cases, and very technical mail 
 misread. The most reliable rules **pair an AI signal with a concrete condition**, so a
 single AI miss can't trigger something important on its own:
 
-> Category is <span class="mp-pill mp-pill--red">urgent</span> **AND** From relationship is
+> AI Urgency is <span class="mp-pill mp-pill--red">high</span> **AND** From relationship is
 > <span class="mp-pill mp-pill--gray">established</span>
 
 The plain condition (here, the sender relationship) acts as a guardrail around the AI

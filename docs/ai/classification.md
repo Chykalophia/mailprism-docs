@@ -18,40 +18,59 @@ These signals only exist when AI features are enabled. See
 
 ## Category
 
-The category is MailPrism's best guess at *what kind* of email this is. These are the
-built-in categories:
+The category is MailPrism's best guess at *what kind* of email this is. The AI gives
+each email exactly one category. These are the built-in ones:
 
-<span class="mp-pill mp-pill--red">urgent</span>
-<span class="mp-pill mp-pill--violet">important</span>
 <span class="mp-pill mp-pill--gray">personal</span>
 <span class="mp-pill mp-pill--gray">work</span>
 <span class="mp-pill mp-pill--gray">financial</span>
 <span class="mp-pill mp-pill--gray">newsletter</span>
 <span class="mp-pill mp-pill--amber">promotional</span>
-<span class="mp-pill mp-pill--amber">cold_email</span>
-<span class="mp-pill mp-pill--red">spam</span>
 <span class="mp-pill mp-pill--blue">social</span>
 <span class="mp-pill mp-pill--gray">notification</span>
 <span class="mp-pill mp-pill--gray">transactional</span>
 <span class="mp-pill mp-pill--gray">system</span>
+<span class="mp-pill mp-pill--gray">fyi</span>
+<span class="mp-pill mp-pill--gray">authentication</span>
+<span class="mp-pill mp-pill--amber">cold_outreach</span>
+<span class="mp-pill mp-pill--red">spam</span>
 <span class="mp-pill mp-pill--gray">other</span>
 
-| Category | Meaning |
-|----------|---------|
-| **urgent** | Needs your attention right now |
-| **important** | High-priority, but not time-critical |
-| **personal** | From friends, family, or your personal life |
-| **work** | Job- or project-related |
-| **financial** | Invoices, billing, receipts, statements |
-| **newsletter** | Subscriptions and recurring digests |
-| **promotional** | Marketing, sales, and offers |
-| **cold_email** | Unsolicited outreach you didn't ask for. The AI doesn't pick this as a category directly — it comes from the **cold outreach** detector, so **AI Category = Cold Email** matches whenever cold outreach is detected. |
-| **spam** | Unwanted or junk mail |
-| **social** | Notifications from social networks |
-| **notification** | Automated alerts from apps and services |
-| **transactional** | Order confirmations, shipping, account actions |
-| **system** | System-generated mail (e.g. delivery reports) |
-| **other** | Anything that doesn't fit the categories above |
+| Category | Meaning | In the rule builder's **AI Category** list |
+|----------|---------|---------------------------------------------|
+| **personal** | Friends, family, and private mail | **Personal** |
+| **work** | Business and project mail, meetings, tasks assigned to you, review requests | **Work** |
+| **financial** | Invoices, payments, billing, statements, banking | **Financial/Billing** |
+| **newsletter** | Digests, roundups, and subscriptions you signed up for | **Newsletter** |
+| **promotional** | Marketing, sales, deals, and offers | **Promotional** |
+| **social** | Social networks, communities, mentions, and follows | **Social** |
+| **notification** | App and service activity, alerts, automated status updates | **Notification** |
+| **transactional** | Orders, receipts, shipping, confirmations, bookings | **Transactional** |
+| **system** | Service, maintenance, outage, and administrative notices | **System** |
+| **fyi** | Updates and heads-ups that ask nothing of you | Not in the list |
+| **authentication** | Sign-in codes, two-step codes, password resets, security notices | Not in the list |
+| **cold_outreach** | Unsolicited pitches, sales prospecting, solicitations | **Cold Email** (see below) |
+| **spam** | Junk and phishing | **Spam** (see below) |
+| **other** | Anything that doesn't fit the categories above | **Other** |
+
+If you've made [categories of your own](./custom-categories.md) (Pro and up), the AI
+can give an email one of those too. They're listed first under **AI Category** in the
+rule builder.
+
+### How the rule builder's list differs
+
+The **AI Category** list in the rule builder isn't exactly the list above:
+
+- **Urgent** and **Important** are in the list, but the AI never gives an email either
+  one as its category, so a rule on them never matches. For time-sensitive mail, use
+  **AI Urgency** · *equals* · **High** instead. The one exception: on Pro and up, if
+  you've edited the built-in Urgent or Important definition in
+  **Settings → AI Categories**, the AI treats your edited version like a category of
+  your own and can give it to an email.
+- **Cold Email** and **Spam** don't read the category. They match when the AI's
+  cold-outreach or spam check says yes, whatever the category is: a cold pitch can
+  still be filed as **work**. Neither matches mail you sent yourself.
+- **fyi** and **authentication** aren't in the list, so a rule can't match on them.
 
 :::tip You can add your own
 Categories aren't fixed. On Pro and above you can create **custom categories** and even

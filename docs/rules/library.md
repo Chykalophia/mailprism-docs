@@ -95,8 +95,8 @@ These are the kinds of automations templates handle well:
 
 - **Tame newsletters** — label and archive promotional mail so your inbox stays for
   real conversations.
-- **Surface what's urgent** — when AI marks an email
-  <span class="mp-pill mp-pill--red">urgent</span>, star it and keep it in view.
+- **Surface what's urgent** — when AI rates an email's urgency
+  <span class="mp-pill mp-pill--red">high</span>, star it and keep it in view.
 - **Filter cold outreach** — when an email is
   <span class="mp-pill mp-pill--amber">cold_email</span> from a
   <span class="mp-pill mp-pill--gray">cold</span> sender, label and skip the inbox.
