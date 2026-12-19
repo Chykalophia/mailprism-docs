@@ -1,0 +1,400 @@
+---
+title: "How to Auto-Sort Gmail with AI"
+sidebar_label: Auto-sort Gmail with AI
+description: "Let AI sort Gmail by what each email is, not by the words it uses: bills, urgent mail, work and personal, under labels you choose. Step by step, with the rules to copy, a preview before anything runs, a log of why each email moved, and Undo."
+keywords: [how to auto-sort gmail with ai, auto sort gmail with ai, ai email sorting gmail, sort gmail with ai, ai gmail organizer, automatically sort gmail with ai, ai labels gmail, gmail ai categorize emails, ai email sorter for freelancers]
+glance:
+  time: About 15 minutes, then a look at the rule log the next day
+  plan: "Personal, Pro or Team, with AI processing allowed. Free sorts newsletters, promotions and social mail without AI"
+  where: [Rules, Built-in, Create rule, Rule Logs]
+  app: /rules/new
+  appLabel: Open Create rule
+---
+
+import {faqStructuredDataJson} from '@site/src/components/AiSorting/structuredData';
+
+<head>
+  <script type="application/ld+json">{faqStructuredDataJson()}</script>
+</head>
+
+# How to Auto-Sort Gmail with AI
+
+An invoice arrives with the subject "Quick note". A client writes "can we move
+Friday's call?" from an address you've never seen. A newsletter mentions your
+project by name. A Gmail filter, which matches words and addresses, files all
+three in the wrong place, or leaves them where they land.
+
+AI sorting reads each new email and decides what it is: a bill, something urgent,
+work, personal, a newsletter, a cold pitch. Your rules then act on that answer,
+whatever words the email uses. This guide sets it up in Gmail with MailPrism,
+starting small, so you can see every decision the AI makes and take back the
+ones you don't like.
+
+<Intro>
+<InShort>
+
+1. Check that **AI Data Processing** is on in **Settings → Privacy**, on
+   **Personal**, **Pro** or **Team**.
+2. Leave the five **built-in filters** on (**Rules → Built-in**). They already
+   move newsletters, promotions, social notifications, receipts and updates,
+   and cold pitches out of your inbox.
+3. Make a label for each kind of mail you want sorted beyond those, like
+   `Bills`.
+4. Make one rule per kind: **AI Category** · *Equals* · **Financial/Billing**,
+   with **Apply Label** → **Bills**.
+5. Preview it on your last 3 emails, save it, and check **Analytics → Rule
+   Logs** the next day. Undo a mistake there, within 48 hours by default.
+
+</InShort>
+<BeforeYouStart>
+
+- Your Gmail or Google Workspace account connected to MailPrism. See
+  **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
+- A plan with AI: **Personal**, **Pro** or **Team**. The Free plan has no AI.
+  A Free member of a team workspace whose owner is on a paid plan uses that
+  team's AI. On Free, an AI condition matches only mail Gmail itself put in its
+  **Promotions**, **Social** or **Forums** tab. See **[Plans](../account/plans.md)**.
+- Your Gmail filters can stay as they are. MailPrism's labels are ordinary Gmail
+  labels, so filters and rules work side by side.
+
+</BeforeYouStart>
+</Intro>
+
+## What Gmail sorts by itself, and what it can't
+
+Gmail's default inbox already sorts mail by itself, into the **Primary**,
+**Social**, **Promotions**, **Updates** and **Forums** tabs. But "You can't create
+your own categories"
+([Inbox categories](https://support.google.com/mail/answer/3094499?hl=en)), so
+there's no tab for bills, clients or anything that matters to your work. A Gmail
+filter can send mail to any label you like, but it matches the sender, the
+recipient, words, size or attachments
+([Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en)),
+not what an email is about.
+
+| What you want | Gmail's tabs | A Gmail filter | MailPrism's AI sorting |
+|---|---|---|---|
+| Newsletters and promotions out of the way | Yes | If you list the senders or words | Yes, the built-in filters |
+| A bill that never says *invoice* | No | No | Yes, **AI Category** · **Financial/Billing** |
+| Urgent mail flagged, from anyone | No | No | Yes, **AI Urgency** · **High** |
+| A label of your own for each kind | No, five fixed tabs | Yes, by words and addresses | Yes, by what the email is |
+| See why an email moved, and undo it | No | No | Yes, in **Rule Logs** |
+
+If the mail you want to move always comes from the same senders or carries the
+same phrase, a Gmail filter is enough, and you can make one with the free
+**[Gmail filter builder](../recipes/gmail-filter-builder.mdx)**. AI sorting is
+for the mail a filter can't describe. For the full list of where filters stop,
+see **[Gmail filters not enough?](../rules/gmail-filters-not-enough.md)**.
+
+## What the AI decides about each email
+
+On a plan with AI, while AI processing is allowed, MailPrism's AI reads each new
+email and records what it found. Mail Gmail already put in its **Social** or
+**Forums** tab, and didn't mark important, is the exception: MailPrism takes
+Gmail's own sorting for it, unless the sender is someone you already know. A rule
+can then match any of it:
+
+| Condition | Its values | Good for |
+|---|---|---|
+| **AI Category** | **Personal**, **Work**, **Financial/Billing**, **Newsletter**, **Promotional**, **Cold Email**, **Spam**, **Social**, **Notification**, **Transactional**, **System**, **Other** | Sorting by kind |
+| **AI Urgency** | **High**, **Medium**, **Low** | Flagging what can't wait |
+| **AI Sentiment** | **Positive**, **Neutral**, **Negative** | Spotting an unhappy client early |
+| **AI: Is Automated Email** | *Is True* or *Is False* | Telling a person from a machine |
+| **AI: Email Needs Response** | *Is True* or *Is False* | Mail that asks you something |
+
+The **AI Category** list also shows **Urgent** and **Important**, but the AI
+doesn't give an email either of them as its category, so a rule on them never
+matches. For urgent mail, use **AI Urgency** · *Equals* · **High**. Each value is
+explained in **[Classification signals](./classification.md)**,
+and every condition is in the
+**[Conditions reference](../rules/conditions.md#ai-signals)**. On **Pro** and
+up, you can add categories of your own; see
+[Categories of your own](#categories-of-your-own) below.
+
+## What already sorts from the moment you connect
+
+Before you write a rule, five **built-in filters** start when you connect Gmail.
+Each one labels one kind of mail and archives it, so it skips your inbox and waits
+under its own label in Gmail. Cold email can go to Spam instead, if you pick that
+on its row:
+
+| Built-in filter | What it catches | Its label |
+|---|---|---|
+| **Filter newsletters** | Newsletters | *Newsletters* |
+| **Filter promotions** | Marketing and offers | *Promotions* |
+| **Filter social notifications** | Social network notifications | *Social* |
+| **Filter receipts & updates** | Receipts, order and shipping updates | *Receipts & Updates* |
+| **Filter cold emails** | Sales pitches from strangers | *Cold Email* |
+
+On a plan with AI, all five can act. On Free, the newsletters,
+promotions and social filters sort only mail Gmail itself put in its
+**Promotions**, **Social** or **Forums** tab, with no AI, and leave alone mail
+Gmail marks important and mail from senders you already know. The receipts and
+cold email filters need AI. Built-in filters don't count toward your rules. You
+can switch each one off under **Rules → Built-in**, where a sixth row, **Quiet
+senders**, mutes routine sign-in, security-scan and bot mail. See
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
+So your own AI rules don't need to sort the noise again. Use them for the kinds
+of mail that matter to your work.
+
+## Set it up
+
+<Steps id="setup">
+<Step
+  app="/settings/privacy"
+  shot="/img/screens/ai/privacy.webp"
+  shotAlt="Settings → Privacy, with the AI Data Processing card and its consent switch"
+  hint="It's on unless you turned it off.">
+
+## Check that AI is on
+
+Open **Settings → Privacy** and find the **AI Data Processing** card. Its
+**AI Data Processing Consent** switch should be on, with an **Active** badge.
+While it's off, nothing is sent for AI analysis, and AI conditions match only
+mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab, as on
+Free.
+What is sent, and what's stored, is in
+**[AI privacy & consent](./privacy-and-consent.md)**.
+
+</Step>
+<Step
+  app="/settings/gmail"
+  shot="/img/screens/account/gmail-account.webp"
+  shotAlt="Gmail Accounts settings, with the Create Label button on the account row"
+  spot={{x: 77.2, y: 33, w: 7.6, h: 3.6}}
+  hint="A rule can only use a label MailPrism has synced from Gmail.">
+
+## Make the labels
+
+Open **Settings → Gmail Accounts** and click **Create Label** on the account.
+Make one for each kind of mail you'll sort, like `Bills`, `Urgent` or
+`Personal`. A rule's **Apply Label** list shows the labels MailPrism has synced
+from Gmail, so if a new label isn't in the list yet, click **Sync Labels** on the
+account. If a rule page was already open, the new label shows only after a
+reload, which clears anything you haven't saved.
+
+</Step>
+<Step
+  app="/rules/new"
+  shot="/img/screens/rules/builder.webp"
+  shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
+  spot={{x: 88.6, y: 7.6, w: 8.9, h: 4.6}}
+  hint="Choose Rule builder at the top right.">
+
+## Make the first AI rule
+
+Go to **Rules → Create Rule**, choose **Rule builder**, and name the rule
+*Bills*. Add the condition **AI Category** · *Equals* · **Financial/Billing**.
+Under **Actions**, add **Apply Label** → **Bills**.
+
+Leave out **Archive** for now. While the label alone is on, a wrong guess still
+sits in your inbox where you'll see it. Once the label has been right for a
+week, you can move bills out of the inbox with a second rule; see
+[Rules worth copying](#rules-worth-copying).
+
+</Step>
+<Step hint="A preview never runs the actions, so nothing changes.">
+
+## Preview, then save
+
+Go to the **Preview Rule** card. With an AI condition, the button reads
+**Preview on Last 3 Emails**, because the AI reads each email the preview checks.
+A rule with no AI condition previews on the last 50. When the preview picks only
+the mail you meant, click **Create Rule**. A new rule starts switched on and
+acts on mail that arrives from then on. See
+**[Testing rules](../rules/testing.md)**.
+
+</Step>
+<Step
+  app="/dashboard/rule-logs"
+  shot="/img/screens/analytics/rule-logs.webp"
+  shotAlt="Rule Logs: total executions, matched, actions executed and undone, filters, and execution history entries with Undo buttons"
+  hint="Search by subject or sender, then expand the entry.">
+
+## Read the rule log
+
+The next day, open **Analytics → Rule Logs**. Each entry is one email the rules
+ran on, built-in filters included. Click an entry to see, for each rule, the
+conditions that matched, the ones that didn't, and the actions it ran. Where AI
+was involved, the entry also shows the AI's classification, a confidence figure
+and its reasoning, so you can see why an email got its label. See
+**[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next bill that arrives gets the **Bills** label, whatever its subject says,
+and shows under **Analytics → Rule Logs** with the AI's reasoning. AI can
+misread an email now and then, so glance under the label for the first week.
+Newsletters, promotions, social notifications, receipts and cold pitches skip
+your inbox under their own labels.
+
+</DoneWhen>
+
+<JoinWaitlist />
+
+## Rules worth copying
+
+Each of these is one rule. Personal allows 5 rules with up to 3 actions each, so
+all four fit, with one to spare for the archive rule below. Make the labels first.
+
+| Rule | Condition | Actions |
+|---|---|---|
+| *Bills* | **AI Category** · *Equals* · **Financial/Billing** | **Apply Label** → **Bills** |
+| *Urgent* | **AI Urgency** · *Equals* · **High** | **Add Star**, **Mark as Important** |
+| *Personal* | **AI Category** · *Equals* · **Personal** | **Apply Label** → **Personal** |
+| *Unhappy* | **AI Sentiment** · *Equals* · **Negative** | **Add Star**, **Apply Label** → **Follow up** |
+
+Two habits keep AI rules dependable:
+
+- **Archive with a second rule that needs two answers.** Keep *Bills* as it is,
+  labelling only. Once its label has been right for a week, add a rule *Bills:
+  archive* with **Match** set to **ALL**, the conditions **AI Category** ·
+  *Equals* · **Financial/Billing** and **AI: Is Automated Email** · *Is True*,
+  and the one action **Archive**. Then a bill a person wrote to you, like a
+  client asking about an invoice, keeps its label and stays in your inbox.
+- **Keep the urgent rule to stars and importance.** Those are easy to see and
+  cost nothing when the AI is wrong. Don't archive on urgency.
+
+More examples are in **[Smart rules](./smart-rules.md)**, and the reasons
+behind them in **[Best practices](../rules/best-practices.md)**.
+
+## Describe the rule instead of building it
+
+**Create Rule** opens on **Describe it**, the AI rule drafter. Type what you
+want, like *"label invoices Bills and keep them out of my inbox"*, and it
+drafts the conditions and actions for you to read and change. Under the draft,
+a draft that uses AI conditions shows a **Preview matches** button. Click
+**Create (Off)** to save it switched off, then turn it on when you're happy, or
+**Edit Details** to check every field in the rule builder first. The drafter
+uses AI, so it needs a plan with AI too. See
+**[Building rules with AI](../rules/building-with-ai.md)**.
+
+## Make the AI more careful
+
+By default, an AI condition matches on whatever the AI decided. To make AI rules
+act only when the AI is sure, open **Settings → Rule Defaults & Safety**, and in
+the **AI Configuration** card turn on **AI confidence cutoff**. Set **Minimum
+confidence** anywhere from 50% to 100%; it starts at 85%. Then click **Save
+Defaults**. A higher cutoff means fewer wrong matches and more missed ones, and
+an analysis that reports no confidence never passes a cutoff. The cutoff applies
+to the AI conditions in all your rules, the built-in filters included. Mail
+sorted from Gmail's own tabs counts as 90% sure, so a cutoff above 90% stops
+AI conditions, the built-in filters' included, from matching it.
+
+## When an email lands in the wrong place
+
+Find the email in **Analytics → Rule Logs** and use one of the two buttons on its
+entry:
+
+- **Undo** takes back what that rule did to the email: its label, archive, star,
+  read or unread, and importance. It leaves alone what other rules did.
+- **Undo + leave sender out** does the same, and stops that rule acting on that
+  sender again. Use it when a built-in filter keeps archiving someone you want
+  to hear from.
+
+Undo works for **48 hours by default**. A workspace owner or admin can set it to
+24, 48 or 72 hours in **Settings → Rule Defaults & Safety → Undo Settings**. It
+can't take back mail a rule sent, forwarded, trashed or moved to Spam.
+
+## Categories of your own
+
+The built-in categories cover most mail, but a founder may want *Investors* and a
+freelancer *Active projects*. On **Pro**, **Team** and Enterprise, open
+**Settings → AI Categories** and click **Add Category**. Describe in plain words
+when an email belongs there, add keywords, sender patterns and example subjects
+if you have them, and set how sure the AI must be before it applies the
+category. Your category then shows in the **AI Category** list of the rule
+builder. See
+**[Custom categories](./custom-categories.md)**.
+
+## Which plan each part needs
+
+| What you want | Free | Personal | Pro | Team |
+|---|---|---|---|---|
+| Your own rules | 3, 2 actions each | 5, 3 actions each | 20, 10 actions each | Unlimited |
+| Built-in filters that sort | Newsletters, promotions, social, from Gmail's tabs | All five, with AI on | All five, with AI on | All five, with AI on |
+| AI conditions in your rules | Only on mail in Gmail's Promotions, Social or Forums tab | With AI on | With AI on | With AI on |
+| AI analyses a month | None | 3,500 | 13,000 | 13,000 per seat, shared |
+| Categories of your own | No | No | Yes | Yes |
+| Rule logs and Undo | Yes | Yes | Yes | Yes |
+
+*With AI on* means **AI Data Processing** is allowed in **Settings → Privacy**,
+and the month's AI analyses aren't used up. AI sorting uses AI analyses; it uses
+no AI credits, which pay only for replies MailPrism's AI writes. A Free member
+of a team workspace whose owner is on a paid plan uses that team's AI. Prices
+and the rest are on **[Plans](../account/plans.md)**.
+
+## Questions and answers
+
+### Can Gmail sort emails with AI by itself?
+
+Partly. Gmail's default inbox sorts mail into five tabs, Primary, Social, Promotions, Updates and Forums, by itself, but you can't add a tab of your own. Gmail filters send mail to any label, but they match senders, words and addresses, not what an email is about. MailPrism's AI sorting puts mail under labels you choose, by what each email is, like a bill or something urgent.
+
+### What can AI sorting catch that a Gmail filter can't?
+
+Mail you can't describe by its words. A bill whose subject never says invoice, an urgent request from a new address, a personal email sent to your work account, a client who sounds unhappy. A filter needs the sender or a phrase; an AI rule matches the AI's reading of the email, such as AI Category equals Financial/Billing or AI Urgency equals High.
+
+### Does AI sorting work on the Free plan?
+
+Not with AI. The Free plan has no AI, so on Free an AI condition matches only mail Gmail itself put in its Promotions, Social or Forums tab; sorting by what an email is needs Personal, Pro or Team, with AI processing allowed. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. Free still sorts newsletters, promotions and social mail from Gmail's own tabs, and runs up to 3 rules by sender, subject or words.
+
+### How do I know why the AI moved an email?
+
+Open Analytics, then Rule Logs, in MailPrism, and find the email by sender or subject. Its entry shows each rule that ran, which conditions matched and which didn't, and the actions each rule took. Where AI was involved, it also shows the AI's classification, confidence and reasoning.
+
+### What if the AI sorts an email the wrong way?
+
+Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.
+
+### Can I make categories of my own?
+
+Yes, on Pro, Team and Enterprise. In Settings, under AI Categories, add a category and describe in plain words when an email belongs there, with keywords, sender patterns and example subjects if you have them. It then shows in the AI Category list when you build a rule.
+
+### Which plan do I need?
+
+Personal, at $12 a month ($9 a month billed yearly), sorts with AI using 3,500 AI analyses a month and 5 rules. Pro, at $24 a month ($19 a month billed yearly), has 13,000 AI analyses a month, 20 rules and categories of your own. AI sorting spends no AI credits, which pay only for replies MailPrism's AI writes. MailPrism works with Gmail and Google Workspace only.
+
+## Good to know
+
+- **Rules act on new mail.** Like a Gmail filter without **Also apply filter to
+  matching conversations**, a rule doesn't go back through mail you already
+  have. The first check of a newly connected account looks back about two days.
+- **Nothing here deletes mail.** The rules on this page label, star, mark
+  important and archive. Archived mail stays in Gmail under its label and in
+  **All Mail**.
+- **A rule you've switched off still counts** toward your plan's rule limit.
+- **AI can be wrong.** Keep anything that moves mail to kinds the AI rarely
+  mistakes, like bills, and check the rule log for the first week.
+
+## Related guides
+
+- [How to sort client emails automatically in Gmail](../recipes/sort-client-emails-automatically-gmail.mdx): a rule per client, no AI needed.
+- [Gmail filters not enough?](../rules/gmail-filters-not-enough.md): what filters can't do, and what to add.
+- [How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md): put the people who matter at the top.
+- [How to filter cold sales emails in Gmail](../recipes/filter-cold-sales-emails-gmail.md): keep pitches out of the inbox.
+- [Email for founders and freelancers](../founders-and-freelancers.mdx): answers for a one-person inbox.
+
+## See also
+
+- [Classification signals](./classification.md): every value the AI can give an email.
+- [Smart rules](./smart-rules.md): more AI rule examples.
+- [Custom categories](./custom-categories.md): categories of your own, on Pro and up.
+- [AI privacy & consent](./privacy-and-consent.md): what's sent for analysis.
+- [Plans](../account/plans.md): rules, AI analyses and prices on each plan.
+
+## Try MailPrism
+
+MailPrism is in a private beta, by invite, and each invite carries one of two
+offers. The private beta gives you 2 months of Pro free on yearly billing: a
+card is needed to start, and nothing is charged if you cancel within the first
+60 days. After that, Pro yearly carries on, with any first-year discount your
+invite includes. The founder price is 40% off Pro or Team for as long as your
+subscription stays active, on yearly billing only, for the first 100 founders.
+See [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+To compare Free with the paid plans first, see [Plans](../account/plans.md).
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-auto-sort-gmail-with-ai&utm_medium=guide#signup)**

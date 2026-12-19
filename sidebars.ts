@@ -127,6 +127,7 @@ const sidebars: SidebarsConfig = {
       },
       items: [
         'ai/overview',
+        'ai/auto-sort-gmail-with-ai',
         'ai/write-email-replies-with-ai-gmail',
         'ai/classification',
         'ai/custom-categories',

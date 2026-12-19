@@ -93,4 +93,4 @@ highly technical content can be misread. For important automations, **combine an
 signal with a concrete condition** (like sender relationship). See
 **[Best practices](../rules/best-practices.md#combine-ai-with-plain-conditions)**.
 
-→ Next: **[Classification signals](./classification.md)** · **[Custom categories](./custom-categories.md)** · **[AI privacy & consent](./privacy-and-consent.md)**
+→ Next: **[How to auto-sort Gmail with AI](./auto-sort-gmail-with-ai.mdx)** · **[Classification signals](./classification.md)** · **[Custom categories](./custom-categories.md)** · **[AI privacy & consent](./privacy-and-consent.md)**

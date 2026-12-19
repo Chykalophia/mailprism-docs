@@ -209,3 +209,15 @@ test('the email tools comparison is listed with the Gmail guides, after the Supe
   assert.ok(full.includes('# Gmail Email Tools Compared'));
   assert.ok(full.includes('### Is MailPrism a good SaneBox alternative?'));
 });
+
+test('the AI sorting guide is listed with the AI features, and its full text is in llms-full.txt', () => {
+  const id = 'ai/auto-sort-gmail-with-ai';
+  const ai = SECTIONS.find((section) => section.title === 'AI features');
+  assert.ok(ai);
+  assert.equal(ai.ids.indexOf(id), ai.ids.indexOf('ai/overview') + 1);
+  assert.ok(FULL_TEXT_IDS.includes(id));
+  const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath));
+  assert.ok(full.includes(`Source: ${SITE}/${id}`));
+  assert.ok(full.includes('# How to Auto-Sort Gmail with AI'));
+  assert.ok(full.includes('### Does AI sorting work on the Free plan?'));
+});
