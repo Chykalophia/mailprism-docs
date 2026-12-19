@@ -236,11 +236,11 @@ Click the arrow next to **Tracked** above the email and choose **Resolve**.
 Click the arrow, not **Tracked** itself: that stops tracking the conversation.
 See **[Work through your replies](../inbox/replies.md)**.
 
-A quick "got it" counts as a reply too: the conversation moves to **Awaiting
-Reply** and leaves **Needs Action**. With AI processing on, AI reads your reply
-first and can see that you still owe the full answer, and then the
-conversation stays on **Needs Action**. Without AI, keep a star on it in Gmail
-until you send the full answer.
+A quick "got it" counts as a reply too. Without AI, as on Free, the
+conversation moves to **Awaiting Reply** and leaves **Needs Action**, so if you
+still owe the full answer, keep a star on it in Gmail until you send it. With
+AI processing on, AI reads your reply first and can see that you still owe the
+full answer, and then the conversation stays on **Needs Action**.
 
 </Step>
 <Step

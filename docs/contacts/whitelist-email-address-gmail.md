@@ -167,7 +167,7 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
   someone, open the email in **Analytics → Rule Logs** and click **Undo + leave
   sender out**, while the entry still offers **Undo**. See
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
-- **Free email providers need each address.** Trusting a domain like
+- **Free email providers need each address for Spam Protection.** Trusting a domain like
   `gmail.com` or `outlook.com` would trust strangers too, so **Spam
   Protection** ignores a trusted domain for free email providers. Add each
   person's address instead. The **Trust Status** rule condition doesn't ignore
