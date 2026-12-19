@@ -53,7 +53,8 @@ ones you don't like.
 - A plan with AI: **Personal**, **Pro** or **Team**. The Free plan has no AI.
   A Free member of a team workspace whose owner is on a paid plan uses that
   team's AI. On Free, an AI condition matches only mail Gmail itself put in its
-  **Promotions**, **Social** or **Forums** tab. See **[Plans](../account/plans.md)**.
+  **Promotions**, **Social** or **Forums** tab, and not mail Gmail marks important
+  or mail from senders you already know. See **[Plans](../account/plans.md)**.
 - Your Gmail filters can stay as they are. MailPrism's labels are ordinary Gmail
   labels, so filters and rules work side by side.
 
@@ -148,15 +149,15 @@ of mail that matter to your work.
   app="/settings/privacy"
   shot="/img/screens/ai/privacy.webp"
   shotAlt="Settings → Privacy, with the AI Data Processing card and its consent switch"
-  hint="It's on unless you turned it off.">
+  hint="New accounts start with it on.">
 
 ## Check that AI is on
 
 Open **Settings → Privacy** and find the **AI Data Processing** card. Its
 **AI Data Processing Consent** switch should be on, with an **Active** badge.
 While it's off, nothing is sent for AI analysis, and AI conditions match only
-mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab, as on
-Free.
+mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab, and not
+mail Gmail marks important or mail from senders you already know, as on Free.
 What is sent, and what's stored, is in
 **[AI privacy & consent](./privacy-and-consent.md)**.
 
@@ -218,8 +219,9 @@ acts on mail that arrives from then on. See
 ## Read the rule log
 
 The next day, open **Analytics → Rule Logs**. Each entry is one email the rules
-ran on, built-in filters included. Click an entry to see, for each rule, the
-conditions that matched, the ones that didn't, and the actions it ran. Where AI
+ran on, built-in filters included. Open an entry with the arrow on its right to
+see, for each rule, the conditions that matched, the ones that didn't, and the
+actions it ran. Where AI
 was involved, the entry also shows the AI's classification, a confidence figure
 and its reasoning, so you can see why an email got its label. See
 **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
@@ -295,7 +297,9 @@ entry. Both buttons need the rule that acted: once you delete that rule, its
 runs drop out of the log and can't be undone.
 
 - **Undo** takes back what that rule did to the email: its label, archive, star,
-  read or unread, and importance. It leaves alone what other rules did.
+  read or unread, and importance. It leaves alone what other rules did. If more
+  than one rule acted on the email, each press undoes one rule, the most recent
+  first.
 - **Undo + leave sender out** does the same, and stops that rule acting on that
   sender again. Use it when a built-in filter keeps archiving someone you want
   to hear from.
@@ -346,7 +350,7 @@ Mail you can't describe by its words. A bill whose subject never says invoice, a
 
 ### Does AI sorting work on the Free plan?
 
-Not with AI. The Free plan has no AI, so on Free an AI condition matches only mail Gmail itself put in its Promotions, Social or Forums tab; sorting by what an email is needs Personal, Pro or Team, with AI processing allowed. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. Free still sorts newsletters, promotions and social mail from Gmail's own tabs, and runs up to 3 rules by sender, subject or words.
+Not with AI. The Free plan has no AI, so on Free an AI condition matches only mail Gmail itself put in its Promotions, Social or Forums tab, and not mail Gmail marks important or mail from senders you already know; sorting by what an email is needs Personal, Pro or Team, with AI processing allowed. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. Free still sorts newsletters, promotions and social mail from Gmail's own tabs, and runs up to 3 rules by sender, subject or words.
 
 ### How do I know why the AI moved an email?
 
