@@ -70,6 +70,9 @@ test('every price and plan limit the page states is the one the plans page state
   assert.ok(said.length >= 2);
   for (const price of said) assert.ok(plans.includes(price), price);
   assert.ok(body.includes('$12 a month ($9 a month billed yearly)'));
+  // Personal's own column on Plans, so a price swapped between plans can't pass.
+  assert.match(plans, /\| \*\*Price, billed monthly\*\* \| \$0 \| \$12 a month \|/);
+  assert.match(plans, /\| \*\*Price, billed yearly\*\* \| \$0 \| \$9 a month \(\$108 a year\) \|/);
   assert.match(plans, /\*\*Your own rules\*\* \| 3 \| 5 \| 20 \| Unlimited \|/);
   assert.match(plans, /\*\*Actions in one rule\*\* \| 2 \| 3 \| 10 \| Unlimited \|/);
   assert.match(body, /\| Your own rules \| 3, 2 actions each \| 5, 3 actions each \| 20, 10 actions each \| Unlimited \|/);
@@ -105,6 +108,10 @@ test('the condition, action and setting names are the app\u2019s own (main)', ()
     'Reopen on reply',
     'Reopen resolved conversations when someone replies',
     'Undo + leave sender out',
+    'Contact already exists',
+    'Response Tracking',
+    'After you reply',
+    'Done',
   ]) {
     assert.ok(flat.includes(`**${name}**`), name);
   }
@@ -115,8 +122,13 @@ test('the condition, action and setting names are the app\u2019s own (main)', ()
   // free email providers included (sender-relationship-service.ts), so the
   // client rule names addresses, never Trust Status.
   assert.doesNotMatch(body, /Trust Status/);
-  // lib/templates/defaults/rule-notification.ts: 'MailPrism: Rule "{{ruleName}}" triggered'.
-  assert.ok(body.includes('*MailPrism: Rule "Clients" triggered*'));
+  // The alert's subject and body are meant to name the rule and the email
+  // (lib/templates/defaults/rule-notification.ts), but on the app's main the
+  // rule engine sets neither on the action's context, so a live alert reads
+  // Rule "Unknown Rule" triggered. Until that ships, the page promises an
+  // alert email and nothing about its subject.
+  assert.doesNotMatch(page, /triggered\*|alert'?s subject|subject \*MailPrism/);
+  assert.match(flat, /an alert email\s+from MailPrism/);
   // reopen-on-reply-preference.ts defaults to off.
   assert.match(flat, /Off by default/);
 });

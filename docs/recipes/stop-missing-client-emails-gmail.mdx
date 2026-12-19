@@ -134,8 +134,9 @@ whose owner is on a paid plan uses that team's AI instead.
 MailPrism has its own spam catching, the **Spam Protection** card in **Settings
 → Rule Defaults & Safety**. It catches senders you reported as spam, and
 strangers who send fake follow-ups or bulk mail to undisclosed recipients. With
-AI, and its **Treat repeat cold outreach as spam** switch on, it can also catch
-repeat cold outreach. A client you already write to is unlikely to trip it,
+AI processing on, and its **Treat repeat cold outreach as spam** switch on, it
+can also catch a stranger whose mail AI has called cold outreach twice, the
+latest within 90 days. A client you already write to is unlikely to trip it,
 but a new client's first email can.
 Marking them trusted keeps its checks off them for good:
 
@@ -146,8 +147,8 @@ Marking them trusted keeps its checks off them for good:
    no `@`.
 4. Set **Status** to **Trusted (Allowlist)** and click **Add Contact**.
 
-Already emailed you? MailPrism adds everyone who writes to you as a contact, so
-**Add Contact** will say they already exist. Search for them in **Contacts**,
+Already emailed you? If MailPrism has already added them as a contact, **Add
+Contact** says **Contact already exists**. Then search for them in **Contacts**,
 open them, click **Edit**, set **Status** to **Trusted (Allowlist)**, and click
 **Save Changes**. For a domain like `acme.co.uk`, or a subdomain, add each
 address instead.
@@ -175,8 +176,7 @@ alert when one arrives.
 ## Start the rule
 
 Go to **Rules → Create Rule**, choose **Rule builder**, and name the rule
-*Clients*. The name shows in each alert's subject, so pick one you'll know at a
-glance.
+*Clients*.
 
 </Step>
 <Step hint="Set Match to ANY, so any one client is enough.">
@@ -208,13 +208,15 @@ Under **Actions**, add:
 1. **Track Response Needed**. Each email the rule catches goes on your
    **Needs Action** list in **Replies**, and stays there until you answer or
    resolve it.
-2. **Send Me a Notification Email**. MailPrism emails you an alert, at the
-   address you sign in to MailPrism with, each time a client's email arrives.
+2. **Send Me a Notification Email**. MailPrism emails you an alert that the
+   rule fired, at the address you sign in to MailPrism with, each time a
+   client's email arrives.
 
 Leave out **Archive**: client mail belongs in your inbox. On **Personal** and
-up, a rule holds 3 actions, so you can add **Add Star** too, and the email
-stands out in Gmail as well. If you'd rather not get alerts, use **Apply
-Label** with a label like `Clients` as the second action instead.
+up, a rule has room for **Add Star** too, and the email stands out in Gmail as
+well. If you'd rather not get alerts, use **Apply Label** as the second action
+instead, with a Gmail label you've already made, like `Clients`: the list shows
+your existing Gmail labels.
 
 </Step>
 <Step hint="A preview never runs the actions, so it sends no alert.">
@@ -236,7 +238,8 @@ rule starts switched on and acts on mail that arrives from then on. See
 
 ## Turn on Reopen on reply
 
-Open **Settings → Tracking Labels** and find the **Reopen on reply** card.
+Open **Settings → Tracking Labels** (the page is headed **Response
+Tracking**) and find the **Reopen on reply** card.
 Switch on **Reopen resolved conversations when someone replies**. It saves as
 soon as you flip it.
 
@@ -250,9 +253,8 @@ question doesn't reach your list.
 
 <DoneWhen>
 
-The next email from a client lands in your inbox, brings you an alert with the
-subject *MailPrism: Rule "Clients" triggered*, and shows in **Replies** under
-**Needs Action**. When you answer it, it moves to **Awaiting Reply**. When the
+The next email from a client lands in your inbox, brings you an alert email
+from MailPrism, and shows in **Replies** under **Needs Action**. When you answer it, it moves to **Awaiting Reply**. When the
 client writes back, it returns to **Needs Action**.
 
 </DoneWhen>
@@ -270,7 +272,7 @@ top:
 | <span class="mp-pill mp-pill--amber">Awaiting Reply</span> | Every conversation where you answered and the client hasn't yet |
 
 When **Needs Action** is empty, no client is waiting on you, however busy the
-inbox looks. Click **Resolve** on a conversation that needs nothing more, like
+inbox looks. Click **Resolve** (or **Done** on the row) on a conversation that needs nothing more, like
 a "thanks, got it", and it leaves both lists. Something that isn't from a
 client but still needs an answer? Track it by hand from the inbox or
 **Replies**. That works on every plan. See
@@ -284,9 +286,12 @@ How much MailPrism decides for you depends on your plan:
   team's AI, as on the paid plans below.
 - **On Personal and up, with AI processing on,** AI reads each new email and
   adds mail that needs an answer from people no rule names yet, like a new
-  lead. Every email your client rule catches still goes on **Needs Action**, a
-  "thanks" too, so you resolve those yourself on every plan.
-  See **[Tracking modes](../tracking/modes.md)**.
+  lead. Every email your client rule catches still goes on **Needs Action**,
+  and a "thanks" usually does too, so you resolve those yourself on every
+  plan. When you answer, the conversation usually moves to **Awaiting Reply**.
+  The **After you reply** card in **Settings → Tracking Labels** decides: by
+  default, a reply that promises something by a date comes back to you once
+  that date passes. See **[Tracking modes](../tracking/modes.md)**.
 
 When a client goes quiet on something you need, like an approval or an unpaid
 invoice, open the conversation from **Awaiting Reply** and use **Nudge**. See
@@ -309,7 +314,7 @@ else each plan includes are on **[Plans](../account/plans.md)**.
 
 ### Why do client emails go missing in Gmail?
 
-Most arrive and get moved: to Spam, to the Promotions or Updates tab, or out of the inbox by a filter or an app. The rest arrive where they should and get lost under other mail, or get read on a phone and never answered. Search Gmail for in:anywhere and the client's address to see which one happened.
+Most arrive and get moved: to Spam, to the Promotions or Updates tab, or out of the inbox by a filter or an app. The rest arrive where they should and get lost under other mail, or get read on a phone and never answered. To see which one happened, search Gmail for in:anywhere from: and the client's address, like in:anywhere from:jane@acme.com. An ordinary Gmail search leaves out Spam and Trash, and in:anywhere includes them.
 
 ### How do I keep a client's emails out of Spam in Gmail?
 
@@ -335,16 +340,17 @@ No. Free runs 3 rules with 2 actions each, enough for a client rule that tracks 
 
 - **Rules act on new mail.** The rule doesn't go back through mail you already
   have. To track an older client email, open it and click **Track**.
-- **Your own rules still run on trusted clients.** With AI, a built-in filter
-  can too. Without AI, as on Free, the built-in filters leave a trusted
+- **Your own rules still run on trusted clients.** With AI processing on, a
+  built-in filter can too. Without AI, as on Free, the built-in filters leave a trusted
   client's mail alone, even in Gmail's **Promotions** tab. If a rule or filter
   does move their mail, open the email in **Analytics → Rule Logs** and click
   **Undo + leave sender out**, while the entry still offers **Undo**. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Free covers 500 emails a month.** When the month's allowance runs out,
   MailPrism stops processing new mail until the next month starts or you
-  upgrade, so the rule
-  doesn't track or alert either. Your mail still arrives in Gmail as usual.
+  upgrade, so the rule doesn't track or alert either. Mail that arrives in
+  that stretch isn't processed later, even after an upgrade, so search Gmail
+  for client mail from those days. Your mail still arrives in Gmail as usual.
 - **Nothing here deletes or moves mail.** The Gmail filter keeps mail in your
   inbox, and the rule tracks and alerts.
 

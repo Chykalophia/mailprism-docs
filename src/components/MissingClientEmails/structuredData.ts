@@ -21,7 +21,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Why do client emails go missing in Gmail?",
     answer:
-      "Most arrive and get moved: to Spam, to the Promotions or Updates tab, or out of the inbox by a filter or an app. The rest arrive where they should and get lost under other mail, or get read on a phone and never answered. Search Gmail for in:anywhere and the client's address to see which one happened.",
+      "Most arrive and get moved: to Spam, to the Promotions or Updates tab, or out of the inbox by a filter or an app. The rest arrive where they should and get lost under other mail, or get read on a phone and never answered. To see which one happened, search Gmail for in:anywhere from: and the client's address, like in:anywhere from:jane@acme.com. An ordinary Gmail search leaves out Spam and Trash, and in:anywhere includes them.",
   },
   {
     question: "How do I keep a client's emails out of Spam in Gmail?",
