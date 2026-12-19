@@ -326,6 +326,7 @@ chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders]
 
 ## Related guides
 
+- [How to stop missing client emails in Gmail](./stop-missing-client-emails-gmail.mdx): the five ways client mail goes missing, and an alert and a reply list for every client email.
 - [How to sort client emails automatically in Gmail](./sort-client-emails-automatically-gmail.mdx): the built-in filters, a rule per client, the rule log and Undo, together.
 - [How to organize client emails in Gmail](./organize-client-emails-gmail.md): the single client rule, with Gmail's filter way too.
 - [Gmail rules for freelancers and founders](./gmail-rules-for-freelancers.md): more ready-made recipes for an inbox that is your business.

@@ -105,6 +105,7 @@ const sidebars: SidebarsConfig = {
         'recipes/organize-client-emails-gmail',
         'recipes/sort-client-emails-automatically-gmail',
         'recipes/freelancer-client-email-gmail',
+        'recipes/stop-missing-client-emails-gmail',
         'recipes/founder-email-gmail',
         'recipes/client-email-response-time-gmail',
         'recipes/organize-receipts-invoices-gmail',
