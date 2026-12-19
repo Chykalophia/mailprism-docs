@@ -24,13 +24,21 @@ ones listed in **[Classification signals](./classification.md)** and the
 
 | Field | Values |
 |-------|--------|
-| **AI Category** | Urgent · Important · Personal · Work · Financial/Billing · Newsletter · Promotional · Cold Email · Spam · Social · Notification · Transactional · System · Other |
+| **AI Category** | Personal · Work · Financial/Billing · Newsletter · Promotional · Cold Email · Spam · Social · Notification · Transactional · System · Other |
 | **AI Urgency** | <span class="mp-pill mp-pill--red">High</span> <span class="mp-pill mp-pill--amber">Medium</span> <span class="mp-pill mp-pill--green">Low</span> |
 | **AI Sentiment** | <span class="mp-pill mp-pill--green">Positive</span> <span class="mp-pill mp-pill--gray">Neutral</span> <span class="mp-pill mp-pill--red">Negative</span> |
 | **AI: Is Automated Email** | true / false |
 
 Spam and cold outreach are matched through **AI Category**: pick **Spam** or **Cold Email**.
 **Cold Email** comes from the AI's cold-outreach detector.
+
+The **AI Category** list also shows **Urgent** and **Important**, but out of the box the
+AI never gives an email either category, so **AI Category** · *equals* · **Urgent** or
+**Important** doesn't match. For
+time-sensitive mail, use **AI Urgency** · *equals* · **High**. (On Pro and up, an Urgent
+or Important definition you've edited in **Settings → AI Categories** works like a
+category of your own, and can match.) See
+**[How the rule builder's list differs](./classification.md#how-the-rule-builders-list-differs)**.
 
 ## Building one
 
