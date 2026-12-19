@@ -151,8 +151,11 @@ a rule that uses them is skipped, with the reason shown:
   condition.
 
 Labels, stars, **Mark as Important**, **Archive** and every other condition
-travel fine. So does **Trust Status** · *Equals* · **Trusted contact**: in the
-client's account it uses the client's own contacts.
+travel fine. A **Trust Status** condition travels too, and in the client's
+account it reads the client's own contacts. Keep it out of the **Customers**
+rule, though: it counts a sender as trusted when anyone in **Contacts** at the
+same email domain is trusted, so one trusted customer at `gmail.com` would label
+every Gmail sender as a customer.
 
 </Step>
 <Step hint="A preview never runs the actions, so nothing changes.">
@@ -295,7 +298,7 @@ in your own words, that answers these:
 | They'll ask | The answer |
 |-------------|-----------|
 | "An email didn't land in my inbox." | Search Gmail with `in:anywhere from:name@example.com`, with the sender's address in place of the example, then look it up in **Rule Logs**. See **[Why did an email skip my inbox?](../help/email-skipped-inbox.md)** |
-| "I have a new customer." | Add a condition to the **Customers** rule, or mark them trusted in **Contacts** if the rule uses **Trust Status** |
+| "I have a new customer." | Add a condition with their address to the **Customers** rule |
 | "A rule is doing something I don't want." | Switch it off on the **Rules** page. Nothing is deleted |
 | "Can I get it back?" | **Undo** in **Rule Logs**, where the entry offers it, within 48 hours by default. Mail in Spam comes back with Gmail's **Not spam**. If **Spam Protection** caught it (its card is in **Settings → Rule Defaults & Safety**), also mark the sender **Trusted (Allowlist)** in **Contacts** |
 | "Who do I ask?" | You. Put your name and how to reach you at the top of the note |

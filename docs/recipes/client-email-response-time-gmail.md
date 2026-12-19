@@ -205,13 +205,13 @@ each client, and set **Match** to **ANY**. Under **Actions**, add
 **Add Star**, is up to you. Then preview the rule and click **Create Rule**.
 
 This works on every plan, Free included. Free allows two actions in a rule, so
-there pick **Track Response Needed** and one more; Personal allows three. On
-Free, every email the rule catches
-goes on **Needs Action**, a quick "thanks!" too, so resolve those with one
-click. On **Personal**, **Pro** or **Team**, with AI processing on, AI reads
-each new email first: a reply that asks nothing of you can stay on **Awaiting
-Reply**, and new mail that needs you from people your rules don't know yet,
-like a new lead, goes on the list by itself. The full setup, with a label per
+there pick **Track Response Needed** and one more; Personal allows three.
+Every email the rule catches goes on **Needs Action**, a quick "thanks!" too,
+so resolve those with one click. On **Personal**, **Pro** or **Team**, with AI
+processing on, AI reads each new email as well, but the rule still puts each
+client email on **Needs Action**. What AI adds is new mail that needs you from
+people your rules don't know yet, like a new lead, which goes on the list by
+itself. The full setup, with a label per
 client, is in
 **[How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md)**.
 

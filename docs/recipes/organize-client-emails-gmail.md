@@ -97,9 +97,8 @@ It runs in your browser, with no sign-up.
 
 ## Way 2: A MailPrism rule
 
-The same recipe as a rule. It can also pick up every contact you've marked as
-trusted, so a new client gets in without editing the rule, and it logs every
-email it labelled.
+The same recipe as a rule. It logs every email it labelled, and it can do more
+than label, like putting each client email on a list until you answer it.
 
 <Steps id="mailprism">
 <Step
@@ -136,16 +135,15 @@ from clients*. Set **Match** to **ANY**, then add a condition for each client:
 |----------|-----------|
 | One person | **From (Email)** · *equals* · `jane@acme.com` |
 | Everyone at a client's company | **From (Email)** · *matches regex* · `@acme\.com$` |
-| Everyone you've marked as trusted | **Trust Status** · *equals* · **Trusted contact** |
 
 In the company pattern, `\.` means a real dot and `$` means "ends here", so
 `@acme.com.evil.net` doesn't slip through. It doesn't cover a subdomain like
 `mail.acme.com` either: add a condition for that one if a client writes from it.
-Use the trusted option only if your trusted contacts are your clients, because it
-labels and stars every one of them. To mark someone as trusted, open them
-in **Contacts**, click **Edit**, and set **Status** to **Trusted (Allowlist)**.
-See **[Categories & relationships](../contacts/categories-and-relationships.md)**.
-None of these use AI. Every field is in the
+A client who writes from a personal address, like `@gmail.com`, needs the
+*equals* line with their full address. Leave **Trust Status** out of this rule:
+it counts a sender as trusted when anyone in your **Contacts** at the same email
+domain is trusted, so one trusted client or friend at `gmail.com` would label
+and star every Gmail sender. None of these use AI. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
 
 </Step>
@@ -198,8 +196,7 @@ each one, with the rule that labelled it.
 
 **Good to know:**
 
-- **New client? One line.** Add a condition to the rule, or mark them trusted in
-  **Contacts** if the rule uses **Trust Status**. Either way, the next email they
+- **New client? One line.** Add a condition to the rule, and the next email they
   send gets the label.
 - **New mail only.** The rule labels emails as they arrive. For client mail you
   already have, use Gmail's filter from Way 1 once, with **Also apply filter to
@@ -220,13 +217,14 @@ each one, with the rule that labelled it.
 
 | | Gmail filter | MailPrism rule |
 |---|---|---|
-| Picks clients by | Address or domain | Address, domain, or everyone you've marked trusted |
-| A new client | Edit the filter | Add a condition, or mark them trusted |
+| Picks clients by | Address or domain | Address or domain |
+| A new client | Edit the filter | Add a condition |
 | Client mail you already have | Can label it too | New mail only |
 | Shows what it labelled | No | Rule Logs, with the rule |
 
-With a handful of steady clients, Gmail's filter works fine. When clients come and
-go every month, the rule with **Trust Status** saves you editing filters.
+With a handful of steady clients, Gmail's filter works fine. The rule is the
+one to use when you want a record of what it labelled, or the reply tracking in
+**[How to manage client email as a freelancer](./freelancer-client-email-gmail.md)**.
 
 ## Related guides
 
@@ -241,7 +239,7 @@ go every month, the rule with **Trust Status** saves you editing filters.
 ## See also
 
 - [Conditions reference](../rules/conditions.md): every field a rule can check.
-- [Contacts](../contacts/categories-and-relationships.md): mark people as trusted.
+- [Contacts](../contacts/categories-and-relationships.md): what a contact's status does, and how **Trust Status** reads it.
 
 ## Try MailPrism
 

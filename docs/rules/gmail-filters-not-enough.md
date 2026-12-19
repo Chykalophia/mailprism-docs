@@ -107,14 +107,16 @@ A rule can match everything a filter can, **From (Email)**, **Subject**,
 
 | Condition | What it matches |
 |-----------|-----------------|
-| **Trust Status** · *equals* · **Trusted contact** | Anyone you've marked as trusted in **Contacts**, a person or a whole company domain |
+| **Trust Status** · *equals* · **Trusted contact** | Anyone at the email domain of a contact you've marked as trusted. Trust one Gmail address, and that's every Gmail sender |
 | **Sender History** · *equals* · **Regular contact** | Senders you've exchanged 6 or more emails with |
 | **Sender History** · *equals* · **First-time sender** | Senders with a single email between you, like a cold pitch |
 | **Sender Weekly Volume** · *greater than* · `10` | Noisy senders, by how often they write |
 
-This is how you sort by sender importance, which a filter can't do: mark the
-people who matter as trusted, and a rule stars them, marks them important or
-labels them, without listing every address in a filter. Combine conditions
+This is how you sort by sender importance, which a filter can't do: a rule
+stars, marks important or labels the people you write to most, by your history
+with them, without listing every address in a filter. **Trust Status** goes by
+domain: trust one Gmail address, and it matches every Gmail sender. For
+particular people, use **From (Email)**. Combine conditions
 with **Match → ALL** or **ANY**. None of these use AI, so they work on every
 plan.
 
@@ -166,7 +168,7 @@ by who wrote last:
 |--------------|-----------------------------|
 | Someone emails you | <span class="mp-pill mp-pill--red">Needs Action</span>: your turn |
 | You reply, from MailPrism or from Gmail | <span class="mp-pill mp-pill--amber">Awaiting Reply</span>: their turn |
-| They write back | <span class="mp-pill mp-pill--red">Needs Action</span> again. With AI on, a reply that asks nothing of you can stay on **Awaiting Reply** |
+| They write back | <span class="mp-pill mp-pill--red">Needs Action</span> again. With AI on, a reply that asks nothing of you can stay on **Awaiting Reply**, unless a rule with **Track Response Needed** catches it |
 | You click **Resolve** | <span class="mp-pill mp-pill--green">Resolved</span>, off both lists |
 
 Open **Replies** in MailPrism's sidebar to see the lists. How a conversation
@@ -178,11 +180,12 @@ gets onto them depends on your plan:
   the ones you're waiting on on **Awaiting Reply**. On Free, every email the
   rule catches goes on the list, a quick "thanks!" too, so resolve those
   yourself.
-- **Personal, Pro and Team, with AI on:** AI reads each new email first. It can
-  leave a reply that asks nothing of you on **Awaiting Reply**, or resolve the
-  conversation, and then the rule's tracking step is skipped for that email.
-  AI also adds new mail that asks something of you, from people your rules
-  don't know yet, like a new lead.
+- **Personal, Pro and Team, with AI on:** AI reads each new email as well. A
+  rule's **Track Response Needed** still puts every email the rule catches on
+  **Needs Action**, a quick "thanks!" too. On conversations no rule tracks, AI
+  can leave a reply that asks nothing of you on **Awaiting Reply**. AI also
+  adds new mail that asks something of you, from people your rules don't know
+  yet, like a new lead.
 
 See **[Response tracking](../tracking/overview.md)** and
 **[Tracking modes](../tracking/modes.md)**. To set it up around clients or
@@ -255,8 +258,7 @@ Under **Actions**, add **Apply Label** → **Bills**, then **Archive** if you
 want bills out of the inbox.
 
 On Free, rebuild a word-based filter instead, with conditions that need no AI,
-like **From (Email)** · *Contains* · `@yourbank.com`, or one that uses
-**Trust Status** from above.
+like **From (Email)** · *Contains* · `@yourbank.com`.
 
 </Step>
 <Step hint="A preview never runs the actions, so nothing changes.">

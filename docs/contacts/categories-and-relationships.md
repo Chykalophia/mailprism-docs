@@ -61,7 +61,7 @@ There are three values:
 
 | Status | Label in app | What it does |
 |--------|--------------|--------------|
-| `allowlist` | <span class="mp-pill mp-pill--green">Trusted</span> | Trusted sender. Spam Protection never catches them, and rules can match them with **Trust Status**. |
+| `allowlist` | <span class="mp-pill mp-pill--green">Trusted</span> | Trusted sender. Spam Protection never catches them. In rules, **Trust Status** matches them and everyone at their email domain (see below). |
 | `denylist` | <span class="mp-pill mp-pill--red">Blocked</span> | Blocked sender. Treated as unwanted. |
 | `normal` | <span class="mp-pill mp-pill--gray">Normal</span> | Standard contact, no special treatment. |
 
@@ -83,6 +83,12 @@ In [rule conditions](../rules/conditions.md#sender-relationship), status appears
 <span class="mp-pill mp-pill--green">Trusted contact</span> (`allowlist`)
 <span class="mp-pill mp-pill--red">Blocked sender</span> (`denylist`)
 <span class="mp-pill mp-pill--gray">Not specified</span> (`normal`)
+
+In a rule, the status reaches past the person: **Trust Status** reads a sender as
+**Trusted contact** when anyone in your contacts at the same email domain is trusted.
+Trust one friend at `gmail.com`, and every Gmail sender matches. Blocking one address
+does the same for **Blocked sender**. To match particular people, use **From (Email)**.
+See [the Trust Status values](../rules/conditions.md#sender-relationship).
 
 You can also match **Is Known Contact** (true / false) to act on anyone in — or not in —
 your contacts.

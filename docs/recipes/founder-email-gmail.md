@@ -245,8 +245,8 @@ investor's out-of-office reply can bring a resolved conversation back too.
 The next email from an investor or a customer arrives with its label. On Free,
 it shows in **Replies** under **Needs Action**; when you answer it, it moves to
 **Awaiting Reply**, and when they write back, it returns to **Needs Action**.
-On a plan with AI, AI reads the email first and may leave a reply that asks
-nothing of you on **Awaiting Reply**, or resolve the conversation (see below).
+On a plan with AI, the rule still puts their reply back on **Needs Action**,
+a quick "thanks!" too, apart from the few AI sorts itself (see below).
 
 </DoneWhen>
 
@@ -256,8 +256,7 @@ nothing of you on **Awaiting Reply**, or resolve the conversation (see below).
 
 **Track Response Needed** is what turns the labels into a to-do list. Each
 email your Investors and Customers rules catch goes on your **Needs Action**
-list (with AI on, AI can place it first: see the plan notes below), and from
-there MailPrism moves the conversation by who wrote last:
+list, and from there MailPrism moves the conversation by who wrote last:
 
 | What happens | Where the conversation goes |
 |--------------|-----------------------------|
@@ -284,12 +283,14 @@ How much MailPrism decides for you depends on your plan:
   the paid plans below). Every email your investor and customer rules catch
   puts the conversation on **Needs Action**, a quick "thanks!" too. Resolve
   those yourself: it takes one click, and nothing waits on you by mistake.
-- **On Personal and up, with AI processing on,** AI reads each new email. It
-  can tell that a reply asks nothing of you and leave the conversation on
-  **Awaiting Reply**, or, when the reply just wraps things up, mark it
-  resolved. Either way, the rule's tracking step is skipped for that email.
-  It also adds mail that needs you from people your rules don't know yet, like
-  a new lead or a warm intro. See **[Tracking modes](../tracking/modes.md)**.
+- **On Personal and up, with AI processing on,** AI reads each new email as
+  well, and your investor and customer rules still put every email they catch
+  on **Needs Action**, a quick "thanks!" too. Resolve those with one click.
+  Only where AI itself puts the conversation somewhere else does its call
+  stand: an email you're only CC'd on, where the sender expects a reply from
+  someone else, can go to **Awaiting Reply**. AI also adds mail that needs you
+  from people your rules don't know yet, like a new lead or a warm intro. See
+  **[Tracking modes](../tracking/modes.md)**.
 
 ## Fundraising follow-ups
 

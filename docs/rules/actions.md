@@ -79,9 +79,10 @@ Keep conversations organized automatically. See
 
 :::note When a tracking action is skipped
 **Track Response Needed**, **Mark Awaiting Reply** and **Resolve Conversation** are
-skipped for an email when MailPrism's conversation analysis has already set that
-thread to a different state. Your own manual tracking-label changes outrank both.
-The rule's other actions still run.
+skipped for an email when MailPrism's analysis of that same email has just moved
+the thread to a different state. When the analysis leaves the thread where it
+was, the rule's action runs. Your own manual
+tracking-label changes outrank both. The rule's other actions still run.
 :::
 
 ## Smart follow-ups

@@ -61,7 +61,8 @@ From then on, MailPrism moves it by **who sent the last message**, with or witho
   (the **After you reply** setting below can change this).
 - **When they write back**, it returns to <span class="mp-pill mp-pill--red">Needs Action</span>.
   With AI on, MailPrism reads their message first, so an FYI that asks nothing of you
-  can leave it waiting on them.
+  can leave it waiting on them. A rule with **Track Response Needed** that catches
+  their message still puts it on **Needs Action**.
 - **Resolve** it when the conversation is complete.
 
 ### Filtering out noise
