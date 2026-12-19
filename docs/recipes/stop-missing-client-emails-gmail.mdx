@@ -1,0 +1,378 @@
+---
+title: "How to Stop Missing Client Emails in Gmail"
+sidebar_label: Stop missing client emails
+description: "Client emails go missing in Gmail in five ways: Spam, the Promotions tab, a filter that archives them, a busy inbox, and a reply you meant to send. Find which one it was, fix it in Gmail, and keep a list of every client email still waiting on you. Works on MailPrism's Free plan, no AI needed."
+keywords: [how to stop missing client emails in gmail, missing client emails gmail, never miss a client email, client emails going to spam gmail, client emails in promotions tab gmail, gmail hiding client emails, forgot to reply to a client email, alert when a client emails gmail]
+glance:
+  time: About 20 minutes
+  plan: "Gmail's fixes: any account. MailPrism's client rule and reply list: every plan, Free included, no AI needed"
+  where: [Contacts, Rules, Replies]
+  app: /rules/new
+  appLabel: Open Create rule
+---
+
+import {faqStructuredDataJson} from '@site/src/components/MissingClientEmails/structuredData';
+
+<head>
+  <script type="application/ld+json">{faqStructuredDataJson()}</script>
+</head>
+
+# How to Stop Missing Client Emails in Gmail
+
+A client says they sent the revised brief on Tuesday. You never saw it. Or you
+did see it, on your phone, between two calls, and meant to answer it later.
+Either way the client heard nothing back.
+
+Client emails rarely vanish. They arrive and get moved, or they arrive and get
+lost. This guide finds out which happened, fixes the cause in Gmail, and then
+sets up one MailPrism rule that puts every client email on a list until you've
+answered it, so the next one can't slip past.
+
+<Intro>
+<InShort>
+
+1. Search Gmail for `in:anywhere` and the client's address to see where their
+   email went.
+2. Make a Gmail filter on the client's address or company domain with **Never
+   send it to Spam** and **Categorize as** **Primary**.
+3. In MailPrism, set the client to **Trusted (Allowlist)** in **Contacts**, so
+   MailPrism's **Spam Protection** checks leave them alone.
+4. Make one MailPrism rule for your clients with the actions **Track Response
+   Needed** and **Send Me a Notification Email**.
+5. Work from **Replies**: **Needs Action** holds every client email you still
+   owe an answer.
+
+</InShort>
+<BeforeYouStart>
+
+- Each client's email address, or their company's domain (the part after the
+  @, like `acme.com`).
+- Gmail on a computer, for the filter. Google's steps for filters are written
+  for Gmail on the web.
+- For the MailPrism steps: your Gmail or Google Workspace account connected.
+  See **[Connecting Gmail](../getting-started/connecting-gmail.md)**.
+
+</BeforeYouStart>
+</Intro>
+
+## The five ways a client email goes missing
+
+| Where the email is | What happened | The fix |
+|---|---|---|
+| In **Spam** | Gmail's spam check, an address you blocked, or MailPrism's **Spam Protection** sent it there | A Gmail filter with **Never send it to Spam**, and **Trusted (Allowlist)** in MailPrism |
+| In the **Promotions** or **Updates** tab | Gmail's tabs sorted it out of **Primary**, often because it came through a tool, like an invoicing or proposal app | A Gmail filter with **Categorize as** **Primary** |
+| Under a label, but not in **Inbox** | A Gmail filter with **Skip the Inbox**, a MailPrism rule or built-in filter, or another app archived it | Find what moved it, and change that filter or rule |
+| In the inbox, under fifty other emails | Nothing moved it. It just never stood out | An alert, or a star, for client mail only |
+| In the inbox, read, never answered | You opened it and meant to reply later | A list of every client email still waiting on you |
+
+The first three are mail that moved. The last two are mail that arrived where
+it should and still got missed, and no filter can fix those.
+
+## Find where the email went
+
+In Gmail's search box, type `in:anywhere` and the client's address, like
+`in:anywhere from:jane@acme.com`. `in:anywhere` searches every folder, **Spam**
+and **Trash** included, so the email shows up wherever it is. The table above
+tells you what its location means.
+
+If it's archived under a label and you use MailPrism, open **Analytics → Rule
+Logs** and search for the email's subject or sender. The entry names the rule
+or built-in filter that moved it, and **Undo**, while the entry offers it, puts
+it back. If the Rule Logs have no record of it, check the **Spam Protection**
+card's catches and whether you screened out the sender, then look for a Gmail
+filter with **Skip the Inbox (Archive it)** under Gmail's **Settings → See all
+settings → Filters and Blocked Addresses**. The full walk-through, Spam Protection's own list included, is in
+**[Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md)**.
+
+## Keep Gmail from hiding client mail
+
+One Gmail filter covers both Spam and the tabs, for every email from that
+client from now on
+([Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en)).
+
+<Steps id="gmail-filter">
+<Step hint="Check the search first, then turn it into a filter.">
+
+## Search for the client
+
+1. Click **Show search options** at the right of Gmail's search box.
+2. In **From**, type the client's address, like `jane@acme.com`. For everyone
+   at the client's company, type `@acme.com`. For several clients, put `OR`
+   between them.
+3. Click **Search** and check that their mail shows up.
+
+</Step>
+<Step hint="Never send it to Spam and Categorize as Primary do the work.">
+
+## Create the filter
+
+1. Open **Show search options** again and click **Create filter**.
+2. Tick **Never send it to Spam**.
+3. Tick **Categorize as** and choose **Primary**.
+4. Click **Create filter**.
+
+For an email that's already in Spam, open it and click **Not spam**. For one in
+**Promotions** or **Updates**, drag it to the **Primary** tab. The filter only
+acts on mail that arrives from now on, and it works on any Gmail account, with
+or without MailPrism.
+
+</Step>
+</Steps>
+
+A client who writes from a personal address, like `@gmail.com`, needs their
+full address in the filter. Typing `@gmail.com` would cover every Gmail user
+in the world.
+
+The filter also helps MailPrism. Without AI, as on MailPrism's Free plan,
+MailPrism's built-in filters sort only mail Gmail itself put in its
+**Promotions**, **Social** or **Forums** tab, so a client's email that Gmail
+keeps in **Primary** is one they leave alone. A Free member of a team workspace
+whose owner is on a paid plan uses that team's AI instead.
+
+## Keep MailPrism's spam catching off them
+
+MailPrism has its own spam catching, the **Spam Protection** card in **Settings
+→ Rule Defaults & Safety**. It catches senders you reported as spam, and
+strangers who send fake follow-ups or bulk mail to undisclosed recipients. With
+AI, and its **Treat repeat cold outreach as spam** switch on, it can also catch
+repeat cold outreach. A client you already write to is unlikely to trip it,
+but a new client's first email can.
+Marking them trusted keeps its checks off them for good:
+
+1. Go to **Contacts** and click **Add Contact**.
+2. Under **Type**, choose **Email Address** for one person, or **Domain** for
+   everyone at the company.
+3. Type the address, like `jane@acme.com`, or the domain, like `acme.com`, with
+   no `@`.
+4. Set **Status** to **Trusted (Allowlist)** and click **Add Contact**.
+
+Already emailed you? MailPrism adds everyone who writes to you as a contact, so
+**Add Contact** will say they already exist. Search for them in **Contacts**,
+open them, click **Edit**, set **Status** to **Trusted (Allowlist)**, and click
+**Save Changes**. For a domain like `acme.co.uk`, or a subdomain, add each
+address instead.
+
+Trusted changes only what MailPrism does, not Gmail, so keep the Gmail filter
+too. Trusting a free email provider's domain, like `gmail.com`, is ignored, so
+add those clients by their full address. And a rule of your own that moves
+mail to Spam still acts on a trusted client. See
+**[How to whitelist an email address in Gmail](../contacts/whitelist-email-address-gmail.md)**.
+
+## Make one rule that won't let a client email slip
+
+Gmail now delivers client mail to your inbox. This rule makes sure you act on
+it: every client email goes on a list until you've answered it, and you get an
+alert when one arrives.
+
+<Steps id="setup">
+<Step
+  app="/rules/new"
+  shot="/img/screens/rules/builder.webp"
+  shotAlt="Create New Rule page, with the Describe it and Rule builder switch at the top right"
+  spot={{x: 88.6, y: 7.6, w: 8.9, h: 4.6}}
+  hint="Choose Rule builder at the top right.">
+
+## Start the rule
+
+Go to **Rules → Create Rule**, choose **Rule builder**, and name the rule
+*Clients*. The name shows in each alert's subject, so pick one you'll know at a
+glance.
+
+</Step>
+<Step hint="Set Match to ANY, so any one client is enough.">
+
+## Add a line for each client
+
+Set **Match** to **ANY**, so the rule acts when any one line matches. Then add
+a condition for each client:
+
+| You want | Condition |
+|---|---|
+| Everyone at the client's company | **From (Email)** · *Matches Regex* · `@acme\.com$` |
+| One person | **From (Email)** · *Equals* · `jane@acme.com` |
+
+In the company pattern, `\.` means a real dot and `$` means "ends here", so an
+address like `jane@acme.com.example.net` doesn't slip through. When you click
+away from the box, it may say "Enter a valid email address" under a pattern
+like this. Ignore that: the rule saves, and the pattern matches. A client who
+writes from a personal address, like `@gmail.com`, needs the *Equals* line
+with their full address. None of these conditions use AI.
+
+</Step>
+<Step hint="Two actions fit every plan, Free included.">
+
+## Add the two actions
+
+Under **Actions**, add:
+
+1. **Track Response Needed**. Each email the rule catches goes on your
+   **Needs Action** list in **Replies**, and stays there until you answer or
+   resolve it.
+2. **Send Me a Notification Email**. MailPrism emails you an alert, at the
+   address you sign in to MailPrism with, each time a client's email arrives.
+
+Leave out **Archive**: client mail belongs in your inbox. On **Personal** and
+up, a rule holds 3 actions, so you can add **Add Star** too, and the email
+stands out in Gmail as well. If you'd rather not get alerts, use **Apply
+Label** with a label like `Clients` as the second action instead.
+
+</Step>
+<Step hint="A preview never runs the actions, so it sends no alert.">
+
+## Preview, then save
+
+Go to the **Preview Rule** card and choose **Preview on Last 50 Emails**. It
+shows which of your recent emails the rule would have caught, and changes
+nothing. When it picks only your clients' mail, click **Create Rule**. A new
+rule starts switched on and acts on mail that arrives from then on. See
+**[Testing rules](../rules/testing.md)**.
+
+</Step>
+<Step
+  app="/settings/tracking"
+  shot="/img/screens/tracking/settings.webp"
+  shotAlt="Settings, Tracking Labels: the tracking mode cards and switches"
+  hint="Off by default. Turn it on so a finished conversation comes back when the client writes again.">
+
+## Turn on Reopen on reply
+
+Open **Settings → Tracking Labels** and find the **Reopen on reply** card.
+Switch on **Reopen resolved conversations when someone replies**. It saves as
+soon as you flip it.
+
+You'll mark conversations resolved when they're done, and clients often come
+back to an old thread with "one more thing". With this off, a conversation you
+resolved yourself stays resolved when the client replies on it, and their new
+question doesn't reach your list.
+
+</Step>
+</Steps>
+
+<DoneWhen>
+
+The next email from a client lands in your inbox, brings you an alert with the
+subject *MailPrism: Rule "Clients" triggered*, and shows in **Replies** under
+**Needs Action**. When you answer it, it moves to **Awaiting Reply**. When the
+client writes back, it returns to **Needs Action**.
+
+</DoneWhen>
+
+<JoinWaitlist />
+
+## Work from the list, not the inbox
+
+Open **Replies** in MailPrism's sidebar and pick a list in the filter at the
+top:
+
+| List | What's on it |
+|---|---|
+| <span class="mp-pill mp-pill--red">Needs Action</span> | Every client email waiting on you |
+| <span class="mp-pill mp-pill--amber">Awaiting Reply</span> | Every conversation where you answered and the client hasn't yet |
+
+When **Needs Action** is empty, no client is waiting on you, however busy the
+inbox looks. Click **Resolve** on a conversation that needs nothing more, like
+a "thanks, got it", and it leaves both lists. Something that isn't from a
+client but still needs an answer? Track it by hand from the inbox or
+**Replies**. That works on every plan. See
+**[Response tracking](../tracking/overview.md)**.
+
+How much MailPrism decides for you depends on your plan:
+
+- **On Free, no AI reads your mail.** Every email the rule catches goes on
+  **Needs Action**, a quick "thanks!" too, and you resolve those yourself. A
+  Free member of a team workspace whose owner is on a paid plan uses that
+  team's AI, as on the paid plans below.
+- **On Personal and up, with AI processing on,** AI reads each new email and
+  adds mail that needs an answer from people no rule names yet, like a new
+  lead. Every email your client rule catches still goes on **Needs Action**, a
+  "thanks" too, so you resolve those yourself on every plan.
+  See **[Tracking modes](../tracking/modes.md)**.
+
+When a client goes quiet on something you need, like an approval or an unpaid
+invoice, open the conversation from **Awaiting Reply** and use **Nudge**. See
+**[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
+
+## Which plan each part needs
+
+| What you want | Free | Personal | Pro | Team |
+|---|---|---|---|---|
+| Trusted contacts | Yes | Yes | Yes | Yes |
+| Your own rules | 3, 2 actions each | 5, 3 actions each | 20, 10 actions each | Unlimited |
+| Client emails on **Needs Action** through your rule | Yes | Yes | Yes | Yes |
+| AI that adds mail from people no rule names | No | Yes | Yes | Yes |
+| Emails processed a month | 500 | 2,500 | 10,000 | 10,000 per seat, shared |
+
+On Free, the client rule takes one of your three rules. Prices and everything
+else each plan includes are on **[Plans](../account/plans.md)**.
+
+## Questions and answers
+
+### Why do client emails go missing in Gmail?
+
+Most arrive and get moved: to Spam, to the Promotions or Updates tab, or out of the inbox by a filter or an app. The rest arrive where they should and get lost under other mail, or get read on a phone and never answered. Search Gmail for in:anywhere and the client's address to see which one happened.
+
+### How do I keep a client's emails out of Spam in Gmail?
+
+Make a Gmail filter on the client's address or company domain and tick Never send it to Spam. For an email that's already in Spam, open it and click Not spam. If you use MailPrism, set the client's Status to Trusted (Allowlist) in Contacts too, so the checks of MailPrism's own Spam Protection leave them alone.
+
+### How do I stop client emails going to the Promotions tab?
+
+Make a Gmail filter on the client's address or company domain, tick Categorize as and choose Primary. Gmail then keeps their mail in your Primary tab. Without AI, as on MailPrism's Free plan, MailPrism's built-in filters sort only mail Gmail put in its Promotions, Social or Forums tab, so the filter keeps them off your client's mail too. A Free member of a team workspace whose owner is on a paid plan uses that team's AI.
+
+### How do I make sure I reply to every client email?
+
+Make a MailPrism rule that matches your clients' addresses, with the action Track Response Needed. Each client email then waits under Needs Action in Replies until you answer it, moves to Awaiting Reply when you do, and comes back to Needs Action when the client writes back. It works on the Free plan, with no AI.
+
+### Can I get an alert only when a client emails me?
+
+Yes. Add the action Send Me a Notification Email to the same rule. MailPrism then emails you an alert, at the address you sign in to MailPrism with, each time a client's email matches the rule. Everything else waits in your inbox without one.
+
+### Do I need a paid plan for this?
+
+No. Free runs 3 rules with 2 actions each, enough for a client rule that tracks replies and sends alerts, and processes 500 emails a month. Personal, at $12 a month ($9 a month billed yearly), holds 3 actions in a rule, 5 rules and 2,500 emails a month, and with AI processing on, its AI adds mail that needs an answer from people no rule names, like a new lead. MailPrism works with Gmail and Google Workspace only.
+
+## Good to know
+
+- **Rules act on new mail.** The rule doesn't go back through mail you already
+  have. To track an older client email, open it and click **Track**.
+- **Your own rules still run on trusted clients.** With AI, a built-in filter
+  can too. Without AI, as on Free, the built-in filters leave a trusted
+  client's mail alone, even in Gmail's **Promotions** tab. If a rule or filter
+  does move their mail, open the email in **Analytics → Rule Logs** and click
+  **Undo + leave sender out**, while the entry still offers **Undo**. See
+  **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
+- **Free covers 500 emails a month.** When the month's allowance runs out,
+  MailPrism stops processing new mail until the next month starts or you
+  upgrade, so the rule
+  doesn't track or alert either. Your mail still arrives in Gmail as usual.
+- **Nothing here deletes or moves mail.** The Gmail filter keeps mail in your
+  inbox, and the rule tracks and alerts.
+
+## Related guides
+
+- [How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md): a label for each client, on top of the reply list.
+- [How to manage email in Gmail as a founder](./founder-email-gmail.md): the same setup for investors, customers and your team.
+- [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): Gmail's nudges, and MailPrism's Needs Action list.
+- [How fast should you reply to client emails?](./client-email-response-time-gmail.md): pick a reply time and keep it.
+- [Email for founders and freelancers](../founders-and-freelancers.mdx): answers for a one-person inbox.
+
+## See also
+
+- [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a moved email and put it back.
+- [How to whitelist an email address in Gmail](../contacts/whitelist-email-address-gmail.md): every way to keep a sender out of Spam.
+- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): more on rule alerts.
+- [Response tracking](../tracking/overview.md): the states a conversation moves through.
+- [Plans](../account/plans.md): rules, actions and AI on each plan.
+
+## Try MailPrism
+
+MailPrism is in a private beta, by invite, and each invite carries one of two
+offers. The private beta gives you 2 months of Pro free on yearly billing: a
+card is needed to start, and nothing is charged if you cancel within the first
+60 days. After that, Pro yearly carries on, with any first-year discount your
+invite includes. The founder price is 40% off Pro or Team for as long as your
+subscription stays active, on yearly billing only, for the first 100 founders.
+See [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+To compare Free with the paid plans first, see [Plans](../account/plans.md).
+
+**[Request an invite](https://mailprism.ai/?utm_source=docs-stop-missing-client-emails-gmail&utm_medium=guide#signup)**

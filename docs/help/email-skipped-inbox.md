@@ -217,6 +217,7 @@ and lets you undo it. Start with
 
 ## Related guides
 
+- [How to stop missing client emails in Gmail](../recipes/stop-missing-client-emails-gmail.mdx): keep a client's mail out of Spam and the Promotions tab, and on a list until you've answered it.
 - [How to automatically move emails to a folder in Gmail](../rules/auto-move-emails-to-folder-gmail.md): sort mail out of the inbox as it arrives.
 - [How to make one Gmail filter for multiple email addresses](../rules/gmail-filter-multiple-email-addresses.md): one filter or rule for a whole list of senders.
 - [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): an alert for the senders you care about, and no others.
