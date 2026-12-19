@@ -76,7 +76,9 @@ test('every price and plan limit the page states is the one the plans page state
     if (body.includes(monthly)) assert.ok(body.includes(`${monthly} (${yearly} billed yearly)`), monthly);
   }
   assert.match(plans, /\*\*AI analyses a month\*\*[^|]*\| None \| 3,500 \| 13,000 \| 13,000 per seat, shared \|/);
-  assert.match(body, /\| AI analyses a month \| None \| 3,500 \| 13,000 \| 13,000 per seat, shared \|/);
+  // Team's analyses depend on whether the launch price script has run, so the page names no number for Team.
+  assert.match(body, /\| AI analyses a month \| None \| 3,500 \| 13,000 \| Shared by the team; see \[Plans\]\(\.\.\/account\/plans\.md\) \|/);
+  assert.doesNotMatch(body, /per seat/);
   assert.match(plans, /\*\*Your own rules\*\* \| 3 \| 5 \| 20 \| Unlimited \|/);
   assert.match(plans, /\*\*Actions in one rule\*\* \| 2 \| 3 \| 10 \| Unlimited \|/);
   assert.match(body, /\| Your own rules \| 3, 2 actions each \| 5, 3 actions each \| 20, 10 actions each \| Unlimited \|/);
@@ -86,8 +88,10 @@ test('every price and plan limit the page states is the one the plans page state
 });
 
 test('wherever it says Free has no AI, it says a paid team\u2019s Free members use that team\u2019s AI', () => {
-  const noAi = [body, ...FAQ.map((f) => f.answer)].filter((text) => /Free plan has no AI/.test(text));
-  assert.ok(noAi.length >= 2);
+  // Paragraph by paragraph and list item by list item, so one passage's exception can't cover another's.
+  const passages = body.split(/\n\s*\n|\n(?=\s*(?:-|\d+\.) )/);
+  const noAi = [...passages, ...FAQ.map((f) => f.answer)].filter((text) => /Free plan has no AI/.test(text));
+  assert.ok(noAi.length >= 3);
   for (const text of noAi) {
     assert.match(text.replace(/\s+/g, ' '), /team workspace whose owner is on a paid plan uses that team's AI/);
   }
@@ -140,7 +144,17 @@ test('the preview, confidence cutoff and undo read as the app has them', () => {
   assert.match(flat, /\*Bills: archive\* with \*\*Match\*\* set to \*\*ALL\*\*/);
   assert.match(flat, /the one action \*\*Archive\*\*/);
   assert.match(flat, /48 hours by default/);
+  // rule-undo-snapshot.ts: an irreversible action makes the whole execution not undoable; drafts and notifications aren't restored.
+  assert.match(flat, /if a rule did one of those, its entry has no Undo at all/);
+  assert.match(flat, /A draft or notification a rule made stays in place after an undo/);
+  // rule-log-entry.tsx: the leave-out button needs the execution's ruleId.
+  assert.match(flat, /\*\*Undo \+ leave sender out\*\* shows only while the rule that acted still exists/);
+  // Receipts and cold email need AI, so they act only with AI Data Processing on.
+  assert.match(flat, /On a plan with AI, with \*\*AI Data Processing\*\* on, all five can act/);
   assert.doesNotMatch(body, /Why\?\*\* button|"Why\?" button/);
+  // feature-groups.ts: Quiet senders has inboxRuleName null and a Curated badge; it lists senders reply tracking skips.
+  assert.match(flat, /\*\*Quiet senders\*\*, has no switch: it lists the routine sign-in, security-scan and bot senders that reply tracking leaves alone, and it doesn't move or label mail/);
+  assert.doesNotMatch(flat, /Quiet senders\*\*, mutes/);
 });
 
 test('it claims no rating, review, user count, certification, time saved or sign-up date', () => {

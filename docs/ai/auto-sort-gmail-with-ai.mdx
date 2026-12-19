@@ -126,13 +126,15 @@ on its row:
 | **Filter receipts & updates** | Receipts, order and shipping updates | *Receipts & Updates* |
 | **Filter cold emails** | Sales pitches from strangers | *Cold Email* |
 
-On a plan with AI, all five can act. On Free, the newsletters,
-promotions and social filters sort only mail Gmail itself put in its
+On a plan with AI, with **AI Data Processing** on, all five can act. On Free,
+or with AI Data Processing off, the newsletters, promotions and social filters
+sort only mail Gmail itself put in its
 **Promotions**, **Social** or **Forums** tab, with no AI, and leave alone mail
 Gmail marks important and mail from senders you already know. The receipts and
 cold email filters need AI. Built-in filters don't count toward your rules. You
-can switch each one off under **Rules → Built-in**, where a sixth row, **Quiet
-senders**, mutes routine sign-in, security-scan and bot mail. See
+can switch each one off under **Rules → Built-in**. A sixth row there, **Quiet
+senders**, has no switch: it lists the routine sign-in, security-scan and bot
+senders that reply tracking leaves alone, and it doesn't move or label mail. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 So your own AI rules don't need to sort the noise again. Use them for the kinds
@@ -288,7 +290,8 @@ AI conditions, the built-in filters' included, from matching it.
 ## When an email lands in the wrong place
 
 Find the email in **Analytics → Rule Logs** and use one of the two buttons on its
-entry:
+entry. **Undo + leave sender out** shows only while the rule that acted still
+exists.
 
 - **Undo** takes back what that rule did to the email: its label, archive, star,
   read or unread, and importance. It leaves alone what other rules did.
@@ -298,7 +301,9 @@ entry:
 
 Undo works for **48 hours by default**. A workspace owner or admin can set it to
 24, 48 or 72 hours in **Settings → Rule Defaults & Safety → Undo Settings**. It
-can't take back mail a rule sent, forwarded, trashed or moved to Spam.
+can't take back mail a rule sent, forwarded, trashed or moved to Spam, and if a
+rule did one of those, its entry has no Undo at all, so its labels and archive
+stay too. A draft or notification a rule made stays in place after an undo.
 
 ## Categories of your own
 
@@ -318,7 +323,7 @@ builder. See
 | Your own rules | 3, 2 actions each | 5, 3 actions each | 20, 10 actions each | Unlimited |
 | Built-in filters that sort | Newsletters, promotions, social, from Gmail's tabs | All five, with AI on | All five, with AI on | All five, with AI on |
 | AI conditions in your rules | Only on mail in Gmail's Promotions, Social or Forums tab | With AI on | With AI on | With AI on |
-| AI analyses a month | None | 3,500 | 13,000 | 13,000 per seat, shared |
+| AI analyses a month | None | 3,500 | 13,000 | Shared by the team; see [Plans](../account/plans.md) |
 | Categories of your own | No | No | Yes | Yes |
 | Rule logs and Undo | Yes | Yes | Yes | Yes |
 
@@ -348,7 +353,7 @@ Open Analytics, then Rule Logs, in MailPrism, and find the email by sender or su
 
 ### What if the AI sorts an email the wrong way?
 
-Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.
+Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. It can't take back mail a rule sent, forwarded, trashed or moved to Spam. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.
 
 ### Can I make categories of my own?
 
