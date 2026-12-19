@@ -152,8 +152,10 @@ These three properties work together:
 
 3. **Rules.** In [conditions](../rules/conditions.md#sender-relationship) you can match
    on **Sender History** (the relationship), **Trust Status**, and **Is Known Contact**
-   to build automations like *"if a cold sender pitches me, archive it"* or *"never
-   touch email from a trusted contact."*
+   to build automations like *"if a cold sender pitches me, archive it."* **Trust
+   Status** goes by the sender's whole email domain: trust one person at `gmail.com`,
+   and every Gmail sender reads as trusted. To single out particular people, use
+   **From (Email)** with their address.
 
 → Back to: **[Contacts overview](./overview.md)** · More on
 **[classification signals](../ai/classification.md)**

@@ -143,7 +143,10 @@ Under **Actions**, add:
 2. **Track Response Needed**
 
 On a paid plan, add **Add Star** as a third action if you like your client
-mail starred. Leave out **Archive**: client mail belongs in your inbox.
+mail starred. Leave out **Archive**: client mail belongs in your inbox. To get
+an alert email each time a client writes, and to keep Gmail's Spam and tabs off
+client mail, see
+**[How to stop missing client emails in Gmail](./stop-missing-client-emails-gmail.mdx)**.
 
 </Step>
 <Step

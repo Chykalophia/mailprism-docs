@@ -209,7 +209,9 @@ there pick **Track Response Needed** and one more; Personal allows three.
 Every email the rule catches goes on **Needs Action**, a quick "thanks!" too,
 so resolve those with one click. On **Personal**, **Pro** or **Team**, with AI
 processing on, AI reads each new email as well, but the rule still puts each
-client email on **Needs Action**. What AI adds is new mail that needs you from
+client email on **Needs Action**. The exception is an email you're only CC'd
+on, where the client expects a reply from someone else: it can go to
+**Awaiting Reply**. What AI adds is new mail that needs you from
 people your rules don't know yet, like a new lead, which goes on the list by
 itself. The full setup, with a label per
 client, is in
@@ -235,8 +237,10 @@ Click the arrow, not **Tracked** itself: that stops tracking the conversation.
 See **[Work through your replies](../inbox/replies.md)**.
 
 A quick "got it" counts as a reply too: the conversation moves to **Awaiting
-Reply** and leaves **Needs Action**. If you still owe the full answer, keep a
-star on it in Gmail until you send it.
+Reply** and leaves **Needs Action**. With AI processing on, AI reads your reply
+first and can see that you still owe the full answer, and then the
+conversation stays on **Needs Action**. Without AI, keep a star on it in Gmail
+until you send the full answer.
 
 </Step>
 <Step
