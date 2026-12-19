@@ -167,9 +167,12 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
   someone, open the email in **Analytics → Rule Logs** and click **Undo + leave
   sender out**, while the entry still offers **Undo**. See
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
-- **Free email providers need each address.** Trusting a domain like
-  `gmail.com` or `outlook.com` would trust strangers too, so MailPrism ignores a
-  trusted domain for free email providers. Add each person's address instead.
+- **Free email providers need each address for Spam Protection.** Trusting a domain like
+  `gmail.com` or `outlook.com` would trust strangers too, so **Spam
+  Protection** ignores a trusted domain for free email providers. Add each
+  person's address instead. The **Trust Status** rule condition doesn't ignore
+  it: there, a trusted `gmail.com` entry makes every Gmail sender read as
+  trusted.
 - **A domain means that exact domain.** Trusting `clientco.com` doesn't cover
   `eu.clientco.com`. **Add Contact** only saves a domain in the form
   `clientco.com`, so for one like `clientco.co.uk` or a subdomain, add each

@@ -73,8 +73,8 @@ some needs a home, and some needs to get out of the way:
 
 From the moment you connect Gmail, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications, on Free too: they go
-by Gmail's own inbox tabs, so they need no AI. Without AI, as on Free, they sort
-only mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab.
+by Gmail's own inbox tabs, so they need no AI. Without AI, they sort only
+mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab.
 They leave alone mail Gmail marks important, mail from senders you already know
 (such as people you've emailed), and anything in your Primary or Updates tab, so
 a newsletter that lands in Primary stays in your inbox. The **Cold Email** and

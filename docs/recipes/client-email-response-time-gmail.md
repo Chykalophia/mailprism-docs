@@ -185,8 +185,9 @@ With the steps above, you'll see what's waiting. What Gmail doesn't do:
 MailPrism connects to your Gmail and keeps every tracked conversation in one
 of a few states, moved by who wrote last. A client's email puts the
 conversation on **Needs Action**: your turn. Your reply, from MailPrism or
-from Gmail, moves it to **Awaiting Reply**: their turn. When they write back,
-it's on **Needs Action** again.
+from Gmail, moves it to **Awaiting Reply**: their turn. With AI processing on,
+a reply that leaves you still owing them something can keep it on
+**Needs Action**. When they write back, it's on **Needs Action** again.
 
 <Steps id="reply-times">
 <Step
@@ -209,7 +210,9 @@ there pick **Track Response Needed** and one more; Personal allows three.
 Every email the rule catches goes on **Needs Action**, a quick "thanks!" too,
 so resolve those with one click. On **Personal**, **Pro** or **Team**, with AI
 processing on, AI reads each new email as well, but the rule still puts each
-client email on **Needs Action**. What AI adds is new mail that needs you from
+client email on **Needs Action**. The exception is an email you're only CC'd
+on, where the client expects a reply from someone else: it can go to
+**Awaiting Reply**. What AI adds is new mail that needs you from
 people your rules don't know yet, like a new lead, which goes on the list by
 itself. The full setup, with a label per
 client, is in
@@ -229,14 +232,20 @@ client, is in
 Open **Replies** in MailPrism's sidebar, keep the filter on **Needs Action**,
 and work top to bottom. Each row says in one line why it needs you. A
 conversation leaves the list when you reply, from MailPrism or from Gmail, so
-you're never checking whether you already answered. Nothing left to say?
+you're never checking whether you already answered. The one exception is
+below: with AI on, a reply that still owes the client something can keep it
+there. Nothing left to say?
 Click the arrow next to **Tracked** above the email and choose **Resolve**.
 Click the arrow, not **Tracked** itself: that stops tracking the conversation.
 See **[Work through your replies](../inbox/replies.md)**.
 
-A quick "got it" counts as a reply too: the conversation moves to **Awaiting
-Reply** and leaves **Needs Action**. If you still owe the full answer, keep a
-star on it in Gmail until you send it.
+A quick "got it" counts as a reply too. Without AI, the
+conversation moves to **Awaiting Reply** and leaves **Needs Action**, so if you
+still owe the full answer, keep a star on it in Gmail until you send it. With
+AI processing on, AI reads your reply first and can see that you still owe the
+full answer, and then the conversation stays on **Needs Action**. The Free
+plan has no AI, but a Free member of a team workspace whose owner is on a paid
+plan uses that team's AI.
 
 </Step>
 <Step

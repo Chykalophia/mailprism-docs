@@ -154,8 +154,8 @@ open them, click **Edit**, set **Status** to **Trusted (Allowlist)**, and click
 address instead.
 
 Trusted changes only what MailPrism does, not Gmail, so keep the Gmail filter
-too. Trusting a free email provider's domain, like `gmail.com`, is ignored, so
-add those clients by their full address. And a rule of your own that moves
+too. **Spam Protection** ignores a trusted free email provider's domain, like
+`gmail.com`, so add those clients by their full address. And a rule of your own that moves
 mail to Spam still acts on a trusted client. See
 **[How to whitelist an email address in Gmail](../contacts/whitelist-email-address-gmail.md)**.
 
@@ -254,8 +254,14 @@ question doesn't reach your list.
 <DoneWhen>
 
 The next email from a client lands in your inbox, brings you an alert email
-from MailPrism, and shows in **Replies** under **Needs Action**. When you answer it, it moves to **Awaiting Reply**. When the
-client writes back, it returns to **Needs Action**.
+from MailPrism, and shows in **Replies** under **Needs Action**. Where it goes
+when you answer depends on AI. Without AI, it moves to **Awaiting Reply**.
+The Free plan has no AI, but a Free member of a team workspace whose owner is
+on a paid plan uses that team's AI. With AI processing on, MailPrism's AI reads your reply first, as set
+on the **After you reply** card below: a reply that waits on the client moves
+it to **Awaiting Reply**, one that leaves you still owing them something can
+keep it on **Needs Action**, and one that settles the matter can take it off
+both lists. When the client writes back, it returns to **Needs Action**.
 
 </DoneWhen>
 
@@ -286,12 +292,17 @@ How much MailPrism decides for you depends on your plan:
   team's AI, as on the paid plans below.
 - **On Personal and up, with AI processing on,** AI reads each new email and
   adds mail that needs an answer from people no rule names yet, like a new
-  lead. Every email your client rule catches still goes on **Needs Action**,
-  and a "thanks" usually does too, so you resolve those yourself on every
-  plan. When you answer, the conversation usually moves to **Awaiting Reply**.
-  The **After you reply** card in **Settings → Tracking Labels** decides: by
-  default, a reply that promises something by a date comes back to you once
-  that date passes. See **[Tracking modes](../tracking/modes.md)**.
+  lead. Nearly every email your client rule catches still goes on **Needs
+  Action**, a "thanks" usually too, so you resolve those yourself on every
+  plan. The exception is an email you're only CC'd on, where the client
+  expects a reply from someone else: it can go to **Awaiting Reply**. When you
+  answer, the **After you reply** card in **Settings → Tracking Labels**
+  decides where the conversation goes. By default, a reply that asks the
+  client something moves it to **Awaiting Reply**, and if you also promised
+  them something by a date, it comes back to you once that date passes. A
+  reply that asks them nothing while you still owe them something keeps it on
+  **Needs Action**, and one that settles the matter can take it off both
+  lists. See **[Tracking modes](../tracking/modes.md)**.
 
 When a client goes quiet on something you need, like an approval or an unpaid
 invoice, open the conversation from **Awaiting Reply** and use **Nudge**. See
@@ -341,8 +352,10 @@ No. Free runs 3 rules with 2 actions each, enough for a client rule that tracks 
 - **Rules act on new mail.** The rule doesn't go back through mail you already
   have. To track an older client email, open it and click **Track**.
 - **Your own rules still run on trusted clients.** With AI processing on, a
-  built-in filter can too. Without AI, as on Free, the built-in filters leave a trusted
-  client's mail alone, even in Gmail's **Promotions** tab. If a rule or filter
+  built-in filter can too. Without AI, the built-in filters leave a trusted
+  client's mail alone, even in Gmail's **Promotions** tab. The Free plan has no
+  AI, but a Free member of a team workspace whose owner is on a paid plan uses
+  that team's AI. If a rule or filter
   does move their mail, open the email in **Analytics → Rule Logs** and click
   **Undo + leave sender out**, while the entry still offers **Undo**. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
@@ -366,7 +379,7 @@ No. Free runs 3 rules with 2 actions each, enough for a client rule that tracks 
 
 - [Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md): find a moved email and put it back.
 - [How to whitelist an email address in Gmail](../contacts/whitelist-email-address-gmail.md): every way to keep a sender out of Spam.
-- [Get notified only for important emails in Gmail](../notifications/notify-for-important-emails.md): more on rule alerts.
+- [Actions reference](../rules/actions.md#notify): **Send Me a Notification Email** and every other action a rule can run.
 - [Response tracking](../tracking/overview.md): the states a conversation moves through.
 - [Plans](../account/plans.md): rules, actions and AI on each plan.
 

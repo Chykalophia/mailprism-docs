@@ -182,7 +182,9 @@ gets onto them depends on your plan:
   yourself.
 - **Personal, Pro and Team, with AI on:** AI reads each new email as well. A
   rule's **Track Response Needed** still puts every email the rule catches on
-  **Needs Action**, a quick "thanks!" too. On conversations no rule tracks, AI
+  **Needs Action**, a quick "thanks!" too, except an email you're only CC'd
+  on, where the sender expects a reply from someone else: that can go to
+  **Awaiting Reply**. On conversations no rule tracks, AI
   can leave a reply that asks nothing of you on **Awaiting Reply**. AI also
   adds new mail that asks something of you, from people your rules don't know
   yet, like a new lead.

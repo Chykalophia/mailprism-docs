@@ -97,7 +97,8 @@ in **Contacts**:
   themselves never reaches your rules: MailPrism stops before any rule runs,
   and archives the email if you screened that sender out. So this matches only
   the other people at that domain: block one Gmail address, and every other
-  Gmail sender matches.
+  Gmail sender matches. A blocked **Domain** entry stops everyone at that
+  domain before any rule runs, so then this matches nobody there.
 - **Not specified**: neither of those.
 
 To pick out particular people, like your clients, use **From (Email)** instead:
