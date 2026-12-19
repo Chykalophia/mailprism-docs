@@ -90,8 +90,10 @@ test('every price and plan limit the page states is the one the plans page state
 test('wherever it says Free has no AI, it says a paid team\u2019s Free members use that team\u2019s AI', () => {
   // Paragraph by paragraph and list item by list item, so one passage's exception can't cover another's.
   const passages = body.split(/\n\s*\n|\n(?=\s*(?:-|\d+\.) )/);
-  const noAi = [...passages, ...FAQ.map((f) => f.answer)].filter((text) => /Free plan has no AI/.test(text));
-  assert.ok(noAi.length >= 3);
+  const noAi = [...passages, ...FAQ.map((f) => f.answer)].filter((text) =>
+    /Free plan has no AI|On Free\b[\s\S]*\bno AI\b/.test(text),
+  );
+  assert.ok(noAi.length >= 4);
   for (const text of noAi) {
     assert.match(text.replace(/\s+/g, ' '), /team workspace whose owner is on a paid plan uses that team's AI/);
   }
@@ -145,10 +147,12 @@ test('the preview, confidence cutoff and undo read as the app has them', () => {
   assert.match(flat, /the one action \*\*Archive\*\*/);
   assert.match(flat, /48 hours by default/);
   // rule-undo-snapshot.ts: an irreversible action makes the whole execution not undoable; drafts and notifications aren't restored.
-  assert.match(flat, /if a rule did one of those, its entry has no Undo at all/);
+  // One log entry holds every rule that ran on the email, so it's the rule's run that can't be undone.
+  assert.match(flat, /if a rule did one of those, that rule's run can't be undone at all, so its labels and archive stay too/);
+  assert.doesNotMatch(flat, /entry has no Undo/);
   assert.match(flat, /A draft or notification a rule made stays in place after an undo/);
-  // rule-log-entry.tsx: the leave-out button needs the execution's ruleId.
-  assert.match(flat, /\*\*Undo \+ leave sender out\*\* shows only while the rule that acted still exists/);
+  // rule-log.service.ts and history/route.ts hide runs whose rule was deleted (rule_id set null), so neither button shows.
+  assert.match(flat, /Both buttons need the rule that acted: once you delete that rule, its runs drop out of the log and can't be undone/);
   // Receipts and cold email need AI, so they act only with AI Data Processing on.
   assert.match(flat, /On a plan with AI, with \*\*AI Data Processing\*\* on, all five can act/);
   assert.doesNotMatch(body, /Why\?\*\* button|"Why\?" button/);

@@ -41,7 +41,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "What if the AI sorts an email the wrong way?",
     answer:
-      "Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. It can't take back mail a rule sent, forwarded, trashed or moved to Spam. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.",
+      "Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. It can't take back mail a rule sent, forwarded, trashed or moved to Spam, and that rule's labels and archive stay too. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.",
   },
   {
     question: "Can I make categories of my own?",

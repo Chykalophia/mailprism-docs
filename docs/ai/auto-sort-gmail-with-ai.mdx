@@ -131,7 +131,8 @@ or with AI Data Processing off, the newsletters, promotions and social filters
 sort only mail Gmail itself put in its
 **Promotions**, **Social** or **Forums** tab, with no AI, and leave alone mail
 Gmail marks important and mail from senders you already know. The receipts and
-cold email filters need AI. Built-in filters don't count toward your rules. You
+cold email filters need AI. A Free member of a team workspace whose owner is on
+a paid plan uses that team's AI. Built-in filters don't count toward your rules. You
 can switch each one off under **Rules → Built-in**. A sixth row there, **Quiet
 senders**, has no switch: it lists the routine sign-in, security-scan and bot
 senders that reply tracking leaves alone, and it doesn't move or label mail. See
@@ -290,8 +291,8 @@ AI conditions, the built-in filters' included, from matching it.
 ## When an email lands in the wrong place
 
 Find the email in **Analytics → Rule Logs** and use one of the two buttons on its
-entry. **Undo + leave sender out** shows only while the rule that acted still
-exists.
+entry. Both buttons need the rule that acted: once you delete that rule, its
+runs drop out of the log and can't be undone.
 
 - **Undo** takes back what that rule did to the email: its label, archive, star,
   read or unread, and importance. It leaves alone what other rules did.
@@ -302,8 +303,8 @@ exists.
 Undo works for **48 hours by default**. A workspace owner or admin can set it to
 24, 48 or 72 hours in **Settings → Rule Defaults & Safety → Undo Settings**. It
 can't take back mail a rule sent, forwarded, trashed or moved to Spam, and if a
-rule did one of those, its entry has no Undo at all, so its labels and archive
-stay too. A draft or notification a rule made stays in place after an undo.
+rule did one of those, that rule's run can't be undone at all, so its labels
+and archive stay too. A draft or notification a rule made stays in place after an undo.
 
 ## Categories of your own
 
@@ -353,7 +354,7 @@ Open Analytics, then Rule Logs, in MailPrism, and find the email by sender or su
 
 ### What if the AI sorts an email the wrong way?
 
-Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. It can't take back mail a rule sent, forwarded, trashed or moved to Spam. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.
+Undo it from the rule log. Undo takes back what that rule did to the email, such as a label, an archive or a star, for 48 hours by default; a workspace owner or admin can set 24, 48 or 72 hours. It can't take back mail a rule sent, forwarded, trashed or moved to Spam, and that rule's labels and archive stay too. To make AI rules more careful, turn on the AI confidence cutoff in Settings, under Rule Defaults & Safety, and start the first week with a label only, no archive.
 
 ### Can I make categories of my own?
 
