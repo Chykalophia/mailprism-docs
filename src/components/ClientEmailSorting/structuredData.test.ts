@@ -155,7 +155,8 @@ test('the plans page says rule and manual tracking work on Free, and what spends
   // free-plan-scope.ts: Track Response Needed and Track work on Free; only AI
   // adding new mail to tracking needs a paid plan. credits.ts: only
   // generate-email-reply (compose, rules, Enhance, template preview) spends a
-  // credit; smart fields are filled in by that reply (no extraction call).
+  // credit; smart fields go to the AI as part of the template's prompt in that
+  // reply (no extraction call: the field definitions are never sent).
   const flat = plans.replace(/\s+/g, ' ');
   assert.match(plans, /\*\*Reply tracking\*\* by your rules and by hand \| Yes \| Yes \| Yes \| Yes \|/);
   assert.match(plans, /\*\*AI that adds new mail to reply tracking\*\* \(while AI processing is allowed\) \| No \| Yes \| Yes \| Yes \|/);
@@ -164,7 +165,7 @@ test('the plans page says rule and manual tracking work on Free, and what spends
   for (const way of ['in the compose box', 'a rule has AI write', '**Enhance**', '**Preview** of an AI template']) {
     assert.ok(flat.includes(way), way);
   }
-  assert.match(flat, /smart fields are filled in by the reply it writes, so they spend no credit of their own/);
+  assert.match(flat, /smart fields spend no credit of their own: they go to the AI as part of the template's prompt, in the same reply/);
   // The exceptions: only MailPrism's own AI writing a reply spends a credit.
   assert.match(flat, /Credits are spent only when MailPrism's AI writes a reply, one credit each time/);
   assert.match(flat, /Sorting, summaries and AI rule conditions spend no credits/);

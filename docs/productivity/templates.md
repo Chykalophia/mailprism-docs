@@ -75,12 +75,21 @@ and the **prompt template** itself.
 
 ### Smart fields
 
-A template's prompt can include **smart fields** — AI-powered variables written as
-`{{FIELD_NAME}}`. For each one you define a **field name**, a **type** (Text, List,
-Number, Yes/No, or Date), and an **AI instruction** telling the AI what to pull from
-the email (for example, *"Extract the meeting date mentioned in the email"*). The AI
-fills the field in when it generates the reply, so smart fields spend no AI credit
-beyond the one that reply spends.
+A template's prompt can include **smart fields**, written as `{{FIELD_NAME}}`. The
+**Quick insert** buttons under the prompt add them for you.
+
+When MailPrism writes a reply from the template, the AI gets your prompt exactly as you
+typed it, `{{FIELD_NAME}}` included, along with the email you're replying to. Nothing
+is filled in before that, so the AI reads the placeholder as part of your instructions.
+
+Each field also saves a **type** (Text, List, Number, Yes/No, or Date) and an **AI
+instruction**. These are kept with the template but aren't sent to the AI. So write
+what you want in the prompt itself, in plain words: for example, *"Confirm the meeting
+date the sender suggested."*
+
+**Preview** is the one difference: it adds a note asking the AI to replace each
+`{{FIELD_NAME}}` with a value that fits the email. Smart fields spend no AI credit
+beyond the one the reply spends.
 
 ### Enable, disable, and preview
 
@@ -111,7 +120,9 @@ or your own settings. There are **two styles**, depending on where the template 
   `{{SENDER_NAME}}`.
 - **Rule reply templates** (used by rule actions like Create Draft Reply and Send
   Auto-Reply) use **single braces and lowercase** — `{sender_name}`.
-- AI template **smart fields** also use double braces — `{{FIELD_NAME}}`.
+- AI template **smart fields** also use double braces — `{{FIELD_NAME}}` — but
+  MailPrism doesn't fill them in. They go to the AI as typed (see
+  [Smart fields](#smart-fields)).
 :::
 
 ### Quick-reply variables {#variables}
