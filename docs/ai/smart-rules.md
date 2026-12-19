@@ -33,7 +33,8 @@ Spam and cold outreach are matched through **AI Category**: pick **Spam** or **C
 **Cold Email** comes from the AI's cold-outreach detector.
 
 The **AI Category** list also shows **Urgent** and **Important**, but out of the box the
-AI never gives an email either category, so a rule on them doesn't match. For
+AI never gives an email either category, so **AI Category** · *equals* · **Urgent** or
+**Important** doesn't match. For
 time-sensitive mail, use **AI Urgency** · *equals* · **High**. (On Pro and up, an Urgent
 or Important definition you've edited in **Settings → AI Categories** works like a
 category of your own, and can match.) See

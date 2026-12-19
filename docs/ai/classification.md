@@ -62,7 +62,8 @@ rule builder.
 The **AI Category** list in the rule builder isn't exactly the list above:
 
 - **Urgent** and **Important** are in the list, but the AI never gives an email either
-  one as its category, so a rule on them never matches. For time-sensitive mail, use
+  one as its category, so **AI Category** · *equals* · **Urgent** or **Important**
+  never matches. For time-sensitive mail, use
   **AI Urgency** · *equals* · **High** instead. The one exception: on Pro and up, if
   you've edited the built-in Urgent or Important definition in
   **Settings → AI Categories**, the AI treats your edited version like a category of

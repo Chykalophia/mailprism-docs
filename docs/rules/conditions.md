@@ -182,7 +182,8 @@ That mail counts as automated, with **Low** urgency and the category **Social**,
 Categories you've made yourself are listed first. **Cold Email** and **Spam** match the
 AI's cold-outreach and spam checks rather than the category. The list also shows
 **Urgent** and **Important**, but out of the box the AI never gives an email either
-category, so a rule on them doesn't match: for time-sensitive mail use **AI Urgency** ·
+category, so **AI Category** · *equals* · **Urgent** or **Important** doesn't match:
+for time-sensitive mail use **AI Urgency** ·
 *equals* · **High**. (On Pro and up, an Urgent or Important definition you've edited in
 **Settings → AI Categories** works like a category of your own, and can match.) See **[Classification signals](../ai/classification.md#how-the-rule-builders-list-differs)**.
 
