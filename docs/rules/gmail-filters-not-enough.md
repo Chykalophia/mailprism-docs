@@ -302,6 +302,7 @@ the old Gmail filter now does the same job twice, delete it in Gmail's
 
 - [Gmail filter starter pack](../recipes/gmail-filter-templates.md): ten ready-made Gmail filters to import.
 - [Gmail filter builder](../recipes/gmail-filter-builder.mdx): make your own Gmail filters and download them as one file to import.
+- [How to auto-sort Gmail with AI](../ai/auto-sort-gmail-with-ai.mdx): AI rules that sort by what each email is, step by step.
 - [How to prioritize emails in Gmail](./prioritize-emails-gmail.md): put the people who matter at the top.
 - [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): Gmail's nudges, and MailPrism's Needs Action list.
 - [How to filter cold sales emails in Gmail](../recipes/filter-cold-sales-emails-gmail.md): keep pitches out of the inbox.

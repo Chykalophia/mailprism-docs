@@ -60,7 +60,7 @@ export const SECTIONS: readonly Section[] = [
   },
   {
     title: 'AI features',
-    ids: ['ai/overview', 'ai/classification', 'ai/write-email-replies-with-ai-gmail', 'ai/byok'],
+    ids: ['ai/overview', 'ai/auto-sort-gmail-with-ai', 'ai/classification', 'ai/write-email-replies-with-ai-gmail', 'ai/byok'],
   },
   {
     title: 'Reply tracking and follow-ups',
@@ -93,6 +93,7 @@ export const FULL_TEXT_IDS: readonly string[] = [
   'founders-and-freelancers',
   'recipes/sort-client-emails-automatically-gmail',
   'help/gmail-email-tools-compared',
+  'ai/auto-sort-gmail-with-ai',
   'account/plans',
   'help/faq',
   'getting-started/quick-start',
