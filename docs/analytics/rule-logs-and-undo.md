@@ -55,7 +55,7 @@ Each entry is one email that rules ran against. The row shows:
 
 ### Expand for the full story
 
-Click an entry to expand it. For **each rule** that ran against the email you'll see:
+Open an entry with the arrow on its right. For **each rule** that ran against the email you'll see:
 
 - A **Matched / Not Matched** badge and the rule's name.
 - **Matched conditions** — the conditions that passed.

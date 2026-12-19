@@ -31,7 +31,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Does AI sorting work on the Free plan?",
     answer:
-      "Not with AI. The Free plan has no AI, so on Free an AI condition matches only mail Gmail itself put in its Promotions, Social or Forums tab; sorting by what an email is needs Personal, Pro or Team, with AI processing allowed. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. Free still sorts newsletters, promotions and social mail from Gmail's own tabs, and runs up to 3 rules by sender, subject or words.",
+      "Not with AI. The Free plan has no AI, so on Free an AI condition matches only mail Gmail itself put in its Promotions, Social or Forums tab, and not mail Gmail marks important or mail from senders you already know; sorting by what an email is needs Personal, Pro or Team, with AI processing allowed. A Free member of a team workspace whose owner is on a paid plan uses that team's AI. Free still sorts newsletters, promotions and social mail from Gmail's own tabs, and runs up to 3 rules by sender, subject or words.",
   },
   {
     question: "How do I know why the AI moved an email?",
