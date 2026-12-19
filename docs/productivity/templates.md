@@ -75,19 +75,33 @@ and the **prompt template** itself.
 
 ### Smart fields
 
-A template's prompt can include **smart fields** — AI-powered variables written as
-`{{FIELD_NAME}}`. For each one you define a **field name**, a **type** (Text, List,
-Number, Yes/No, or Date), and an **AI instruction** telling the AI what to pull from
-the email (for example, *"Extract the meeting date mentioned in the email"*). The AI
-fills the field in when it generates the reply, so smart fields spend no AI credit
-beyond the one that reply spends.
+A template's prompt can include **smart fields**, written as `{{FIELD_NAME}}`. Add a
+field in the **Smart Fields** card below the prompt. Once it's there, a **Quick
+insert** button under the prompt puts it in for you.
+
+When MailPrism writes a reply from the template, the AI gets your prompt exactly as you
+typed it, `{{FIELD_NAME}}` included, along with the email you're replying to. Nothing
+is filled in before that, so the AI reads the placeholder as part of your instructions.
+
+Each field also saves a **type** (Text, List, Number, Yes/No, or Date) and an **AI
+instruction**. These are kept with the template but aren't sent to the AI. So write
+what you want in the prompt itself, in plain words: for example, *"Confirm the meeting
+date the sender suggested."*
+
+**Preview** is the one difference: it adds a note asking the AI to replace each
+`{{FIELD_NAME}}` with a value that fits the email. A real reply gets no such note, so
+a preview can read better than a real reply from the same template.
+
+Smart fields spend no AI credit of their own. The reply spends credit the way any AI
+reply does: one credit on MailPrism's own AI, none on your own AI key (on Team or
+Enterprise). See [what spends AI credits](../account/plans.md#what-personal-adds).
 
 ### Enable, disable, and preview
 
 | Control | What it does |
 |---------|--------------|
 | **Toggle (on/off)** | Enable a template for quick access, or disable it without deleting it. |
-| **Preview** | Test the template against a real email to see what it would produce, before you rely on it. Each preview is an AI-written reply, so on MailPrism's own AI it spends one AI credit. |
+| **Preview** | Test the template against a real email to see a sample reply before you rely on it. If the prompt has `{{FIELD_NAME}}` placeholders, Preview asks the AI to fill them and a real reply doesn't (see [Smart fields](#smart-fields)). Each preview is an AI-written reply, so on MailPrism's own AI it spends one AI credit. |
 | **Customize** | On a system template, makes an editable copy you can change. |
 | **Edit** | Change one of your own (or customized) templates. |
 
@@ -111,7 +125,9 @@ or your own settings. There are **two styles**, depending on where the template 
   `{{SENDER_NAME}}`.
 - **Rule reply templates** (used by rule actions like Create Draft Reply and Send
   Auto-Reply) use **single braces and lowercase** — `{sender_name}`.
-- AI template **smart fields** also use double braces — `{{FIELD_NAME}}`.
+- AI template **smart fields** also use double braces — `{{FIELD_NAME}}` — but
+  MailPrism doesn't fill them in. They go to the AI as typed (see
+  [Smart fields](#smart-fields)).
 :::
 
 ### Quick-reply variables {#variables}
