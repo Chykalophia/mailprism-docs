@@ -121,8 +121,8 @@ against both. That covers every way a reply gets written:
 - **Preview** of an AI template, which writes a sample reply.
 
 An AI template's smart fields spend no credit of their own: they go to the AI as
-part of the template's prompt, in the same reply. Sorting, summaries and AI rule conditions spend no
-credits. A reply written on your own AI key (on Team) spends no credit.
+part of the template's prompt, in the same reply. Sorting, summaries and AI rule
+conditions spend no credits. A reply written on your own AI key (on Team) spends no credit.
 
 ## What Pro adds
 

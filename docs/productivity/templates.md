@@ -88,8 +88,11 @@ what you want in the prompt itself, in plain words: for example, *"Confirm the m
 date the sender suggested."*
 
 **Preview** is the one difference: it adds a note asking the AI to replace each
-`{{FIELD_NAME}}` with a value that fits the email. Smart fields spend no AI credit
-beyond the one the reply spends.
+`{{FIELD_NAME}}` with a value that fits the email.
+
+Smart fields spend no AI credit of their own. The reply spends credit the way any AI
+reply does: one credit on MailPrism's own AI, none on your own AI key (on Team). See
+[what spends AI credits](../account/plans.md#what-free-does).
 
 ### Enable, disable, and preview
 
