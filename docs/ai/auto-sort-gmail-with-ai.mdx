@@ -97,15 +97,15 @@ can then match any of it:
 
 | Condition | Its values | Good for |
 |---|---|---|
-| **AI Category** | **Personal**, **Work**, **Financial/Billing**, **Newsletter**, **Promotional**, **Cold Email**, **Spam**, **Social**, **Notification**, **Transactional**, **System**, **Other** | Sorting by kind |
+| **AI Category** | **Personal**, **Work**, **Financial/Billing**, **Newsletter**, **Promotional**, **Cold Email**, **Spam**, **Social**, **Notification**, **Transactional**, **System**, **FYI**, **Authentication**, **Other** | Sorting by kind |
 | **AI Urgency** | **High**, **Medium**, **Low** | Flagging what can't wait |
 | **AI Sentiment** | **Positive**, **Neutral**, **Negative** | Spotting an unhappy client early |
 | **AI: Is Automated Email** | *Is True* or *Is False* | Telling a person from a machine |
 | **AI: Email Needs Response** | *Is True* or *Is False* | Mail that asks you something |
 
-The **AI Category** list also shows **Urgent** and **Important**, but the AI
-doesn't give an email either of them as its category, so a rule on them never
-matches. For urgent mail, use **AI Urgency** · *Equals* · **High**. Each value is
+There's no **Urgent** or **Important** category: the AI doesn't give an email
+either one, so the list doesn't offer them. For urgent mail, use **AI Urgency** ·
+*Equals* · **High**. Each value is
 explained in **[Classification signals](./classification.md)**,
 and every condition is in the
 **[Conditions reference](../rules/conditions.md#ai-signals)**. On **Pro** and

@@ -114,15 +114,17 @@ test('the condition, value and action names are the rule builder\u2019s own (typ
   ]) {
     assert.ok(body.includes(`**${name}**`), name);
   }
-  // The rule builder's AI Category list, in its own order, less Urgent and
-  // Important: the AI never answers them (CANONICAL_EMAIL_CATEGORIES in
-  // lib/constants/email-categories.ts maps them to "other"), so the page says so.
+  // The rule builder's AI Category list, in its own order: exactly the
+  // categories the AI assigns (RULE_CATEGORY_CHOICES in
+  // lib/constants/email-categories.ts, since MailPrism #3704). Urgent and
+  // Important are no longer offered, and the page says so.
   assert.ok(
     flat.includes(
-      '**Personal**, **Work**, **Financial/Billing**, **Newsletter**, **Promotional**, **Cold Email**, **Spam**, **Social**, **Notification**, **Transactional**, **System**, **Other**',
+      '**Personal**, **Work**, **Financial/Billing**, **Newsletter**, **Promotional**, **Cold Email**, **Spam**, **Social**, **Notification**, **Transactional**, **System**, **FYI**, **Authentication**, **Other**',
     ),
   );
-  assert.match(flat, /also shows \*\*Urgent\*\* and \*\*Important\*\*, but the AI doesn't give an email either of them/);
+  assert.match(flat, /There's no \*\*Urgent\*\* or \*\*Important\*\* category: the AI doesn't give an email either one, so the list doesn't offer them/);
+  assert.doesNotMatch(flat, /also shows \*\*Urgent\*\*/);
   // The builder's operator menu: Equals, Is True, Is False (lib/constants/condition-fields.ts).
   assert.doesNotMatch(body, /\*equals\*|\*is true\*|\*is false\*/);
   // Built-in filter names as the Built-in tab shows them (rules/_hub/feature-groups.ts).

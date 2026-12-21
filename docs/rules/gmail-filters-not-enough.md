@@ -107,7 +107,7 @@ A rule can match everything a filter can, **From (Email)**, **Subject**,
 
 | Condition | What it matches |
 |-----------|-----------------|
-| **Trust Status** · *equals* · **Trusted contact** | Anyone at the email domain of a contact you've marked as trusted. Trust one Gmail address, and that's every Gmail sender |
+| **Trust Status** · *equals* · **Trusted contact** | Anyone at the company domain of a contact you've marked as trusted. At a free email provider like `gmail.com`, only the people you've trusted themselves |
 | **Sender History** · *equals* · **Regular contact** | Senders you've exchanged 6 or more emails with |
 | **Sender History** · *equals* · **First-time sender** | Senders with a single email between you, like a cold pitch |
 | **Sender Weekly Volume** · *greater than* · `10` | Noisy senders, by how often they write |
@@ -115,8 +115,9 @@ A rule can match everything a filter can, **From (Email)**, **Subject**,
 This is how you sort by sender importance, which a filter can't do: a rule
 stars, marks important or labels the people you write to most, by your history
 with them, without listing every address in a filter. **Trust Status** goes by
-domain: trust one Gmail address, and it matches every Gmail sender. For
-particular people, use **From (Email)**. Combine conditions
+company domain: trust one person at `acme.com`, and it matches everyone there
+(at a free provider like `gmail.com`, only that person). For particular people,
+use **From (Email)**. Combine conditions
 with **Match → ALL** or **ANY**. None of these use AI, so they work on every
 plan.
 

@@ -170,8 +170,8 @@ For several of these in one rule, add one condition each and set **Match** to
 and `(.*\.)?` also lets in addresses at a subdomain, like `@eu.clientco.com`.
 
 Leave **Trust Status** out of this rule. It counts a sender as trusted when
-anyone in your **Contacts** at the same email domain is trusted, so one trusted
-client or friend at `gmail.com` would put every Gmail sender on top. See
+anyone in your **Contacts** at the same company domain is trusted, so one trusted
+supplier at `globex.com` would put everyone at `globex.com` on top. See
 **[Conditions](./conditions.md#sender-relationship)**.
 
 **AI Urgency** needs a plan that includes AI, with AI processing allowed in

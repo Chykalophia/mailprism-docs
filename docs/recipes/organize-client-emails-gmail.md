@@ -141,9 +141,9 @@ In the company pattern, `\.` means a real dot and `$` means "ends here", so
 `mail.acme.com` either: add a condition for that one if a client writes from it.
 A client who writes from a personal address, like `@gmail.com`, needs the
 *equals* line with their full address. Leave **Trust Status** out of this rule:
-it counts a sender as trusted when anyone in your **Contacts** at the same email
-domain is trusted, so one trusted client or friend at `gmail.com` would label
-and star every Gmail sender. None of these use AI. Every field is in the
+it matches everyone you've trusted, not only clients, and everyone at their
+company's domain, so one trusted supplier at `globex.com` would label and star
+all of `globex.com` as a client. None of these use AI. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.
 
 </Step>
