@@ -25,6 +25,31 @@ Most fields offer the **"does not"** variant of each operator too (Does Not Equa
 Does Not Contain, and so on). Those are listed where they apply.
 :::
 
+## What to type in Value {#value}
+
+Most conditions have a **Value** box. A few rules hold for all of them:
+
+- **One value per condition.** MailPrism doesn't split on commas, so `@acme.com,
+  @globex.com` is looked for as that whole text and matches nothing. To match
+  several, add one condition for each and set the group to **ANY** (OR).
+- **Capital letters don't matter.** `Invoice`, `invoice` and `INVOICE` match the
+  same mail, in regular expressions too.
+- **From (Email) and To (Email) compare the address only**, never the display
+  name. To match a name, use **From (Name)** or **From (Full)**.
+
+| You want | Field · operator | Value |
+|----------|------------------|-------|
+| One exact sender | **From (Email)** · equals | `jane@acme.com` |
+| Everyone at a company | **From (Email)** · contains | `@acme.com` |
+| Senders whose address starts a certain way | **From (Email)** · matches regex | `^billing@` |
+| A word in the subject | **Subject** · contains | `invoice` |
+| A noisy sender | **Sender Daily Volume** · greater than | `10` |
+| Mail older than two days | **Email Age (Hours)** · greater than | `48` |
+| Office hours | **Received Time of Day** · between | `09:00-17:00` |
+
+Fields with a fixed set of choices, such as **Received Day** or **AI Category**, give
+you a list to pick from instead of a box.
+
 ---
 
 ## Basic fields
@@ -39,7 +64,7 @@ with the sender.
 | **From (Email)** | Sender's email address only, e.g. `notifications@github.com` | equals · does not equal · contains · does not contain · matches regex · does not match regex |
 | **From (Name)** | Sender's display name only, e.g. `Peter Krzyzek` | equals · does not equal · contains · does not contain · starts with · does not start with · matches regex · does not match regex |
 | **From (Full)** | The full sender header — name *and* email together | contains · does not contain · starts with · does not start with · matches regex · does not match regex |
-| **To (Email)** | A recipient's email address only | equals · does not equal · contains · does not contain · matches regex · does not match regex |
+| **To (Email)** | The recipients' email addresses only. With several recipients, use contains: equals only matches when there's one | equals · does not equal · contains · does not contain · matches regex · does not match regex |
 | **To (Name)** | A recipient's display name only | equals · does not equal · contains · does not contain · starts with · does not start with · matches regex · does not match regex |
 | **To (Full)** | The full recipient header — name *and* email together | contains · does not contain · starts with · does not start with · matches regex · does not match regex |
 
@@ -131,8 +156,12 @@ Match on *when* an email arrived — perfect for "only during work hours" or
 |-------|------------|-----------|
 | **Email Age (Hours)** | How many hours ago the email arrived | greater than · less than |
 | **Email Age (Days)** | How many days ago the email arrived | greater than · less than |
-| **Received Time of Day** | The clock time it was received (`HH:MM`) | before · after · between |
+| **Received Time of Day** | The clock time it was received, 24-hour, in your time zone: `17:00` for before or after, a range like `09:00-17:00` for between | before · after · between |
 | **Received Day** | Which day(s) it arrived (see values below) | is |
+
+**Between** includes both ends, so `09:00-17:00` matches mail received at 09:00 and
+at 17:00. An overnight range works too: `22:00-06:00` matches from 10 pm until
+6 am. **Before** and **after** leave the time itself out.
 
 **Received Day** values:
 
@@ -328,7 +357,7 @@ above already list each field's exact set — this is the quick summary.
 | **Text** | equals · contains · starts with · matches regex — plus the **"does not"** version of each (not every text field offers all of them — see the tables above) |
 | **Yes / No** | is true · is false |
 | **Number / Duration** | equals · does not equal · greater than · less than (**Email Age** offers only greater than · less than) |
-| **Time of day** | before · after · between |
+| **Time of day** | before · after (one time, `HH:MM`) · between (a range, `HH:MM-HH:MM`) |
 | **Day** | is |
 
 :::tip Regex for power users

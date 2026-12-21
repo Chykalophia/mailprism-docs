@@ -43,7 +43,7 @@ The four views sit in the sidebar and as pills above the list.
 | **Inbox** | Everything that's still open |
 | **Replies** | Conversations that need you, and ones where you're waiting on them |
 | **Later** | Mail you set aside, with the reason you gave and when it comes back |
-| **New senders** | First emails from people you haven't decided about yet |
+| **New senders** | Mail from senders you haven't written to or decided about yet |
 
 <Screenshot
   src="/img/screens/inbox/view-replies.webp"
@@ -62,8 +62,12 @@ dashboard's reply cards, or press **G** then **R**.
   alt="The Later view: three emails, each with its reason and when it comes back"
 />
 
-**New senders** works like a screener. Each row says it's the first email from that
-address and offers **Let in** or **Screen out**. Spam Protection never catches mail
+**New senders** works like a screener. A sender lands here when MailPrism hasn't seen
+you write to them, at most one email from them has arrived, and you haven't let them
+(or their domain) in or screened them out. It says nothing about whether they work at
+your company. Someone you wrote to before you connected Gmail can show up here at
+first, until MailPrism sees mail you've sent them. Each row offers **Let in** or
+**Screen out**. Spam Protection never catches mail
 from someone you let in, but your own rules still act on it: a rule that archives
 or moves mail can still take theirs out of your inbox. Mail from someone you screen
 out skips it: MailPrism archives each new email from them as it arrives, so it stays
@@ -106,7 +110,7 @@ Rows that need something carry a **state chip**:
 | <span class="mp-pill mp-pill--amber">Waiting on them</span> | You replied and are waiting for their answer |
 | <span class="mp-pill mp-pill--violet">Later</span> | Set aside, coming back at a time you chose |
 | <span class="mp-pill mp-pill--green">Done</span> | Handled |
-| <span class="mp-pill mp-pill--blue">New sender</span> | The first email from this address |
+| <span class="mp-pill mp-pill--blue">New sender</span> | You haven't written to this sender, and haven't let them in or screened them out |
 
 Mail with no chip is **FYI**: nothing for you to do.
 
