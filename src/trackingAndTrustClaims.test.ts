@@ -50,9 +50,7 @@ test('no page says one trusted or blocked address at a free email provider reach
   // constants.ts), and checkSender ignores a provider-wide allowlist row; #3707
   // added the providers of the USA, Canada, Mexico and Europe to that list.
   for (const {path, text} of docs) {
-    assert.doesNotMatch(text, /every Gmail sender (matches|reads as trusted|read as trusted)/i, path);
-    assert.doesNotMatch(text, /would (label and )?(star|label) every Gmail sender/i, path);
-    assert.doesNotMatch(text, /bring every Gmail sender into/i, path);
+    assert.doesNotMatch(text, /every Gmail sender/i, path);
     assert.doesNotMatch(text, /`gmail\.com` included/, path);
     assert.doesNotMatch(text, /block one Gmail address, and every other Gmail sender/i, path);
   }
@@ -70,4 +68,16 @@ test('no page says the rule builder offers Urgent or Important as an AI Category
     assert.doesNotMatch(text, /\*\*Urgent\*\* and \*\*Important\*\* are in the list/i, path);
     assert.doesNotMatch(text, /Not in the list \|/, path);
   }
+});
+
+test('the rule alert email page says what the alert really holds', () => {
+  // MailPrism #3705: the alert names the rule, the sender and the subject
+  // (lib/templates/defaults/rule-notification.ts). No rule path sets an
+  // actions summary, so "Actions taken" always reads "Rule actions executed"
+  // (rule-action-notify-email.ts).
+  const page = docs.find((d) => d.path.endsWith('notifications/rule-notification-emails.md'));
+  assert.ok(page, 'the rule notification page exists');
+  assert.match(page.text, /Who sent the email that matched, and its subject line/);
+  assert.match(page.text, /\*Rule actions executed\*/);
+  assert.doesNotMatch(page.text, /Everything else the rule did/);
 });

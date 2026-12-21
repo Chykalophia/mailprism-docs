@@ -126,7 +126,7 @@ subject of the email that matched, and has a **View rule** button. See
 
 <Screenshot
   src="/img/screens/emails/rule-notification.webp"
-  alt="A rule notification email: Rule Triggered, the rule name, the matched email's sender and subject, the actions taken, a View rule button, and a footer explaining why you got it"
+  alt="A rule notification email: Rule Triggered, the rule name, the matched email's sender and subject, an Actions taken line, a View rule button, and a footer explaining why you got it"
   width={720}
 />
 

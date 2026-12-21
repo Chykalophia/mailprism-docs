@@ -31,7 +31,9 @@ Most conditions have a **Value** box. A few rules hold for all of them:
 
 - **One value per condition.** MailPrism doesn't split on commas, so `@acme.com,
   @globex.com` is looked for as that whole text and matches nothing. To match
-  several, add one condition for each and set the group to **ANY** (OR).
+  several, add one condition for each and set the group to **ANY** (OR). To leave
+  several out with a **Does Not** operator, add one condition for each and set the
+  group to **ALL** (AND): under **ANY**, almost every email would pass.
 - **Capital letters don't matter.** `Invoice`, `invoice` and `INVOICE` match the
   same mail, in regular expressions too.
 - **From (Email) and To (Email) compare the address only**, never the display
