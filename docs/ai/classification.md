@@ -47,8 +47,8 @@ each email exactly one category. These are the built-in ones:
 | **notification** | App and service activity, alerts, automated status updates | **Notification** |
 | **transactional** | Orders, receipts, shipping, confirmations, bookings | **Transactional** |
 | **system** | Service, maintenance, outage, and administrative notices | **System** |
-| **fyi** | Updates and heads-ups that ask nothing of you | Not in the list |
-| **authentication** | Sign-in codes, two-step codes, password resets, security notices | Not in the list |
+| **fyi** | Updates and heads-ups that ask nothing of you | **FYI** |
+| **authentication** | Sign-in codes, two-step codes, password resets, security notices | **Authentication** |
 | **cold_outreach** | Unsolicited pitches, sales prospecting, solicitations | **Cold Email** (see below) |
 | **spam** | Junk and phishing | **Spam** (see below) |
 | **other** | Anything that doesn't fit the categories above | **Other** |
@@ -59,19 +59,20 @@ rule builder.
 
 ### How the rule builder's list differs
 
-The **AI Category** list in the rule builder isn't exactly the list above:
+The **AI Category** list in the rule builder offers every category above, with two
+differences in how they match:
 
-- **Urgent** and **Important** are in the list, but the AI never gives an email either
-  one as its category, so **AI Category** · *equals* · **Urgent** or **Important**
-  never matches. For time-sensitive mail, use
-  **AI Urgency** · *equals* · **High** instead. The one exception: on Pro and up, if
-  you've edited the built-in Urgent or Important definition in
-  **Settings → AI Categories**, the AI treats your edited version like a category of
-  your own and can give it to an email.
 - **Cold Email** and **Spam** don't read the category. They match when the AI's
   cold-outreach or spam check says yes, whatever the category is: a cold pitch can
   still be filed as **work**. Neither matches mail you sent yourself.
-- **fyi** and **authentication** aren't in the list, so a rule can't match on them.
+- There's no **Urgent** or **Important** category. The AI never gives an email either
+  one, so the list doesn't offer them; for time-sensitive mail, use
+  **AI Urgency** · *equals* · **High**. A rule saved earlier on Urgent or Important
+  still shows it, marked *(the AI doesn't assign this)*, and never matches. The one
+  exception: on Pro and up, if you've edited the built-in Urgent or Important
+  definition in **Settings → AI Categories**, the AI treats your edited version like
+  a category of your own and can give it to an email. It's listed with your own
+  categories.
 
 :::tip You can add your own
 Categories aren't fixed. On Pro and above you can create **custom categories** and even

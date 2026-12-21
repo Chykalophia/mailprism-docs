@@ -209,7 +209,11 @@ export it first from **[Privacy & Data](./privacy-and-data.md)**.
 Deletion is permanent and removes everything tied to your account, including:
 
 - All your MailPrism data — rules, settings, contacts, and history.
-- Your connected **Gmail accounts** (MailPrism stops watching them).
+- Your connected **Gmail accounts**. MailPrism stops watching them and removes its
+  access to them at Google, except for an address that someone else still has
+  connected in MailPrism, such as a teammate: that access stays, so their
+  connection keeps working. You can check what has access at
+  **[myaccount.google.com/permissions](https://myaccount.google.com/permissions)**.
 - **Workspaces you own**, plus your membership in any other workspaces.
 - Any **gift code** you redeemed.
 - Your **subscription**, which is cancelled automatically.

@@ -32,9 +32,8 @@ test('no page says AI skips a rule\u2019s tracking step for a reply that asks no
 
 test('no page offers Trust Status as the way to pick out clients or trusted people', () => {
   // Trust Status reads "Trusted contact" when ANY contact at the sender's
-  // email domain is trusted, free providers included
-  // (sender-relationship-service.ts, findContactsFromDomain), so one trusted
-  // Gmail address makes every Gmail sender match.
+  // company domain is trusted (sender-relationship-service.ts,
+  // findContactsFromDomain), so it reaches far past the people you meant.
   for (const {path, text} of docs) {
     assert.doesNotMatch(text, /Everyone you've marked as trusted \| \*\*Trust Status\*\*/, path);
     assert.doesNotMatch(text, /if the rule uses \*\*Trust Status\*\*/, path);
@@ -42,5 +41,33 @@ test('no page offers Trust Status as the way to pick out clients or trusted peop
   }
   const conditions = docs.find((d) => d.path.endsWith('rules/conditions.md'));
   assert.ok(conditions, 'the conditions reference exists');
-  assert.match(conditions.text, /trust one friend at `gmail\.com`, and every Gmail sender matches/);
+  assert.match(conditions.text, /Trust `jane@acme\.com`, and everyone who writes from `acme\.com` matches/);
+});
+
+test('no page says one trusted or blocked address at a free email provider reaches everyone there', () => {
+  // Since MailPrism #3706, evaluateSender skips the domain-mate lookup for a
+  // free email provider (isFreeProviderDomain, lib/services/state-evaluation/
+  // constants.ts), and checkSender ignores a provider-wide allowlist row; #3707
+  // added the providers of the USA, Canada, Mexico and Europe to that list.
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /every Gmail sender (matches|reads as trusted|read as trusted)/i, path);
+    assert.doesNotMatch(text, /would (label and )?(star|label) every Gmail sender/i, path);
+    assert.doesNotMatch(text, /bring every Gmail sender into/i, path);
+    assert.doesNotMatch(text, /`gmail\.com` included/, path);
+    assert.doesNotMatch(text, /block one Gmail address, and every other Gmail sender/i, path);
+  }
+  const conditions = docs.find((d) => d.path.endsWith('rules/conditions.md'));
+  assert.ok(conditions, 'the conditions reference exists');
+  assert.match(conditions.text, /trust one friend at `gmail\.com`, and other Gmail senders don't/);
+  assert.match(conditions.text, /Blocking one Gmail address doesn't touch other Gmail senders/);
+});
+
+test('no page says the rule builder offers Urgent or Important as an AI Category', () => {
+  // MailPrism #3704: the AI Category list is the classifier's own categories,
+  // FYI and Authentication included; Urgent and Important are gone.
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /list also shows \*\*Urgent\*\*/i, path);
+    assert.doesNotMatch(text, /\*\*Urgent\*\* and \*\*Important\*\* are in the list/i, path);
+    assert.doesNotMatch(text, /Not in the list \|/, path);
+  }
 });

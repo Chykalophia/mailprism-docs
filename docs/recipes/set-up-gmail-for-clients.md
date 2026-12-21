@@ -154,8 +154,8 @@ Labels, stars, **Mark as Important**, **Archive** and every other condition
 travel fine. A **Trust Status** condition travels too, and in the client's
 account it reads the client's own contacts. Keep it out of the **Customers**
 rule, though: it counts a sender as trusted when anyone in **Contacts** at the
-same email domain is trusted, so one trusted customer at `gmail.com` would label
-every Gmail sender as a customer.
+same company domain is trusted, so one trusted supplier at `globex.com` would
+label everyone at `globex.com` as a customer.
 
 </Step>
 <Step hint="A preview never runs the actions, so nothing changes.">

@@ -61,7 +61,7 @@ There are three values:
 
 | Status | Label in app | What it does |
 |--------|--------------|--------------|
-| `allowlist` | <span class="mp-pill mp-pill--green">Trusted</span> | Trusted sender. Spam Protection never catches them. In rules, **Trust Status** matches them and everyone at their email domain (see below). |
+| `allowlist` | <span class="mp-pill mp-pill--green">Trusted</span> | Trusted sender. Spam Protection never catches them. In rules, **Trust Status** matches them and everyone at their company's email domain (see below). |
 | `denylist` | <span class="mp-pill mp-pill--red">Blocked</span> | Blocked sender. Treated as unwanted. |
 | `normal` | <span class="mp-pill mp-pill--gray">Normal</span> | Standard contact, no special treatment. |
 
@@ -85,9 +85,12 @@ In [rule conditions](../rules/conditions.md#sender-relationship), status appears
 <span class="mp-pill mp-pill--gray">Not specified</span> (`normal`)
 
 In a rule, the status reaches past the person: **Trust Status** reads a sender as
-**Trusted contact** when anyone in your contacts at the same email domain is trusted.
-Trust one friend at `gmail.com`, and every Gmail sender matches. Blocking one address
-does the same for **Blocked sender**. To match particular people, use **From (Email)**.
+**Trusted contact** when anyone in your contacts at the same company domain is
+trusted. Trust `jane@acme.com`, and everyone at `acme.com` matches. Blocking one
+address does the same for **Blocked sender**. Free email providers, like `gmail.com`
+or `outlook.com`, are the exception: there, only the sender's own status counts, so
+trusting one friend at `gmail.com` doesn't trust other Gmail senders. To match
+particular people, use **From (Email)**.
 See [the Trust Status values](../rules/conditions.md#sender-relationship).
 
 You can also match **Is Known Contact** (true / false) to act on anyone in — or not in —
@@ -153,9 +156,10 @@ These three properties work together:
 3. **Rules.** In [conditions](../rules/conditions.md#sender-relationship) you can match
    on **Sender History** (the relationship), **Trust Status**, and **Is Known Contact**
    to build automations like *"if a cold sender pitches me, archive it."* **Trust
-   Status** goes by the sender's whole email domain: trust one person at `gmail.com`,
-   and every Gmail sender reads as trusted. To single out particular people, use
-   **From (Email)** *equals* their full address.
+   Status** goes by the sender's whole company domain: trust one person at
+   `acme.com`, and everyone at `acme.com` reads as trusted. At a free email
+   provider like `gmail.com`, only the person you trusted does. To single out
+   particular people, use **From (Email)** *equals* their full address.
 
 → Back to: **[Contacts overview](./overview.md)** · More on
 **[classification signals](../ai/classification.md)**

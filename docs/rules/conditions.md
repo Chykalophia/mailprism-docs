@@ -95,7 +95,7 @@ Use **From (Email)** to match a precise address and ignore the display name. Use
 |-------|------------|-----------|
 | **Sender History** | How well you know this sender (see values below) | equals · does not equal |
 | **Is Known Contact** | Whether the sender exists in your contacts | is true · is false |
-| **Trust Status** | The trust level of the sender, or of anyone at their email domain, in your contacts (see values below) | equals · does not equal |
+| **Trust Status** | The trust level of the sender in your contacts, or of anyone at their company's email domain (see values below) | equals · does not equal |
 
 **Sender History** values:
 
@@ -110,19 +110,23 @@ Use **From (Email)** to match a precise address and ignore the display name. Use
 <span class="mp-pill mp-pill--red">Blocked sender</span> (`denylist`)
 <span class="mp-pill mp-pill--gray">Not specified</span> (`normal`)
 
-**Trust Status** goes by the sender's email domain, not only by their own entry
-in **Contacts**:
+**Trust Status** goes by the sender's company domain, not only by their own entry
+in **Contacts**. Free email providers, like `gmail.com`, `outlook.com`,
+`hotmail.ca`, `yahoo.com.mx` or `t-online.de`, are the exception: there, only the
+sender's own entry counts.
 
 - **Trusted contact**: the sender, or anyone else in your contacts at the same
-  domain, is **Trusted (Allowlist)**. Trust `jane@acme.com`, and everyone who
-  writes from `acme.com` matches. Free email providers count too: trust one
-  friend at `gmail.com`, and every Gmail sender matches.
+  company domain, is **Trusted (Allowlist)**. Trust `jane@acme.com`, and everyone
+  who writes from `acme.com` matches. At a free email provider, only the person
+  you trusted matches: trust one friend at `gmail.com`, and other Gmail senders
+  don't. A trusted **Domain** entry for a free email provider never counts.
 - **Blocked sender**: nobody in your contacts at that domain is trusted, and
   somebody at it is **Blocked (Denylist)**. Mail from the blocked sender
   themselves never reaches your rules: MailPrism stops before any rule runs,
   and archives the email if you screened that sender out. So this matches only
-  the other people at that domain: block one Gmail address, and every other
-  Gmail sender matches. A blocked **Domain** entry stops everyone at that
+  the other people at that company domain: block `bob@acme.com`, and every
+  other `acme.com` sender matches. Blocking one Gmail address doesn't touch
+  other Gmail senders. A blocked **Domain** entry stops everyone at that
   domain before any rule runs, so then this matches nobody there.
 - **Not specified**: neither of those.
 
@@ -221,15 +225,18 @@ That mail counts as automated, with **Low** urgency and the category **Social**,
 <span class="mp-pill mp-pill--gray">Notification</span>
 <span class="mp-pill mp-pill--gray">Transactional</span>
 <span class="mp-pill mp-pill--gray">System</span>
+<span class="mp-pill mp-pill--gray">FYI</span>
+<span class="mp-pill mp-pill--gray">Authentication</span>
 <span class="mp-pill mp-pill--gray">Other</span>
 
 Categories you've made yourself are listed first. **Cold Email** and **Spam** match the
-AI's cold-outreach and spam checks rather than the category. The list also shows
-**Urgent** and **Important**, but out of the box the AI never gives an email either
-category, so **AI Category** · *equals* · **Urgent** or **Important** doesn't match:
-for time-sensitive mail use **AI Urgency** ·
-*equals* · **High**. (On Pro and up, an Urgent or Important definition you've edited in
-**Settings → AI Categories** works like a category of your own, and can match.) See **[Classification signals](../ai/classification.md#how-the-rule-builders-list-differs)**.
+AI's cold-outreach and spam checks rather than the category. There's no **Urgent**
+or **Important** category: the AI never gives an email either one, so the list doesn't
+offer them. For time-sensitive mail use **AI Urgency** · *equals* · **High**. A rule
+saved earlier on Urgent or Important still shows it, marked *(the AI doesn't assign
+this)*, and doesn't match. (On Pro and up, an Urgent or Important definition you've
+edited in **Settings → AI Categories** works like a category of your own: it's listed
+with them, and can match.) See **[Classification signals](../ai/classification.md#how-the-rule-builders-list-differs)**.
 
 **AI Urgency** values:
 <span class="mp-pill mp-pill--red">High</span>

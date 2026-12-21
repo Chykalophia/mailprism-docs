@@ -116,8 +116,8 @@ lower number), or turn off **Stop processing more rules** on the other rule. See
 <DoneWhen>
 
 The next matching email brings an alert from MailPrism with the subject
-*MailPrism: Rule "Lumen Health emails" triggered*. It names the email that
-matched and has a **View rule** button. See
+*MailPrism: Rule "Lumen Health emails" triggered*. It names the sender and
+subject of the email that matched, and has a **View rule** button. See
 **[Rule notification emails](./rule-notification-emails.md)**.
 
 </DoneWhen>
@@ -126,7 +126,7 @@ matched and has a **View rule** button. See
 
 <Screenshot
   src="/img/screens/emails/rule-notification.webp"
-  alt="A rule notification email: Rule Triggered, the rule name, the matched email's subject, the actions taken, a View rule button, and a footer explaining why you got it"
+  alt="A rule notification email: Rule Triggered, the rule name, the matched email's sender and subject, the actions taken, a View rule button, and a footer explaining why you got it"
   width={720}
 />
 

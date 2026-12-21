@@ -155,7 +155,7 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
 |---|---|
 | **Spam Protection** | Never catches them |
 | **Domain Legitimacy Gate** (off unless you turn it on) | Lets them through |
-| **Rules** | The **Trust Status** condition matches them, and everyone else at their email domain, `gmail.com` included |
+| **Rules** | The **Trust Status** condition matches them, and everyone else at their company's email domain. At a free email provider like `gmail.com`, only them |
 
 **Good to know about MailPrism's way:**
 
@@ -167,12 +167,10 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
   someone, open the email in **Analytics → Rule Logs** and click **Undo + leave
   sender out**, while the entry still offers **Undo**. See
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
-- **Free email providers need each address for Spam Protection.** Trusting a domain like
+- **Free email providers need each address.** Trusting a domain like
   `gmail.com` or `outlook.com` would trust strangers too, so **Spam
-  Protection** ignores a trusted domain for free email providers. Add each
-  person's address instead. The **Trust Status** rule condition doesn't ignore
-  it: there, a trusted `gmail.com` entry makes every Gmail sender read as
-  trusted.
+  Protection** and the **Trust Status** rule condition both ignore a trusted
+  domain for free email providers. Add each person's address instead.
 - **A domain means that exact domain.** Trusting `clientco.com` doesn't cover
   `eu.clientco.com`. **Add Contact** only saves a domain in the form
   `clientco.com`, so for one like `clientco.co.uk` or a subdomain, add each
@@ -189,8 +187,8 @@ stand out, make a rule that names them with **From (Email)**: *equals* their ful
 address, or *matches regex* `@clientco\.com$` for everyone at a company. Add the
 actions **Mark as Important** and **Add Star**. Leave **Trust Status** out of
 this rule: it counts a sender as trusted when anyone in your **Contacts** at the
-same email domain is trusted, so trusting one person at `gmail.com` would star
-every Gmail sender. See
+same company domain is trusted, so trusting one person at a supplier would star
+everyone who writes from that supplier. See
 **[How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md)**.
 
 ## Which way to use
@@ -200,7 +198,7 @@ every Gmail sender. See
 | Keeps out of Gmail's Spam | Yes, new mail | That one email | No |
 | Keeps out of MailPrism's Spam Protection | No | Yes, for a MailPrism catch | Yes |
 | A whole company | `@clientco.com` in **From** | No | **Domain**, except free email providers |
-| Rules can use it | No | No | **Trust Status**, which reaches their whole email domain |
+| Rules can use it | No | No | **Trust Status**, which reaches their whole company domain |
 | Set up in | Gmail on a computer | Gmail | MailPrism |
 
 For most people, do both: a Gmail filter with **Never send it to Spam** keeps

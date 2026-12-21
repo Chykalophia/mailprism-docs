@@ -119,6 +119,7 @@ async function main() {
   const rule = templated("rule_notification", {
     userName: "Jordan",
     ruleName: "VIP clients to Slack",
+    emailFrom: "Priya Raman <priya@lumenhealth.co>",
     emailSubject: "Re: Lumen Health portal, revised timeline",
     actionsSummary: "Applied label Clients/Lumen, marked important, sent you this email",
     ruleUrl: `${APP}/rules/7e1a0c00-0000-4000-8000-000000000001`,

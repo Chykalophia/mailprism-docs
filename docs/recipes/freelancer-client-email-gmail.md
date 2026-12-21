@@ -164,9 +164,9 @@ with **Apply Label** → **Clients/Projects**.
 
 Keep your retainer clients out of this rule, so their mail carries only their
 own label. And leave **Trust Status** out of client rules: it counts a sender as
-trusted when anyone in your **Contacts** at the same email domain is trusted. One
-trusted client or friend at `gmail.com` would bring every Gmail sender into the
-rule. A line per client names exactly who's in.
+trusted when anyone in your **Contacts** at the same company domain is trusted.
+One trusted supplier at `globex.com` would bring everyone at `globex.com` into
+the rule. A line per client names exactly who's in.
 
 None of these conditions use AI. Every field is in the
 **[Conditions reference](../rules/conditions.md)**.

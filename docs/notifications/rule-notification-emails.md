@@ -12,14 +12,14 @@ email, such as anything from a key client, without watching your inbox.
 
 <Screenshot
   src="/img/screens/emails/rule-notification.webp"
-  alt="A rule notification email: Rule Triggered, the rule name, the matched email's subject, the actions taken, a View rule button, and a footer explaining why you got it"
+  alt="A rule notification email: Rule Triggered, the rule name, the matched email's sender and subject, the actions taken, a View rule button, and a footer explaining why you got it"
   width={720}
 />
 
 | Part | What it shows |
 |------|---------------|
 | **Subject** | *MailPrism: Rule "VIP clients to Slack" triggered* |
-| **Matched email** | The subject line of the email that matched |
+| **Matched email** | Who sent the email that matched, and its subject line |
 | **Actions taken** | Everything else the rule did, such as labels applied |
 | **Button** | **View rule**: opens the rule that sent it |
 | **Footer** | Why you got it, and how to stop it |
