@@ -7,7 +7,7 @@ description: The email MailPrism sends when a rule with the Send Me a Notificati
 # Rule Notification Emails
 
 Add the **Send Me a Notification Email** action to a rule and MailPrism emails you each time
-that rule matches. It's the simplest way to hear about a specific kind of
+that rule matches an email in your mailbox. It's the simplest way to hear about a specific kind of
 email, such as anything from a key client, without watching your inbox.
 
 <Screenshot
@@ -24,9 +24,14 @@ email, such as anything from a key client, without watching your inbox.
 | **Button** | **View rule**: opens the rule that sent it |
 | **Footer** | Why you got it, and how to stop it |
 
-It goes to the email address of the rule's owner, from
-**MailPrism &lt;noreply@mail.mailprism.ai&gt;**. Each match sends at most one
-email, even if MailPrism retries the rule.
+It goes to the owner of the mailbox the email arrived in, at the address they sign in
+to MailPrism with, from **MailPrism &lt;noreply@mail.mailprism.ai&gt;**. Each match
+sends at most one email, even if MailPrism retries the rule.
+
+Who made the rule doesn't change where the alert goes. For your own rule on your own
+mailbox, it comes to you. If a teammate's workspace rule matches mail in your mailbox,
+the alert comes to you, not to the teammate. If your workspace rule matches mail in a
+teammate's mailbox, it goes to them.
 
 ## Set it up
 

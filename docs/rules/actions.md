@@ -99,7 +99,7 @@ These start a follow-up flow on the email. See
 
 | Action | What it does |
 |--------|---------------|
-| **Send Me a Notification Email** | Send yourself a notification email about the match |
+| **Send Me a Notification Email** | Email an alert about the match to the owner of the mailbox it arrived in: you, for mail in your own mailbox |
 
 ---
 

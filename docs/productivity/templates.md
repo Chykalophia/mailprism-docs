@@ -83,10 +83,10 @@ When MailPrism writes a reply from the template, the AI gets your prompt exactly
 typed it, `{{FIELD_NAME}}` included, along with the email you're replying to. Nothing
 is filled in before that, so the AI reads the placeholder as part of your instructions.
 
-Each field also saves a **type** (Text, List, Number, Yes/No, or Date) and an **AI
-instruction**. These are kept with the template but aren't sent to the AI. So write
-what you want in the prompt itself, in plain words: for example, *"Confirm the meeting
-date the sender suggested."*
+Each field also saves a **type** (Text, List, Number, Yes/No, or Date) and a
+**Description (for you)**. These are kept with the template but aren't sent to the AI.
+The description is a note for you, so write what you want in the prompt itself, in plain
+words: for example, *"Confirm the meeting date the sender suggested."*
 
 **Preview** is the one difference: it adds a note asking the AI to replace each
 `{{FIELD_NAME}}` with a value that fits the email. A real reply gets no such note, so

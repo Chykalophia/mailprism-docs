@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 
 // In the app (MailPrism: compose generate-reply, rule replies, template
 // preview), an AI template's reply sends only the template's prompt to the
-// model. Each smart field's type and AI instruction are saved with the
+// model. Each smart field's type and description are saved with the
 // template, and nothing in the reply path reads them. The help site must not
-// say the instruction tells the AI what to pull from the email.
+// say the description tells the AI what to pull from the email.
 const read = (path: string) =>
   readFileSync(new URL(`../../docs/${path}`, import.meta.url), 'utf8').replace(/\s+/g, ' ');
 const templates = read('productivity/templates.md');
@@ -18,6 +18,10 @@ test('the templates page says what smart fields really do', () => {
   assert.doesNotMatch(templates, /fills the field in/);
   assert.match(templates, /the AI gets your prompt exactly as you typed it, `\{\{FIELD_NAME\}\}` included/);
   assert.match(templates, /These are kept with the template but aren't sent to the AI/);
+  // MailPrism #3708 renamed the field's box "AI instruction" to "Description
+  // (for you)" on the new and edit template pages.
+  assert.match(templates, /a \*\*Description \(for you\)\*\*/);
+  assert.doesNotMatch(templates, /AI\W+instruction/i);
   // preview/route.ts appends a note asking the AI to fill {{…}} placeholders.
   assert.match(templates, /\*\*Preview\*\* is the one difference: it adds a note asking the AI to replace each `\{\{FIELD_NAME\}\}`/);
   // credits.ts: only the reply spends a credit, and not on the user's own key.
