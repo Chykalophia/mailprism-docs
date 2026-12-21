@@ -84,14 +84,16 @@ test('the rule alert email page says what the alert really holds', () => {
 
 test('no page says a rule alert goes to the rule\u2019s author', () => {
   // rule-action-notify-email.ts sends to context.userId, the owner of the
-  // mailbox the email arrived in; ruleOwnerId (the rule's author) differs when
+  // mailbox that holds the matched email (gmail_accounts.user_id), for
+  // received and sent mail alike; ruleOwnerId (the rule's author) differs when
   // a teammate's workspace rule runs on this mailbox
   // (rule-action.service.interface.ts, rule-guards-helpers.ts).
   for (const {path, text} of docs) {
-    assert.doesNotMatch(text, /rule's owner|owner of the rule|rule owner\b/i, path);
+    assert.doesNotMatch(text, /rule['’]s owner|owner of the rule|rule owner\b/i, path);
   }
   const page = docs.find((d) => d.path.endsWith('notifications/rule-notification-emails.md'));
   assert.ok(page, 'the rule notification page exists');
-  assert.match(page.text, /It goes to the owner of the mailbox the email arrived in/);
+  assert.match(page.text, /It goes to the owner of the mailbox that holds the matched email/);
+  assert.doesNotMatch(page.text, /mailbox (the email|it) arrived in/);
   assert.match(page.text, /If a teammate's workspace rule matches mail in your mailbox, the alert comes to you, not to the teammate/);
 });
