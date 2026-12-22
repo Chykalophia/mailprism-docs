@@ -136,10 +136,13 @@ var currentPreferences = (${currentPreferences.toString()});
 // A refusal holds in every country until a newer yes. iubenda alone forgets it:
 // on a first US visit it drops an EU choice, and outside the US it reports a US
 // opt-out as a yes, with the opt-out's own timestamp. So the time of the last
-// refusal is kept in this site's storage, or for this page if that is blocked.
+// refusal is kept in this site's storage, or for this page if that is blocked or
+// can't be written (what it still holds is then out of date).
 var REFUSED_KEY = 'mp_analytics_refused_at';
 var refusedAt = null;
+var pageOnly = false;
 function lastRefusal() {
+  if (pageOnly) return refusedAt;
   try {
     var saved = localStorage.getItem(REFUSED_KEY);
     refusedAt = saved === null ? null : Number(saved) || 0;
@@ -155,9 +158,11 @@ function rememberChoice(choice) {
   if (!analyticsConsentGranted(choice)) refusedAt = Math.max(last || 0, at);
   else if (last !== null && at > last) refusedAt = null;
   else return;
+  pageOnly = true;
   try {
     if (refusedAt === null) localStorage.removeItem(REFUSED_KEY);
     else localStorage.setItem(REFUSED_KEY, String(refusedAt));
+    pageOnly = false;
   } catch (e) {}
 }
 function iubendaCookie(suffix) {

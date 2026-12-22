@@ -413,6 +413,23 @@ test('Global Privacy Control is not remembered once it is switched off', () => {
   assertCounted(visit({}, {storage}), true);
 });
 
+test('storage that can be read but not written: a refusal still holds on its page, until a newer yes', () => {
+  // An older refusal it still holds must not hide a newer one, or outlive a yes on this page.
+  for (const held of [[], [['mp_analytics_refused_at', '1']]] as Array<Array<[string, string]>>) {
+    const storage = new Map(held);
+    storage.set = storage.delete = () => { throw new Error('quota exceeded'); };
+    const p = visit(US_DEFAULT, {storage, choiceCookie: EU_REFUSED});
+    assertCounted(p, false);
+    p.callbacks.onPreferenceExpressedOrNotNeeded();
+    assertCounted(p, false);
+    p.iubenda.stored = EU_ACCEPTED_LATER;
+    p.callbacks.onPreferenceExpressed(EU_ACCEPTED_LATER);
+    assertCounted(p, true);
+    p.callbacks.onPreferenceExpressedOrNotNeeded();
+    assertCounted(p, true);
+  }
+});
+
 test('blocked storage and unreadable cookies break nothing, and a refusal still holds on its page', () => {
   const blocked = () => { throw new Error('storage blocked'); };
   const p = loadPage(US_DEFAULT);
