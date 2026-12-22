@@ -144,7 +144,8 @@ var currentPreferences = (${currentPreferences.toString()});
 //                is needed here, so analytics may run, as before.
 //   'expressed': a choice was made. The preference passed and the stored one
 //                must both allow it, where readable; with neither, stay off.
-//   'rejected':  stay off unless iubenda's stored choice grants Measurement.
+//   'rejected':  stay off unless iubenda's stored choice grants Measurement,
+//                with no US opt-out in it. Its US default is not a grant here.
 // __mpConsentExpressed tells analytics/events.ts that iubenda held a preference
 // (passed or stored, its US default included), so one it can't read at event
 // time means no, not "none needed".
@@ -159,7 +160,8 @@ function syncAnalyticsConsent(kind, preference) {
     window.__mpConsentExpressed = true;
     if (kind === 'rejected') {
       pref = stored || pref;
-      granted = !!(pref && (pref.purposes ? pref.purposes['4'] === true : pref.consent === true));
+      granted = !!(pref && (pref.purposes ? pref.purposes['4'] === true : pref.consent === true)) &&
+        analyticsConsentGranted(pref);
     } else {
       granted = !!(pref || stored) &&
         (!pref || analyticsConsentGranted(pref)) &&

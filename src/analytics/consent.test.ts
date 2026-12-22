@@ -230,13 +230,30 @@ for (const [how, optedOut] of US_OPT_OUTS) {
     p.callbacks.onPreferenceExpressedOrNotNeeded();
     assert.equal(p.download(), true);
     p.iubenda.stored = optedOut;
-    p.callbacks.onPreferenceExpressed(optedOut);
-    p.callbacks.onPreferenceExpressedOrNotNeeded();
-    assert.equal(p.page['ga-disable-' + GA4_ID], true);
-    assert.equal(p.download(), false);
+    // Each callback on its own must switch it off, and none may switch it back on.
+    for (const report of [
+      () => p.callbacks.onPreferenceExpressed(optedOut),
+      () => p.callbacks.onConsentRejected(),
+      () => p.callbacks.onPreferenceExpressedOrNotNeeded(),
+    ]) {
+      p.page['ga-disable-' + GA4_ID] = false;
+      report();
+      assert.equal(p.page['ga-disable-' + GA4_ID], true);
+      assert.equal(p.page.__mpAnalyticsConsent, false);
+      assert.equal(p.download(), false);
+    }
     assert.equal(p.downloadEvents().length, 1);
   });
 }
+
+test('a reported rejection stays a no when iubenda still holds only its default, or nothing', () => {
+  for (const stored of [US_DEFAULT, {}]) {
+    const p = loadPage(stored);
+    p.callbacks.onConsentRejected();
+    assert.equal(p.page.__mpAnalyticsConsent, false);
+    assert.equal(p.page.__mpAnalyticsLoaded, undefined);
+  }
+});
 
 test('US visitor who opts back in is counted again', () => {
   const p = loadPage(US_REJECT_ALL);
