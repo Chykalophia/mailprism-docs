@@ -40,18 +40,28 @@ export const OPT_IN_REGIONS = [
   'LI', 'NO', 'GB', 'CH',
 ];
 
-/** What iubenda passes to `onPreferenceExpressedOrNotNeeded`. */
+/** What iubenda passes to its preference callbacks and returns from getPreferences(). */
 export interface IubendaPreference {
   consent?: boolean;
   purposes?: Record<string, boolean>;
+  /** US state laws: sale (s), sharing (sh), targeted advertising (adv); false is an opt-out. */
+  uspr?: Record<string, boolean>;
+  /** When the visitor made a choice; absent from iubenda's US default. */
+  timestamp?: string;
 }
 
 /**
  * Whether GA4 may load, from iubenda's preference.
  *
  * - No preference: no consent is required here (outside the EEA/UK/CH).
+ * - US opt-out of sale, sharing or targeted advertising, on the panel or by the
+ *   browser's Global Privacy Control signal: no, whatever `consent` says (with
+ *   only one of them switched off, iubenda still reports `consent: true`).
  * - GDPR with per-purpose consent: purpose 4 (Measurement) must be granted.
- * - GDPR with a single consent: the visitor's yes or no.
+ * - US visitor who chose nothing: yes. iubenda reports `consent: false` for
+ *   them too, but with no opt-out and no timestamp. US users are granted until
+ *   they opt out: https://www.iubenda.com/en/help/27137-google-consent-mode-2/
+ * - A single consent: the visitor's yes or no.
  *
  * Kept free of outside references and of TypeScript-only syntax in its body:
  * consentScript() inlines it with toString().
@@ -60,8 +70,11 @@ export function analyticsConsentGranted(
   preference: IubendaPreference | null | undefined,
 ): boolean {
   if (!preference) return true;
+  const us = preference.uspr;
+  if (us && (us.s === false || us.sh === false || us.adv === false)) return false;
   const purposes = preference.purposes;
   if (purposes) return purposes['4'] === true;
+  if (us && !preference.timestamp) return true;
   if (typeof preference.consent === 'boolean') return preference.consent;
   return true;
 }
@@ -132,9 +145,9 @@ var currentPreferences = (${currentPreferences.toString()});
 //   'expressed': a choice was made. The preference passed and the stored one
 //                must both allow it, where readable; with neither, stay off.
 //   'rejected':  stay off unless iubenda's stored choice grants Measurement.
-// __mpConsentExpressed tells analytics/events.ts that a choice exists (passed
-// or stored), so a stored choice it can't read at event time means no, not
-// "none needed".
+// __mpConsentExpressed tells analytics/events.ts that iubenda held a preference
+// (passed or stored, its US default included), so one it can't read at event
+// time means no, not "none needed".
 function syncAnalyticsConsent(kind, preference) {
   var pref = preference && typeof preference === 'object' ? preference : null;
   var stored = currentPreferences(window);
@@ -154,6 +167,10 @@ function syncAnalyticsConsent(kind, preference) {
     }
   }
   window.__mpAnalyticsConsent = granted;
+  // Google's own off switch: after a later "no", the GA4 already loaded on this
+  // page records nothing more, not even cookieless page views. An event it had
+  // already queued may still go out.
+  window['ga-disable-' + GA4_ID] = !granted;
   if (granted) loadAnalytics();
 }
 // The last object among a callback's arguments: onPreferenceChange may pass

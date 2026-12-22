@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {consentScript, currentPreferences} from './consent.ts';
+import {consentScript, currentPreferences, GA4_ID} from './consent.ts';
 import {DOWNLOAD_EVENT, trackFilterDownload} from '../components/FilterBuilder/track.ts';
 
 /**
@@ -9,7 +9,15 @@ import {DOWNLOAD_EVENT, trackFilterDownload} from '../components/FilterBuilder/t
  * with a fake document and a fake iubenda. GA4's gtag is the script's own
  * (it pushes to dataLayer), so a sent download event shows up there.
  */
-type Pref = {consent?: boolean; purposes?: Record<string, boolean>} | undefined;
+type Pref =
+  | {
+      consent?: boolean;
+      purposes?: Record<string, boolean>;
+      uspr?: Record<string, boolean>;
+      timestamp?: string;
+      ccpa?: string;
+    }
+  | undefined;
 
 function loadPage(stored: Pref = undefined) {
   const appended: unknown[] = [];
@@ -180,6 +188,94 @@ test('a withdrawal and a later yes again turn the count back on', () => {
   p.iubenda.stored = ACCEPT;
   p.callbacks.onPreferenceChange(ACCEPT);
   assert.equal(p.download(), true);
+});
+
+/**
+ * What iubenda (1.112.0, 22 December 2026) really holds for a US visitor, read
+ * in a browser. `consent` alone can't tell them apart: it is false for someone
+ * who chose nothing and true for someone who switched off only the sale.
+ */
+const CHOSEN = '2026-12-22T00:10:44.544Z';
+const US_DEFAULT = {consent: false, ccpa: '1YN-', uspr: {s: true, sh: true, adv: true}};
+const US_REJECT_ALL = {timestamp: CHOSEN, consent: false, ccpa: '1YY-', uspr: {s: false, sh: false, adv: false}};
+const US_ACCEPT_ALL = {timestamp: CHOSEN, consent: true, ccpa: '1YY-', uspr: {s: true, sh: true, adv: true}};
+const US_OPT_OUTS: Array<[string, NonNullable<Pref>]> = [
+  ['reject all', US_REJECT_ALL],
+  ['the Global Privacy Control signal, with no choice made', {consent: false, ccpa: '1YN-', uspr: {s: false, sh: false, adv: false}}],
+  ['only the sale switched off', {timestamp: CHOSEN, consent: true, ccpa: '1YN-', uspr: {s: false, sh: true, adv: true}}],
+  ['only the sharing switched off', {timestamp: CHOSEN, consent: true, ccpa: '1YN-', uspr: {s: true, sh: false, adv: true}}],
+  ['only targeted advertising switched off', {timestamp: CHOSEN, consent: true, ccpa: '1YN-', uspr: {s: true, sh: true, adv: false}}],
+];
+
+test('US visitor who made no choice: GA4 loads and the download is counted', () => {
+  const p = loadPage(US_DEFAULT);
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assert.equal(p.page.__mpAnalyticsLoaded, true);
+  assert.equal(p.page['ga-disable-' + GA4_ID], false);
+  assert.equal(p.appended.length, 1);
+  assert.equal(p.download(), true);
+});
+
+for (const [how, optedOut] of US_OPT_OUTS) {
+  test(`US opt-out by ${how}: GA4 never loads on the next page and nothing is sent`, () => {
+    const p = loadPage(optedOut);
+    p.callbacks.onPreferenceExpressedOrNotNeeded();
+    assert.equal(p.page.__mpAnalyticsLoaded, undefined);
+    assert.equal(p.appended.length, 0);
+    assert.equal(p.download(), false);
+  });
+
+  test(`US opt-out by ${how}, after the page was counted: GA4 is switched off at once`, () => {
+    const p = loadPage(US_DEFAULT);
+    p.callbacks.onPreferenceExpressedOrNotNeeded();
+    assert.equal(p.download(), true);
+    p.iubenda.stored = optedOut;
+    p.callbacks.onPreferenceExpressed(optedOut);
+    p.callbacks.onPreferenceExpressedOrNotNeeded();
+    assert.equal(p.page['ga-disable-' + GA4_ID], true);
+    assert.equal(p.download(), false);
+    assert.equal(p.downloadEvents().length, 1);
+  });
+}
+
+test('US visitor who opts back in is counted again', () => {
+  const p = loadPage(US_REJECT_ALL);
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assert.equal(p.download(), false);
+  p.iubenda.stored = US_ACCEPT_ALL;
+  p.callbacks.onPreferenceExpressed(US_ACCEPT_ALL);
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assert.equal(p.page['ga-disable-' + GA4_ID], false);
+  assert.equal(p.download(), true);
+});
+
+test('a recorded refusal stays a no even with every US switch on', () => {
+  const p = loadPage({...US_DEFAULT, timestamp: CHOSEN});
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assert.equal(p.page.__mpAnalyticsLoaded, undefined);
+  assert.equal(p.download(), false);
+});
+
+test('a stored Measurement refusal beats the US default, and a US opt-out beats a stored Measurement yes', () => {
+  for (const stored of [{...US_DEFAULT, ...WITHDRAWN}, {...US_REJECT_ALL, ...ACCEPT}]) {
+    const p = loadPage(stored);
+    p.callbacks.onPreferenceExpressedOrNotNeeded();
+    assert.equal(p.page.__mpAnalyticsLoaded, undefined);
+    assert.equal(p.download(), false);
+  }
+});
+
+test('EU withdrawal after the page was counted: GA4 is switched off, and a later yes turns it on', () => {
+  const p = loadPage();
+  p.iubenda.stored = ACCEPT;
+  p.callbacks.onPreferenceExpressedOrNotNeeded(ACCEPT);
+  assert.equal(p.page['ga-disable-' + GA4_ID], false);
+  p.iubenda.stored = WITHDRAWN;
+  p.callbacks.onPreferenceExpressed(WITHDRAWN);
+  assert.equal(p.page['ga-disable-' + GA4_ID], true);
+  p.iubenda.stored = ACCEPT;
+  p.callbacks.onPreferenceExpressed(ACCEPT);
+  assert.equal(p.page['ga-disable-' + GA4_ID], false);
 });
 
 test('currentPreferences reads iubenda safely', () => {
