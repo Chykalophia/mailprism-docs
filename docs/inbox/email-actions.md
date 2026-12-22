@@ -92,9 +92,10 @@ conversation:
 |--------|--------------|
 | **Nudge Them** | Start an automated follow-up sequence to the recipient. Its dropdown also offers **Remind Me**. |
 
-AI-written follow-ups are **coming soon**: follow-ups are sent from built-in message
-templates for now. A few accounts that switched AI follow-ups on earlier still see
-**AI Instant Nudge** in the dropdown.
+AI-written follow-ups are **coming soon**: for now, **Nudge Them** here sends MailPrism's
+built-in messages, and a rule can send
+**[your own message](../tracking/nudges-and-reminders.md#send-your-own-message)**. A few
+accounts that switched AI follow-ups on earlier still see **AI Instant Nudge** in the dropdown.
 
 → Details: **[Nudges & reminders](../tracking/nudges-and-reminders.md)**
 

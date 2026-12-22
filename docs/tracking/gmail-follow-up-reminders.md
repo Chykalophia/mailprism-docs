@@ -173,7 +173,8 @@ running reminder and nudge, open **Settings → Nudge Flows**.
   in Gmail.
 - **Nudge Them writes as you.** It sends to the first address in the email's **To**
   line, from your Gmail account, using MailPrism's built-in follow-up messages. If
-  you'd rather write the follow-up yourself, start with **Remind Me**.
+  you'd rather write each follow-up yourself, start with **Remind Me**. A rule can
+  also send **[your own message](./nudges-and-reminders.md#send-your-own-message)**.
 - **A rule can start them too.** The **Start Nudge Flow** and **Start Reminder
   Flow** actions start one on every email a rule picks. See the
   **[Actions reference](../rules/actions.md)**.

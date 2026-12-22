@@ -32,8 +32,8 @@ this from the dropdown.
 
 Every email has a **Nudge** split-button:
 
-- **Click the main button** to start a nudge with the auto-detected flow and your
-  default settings.
+- **Click the main button** to start a nudge with the auto-detected flow and
+  MailPrism's built-in timing and tone.
 - **Click the chevron** to open the menu and choose exactly what you want:
   - **Nudge Them** — start a recipient follow-up right away.
   - **Remind Me** — start a self-reminder right away.
@@ -64,9 +64,11 @@ Whether you use the quick setup popup or a saved template, a flow has these sett
 | **Tone** | Which built-in follow-up message is sent: **Professional**, **Friendly**, **Casual**, **Formal**, or **Urgent** |
 | **Max follow-ups** | The most messages this flow will ever send — **1–5** in the quick setup popup, up to **10** in a saved flow template (depending on your plan) — so you're never pushy |
 
-:::info Follow-ups use built-in templates
-Scheduled follow-ups are sent from MailPrism's built-in messages for the tone you
-pick. AI-written scheduled follow-ups are **coming soon** — the quick setup popup's
+:::info Follow-ups are built-in messages or your own
+A nudge you start on an email sends MailPrism's built-in messages for the tone you
+pick. A nudge that a rule starts from a saved flow template can send
+[your own message](#send-your-own-message).
+AI-written scheduled follow-ups are **coming soon** — the quick setup popup's
 **AI-generated messages** switch doesn't change what's sent yet. Only **AI Instant
 Nudge** writes its message with AI.
 :::
@@ -142,16 +144,35 @@ Taking the label off yourself ends the nudge, whether it's running or paused.
 
 ## Saved flow templates
 
-If you reuse the same timing again and again, save it as a **flow template** under
+To have rules start nudges with your own timing or wording, save a **flow template** under
 **Settings → Nudge Flows → Flow Templates**. A template stores a name, a flow type
 (Nudge Them or Remind Me), and its full configuration.
 
-- Mark one template per type as your **default**, so the plain **Nudge** button uses it.
+- A rule's **Start Nudge Flow** or **Start Reminder Flow** action starts the template you
+  choose. The **Nudge** button on an email doesn't use templates, not even the one marked
+  **Default**: it uses the built-in timing and messages, or what you set in the quick setup popup.
 - Edit or delete templates any time (you can't delete the default until you unset it).
 
 The template editor's **Stop Conditions** card shows **Stop when they reply** as
 **Always on**: every nudge ends when a new message comes in, so there's nothing to
 switch. Archiving never stops a nudge. See [When a nudge stops](#when-a-nudge-stops).
+
+### Send your own message
+
+You can write the follow-ups yourself, on every plan:
+
+1. Under **Settings → Nudge Flows → Flow Templates**, click **Create Template**, name it,
+   and keep the **Nudge Them** flow type.
+2. In each follow-up, set **Message Type** to **Static Template** and write your text in
+   **Message Template**. The **Variables** button adds details such as `{{firstName}}`,
+   `{{subject}}` or `{{myName}}`. No signature is added, so sign off in the text.
+3. Click **Create Template** at the top to save it.
+4. In **Rules → Create Rule**, switch to **Rule builder**. Set conditions that match only
+   the emails you want followed up, and set **Run this rule on** to **Sent mail only**.
+5. Add the **Start Nudge Flow** action, choose your template, and save the rule.
+
+The other message types, **AI Generated**, **AI Template** and **Custom AI Instructions**,
+don't write with AI yet. A follow-up set to one of them sends the built-in message for its tone.
 
 ## Global settings
 
@@ -167,7 +188,7 @@ whole account:
 |---------|--------------|
 | **Enable nudge flows** | Master switch for automatic follow-ups |
 | **Stop on reply** | Shown as **Always on** — a running nudge always stops as soon as someone else writes on the thread. You can't turn it off. |
-| **AI-written follow-ups** | Shown as **Coming soon**. Follow-ups are sent from built-in message templates today. |
+| **AI-written follow-ups** | Shown as **Coming soon**. Today, follow-ups are built-in messages, or your own when a rule starts a flow template. |
 
 ## Related
 

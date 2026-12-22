@@ -131,7 +131,7 @@ export const RULES = [
   { name: "Block cold outreach", description: "Archive unsolicited sales pitches and label them", enabled: true },
   { name: "Newsletters → Read Later", description: "Skip the inbox for newsletters and digests", enabled: true },
   { name: "Invoices & receipts → Finance", description: "Label and forward billing mail to finance@", enabled: true },
-  { name: "Follow-up nudge after 3 days", description: "Draft a follow-up in your voice when nobody replies", enabled: true },
+  { name: "Follow up after 3 days", description: "Label a proposal email when it has waited 3 days for my reply", enabled: true },
   { name: "Urgent from VIP clients", description: "Star and mark important", enabled: true },
   { name: "Calendar invites → Meetings", description: "Label meeting requests", enabled: true },
   { name: "Recruiter spam", description: "Trash recruiter cold emails", enabled: false },
@@ -145,7 +145,7 @@ const E = [
   [26, 2, "The Weekly Pixel — Issue #214", "The Weekly Pixel <hello@weeklypixel.news>", ["apply_label:Read Later", "archive", "mark_read"], "Newsletter", "Recurring design newsletter. No action required.", true],
   [41, 3, "Receipt for your payment to Cloudnest Hosting", "Cloudnest Billing <billing@cloudnest.host>", ["apply_label:Finance", "forward:finance@northwind.studio"], "Receipt", "Payment receipt — routed to finance.", true],
   [58, 0, "Contract renewal: can we lock pricing before Friday?", "Marcus Bell <marcus.bell@halcyonfreight.com>", ["assign_tracking_label:Needs Response"], "Client", "Renewal decision with a Friday deadline; direct pricing question.", true],
-  [77, 4, "Proposal: Sparrow & Finch storefront rebuild", "Olivia Chen <olivia@sparrowandfinch.com>", ["draft_reply"], "Follow-up", "No reply in 3 days. Drafted a friendly follow-up in your writing style.", true],
+  [77, 4, "Proposal: Sparrow & Finch storefront rebuild", "Olivia Chen <olivia@sparrowandfinch.com>", ["apply_label:Follow up"], "Follow-up", "No reply from you in 3 days, so it was labeled Follow up.", true],
   [96, 5, "Staging build failing on checkout step", "Tomás Herrera <tomas@meridianlabs.dev>", ["star", "mark_important"], "Urgent", "Production-impacting issue reported by a VIP client.", true],
   [130, 1, "Partnership opportunity — 10x your leads", "Ava Sinclair <ava@growthpilot.agency>", ["archive", "apply_label:Cold Outreach"], "Cold Outreach", "Generic outreach template with tracking pixels; no relationship.", true],
   [171, 6, "Invitation: Fernwood rebrand kickoff", "Hannah Lindqvist <hannah@fernwoodcoffee.com>", ["apply_label:Meetings"], "Meeting", "Calendar invitation for a project kickoff.", true],
@@ -153,7 +153,7 @@ const E = [
   [265, 3, "Invoice #NW-2291 approved — need your W-9", "Dev Okafor <dev@cobaltandpine.co>", ["apply_label:Finance"], "Billing", "Invoice approval thread — finance related.", true],
   [340, 0, "Dashboard handoff — two quick questions", "Elena Sokolova <elena@brightline-analytics.com>", ["assign_tracking_label:Needs Response"], "Client", "Two numbered questions addressed to Jordan.", true],
   [410, 1, "Hiring? We place senior React devs in 48h", "Noah Price <noah@talentbridge-recruit.com>", ["archive", "apply_label:Cold Outreach"], "Cold Outreach", "Recruiting agency cold pitch.", true],
-  [530, 4, "Following up on our discovery call", "Rafael Duarte <rafael@keystonerealty.com>", ["draft_reply"], "Follow-up", "Drafted a follow-up nudge — awaiting your approval.", true],
+  [530, 4, "Following up on our discovery call", "Rafael Duarte <rafael@keystonerealty.com>", ["apply_label:Follow up"], "Follow-up", "No reply from you in 3 days, so it was labeled Follow up.", true],
   [700, 2, "Your weekly analytics report", "Brightline Reports <reports@brightline-analytics.com>", ["mark_read", "archive"], "Notification", "Automated weekly report.", true],
   [890, 5, "NDA redlines attached", "Grace Whitfield <grace@ashgrovelegal.com>", ["star"], "Legal", "Legal document awaiting review.", true],
 ];
@@ -215,13 +215,13 @@ export const aiInsights = [
     metadata: { aiCardType: "blocked", emailSubject: "Partnership opportunity — 10x your leads", emailFrom: "Ava Sinclair · GrowthPilot", confidence: 0.95 } }),
 ];
 export const bellNotifications = [
-  N(20, { category: "response_tracking", priority: "high", title: "Nudge ready for Olivia Chen", message: "No reply in 3 days. A nudge in your voice is ready.", createdAt: iso(14), actionUrl: "/mail/replies", actionLabel: "Review draft" }),
+  N(20, { category: "response_tracking", title: "Tracked email auto-resolved", message: "A tracked email was trashed and automatically resolved per your settings.", createdAt: iso(14), actionUrl: "/dashboard?tab=tracking" }),
   N(21, { category: "ai_insight", title: "3 emails need your response", message: "Priya, Marcus and Elena are waiting on you.", createdAt: iso(38), actionUrl: "/mail/replies", actionLabel: "Open Replies" }),
   N(23, { category: "response_tracking", title: "Marcus Bell replied", message: "Moved from Awaiting Reply to Needs Response.", createdAt: iso(64) }),
   N(22, { category: "rule_execution", title: "12 cold emails blocked today", message: "\"Block cold outreach\" kept them out of your inbox.", createdAt: iso(72), actionUrl: "/dashboard/rule-logs", actionLabel: "View log" }),
   N(24, { category: "digest", title: "Your daily digest is ready", message: "48 processed · 31 auto-organized · 1h 20m saved.", createdAt: iso(300), isRead: true, actionUrl: "/analytics", actionLabel: "See analytics" }),
   N(25, { category: "ai_insight", title: "Newsletters cleaned up", message: "7 newsletters moved to Read Later.", createdAt: iso(420), isRead: true }),
-  N(26, { category: "product_update", title: "New: AI drafts in your voice", message: "Follow-ups now match how you write to each contact.", createdAt: iso(60 * 26), isRead: true }),
+  N(26, { category: "product_update", title: "New: AI drafts in your voice", message: "AI-written replies can now follow your own writing style.", createdAt: iso(60 * 26), isRead: true }),
 ];
 aiInsights.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 bellNotifications.sort((a, b) => b.createdAt.localeCompare(a.createdAt));

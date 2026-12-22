@@ -217,7 +217,11 @@ shows, and the nudges stop when they reply. To see every running nudge, open
 - **Some emails never get one.** MailPrism won't nudge a no-reply or automated
   address, and sends at most 3 automatic replies and follow-ups to any one
   address in 24 hours.
-- **Not AI-written.** Follow-ups come from the built-in messages. The
+- **You can use your own words.** Write them in a flow template, and let a rule
+  start it on the emails you send. The **Nudge** button itself sends the built-in
+  messages. See
+  **[Send your own message](./nudges-and-reminders.md#send-your-own-message)**.
+- **Not AI-written.** Follow-ups are built-in messages, or your own from a rule. The
   **AI-generated messages** switch in **Quick Nudge Setup** doesn't change that
   today: **Settings → Nudge Flows** lists AI-written follow-ups as not available
   yet.
@@ -230,7 +234,7 @@ For every setting, see **[Nudges and reminders](./nudges-and-reminders.md)**.
 
 | | Gmail, by hand | MailPrism's Nudge Them |
 |---|---|---|
-| Who writes it | You, each time | MailPrism's built-in messages, in the tone you pick |
+| Who writes it | You, each time | MailPrism's built-in messages, in the tone you pick, or your own from a rule |
 | When it goes | When you send it, or a time you schedule | On the schedule you set, up to 5 follow-ups |
 | If they reply | A scheduled nudge isn't held back, as far as Google's help says | The nudges stop by themselves |
 | Who gets it | Whoever you address | The first person on the **To** line |
