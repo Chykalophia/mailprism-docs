@@ -174,17 +174,34 @@ function iubendaCookie(suffix) {
     return null;
   }
 }
-// iubenda's cookies are shared with mailprism.ai. Read them now, before its own
-// script can drop a refusal made there. A choice made under US law has a
-// 'consent' value, and its opt-outs are in the second cookie; an EU choice has
-// only purposes.
-(function () {
+// iubenda's cookies are shared with mailprism.ai, so they hold a choice made
+// there or in another tab. A choice made under US law has a 'consent' value, and
+// its opt-outs are in the second cookie; an EU choice has only purposes.
+function rememberSharedChoice() {
   var choice = iubendaCookie('');
   if (choice && 'consent' in choice) {
     choice = {timestamp: choice.timestamp, consent: choice.consent, uspr: iubendaCookie('-uspr')};
   }
   rememberChoice(choice);
-})();
+}
+// Now, before iubenda's own script can drop a refusal made there.
+rememberSharedChoice();
+// Whatever iubenda reports, a remembered refusal means no, and so does the
+// browser's Global Privacy Control signal, which iubenda applies only in the
+// US, unless the visitor accepted Measurement here.
+function refusalHolds(purposes) {
+  if (lastRefusal() !== null) return true;
+  return !!window.navigator && navigator.globalPrivacyControl === true &&
+    !(purposes && purposes['4'] === true);
+}
+function allowAnalytics(granted) {
+  window.__mpAnalyticsConsent = granted;
+  // Google's own off switch: after a later "no", the GA4 already loaded on this
+  // page records nothing more, not even cookieless page views. An event it had
+  // already queued may still go out.
+  window['ga-disable-' + GA4_ID] = !granted;
+  if (granted) loadAnalytics();
+}
 // The visitor's current choice, kept for page events (analytics/events.ts):
 // a later "no" turns them off even though GA4 stays loaded. Every callback
 // iubenda documents for a choice, a change of it or a rejection lands here, so
@@ -201,9 +218,6 @@ function iubendaCookie(suffix) {
 // __mpConsentExpressed tells analytics/events.ts that iubenda held a preference
 // (passed or stored, its US default included), so one it can't read at event
 // time means no, not "none needed".
-// Whatever iubenda reports, a remembered refusal means no, and so does the
-// browser's Global Privacy Control signal, which iubenda applies only in the
-// US, unless the visitor accepted Measurement here.
 function syncAnalyticsConsent(kind, preference) {
   var pref = preference && typeof preference === 'object' ? preference : null;
   var stored = currentPreferences(window);
@@ -225,18 +239,21 @@ function syncAnalyticsConsent(kind, preference) {
   }
   rememberChoice(pref);
   rememberChoice(stored);
-  if (lastRefusal() !== null) granted = false;
-  var purposes = (stored || pref || {}).purposes;
-  if (window.navigator && navigator.globalPrivacyControl === true && !(purposes && purposes['4'] === true)) {
-    granted = false;
-  }
-  window.__mpAnalyticsConsent = granted;
-  // Google's own off switch: after a later "no", the GA4 already loaded on this
-  // page records nothing more, not even cookieless page views. An event it had
-  // already queued may still go out.
-  window['ga-disable-' + GA4_ID] = !granted;
-  if (granted) loadAnalytics();
+  allowAnalytics(granted && !refusalHolds((stored || pref || {}).purposes));
 }
+// iubenda tells an open page nothing about a refusal made in another tab, here
+// or on mailprism.ai, or a privacy signal switched on since. So look again when
+// the visitor comes back to the page, by the Back button too, and when another
+// tab saves a refusal. This only ever switches off: a yes given elsewhere counts
+// from the next page load.
+function recheckRefusal() {
+  rememberSharedChoice();
+  if (refusalHolds((currentPreferences(window) || {}).purposes)) allowAnalytics(false);
+}
+window.addEventListener('focus', recheckRefusal);
+window.addEventListener('pageshow', recheckRefusal);
+window.addEventListener('storage', recheckRefusal);
+document.addEventListener('visibilitychange', recheckRefusal);
 // The last object among a callback's arguments: onPreferenceChange may pass
 // the previous choice before the new one.
 function lastPreference(args) {

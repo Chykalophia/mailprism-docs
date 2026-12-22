@@ -32,7 +32,10 @@ function loadPage(stored: Pref = undefined, browser: Browser = {}) {
   const storage = browser.storage ?? new Map<string, string>();
   const cookie = (name: string, value: unknown) =>
     value ? [`${name}=${encodeURIComponent(JSON.stringify(value))}`] : [];
+  const listeners: Record<string, () => void> = {};
+  const addEventListener = (type: string, listener: () => void) => { listeners[type] = listener; };
   const page: Record<string, any> = {
+    addEventListener,
     navigator: {globalPrivacyControl: browser.gpc},
     localStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
@@ -40,11 +43,15 @@ function loadPage(stored: Pref = undefined, browser: Browser = {}) {
       removeItem: (key: string) => storage.delete(key),
     },
     document: {
-      cookie: [
-        'theme=dark',
-        ...cookie(`_iub_cs-${IUBENDA_POLICY_ID}-uspr`, browser.usprCookie),
-        ...cookie(`_iub_cs-${IUBENDA_POLICY_ID}`, browser.choiceCookie),
-      ].join('; '),
+      addEventListener,
+      // Read afresh each time, as a browser does: another tab may change them.
+      get cookie() {
+        return [
+          'theme=dark',
+          ...cookie(`_iub_cs-${IUBENDA_POLICY_ID}-uspr`, browser.usprCookie),
+          ...cookie(`_iub_cs-${IUBENDA_POLICY_ID}`, browser.choiceCookie),
+        ].join('; ');
+      },
       createElement: () => ({}),
       head: {appendChild: (el: unknown) => appended.push(el)},
     },
@@ -59,7 +66,7 @@ function loadPage(stored: Pref = undefined, browser: Browser = {}) {
   const downloadEvents = () =>
     page.dataLayer.filter((args: unknown[]) => args[0] === 'event' && args[1] === DOWNLOAD_EVENT);
   const download = () => trackFilterDownload(2, page as never);
-  return {page, callbacks, iubenda, appended, downloadEvents, download};
+  return {page, callbacks, iubenda, listeners, appended, downloadEvents, download};
 }
 
 const ACCEPT = {consent: true, purposes: {'1': true, '4': true, '5': true}};
@@ -413,6 +420,77 @@ test('Global Privacy Control is not remembered once it is switched off', () => {
   assertCounted(visit({}, {storage}), true);
 });
 
+/** What the browser fires in an open page when the visitor comes back to it, or another tab saves a refusal. */
+const LOOK_AGAIN = ['focus', 'pageshow', 'visibilitychange', 'storage'];
+
+/** iubenda's cookies as a choice made in another tab leaves them. */
+function chooseInAnotherTab(browser: Browser, {uspr, ccpa: _, ...choiceCookie}: NonNullable<Pref>) {
+  browser.choiceCookie = choiceCookie;
+  browser.usprCookie = uspr;
+}
+
+function assertSwitchedOff(p: ReturnType<typeof loadPage>) {
+  assert.equal(p.page.__mpAnalyticsLoaded, true); // it was counted before
+  assert.equal(p.page['ga-disable-' + GA4_ID], true);
+  assert.equal(p.download(), false);
+}
+
+const REFUSED_IN_ANOTHER_TAB: Array<[string, Pref, NonNullable<Pref>]> = [
+  ['US, reject all', US_DEFAULT, US_REJECT_ALL],
+  ['US, only the sale', US_DEFAULT, US_SALE_OFF],
+  ['EU, a yes withdrawn', {timestamp: CHOSEN, purposes: EU_YES}, {...EU_REFUSED, timestamp: LATER}],
+];
+
+for (const event of LOOK_AGAIN) {
+  for (const [name, before, refusal] of REFUSED_IN_ANOTHER_TAB) {
+    test(`refused in another tab (${name}): the open page is switched off on ${event}, and stays off`, () => {
+      const browser: Browser = {storage: new Map<string, string>()};
+      const p = visit(before, browser);
+      assertCounted(p, true);
+      chooseInAnotherTab(browser, refusal);
+      p.listeners[event]();
+      assertSwitchedOff(p); // though iubenda still holds the old choice in this tab
+      p.callbacks.onPreferenceExpressedOrNotNeeded();
+      assertSwitchedOff(p);
+      assertCounted(visit(before, {storage: browser.storage}), false);
+    });
+  }
+
+  test(`Global Privacy Control switched on while a page is open: switched off on ${event}, unless Measurement was accepted`, () => {
+    for (const [stored, counted] of [[US_DEFAULT, false], [{}, false], [EU_ACCEPTED_LATER, true]] as const) {
+      const p = visit(stored, {});
+      assertCounted(p, true);
+      p.page.navigator.globalPrivacyControl = true;
+      p.listeners[event]();
+      if (counted) assertCounted(p, true);
+      else assertSwitchedOff(p);
+    }
+  });
+
+  test(`no refusal in another tab: on ${event} an open page stays as it was`, () => {
+    for (const elsewhere of [undefined, US_ACCEPT_ALL, EU_ACCEPTED_LATER]) {
+      for (const [stored, counted] of [[US_DEFAULT, true], [{}, true], [EU_REFUSED, false]] as const) {
+        const browser: Browser = {};
+        const p = visit(stored, browser);
+        if (elsewhere) chooseInAnotherTab(browser, elsewhere);
+        p.listeners[event]();
+        assertCounted(p, counted);
+      }
+    }
+  });
+}
+
+test('coming back before iubenda has loaded: a refusal keeps GA4 off, and nothing else is decided', () => {
+  const browser: Browser = {};
+  const p = loadPage(US_DEFAULT, browser);
+  p.listeners.pageshow();
+  assert.equal(p.page.__mpAnalyticsConsent, undefined);
+  chooseInAnotherTab(browser, US_REJECT_ALL);
+  p.listeners.focus();
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assertCounted(p, false);
+});
+
 test('storage that can be read but not written: a refusal still holds on its page, until a newer yes', () => {
   // An older refusal it still holds must not hide a newer one, or outlive a yes on this page.
   for (const held of [[], [['mp_analytics_refused_at', '1']]] as Array<Array<[string, string]>>) {
@@ -441,7 +519,11 @@ test('blocked storage and unreadable cookies break nothing, and a refusal still 
   assert.equal(p.page.__mpAnalyticsConsent, false);
 
   for (const value of ['%7Bbroken', '5', '']) {
-    const page: Record<string, any> = {document: {cookie: `_iub_cs-${IUBENDA_POLICY_ID}=${value}`}};
+    const addEventListener = () => {};
+    const page: Record<string, any> = {
+      addEventListener,
+      document: {addEventListener, cookie: `_iub_cs-${IUBENDA_POLICY_ID}=${value}`},
+    };
     page.window = page;
     vm.createContext(page);
     vm.runInContext(consentScript(), page); // no storage or navigator either
