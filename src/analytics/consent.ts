@@ -133,6 +133,53 @@ function loadAnalytics() {
   document.head.appendChild(ga);
 }
 var currentPreferences = (${currentPreferences.toString()});
+// A refusal holds in every country until a newer yes. iubenda alone forgets it:
+// on a first US visit it drops an EU choice, and outside the US it reports a US
+// opt-out as a yes, with the opt-out's own timestamp. So the time of the last
+// refusal is kept in this site's storage, or for this page if that is blocked.
+var REFUSED_KEY = 'mp_analytics_refused_at';
+var refusedAt = null;
+function lastRefusal() {
+  try {
+    var saved = localStorage.getItem(REFUSED_KEY);
+    refusedAt = saved === null ? null : Number(saved) || 0;
+  } catch (e) {}
+  return refusedAt;
+}
+// Only a choice the visitor made has a timestamp: iubenda's US default and the
+// Global Privacy Control signal have none, and are not remembered.
+function rememberChoice(choice) {
+  if (!choice || !choice.timestamp) return;
+  var at = Date.parse(choice.timestamp) || 0;
+  var last = lastRefusal();
+  if (!analyticsConsentGranted(choice)) refusedAt = Math.max(last || 0, at);
+  else if (last !== null && at > last) refusedAt = null;
+  else return;
+  try {
+    if (refusedAt === null) localStorage.removeItem(REFUSED_KEY);
+    else localStorage.setItem(REFUSED_KEY, String(refusedAt));
+  } catch (e) {}
+}
+function iubendaCookie(suffix) {
+  try {
+    var value = ('; ' + document.cookie).split('; _iub_cs-${IUBENDA_POLICY_ID}' + suffix + '=')[1];
+    var held = value ? JSON.parse(decodeURIComponent(value.split(';')[0])) : null;
+    return held && typeof held === 'object' ? held : null;
+  } catch (e) {
+    return null;
+  }
+}
+// iubenda's cookies are shared with mailprism.ai. Read them now, before its own
+// script can drop a refusal made there. A choice made under US law has a
+// 'consent' value, and its opt-outs are in the second cookie; an EU choice has
+// only purposes.
+(function () {
+  var choice = iubendaCookie('');
+  if (choice && 'consent' in choice) {
+    choice = {timestamp: choice.timestamp, consent: choice.consent, uspr: iubendaCookie('-uspr')};
+  }
+  rememberChoice(choice);
+})();
 // The visitor's current choice, kept for page events (analytics/events.ts):
 // a later "no" turns them off even though GA4 stays loaded. Every callback
 // iubenda documents for a choice, a change of it or a rejection lands here, so
@@ -149,6 +196,9 @@ var currentPreferences = (${currentPreferences.toString()});
 // __mpConsentExpressed tells analytics/events.ts that iubenda held a preference
 // (passed or stored, its US default included), so one it can't read at event
 // time means no, not "none needed".
+// Whatever iubenda reports, a remembered refusal means no, and so does the
+// browser's Global Privacy Control signal, which iubenda applies only in the
+// US, unless the visitor accepted Measurement here.
 function syncAnalyticsConsent(kind, preference) {
   var pref = preference && typeof preference === 'object' ? preference : null;
   var stored = currentPreferences(window);
@@ -167,6 +217,13 @@ function syncAnalyticsConsent(kind, preference) {
         (!pref || analyticsConsentGranted(pref)) &&
         (!stored || analyticsConsentGranted(stored));
     }
+  }
+  rememberChoice(pref);
+  rememberChoice(stored);
+  if (lastRefusal() !== null) granted = false;
+  var purposes = (stored || pref || {}).purposes;
+  if (window.navigator && navigator.globalPrivacyControl === true && !(purposes && purposes['4'] === true)) {
+    granted = false;
   }
   window.__mpAnalyticsConsent = granted;
   // Google's own off switch: after a later "no", the GA4 already loaded on this

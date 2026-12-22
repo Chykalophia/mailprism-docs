@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {consentScript, currentPreferences, GA4_ID} from './consent.ts';
+import {consentScript, currentPreferences, GA4_ID, IUBENDA_POLICY_ID} from './consent.ts';
 import {DOWNLOAD_EVENT, trackFilterDownload} from '../components/FilterBuilder/track.ts';
 
 /**
@@ -19,10 +19,32 @@ type Pref =
     }
   | undefined;
 
-function loadPage(stored: Pref = undefined) {
+/** What outlives a page: this site's storage, iubenda's cookies and the browser's privacy signal. */
+type Browser = {
+  storage?: Map<string, string>;
+  choiceCookie?: NonNullable<Pref>;
+  usprCookie?: Record<string, boolean>;
+  gpc?: boolean;
+};
+
+function loadPage(stored: Pref = undefined, browser: Browser = {}) {
   const appended: unknown[] = [];
+  const storage = browser.storage ?? new Map<string, string>();
+  const cookie = (name: string, value: unknown) =>
+    value ? [`${name}=${encodeURIComponent(JSON.stringify(value))}`] : [];
   const page: Record<string, any> = {
+    navigator: {globalPrivacyControl: browser.gpc},
+    localStorage: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, String(value)),
+      removeItem: (key: string) => storage.delete(key),
+    },
     document: {
+      cookie: [
+        'theme=dark',
+        ...cookie(`_iub_cs-${IUBENDA_POLICY_ID}-uspr`, browser.usprCookie),
+        ...cookie(`_iub_cs-${IUBENDA_POLICY_ID}`, browser.choiceCookie),
+      ].join('; '),
       createElement: () => ({}),
       head: {appendChild: (el: unknown) => appended.push(el)},
     },
@@ -196,9 +218,10 @@ test('a withdrawal and a later yes again turn the count back on', () => {
  * who chose nothing and true for someone who switched off only the sale.
  */
 const CHOSEN = '2026-12-22T00:10:44.544Z';
+const LATER = '2026-12-22T00:39:14.068Z';
 const US_DEFAULT = {consent: false, ccpa: '1YN-', uspr: {s: true, sh: true, adv: true}};
 const US_REJECT_ALL = {timestamp: CHOSEN, consent: false, ccpa: '1YY-', uspr: {s: false, sh: false, adv: false}};
-const US_ACCEPT_ALL = {timestamp: CHOSEN, consent: true, ccpa: '1YY-', uspr: {s: true, sh: true, adv: true}};
+const US_ACCEPT_ALL = {timestamp: LATER, consent: true, ccpa: '1YY-', uspr: {s: true, sh: true, adv: true}};
 const US_OPT_OUTS: Array<[string, NonNullable<Pref>]> = [
   ['reject all', US_REJECT_ALL],
   ['the Global Privacy Control signal, with no choice made', {consent: false, ccpa: '1YN-', uspr: {s: false, sh: false, adv: false}}],
@@ -293,6 +316,120 @@ test('EU withdrawal after the page was counted: GA4 is switched off, and a later
   p.iubenda.stored = ACCEPT;
   p.callbacks.onPreferenceExpressed(ACCEPT);
   assert.equal(p.page['ga-disable-' + GA4_ID], false);
+});
+
+/**
+ * One browser, several countries. iubenda reports a choice differently under
+ * each country's law, and drops an EU choice on a first US visit; these are the
+ * values it really returned for each step (1.112.0, 22 December 2026).
+ */
+const EU_YES = {'1': true, '2': true, '4': true};
+const EU_REFUSED = {timestamp: CHOSEN, purposes: {'1': true, '2': false, '4': false}};
+const EU_ACCEPTED_LATER = {timestamp: LATER, purposes: EU_YES};
+const US_SALE_OFF = {timestamp: CHOSEN, consent: true, ccpa: '1YN-', uspr: {s: false, sh: true, adv: true}};
+
+/** Opens a page where iubenda holds `stored`, and reports it as iubenda does on load. */
+function visit(stored: Pref, browser: Browser) {
+  const p = loadPage(stored, browser);
+  p.callbacks.onPreferenceExpressedOrNotNeeded(stored?.purposes ? stored : undefined);
+  if (stored?.purposes) p.callbacks.onPreferenceExpressed(stored);
+  return p;
+}
+
+function assertCounted(p: ReturnType<typeof loadPage>, counted: boolean) {
+  assert.equal(p.page.__mpAnalyticsLoaded, counted ? true : undefined);
+  assert.equal(p.page['ga-disable-' + GA4_ID], !counted);
+  assert.equal(p.download(), counted);
+}
+
+const REFUSED_THEN_ABROAD: Array<[string, NonNullable<Pref>, string, Pref]> = [
+  ['the EU', EU_REFUSED, 'the US', US_DEFAULT],
+  ['the EU', EU_REFUSED, 'Canada', {}],
+  ['the US (only the sale)', US_SALE_OFF, 'Canada', {timestamp: CHOSEN, consent: true}],
+  ['the US (only the sale)', US_SALE_OFF, 'the EU', {timestamp: CHOSEN, purposes: EU_YES}],
+  ['the US (reject all)', US_REJECT_ALL, 'Canada', {timestamp: CHOSEN, consent: false}],
+];
+
+for (const [from, refusal, to, reported] of REFUSED_THEN_ABROAD) {
+  test(`refused in ${from}, then a visit from ${to}: still not counted, on every page`, () => {
+    const browser = {storage: new Map<string, string>()};
+    assertCounted(visit(refusal, browser), false);
+    assertCounted(visit(reported, browser), false);
+    assertCounted(visit(reported, browser), false);
+  });
+
+  test(`refused on mailprism.ai in ${from}, then a first help page from ${to}: not counted`, () => {
+    // iubenda's cookies are shared by both sites; `consent` marks a choice under US law.
+    const {uspr, ccpa: _, ...choiceCookie} = refusal;
+    const browser = {storage: new Map<string, string>(), choiceCookie, usprCookie: uspr};
+    assertCounted(visit(reported, browser), false);
+    // iubenda has dropped the cookie by the next page.
+    assertCounted(visit(reported, {storage: browser.storage}), false);
+  });
+}
+
+test('a yes given after a refusal counts again, wherever it is given', () => {
+  for (const yes of [EU_ACCEPTED_LATER, US_ACCEPT_ALL]) {
+    const browser = {storage: new Map<string, string>()};
+    assertCounted(visit(EU_REFUSED, browser), false);
+    const p = visit(US_DEFAULT, browser);
+    assertCounted(p, false);
+    p.iubenda.stored = yes;
+    p.callbacks.onPreferenceExpressed(yes);
+    assertCounted(p, true);
+    assertCounted(visit(yes, browser), true);
+    assert.equal(browser.storage.size, 0);
+  }
+});
+
+test('an EU yes given after a US opt-out counts, though the opt-out cookie is still there', () => {
+  const browser = {
+    storage: new Map<string, string>(),
+    choiceCookie: EU_ACCEPTED_LATER,
+    usprCookie: US_SALE_OFF.uspr,
+  };
+  assertCounted(visit(EU_ACCEPTED_LATER, browser), true);
+});
+
+test('no choice, or a yes, leaves nothing behind and is counted', () => {
+  for (const [stored, choiceCookie] of [[US_DEFAULT, undefined], [{}, undefined], [EU_ACCEPTED_LATER, EU_ACCEPTED_LATER]] as const) {
+    const storage = new Map<string, string>();
+    assertCounted(visit(stored, {storage, choiceCookie, usprCookie: US_DEFAULT.uspr}), true);
+    assert.equal(storage.size, 0);
+  }
+});
+
+test('Global Privacy Control means no in any country, unless the visitor accepted Measurement', () => {
+  const usWithSignal = {consent: false, uspr: {s: false, sh: false, adv: false}};
+  assertCounted(visit({}, {gpc: true}), false);
+  assertCounted(visit(undefined, {gpc: true}), false);
+  assertCounted(visit(usWithSignal, {gpc: true}), false);
+  assertCounted(visit(EU_ACCEPTED_LATER, {gpc: true}), true);
+});
+
+test('Global Privacy Control is not remembered once it is switched off', () => {
+  const storage = new Map<string, string>();
+  assertCounted(visit({}, {storage, gpc: true}), false);
+  assertCounted(visit({}, {storage}), true);
+});
+
+test('blocked storage and unreadable cookies break nothing, and a refusal still holds on its page', () => {
+  const blocked = () => { throw new Error('storage blocked'); };
+  const p = loadPage(US_DEFAULT);
+  p.page.localStorage = {getItem: blocked, setItem: blocked, removeItem: blocked};
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assert.equal(p.download(), true);
+  p.callbacks.onPreferenceExpressed(EU_REFUSED);
+  p.callbacks.onPreferenceExpressedOrNotNeeded();
+  assert.equal(p.page.__mpAnalyticsConsent, false);
+
+  for (const value of ['%7Bbroken', '5', '']) {
+    const page: Record<string, any> = {document: {cookie: `_iub_cs-${IUBENDA_POLICY_ID}=${value}`}};
+    page.window = page;
+    vm.createContext(page);
+    vm.runInContext(consentScript(), page); // no storage or navigator either
+    assert.equal(typeof page._iub.csConfiguration.callback, 'object');
+  }
 });
 
 test('currentPreferences reads iubenda safely', () => {
