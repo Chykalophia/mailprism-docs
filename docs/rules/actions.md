@@ -190,7 +190,7 @@ preview of exactly what will be sent:
 | **Custom…** | Opens **Advanced cleaning**: remove signatures, remove quoted text (or keep 1–3 prior replies), and clean the subject line. |
 
 None of these presets uses AI. AI cleaning, summaries and action items for forwarded
-emails are switched off right now, so a rule that had them on forwards without them. See
+emails are switched off right now. Rules that use them still forward, without the AI. See
 **[Billing → AI email cleanup](../account/billing.md#ai-email-cleanup)**.
 
 Like other schedulable actions, a forward can also have a **delay**.
