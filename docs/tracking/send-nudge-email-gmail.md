@@ -225,7 +225,7 @@ shows, and the nudges stop when they reply. To see every running nudge, open
   a rule. The **AI-generated messages** switch in **Quick Nudge Setup** doesn't
   change that today: **Settings → Nudge Flows** lists AI-written follow-ups as not
   available yet. Only **AI Instant Nudge**, which a few older accounts still have,
-  writes with AI.
+  writes with AI, and only while **AI Data Processing** is on.
 - **All off at once.** **Enable nudge flows** under **Settings → Nudge Flows**
   turns nudges on or off for your whole account.
 
