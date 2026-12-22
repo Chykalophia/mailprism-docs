@@ -196,12 +196,20 @@ function refusalHolds(purposes) {
 }
 function allowAnalytics(granted) {
   window.__mpAnalyticsConsent = granted;
-  // Google's own off switch: after a later "no", the GA4 already loaded on this
-  // page records nothing more, not even cookieless page views. An event it had
-  // already queued may still go out.
-  window['ga-disable-' + GA4_ID] = !granted;
   if (granted) loadAnalytics();
 }
+// Google's own off switch: after a later "no", the GA4 already loaded on this
+// page records nothing more, not even cookieless page views. An event it had
+// already queued may still go out. GA4 reads the switch at each event, so each
+// one looks for a refusal made elsewhere first, even on a page that stays in
+// view beside another window and so gets none of the events listed below.
+Object.defineProperty(window, 'ga-disable-' + GA4_ID, {
+  configurable: true,
+  get: function () {
+    if (window.__mpAnalyticsConsent) recheckRefusal();
+    return window.__mpAnalyticsConsent !== true;
+  }
+});
 // The visitor's current choice, kept for page events (analytics/events.ts):
 // a later "no" turns them off even though GA4 stays loaded. Every callback
 // iubenda documents for a choice, a change of it or a rejection lands here, so

@@ -266,10 +266,10 @@ for (const [how, optedOut] of US_OPT_OUTS) {
       () => p.callbacks.onConsentRejected(),
       () => p.callbacks.onPreferenceExpressedOrNotNeeded(),
     ]) {
-      p.page['ga-disable-' + GA4_ID] = false;
+      p.page.__mpAnalyticsConsent = true;
       report();
-      assert.equal(p.page['ga-disable-' + GA4_ID], true);
       assert.equal(p.page.__mpAnalyticsConsent, false);
+      assert.equal(p.page['ga-disable-' + GA4_ID], true);
       assert.equal(p.download(), false);
     }
     assert.equal(p.downloadEvents().length, 1);
@@ -431,6 +431,7 @@ function chooseInAnotherTab(browser: Browser, {uspr, ccpa: _, ...choiceCookie}: 
 
 function assertSwitchedOff(p: ReturnType<typeof loadPage>) {
   assert.equal(p.page.__mpAnalyticsLoaded, true); // it was counted before
+  assert.equal(p.page.__mpAnalyticsConsent, false); // read first: reading Google's switch looks again
   assert.equal(p.page['ga-disable-' + GA4_ID], true);
   assert.equal(p.download(), false);
 }
@@ -480,6 +481,27 @@ for (const event of LOOK_AGAIN) {
   });
 }
 
+for (const [name, before, refusal] of REFUSED_IN_ANOTHER_TAB) {
+  test(`refused in another window (${name}) beside a page that stays in view: off when GA4 next reads its switch`, () => {
+    const browser: Browser = {};
+    const p = visit(before, browser);
+    assertCounted(p, true);
+    chooseInAnotherTab(browser, refusal);
+    // No event reaches the page: Google's code reading the switch is all that happens.
+    assert.equal(p.page['ga-disable-' + GA4_ID], true);
+    assertSwitchedOff(p);
+  });
+}
+
+test("Google's switch is off until a choice allows Analytics, and reading it never turns Analytics on", () => {
+  const browser: Browser = {};
+  const p = loadPage(US_DEFAULT, browser);
+  assert.equal(p.page['ga-disable-' + GA4_ID], true);
+  chooseInAnotherTab(browser, US_ACCEPT_ALL);
+  assert.equal(p.page['ga-disable-' + GA4_ID], true);
+  assert.equal(p.page.__mpAnalyticsLoaded, undefined);
+});
+
 test('coming back before iubenda has loaded: a refusal keeps GA4 off, and nothing else is decided', () => {
   const browser: Browser = {};
   const p = loadPage(US_DEFAULT, browser);
@@ -496,11 +518,12 @@ test('storage that can be read but not written: a refusal still holds on its pag
   for (const held of [[], [['mp_analytics_refused_at', '1']]] as Array<Array<[string, string]>>) {
     const storage = new Map(held);
     storage.set = storage.delete = () => { throw new Error('quota exceeded'); };
-    const p = visit(US_DEFAULT, {storage, choiceCookie: EU_REFUSED});
+    const browser: Browser = {storage, choiceCookie: EU_REFUSED};
+    const p = visit(US_DEFAULT, browser);
     assertCounted(p, false);
     p.callbacks.onPreferenceExpressedOrNotNeeded();
     assertCounted(p, false);
-    p.iubenda.stored = EU_ACCEPTED_LATER;
+    p.iubenda.stored = browser.choiceCookie = EU_ACCEPTED_LATER; // iubenda saves it before it reports it
     p.callbacks.onPreferenceExpressed(EU_ACCEPTED_LATER);
     assertCounted(p, true);
     p.callbacks.onPreferenceExpressedOrNotNeeded();
