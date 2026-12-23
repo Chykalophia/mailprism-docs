@@ -185,8 +185,8 @@ find MailPrism, and choose **Remove access**.
 
 :::info What stays after you disconnect
 **Disconnect** in MailPrism deletes its copy of that account's mail and its reply tracking.
-Rule history, the activity log and some other records stay, for your plan's history or until you
-delete your MailPrism account. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists them.
+Rule history, the activity log and some other records stay, for your plan's history (or a paid team's,
+if that is longer) or until you delete your MailPrism account. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists them.
 :::
 
 :::warning Disconnecting stops automation

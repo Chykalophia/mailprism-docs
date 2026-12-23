@@ -45,9 +45,9 @@ into Calendar features. Full detail:
 :::note What MailPrism does on its own
 From the moment you connect Gmail, five **built-in filters** label and archive incoming
 newsletters, promotions, social notifications, receipts and updates, and cold outreach,
-so that mail skips your inbox but stays in Gmail under its label. Cold outreach and
-receipts need AI analysis, so those two act only on a plan that includes AI, with AI
-processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
+so that mail skips your inbox but stays in Gmail under its label. *Cold Email* and
+*Receipts & Updates* need AI analysis, so those two act only on a plan that includes AI,
+with AI processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
 Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
 a reply, and adds labels in Gmail only if you link or create them. Each starts switched
 on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
@@ -84,6 +84,7 @@ When AI is on (and your plan includes it — Personal and up):
 - **Rule history and the activity log** — each email's sender, recipients and subject, what
   your rules did, and AI results. They stay after you disconnect the Gmail account, for up to
   your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise.
+  If you belong to a paid team, the longer of your plan's and the team's history counts.
 - **Sent mail you asked it to learn from** — if you use **Learn from your sent mail**,
   MailPrism keeps a record of each sent email it analyzes: subject, recipients, date, greeting,
   sign-off, tone and length. It stays until you press **Forget** under **Forget what was

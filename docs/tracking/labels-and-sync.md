@@ -6,10 +6,9 @@ description: Turn Gmail labels into tracking labels, choose active or passive be
 
 # Tracking Labels & Sync
 
-Tracking labels let MailPrism organise follow-ups **using Gmail's own labels**, so your
-tracking is visible in Gmail too — not locked inside MailPrism. You choose which labels
-MailPrism treats as tracking labels, how each one behaves, and whether changes sync both
-ways.
+Tracking labels let MailPrism organise your follow-ups. Link one to a **Gmail label**, and
+your tracking is visible in Gmail too. You choose which labels MailPrism treats as tracking
+labels, how each one behaves, and whether changes sync both ways.
 
 You'll find these settings under **Settings → Tracking Labels**.
 

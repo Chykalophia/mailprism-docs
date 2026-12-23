@@ -105,13 +105,21 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
     assert.doesNotMatch(text, /applies MailPrism's tracking labels/i, path);
     assert.doesNotMatch(text, /minimum of \*\*90 days\*\*/i, path);
   }
-  for (const page of ['help/privacy-security.md', 'ai/privacy-and-consent.md']) {
+  const says = (page: string, words: RegExp) => {
     const doc = docs.find((d) => d.path.endsWith(page));
     assert.ok(doc, page);
-    assert.match(
-      doc.text,
-      /stay after you disconnect the Gmail account, for up to your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise/,
+    assert.match(doc.text, words, page);
+  };
+  const team = /If you belong to a paid team, the longer of your plan's and the team's history counts/;
+  for (const page of ['help/privacy-security.md', 'ai/privacy-and-consent.md']) {
+    says(
       page,
+      /stay after you disconnect the Gmail account, for up to your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise/,
     );
+    says(page, team);
+    says(page, /keeps a record of each sent email it analyzes: subject, recipients, date, greeting, sign-off, tone and length/);
   }
+  says('account/privacy-and-data.md', team);
+  says('rules/testing.md', /the email's subject and sender, whether it matched, and the AI's analysis if the rule uses AI\. The records stay until you delete your account/);
+  says('tracking/labels-and-sync.md', /Without a link, the label shows only in MailPrism/);
 });
