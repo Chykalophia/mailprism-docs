@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Billing & Plans
-description: Manage your subscription, view usage, update payment, find invoices, add-ons, and redeem a gift code.
+description: Manage your subscription, view usage, update payment, find invoices, and redeem a gift code.
 ---
 
 # Billing & Plans
@@ -214,23 +214,18 @@ record.
 
 ### AI email cleanup
 
-The **AI email cleanup** add-on runs an extra AI pass that tidies messy
-forwarded threads — long reply chains, wrapped emails, multi-hop forwards —
-before they reach your assistant. The card adapts to your situation:
+**AI email cleanup isn't available right now.** It's an extra AI pass over the
+emails that a rule forwards, to tidy long threads, add a summary or pull out action
+items. It's switched off for every account, including accounts with their own AI
+key, and you can't buy it.
 
-- **Free or Personal plan** — upgrade to **Pro or above** to unlock it (this
-  applies even if you've added your own AI key).
-- **Team or Enterprise on your own account, with your own Anthropic key (BYOK)** — you're already covered;
-  cleanup runs against your key and no add-on is needed.
-- **Pro or above, not yet enabled** — an **Enable** button starts checkout.
-- **Pro or above, already enabled** — shows the renewal date and a **Cancel at
-  period end** option.
+- **Your rules still work.** They forward without AI, with the cleaning you chose:
+  see **[Cleaning up what's forwarded](../rules/actions.md#cleaning-up-whats-forwarded)**.
+- **If your account already has the add-on**, its card on the Billing page says
+  whether it's running. If you pay for it, you can cancel it there at any time, also
+  while it's switched off.
 
-:::info Add-on pricing
-The add-on price is shown on the card itself and in the Stripe checkout, not
-here. See **[BYOK & AI keys](../ai/byok.md)** if you'd rather bring your own AI
-key.
-:::
+When the add-on can be bought, its card and price appear on the Billing page.
 
 ---
 
