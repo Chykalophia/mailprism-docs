@@ -1,11 +1,11 @@
 ---
 title: "How to Get AI Email Summaries in Gmail"
 sidebar_label: AI email summaries in Gmail
-description: "Get a short AI summary of your emails in Gmail: Gmail's own Summarize this email button, a one-line summary of each email waiting on you in MailPrism, or a summary forwarded to your assistant."
+description: "Get a short AI summary of your emails in Gmail: Gmail's own Summarize this email button, or a one-line summary of each email waiting on you in MailPrism."
 glance:
   time: 5 minutes
   plan: "Gmail: where Google offers it. MailPrism: a paid plan with AI on"
-  where: [Dashboard, Needs you, Rules]
+  where: [Dashboard, Needs you]
   app: /dashboard
   appLabel: Open Dashboard
 ---
@@ -22,9 +22,7 @@ you know which to open first.
 
 Gmail can summarize one thread at a time, if Google offers the feature on your
 account. MailPrism summarizes each email as it arrives and shows that line on
-your dashboard, for the conversations waiting on you. It can also forward an
-email with a short summary and its action items on top, to your assistant or to
-a second inbox. This page shows all three.
+your dashboard, for the conversations waiting on you. This page shows both.
 
 <Intro>
 <InShort>
@@ -33,9 +31,7 @@ a second inbox. This page shows all three.
 at the top, if your account has it.
 
 **In MailPrism:** open the **Dashboard**. Under **Needs you**, each email waiting
-on you shows a one-line AI summary under its subject. To send a summary to
-someone else, add **Forward Email** to a rule, choose **Custom…**, and turn on
-**Generate summary**.
+on you shows a one-line AI summary under its subject.
 
 </InShort>
 <BeforeYouStart>
@@ -49,9 +45,6 @@ someone else, add **Forward Email** to a rule, choose **Custom…**, and turn on
   with AI on, under **Settings → Privacy → AI Data Processing**. The Free plan
   has no AI, so it shows Gmail's preview text in place of a summary. A Free
   member of a paid team uses the team's AI.
-- For forwarded summaries: the **AI email cleanup** add-on, on Pro and above,
-  or, on Team or Enterprise, your own Anthropic key. See
-  **[Billing → AI email cleanup](../account/billing.md#ai-email-cleanup)**.
 
 </BeforeYouStart>
 </Intro>
@@ -92,9 +85,7 @@ With AI on, MailPrism's AI analyses each new email that reaches one of your AI
 rules and writes a short summary of it, along with whether it asks something of
 you. The default inbox rules MailPrism adds when you connect Gmail are AI rules,
 so this runs unless you've turned them off or another rule stopped the email
-first. You see those summaries on your dashboard. A rule that forwards mail can
-also put a short summary on top of each email it forwards, once you turn on
-**Generate summary** or **Use AI to clean tricky threads** in that rule.
+first. You see those summaries on your dashboard.
 
 <Steps id="mailprism">
 <Step
@@ -121,55 +112,12 @@ there are more, opens the full **Replies** page. Click a row to open that
 conversation.
 
 </Step>
-<Step app="/settings/forwarding" hint="Rules can forward only to verified addresses.">
-
-## Send summaries to an assistant or a second inbox
-
-A rule can forward emails with a short AI summary on top. First add the address
-under **Settings → Forwarding Rules → Add Address**, and enter the 6-digit code
-MailPrism emails to it. See
-**[Forward email to another address](../integrations/forwarding.md)**.
-
-Then go to **Rules → Create rule**, choose **Rule builder**, and add conditions
-for the emails to forward, such as **From (Email)** for one client. For every
-step, see
-**[How to auto-forward specific emails in Gmail](../integrations/auto-forward-specific-emails-gmail.md)**.
-
-</Step>
-<Step hint="These options are locked without the add-on or your own key.">
-
-## Turn on Generate summary
-
-Under **Actions**, add **Forward Email** and pick the verified address. Under the
-cleaning presets, choose **Custom…**, then turn on:
-
-- **Generate summary**: two or three sentences on the email, at the top.
-- **Extract action items**: a list of what the email asks for, under the summary.
-
-Or turn on **Use AI to clean tricky threads**, in the same box. It rewrites the
-whole forwarded email into sections: **Summary** first, then **Message**, then
-**Thread Context**, **Action Items** and **Key Points** where the email has them.
-With it on, the two switches above add nothing more: its own **Summary** and
-**Action Items** take their place.
-
-Save the rule with **Enabled** on. With **Generate summary** or **Use AI to
-clean tricky threads** on, each forwarded email then starts with **Summary**.
-With only **Generate summary** or **Extract action items**, what they write sits
-on top of the email itself.
-If AI can't run for an email, for example because AI processing is off in
-**Settings → Privacy → AI Data Processing** or the AI service fails, the email
-is still forwarded, cleaned without AI, so it may not start with **Summary**.
-If the AI options are locked, you need the AI email cleanup add-on on Pro or
-above, or your own Anthropic key on Team or Enterprise.
-
-</Step>
 </Steps>
 
 <DoneWhen>
 
 New emails waiting on you show a one-line summary under **Needs you** on your
-dashboard, and, if you set up the rule, each email it forwards arrives with a
-summary on top whenever AI can run for it.
+dashboard.
 
 </DoneWhen>
 
@@ -185,9 +133,9 @@ summary on top whenever AI can run for it.
 - **The dashboard isn't your whole inbox.** Only conversations waiting on you,
   or waiting on them for 3 days or more, are under **Needs you**. Newsletters and
   notifications stay off it.
-- **Forwarded summaries go out by email.** The summary goes to the address the
-  rule forwards to. Check the rule's conditions with a preview first; see
-  **[Testing rules](../rules/testing.md)**.
+- **No summary on forwarded emails.** A rule can forward an email to an assistant
+  or a second inbox, but it can't add an AI summary right now, because
+  **[AI email cleanup](../account/billing.md#ai-email-cleanup)** is switched off.
 - **In a reply, too.** A rule's reply template can include the AI summary of the
   email with `{ai_summary}`. See **[Email summaries](./summaries.md)**.
 - **Where your email goes.** MailPrism's own AI uses Google Gemini first and
@@ -198,16 +146,15 @@ summary on top whenever AI can run for it.
 
 ## Which way to use
 
-| | Gmail's Summarize this email | MailPrism's dashboard | MailPrism's forwarded summary |
-|---|---|---|---|
-| What's summarized | One whole thread, when you click | One email in each conversation waiting on you | Each email a rule forwards, with **Generate summary** or **Use AI to clean tricky threads** on |
-| Where you read it | At the top of the thread | Under **Needs you** on the dashboard | In the inbox you forward to |
-| Plan | Where Google offers it | A paid plan with AI on | The AI email cleanup add-on, or your own Anthropic key on Team or Enterprise |
+| | Gmail's Summarize this email | MailPrism's dashboard |
+|---|---|---|
+| What's summarized | One whole thread, when you click | One email in each conversation waiting on you |
+| Where you read it | At the top of the thread | Under **Needs you** on the dashboard |
+| Plan | Where Google offers it | A paid plan with AI on |
 
 To catch up on one long thread, Gmail's button is quickest, if you have it. To
 see at a glance what each waiting email is about, every morning, use MailPrism's
-dashboard. If an assistant handles some of your mail, forward it to them with a
-summary and action items on top.
+dashboard.
 
 ## Related guides
 

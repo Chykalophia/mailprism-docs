@@ -48,9 +48,9 @@ fails, your other key is tried next, and MailPrism's own AI only after both have
 |------------------|-------------------------|
 | Email classification and analysis in your rules, the **Preview Rule** card, manual **Analyze** on a single email, thread and reply detection, tracking-label decisions, contact categories, AI rule drafting, rule and category suggestions, smart filtering, AI replies and drafts, nudge follow-ups, summaries, writing-style analysis | Follow-up safety checks and contact **AI Fix** |
 
-The **[AI email cleanup](../account/billing.md#ai-email-cleanup)** pass is separate from
-this table: on the Team and Enterprise plans, an Anthropic key covers it
-directly — cleanup runs against your key, so you don't need the add-on.
+AI on the emails that your rules forward isn't in this table. That's
+**[AI email cleanup](../account/billing.md#ai-email-cleanup)**: cleaning, summaries and
+action items. It's switched off right now, also with your own key.
 
 :::info When MailPrism's AI steps in
 If your key fails (for example, it hits its own limit or is revoked), MailPrism tries

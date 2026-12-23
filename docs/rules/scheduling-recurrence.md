@@ -68,7 +68,7 @@ rule editor, click the **clock** icon next to an action to add a delay.
 The clock only appears on actions MailPrism can schedule — labels, read/unread,
 importance, archive, trash, and stars. Forwards, replies,
 drafts, notifications, unsubscribe, tracking actions, and nudge/reminder flows always
-run right away. The full list is in **[Actions → Which actions can be delayed](./actions.md#which-actions-can-be-delayed)**.
+run as soon as the rule matches. The full list is in **[Actions → Which actions can be delayed](./actions.md#which-actions-can-be-delayed)**.
 
 A delayed action waits a set amount of time before it runs:
 
