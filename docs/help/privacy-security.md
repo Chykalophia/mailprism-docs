@@ -43,18 +43,18 @@ into Calendar features. Full detail:
 **[What access MailPrism asks for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 :::note What MailPrism does on its own
-From the moment you connect Gmail, five **built-in filters** label and archive
-incoming newsletters, promotions, social notifications, receipts and updates, and cold
-outreach, so that mail skips your inbox but stays in Gmail under its label. Cold
-outreach and receipts need AI analysis, so those two act only on a plan that includes
-AI, with AI processing allowed. **Spam
-protection** moves mail it catches to Gmail's Spam, where Gmail deletes it after 30
-days. **Reply tracking** applies MailPrism's tracking labels. Each starts switched
+From the moment you connect Gmail, five **built-in filters** label and archive incoming
+newsletters, promotions, social notifications, receipts and updates, and cold outreach,
+so that mail skips your inbox but stays in Gmail under its label. *Cold Email* and
+*Receipts & Updates* need AI analysis, so those two act only on a plan that includes AI,
+with AI processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
+Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
+a reply, and adds labels in Gmail only if you link or create them. Each starts switched
 on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
-**Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking
-Labels**. Beyond that, MailPrism acts only through things you do in the app, rules you
-create, and features you turn on. Details:
-**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+**Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking Labels**.
+Beyond that, MailPrism acts only through things you do in the app, rules you create, and
+features you turn on. Details: **[What runs from the moment you
+connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
 ## AI consent
@@ -81,9 +81,19 @@ When AI is on (and your plan includes it — Personal and up):
   the message later; details such as sender, subject, date, and labels are kept until
   you disconnect that Gmail account or delete your account.
 - **AI results** — kept with your rule and action history.
+- **Rule history and the activity log** — each email's sender, recipients and subject, what
+  your rules did, and AI results. Activity log entries made up to 22 December 2026 can also
+  hold a short preview of the email. They stay after you disconnect the Gmail account, for up to
+  your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise.
+  If you belong to a paid team, the longer of your plan's and the team's history counts.
 - **Sent mail you asked it to learn from** — if you use **Learn from your sent mail**,
-  the analyzed sent emails are stored until you press **Forget what was learned**. See
+  MailPrism keeps a record of each sent email it analyzes: subject, recipients, date, greeting,
+  sign-off, tone and length. It stays until you press **Forget** under **Forget what was
+  learned**, clear your learning data, or delete your account. See
   **[Writing profiles](../ai/writing-profiles.md#learn-from-your-sent-mail)**.
+- **A few other records** — such as replies that rules or AI wrote, contacts and sender
+  statistics. Some stay until you delete your account. The
+  **[Privacy Policy](https://app.mailprism.ai/privacy)** lists each one and how long it's kept.
 
 Prefer your own provider account? **[BYOK](../ai/byok.md)** lets you bring your own
 OpenAI or Anthropic key. For exactly what's sent versus stored, see
@@ -117,8 +127,7 @@ Full walkthrough: **[Account & Security](../account/account-security.md)**.
 
 ## Your data, your controls
 
-- **Export your data** — download a copy of all your account data as JSON anytime
-  (GDPR). See
+- **Export your data** — download a copy of your main account data as JSON anytime. See
   **[Export your data](../account/privacy-and-data.md#export-your-data)**.
 - **Clear learning data** — permanently delete what MailPrism has learned (patterns,
   pending suggestions, learned writing-profile data). Accepted or dismissed suggestions
@@ -139,6 +148,6 @@ copy.
 ## Questions about data handling
 
 For specifics about data processing and your rights, see MailPrism's
-**[Privacy Policy](https://mailprism.ai/privacy)** and
+**[Privacy Policy](https://app.mailprism.ai/privacy)** and
 **[Terms of Service](https://mailprism.ai/terms)**, or email
 **[hello@mailprism.ai](mailto:hello@mailprism.ai)**.

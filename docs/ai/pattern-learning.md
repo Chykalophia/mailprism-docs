@@ -71,7 +71,7 @@ controls the whole feature. Turn it off and MailPrism stops watching your action
 entirely; the per-action toggles only apply while it's on.
 
 :::tip Managing your learning data
-The Privacy page also lets you **export** all your account data or **clear** what
+The Privacy page also lets you **export** your main account data or **clear** what
 MailPrism has learned at any time. Clearing keeps your activity log and sender
 corrections. See **[Privacy & Data](../account/privacy-and-data.md#your-data)**.
 :::

@@ -59,7 +59,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'Is my data safe with MailPrism?',
     answer:
-      "MailPrism connects through Google OAuth and never sees or stores your Google password, and your Gmail access tokens are stored encrypted. You can turn AI off at any time, export your account data as JSON, delete your account, or remove MailPrism's access from your Google account.",
+      "MailPrism connects through Google OAuth and never sees or stores your Google password, and your Gmail access tokens are stored encrypted. You can turn AI off at any time, export your main account data as JSON, delete your account, or remove MailPrism's access from your Google account.",
   },
 ];
 

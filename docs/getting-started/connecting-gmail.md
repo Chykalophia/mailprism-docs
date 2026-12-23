@@ -54,7 +54,8 @@ you create any rule:
 - **Spam protection, on.** It moves mail it catches, such as a fake follow-up from a
   stranger you never wrote to, to Gmail's **Spam**, where Gmail deletes it after
   30 days.
-- **Reply tracking, on.** It applies MailPrism's tracking labels.
+- **Reply tracking, on.** It shows in MailPrism which threads need a reply, and adds labels in
+  Gmail only if you link or create them. Without AI analysis, you choose which threads to track.
 
 Which filters can act depends on your plan. Promotions, social notifications and
 newsletters can be recognized from Gmail's own inbox tabs, so they can act on every
@@ -118,18 +119,19 @@ account is already connected elsewhere, disconnect it there first.
 
 ## Who can see an account you connect
 
-A Gmail account you connect goes into your own workspace (the oldest one you own,
-not one you joined as a member), and it starts out set to **Workspace**: everyone in
-that workspace gets **Read only** access to it unless you change that. They see its
-address and labels when they build a rule, and if they open a link to the account's
-page, they see the rules that use it and its recent rule activity. It doesn't appear
-in their own **Settings → Gmail Accounts** list, which shows only the accounts each
-person connected. On Free and Personal you're the only person in your workspace, so
-this only matters once you invite a teammate or an assistant on Pro or Team. To keep
-an account to yourself, open **Settings → Gmail Accounts**, click the account, and
-choose **Private** under **Visibility & Access**. Then only you and the people you add
-under **Individual Access** can see it. Only the person who connected an account can
-change this. More on sharing: **[Sharing an account](../account/gmail-connection.md#sharing-an-account-workspaces)**.
+A Gmail account you connect goes into your own workspace (the oldest one you own, not
+one you joined as a member), and it starts out set to **Workspace**: everyone in that
+workspace gets **Read only** access to it unless you change that. They can see its address,
+the rules that use it and its rule history, including each email's sender, recipients,
+subject and AI summary. Rules they make can also act on its mail. It doesn't
+appear in their own **Settings → Gmail Accounts** list, which shows only the accounts
+each person connected. On Free and Personal you're the only person in your workspace, so
+this only matters once you invite a teammate or an assistant on Pro or Team. To keep an
+account to yourself, open **Settings → Gmail Accounts**, click the account, and choose
+**Private** under **Visibility & Access**. Then only you and the people you add under
+**Individual Access** can see it. Only the person who connected an account can change
+this. More on sharing: **[Sharing an
+account](../account/gmail-connection.md#sharing-an-account-workspaces)**.
 
 ## Per-account sync
 
@@ -180,6 +182,11 @@ from Google as below. Turning an account's sync off never removes Google access.
 **[myaccount.google.com/permissions](https://myaccount.google.com/permissions)**,
 find MailPrism, and choose **Remove access**.
 
+:::info What stays after you disconnect
+Rule history, the activity log and some other records stay, for your plan's history (or a paid team's,
+if that is longer) or until you delete your MailPrism account. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists them.
+:::
+
 :::warning Disconnecting stops automation
 While an account is disconnected, its rules won't run. What happens next depends
 on how you disconnected:
@@ -204,7 +211,7 @@ on how you disconnected:
   can turn AI off at any time in **Settings → Privacy → AI Data Processing**. While
   it's off, nothing is sent for AI analysis. See
   **[AI privacy & consent](../ai/privacy-and-consent.md)**.
-- You can **export all your account data** (settings, rules, activity, and learning
+- You can **export your main account data** (settings, rules, activity, and some learning
   data, as JSON) in **Settings → Privacy → Data Management** — see
   **[Export your data](../account/privacy-and-data.md#export-your-data)**. You can
   **delete your account** from **[Account & Security](../account/account-security.md)**.

@@ -6,10 +6,9 @@ description: Turn Gmail labels into tracking labels, choose active or passive be
 
 # Tracking Labels & Sync
 
-Tracking labels let MailPrism organise follow-ups **using Gmail's own labels**, so your
-tracking is visible in Gmail too — not locked inside MailPrism. You choose which labels
-MailPrism treats as tracking labels, how each one behaves, and whether changes sync both
-ways.
+Tracking labels let MailPrism organise your follow-ups. Link one to a **Gmail label**, and
+your tracking is visible in Gmail too. You choose which labels MailPrism treats as tracking
+labels, how each one behaves, and whether changes sync both ways.
 
 You'll find these settings under **Settings → Tracking Labels**.
 
@@ -81,13 +80,14 @@ Custom on-reply actions can't be set up on this page. If a label already has the
 
 ## Bidirectional Gmail sync
 
-Because tracking labels map to **real Gmail labels**, changes flow both ways:
+Once a tracking label is linked to a **Gmail label**, changes flow both ways. Without a link,
+the label shows only in MailPrism.
 
 - **MailPrism → Gmail** — when MailPrism updates a thread's state, it applies or removes
-  the matching Gmail label. New tracking labels are created in Gmail for you.
+  the linked Gmail label.
 - **Gmail → MailPrism** — label a thread yourself in Gmail (or another client) and
   MailPrism picks it up. Run **Sync from Gmail** under **Maintenance** to import threads
-  that already carry a tracking label.
+  that already carry a linked label.
 
 ### Label exclusivity
 
