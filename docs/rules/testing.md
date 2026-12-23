@@ -43,6 +43,12 @@ You don't have to test against a batch. From a rule's **[Analytics](../analytics
 page, you can test one specific email against that one rule and get a detailed,
 condition-by-condition breakdown.
 
+:::info What a test keeps
+For each email you test this way, MailPrism keeps a record: the email's subject and sender,
+whether it matched, and the AI's analysis if the rule uses AI. The records stay until you
+delete your account.
+:::
+
 This is the fastest way to answer the question every rule-builder eventually asks:
 
 ## "Why didn't this match?"

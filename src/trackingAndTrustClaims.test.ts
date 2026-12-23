@@ -97,3 +97,29 @@ test('no page says a rule alert goes to the rule\u2019s author', () => {
   assert.doesNotMatch(page.text, /mailbox (the email|it) arrived in/);
   assert.match(page.text, /If a teammate's workspace rule matches mail in your mailbox, the alert comes to you, not to the teammate/);
 });
+
+test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
+  // The policy (app.mailprism.ai/privacy, sections 4 and 5) has the exact list.
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /all (of )?your account data/i, path);
+    assert.doesNotMatch(text, /applies MailPrism's tracking labels/i, path);
+    assert.doesNotMatch(text, /minimum of \*\*90 days\*\*/i, path);
+  }
+  const says = (page: string, words: RegExp) => {
+    const doc = docs.find((d) => d.path.endsWith(page));
+    assert.ok(doc, page);
+    assert.match(doc.text, words, page);
+  };
+  const team = /If you belong to a paid team, the longer of your plan's and the team's history counts/;
+  for (const page of ['help/privacy-security.md', 'ai/privacy-and-consent.md']) {
+    says(
+      page,
+      /stay after you disconnect the Gmail account, for up to your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise/,
+    );
+    says(page, team);
+    says(page, /keeps a record of each sent email it analyzes: subject, recipients, date, greeting, sign-off, tone and length/);
+  }
+  says('account/privacy-and-data.md', team);
+  says('rules/testing.md', /the email's subject and sender, whether it matched, and the AI's analysis if the rule uses AI\. The records stay until you delete your account/);
+  says('tracking/labels-and-sync.md', /Without a link, the label shows only in MailPrism/);
+});

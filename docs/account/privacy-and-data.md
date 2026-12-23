@@ -99,8 +99,13 @@ pattern learning. As you organize emails in Gmail, those actions appear here.
 - Auto-tracked items (from watching your Gmail) are marked as such.
 - If pattern learning is off, the log invites you to turn it on to start tracking.
 
-**How long it's kept:** the activity log follows your plan's history length, with a
-minimum of **90 days** — today that means 90 days. The **Data Retention** setting below
+**What it keeps:** the sender, recipients and subject of emails you read, archive, star,
+label or delete while pattern learning is on. Entries made up to 22 December 2026 can also hold a short preview of the email. The entries stay after you disconnect the Gmail
+account.
+
+**How long it's kept:** the activity log follows your plan's history length: up to 7 days on
+Free, 30 on Personal, and 90 on Pro, Team and Enterprise. If you belong to a paid team, the
+longer of your plan's and the team's history counts. The **Data Retention** setting below
 doesn't change it.
 
 ---
@@ -111,7 +116,7 @@ The **Advanced Settings** card sets how long history and logs are kept.
 
 - **Data Retention** — how long MailPrism keeps your **rule execution history**, **AI
   usage logs**, and **ClickUp forwarding logs** before automatic cleanup: 30, 60,
-  **90 days (default)**, 180 days, or 1 year.
+  **90 days (default)**, 180 days, or 1 year. Rule history goes sooner if your plan keeps less.
 
 The activity log isn't affected — it follows your plan (see above).
 
@@ -120,13 +125,16 @@ The activity log isn't affected — it follows your plan (see above).
 ## Your data
 
 The **Data Management** card handles exporting your data and clearing what MailPrism
-has learned, in line with your data-protection rights (GDPR).
+has learned.
 
 ### Export your data
 
-**Export Data** downloads a copy of **all your account data** as a JSON file —
-settings, rules, activity, and learning data. The date of your last export is shown
-for reference.
+**Export Data** downloads a copy of your **main account data** as a JSON file: settings,
+rules, activity, and some learning data. The date of your last export is shown for reference.
+
+The file leaves out encrypted message content and some records, such as writing profiles, the
+log of replies that rules or AI wrote, and sender statistics. Very long lists stop at 10,000
+entries.
 
 ### Clear learning data
 

@@ -68,14 +68,16 @@ analysis) and organize it (apply labels, archive, star, mark read).
 
 Some of that starts as soon as you connect: five built-in filters label and archive
 incoming newsletters, promotions, social notifications, receipts and updates, and cold
-outreach; spam protection moves caught mail to Gmail's Spam; and reply tracking applies
-MailPrism's tracking labels. Cold outreach and receipts need AI analysis, so those two
-filters act only on a plan that includes AI, with AI processing allowed. Each starts
-switched on and can be turned off — see
-**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
-Beyond that, MailPrism acts only through things you do in the app, rules you create,
-and features you turn on. Every permission and its purpose is listed in
-**[What access MailPrism asks for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
+outreach; spam protection moves caught mail to Gmail's Spam; and reply tracking shows in
+MailPrism which threads need a reply. It adds labels in Gmail only if you link or create
+them. The *Cold Email* and *Receipts & Updates* filters need AI analysis, so those two act
+only on a plan that includes AI, with AI processing allowed. Each starts switched on and can be
+turned off — see **[What runs from the moment you
+connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+Beyond that, MailPrism acts only through things you do in the app, rules you create, and
+features you turn on. Every permission and its purpose is listed in **[What access
+MailPrism asks
+for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 ### Does MailPrism request "send" access?
 
@@ -88,7 +90,7 @@ up.
 
 Your connection uses **Google OAuth** (no password sharing), your access tokens are
 stored **encrypted**, and you can turn AI analysis off anytime. AI providers don't train
-on your data. You can export all your account data
+on your data. You can export your main account data
 (as JSON, from **Settings → Privacy**) or delete your account anytime. See **[Privacy & Security](./privacy-security.md)**.
 
 ### Can I connect more than one account?
@@ -226,13 +228,14 @@ Yes — workspaces support members, roles, and invitations. See
 
 ### Can my teammates see my Gmail account?
 
-By default, yes. A newly connected account is set to **Workspace**, so everyone in
-your workspace gets **Read only** access to it: they see its address and labels when
-they build a rule, and its recent rule activity if they open a link to its page. To
-keep it to yourself, open **Settings → Gmail Accounts**, click the account, and
-choose **Private** under **Visibility & Access**. Then only you and anyone you add
-under **Individual Access** can see it. See
-**[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
+By default, yes. A newly connected account is set to **Workspace**, so everyone in your
+workspace gets **Read only** access to it: they can see its address, the rules that use it
+and its rule history, including senders, recipients, subjects and AI summaries. Rules they
+make can also act on its mail. To
+keep it to yourself, open **Settings → Gmail Accounts**, click the account, and choose
+**Private** under **Visibility & Access**. Then only you and anyone you add under
+**Individual Access** can see it. See **[Who can see an account you
+connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
 
 ### Can I change plans?
 

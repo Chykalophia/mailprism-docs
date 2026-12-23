@@ -97,9 +97,11 @@ count again; **Re-analyse recent mail** reads and counts them again. Analysis th
 own AI key answers doesn't count.
 
 :::info What gets stored
-To learn from your sent mail, MailPrism **stores the sent emails it analyzes** for that
-profile, along with the patterns it learned. They stay until you press **Forget** (under
-**Forget what was learned**).
+For each sent email it analyzes, MailPrism keeps a **record** for that profile: the subject,
+recipients, date, the greeting and sign-off it found, and the tone and length it measured. It
+also keeps the patterns it learned. They stay until you press **Forget** (under **Forget what
+was learned**), use **Clear AI Learning Data** in **Settings → Privacy**, or delete your
+account.
 :::
 
 ### Forget what was learned
@@ -108,7 +110,7 @@ Press **Forget**, then confirm with **Forget it all**.
 
 | Forget **deletes** | Forget **keeps** |
 |--------------------|------------------|
-| The stored copies of your sent emails analyzed for this profile | The profile itself |
+| The records of the sent emails analyzed for this profile | The profile itself |
 | The greetings, sign-offs, and other patterns learned from them | The tone, length, formality, and custom instructions you set by hand |
 | The auto-detected tone, formality, and length | Everything your *other* profiles have learned |
 
