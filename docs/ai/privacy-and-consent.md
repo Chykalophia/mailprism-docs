@@ -57,8 +57,9 @@ consent appears:
 To turn AI on, flip the toggle on (or click **Enable AI Features** on the banner).
 
 To turn it off, flip the toggle off. MailPrism asks you to confirm, because this
-**immediately disables all AI features** — including email classification, smart
-suggestions, and rule automation. You can re-enable at any time.
+**immediately turns off all AI features**, including email classification, smart
+suggestions and the AI parts of your rules. Rules that don't use AI keep running. You can turn
+AI back on at any time.
 
 ## What's sent for analysis vs. what's stored {#whats-sent-for-analysis-vs-what-stored}
 
@@ -76,7 +77,7 @@ It helps to separate the two:
 | **A cache of recent messages** | To display your inbox, MailPrism keeps an **encrypted (AES-256) copy** of the messages it processes. Message bodies are deleted **7 days** after MailPrism last fetched them, and fetched again from Gmail if you open the message later. Details such as sender, subject, date, and labels are kept until you disconnect that Gmail account or delete your account. |
 | **AI results** | The signals and summaries AI produces are kept with your rule and action history, so rules can use them and you can see why something happened. |
 | **Sent mail you asked MailPrism to learn from** | If you use **[Learn from your sent mail](./writing-profiles.md#learn-from-your-sent-mail)**, MailPrism keeps a record of each sent email it analyzes: subject, recipients, date, greeting, sign-off, tone and length. It stays until you press **Forget** under **Forget what was learned** on that profile, clear your learning data, or delete your account. |
-| **Rule history and the activity log** | Each email's sender, recipients and subject, what your rules did, and AI results. They stay after you disconnect the Gmail account, for up to your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise. If you belong to a paid team, the longer of your plan's and the team's history counts. |
+| **Rule history and the activity log** | Each email's sender, recipients and subject, what your rules did, and AI results. Activity log entries made up to 22 December 2026 can also hold a short preview of the email. They stay after you disconnect the Gmail account, for up to your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise. If you belong to a paid team, the longer of your plan's and the team's history counts. |
 | **A few other records** | Such as replies that rules or AI wrote, rule tests, contacts and sender statistics. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists each one and how long it's kept. |
 
 Your mailbox itself stays in Gmail.

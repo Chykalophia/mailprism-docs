@@ -55,7 +55,7 @@ you create any rule:
   stranger you never wrote to, to Gmail's **Spam**, where Gmail deletes it after
   30 days.
 - **Reply tracking, on.** It shows in MailPrism which threads need a reply, and adds labels in
-  Gmail only if you link or create them.
+  Gmail only if you link or create them. Without AI analysis, you choose which threads to track.
 
 Which filters can act depends on your plan. Promotions, social notifications and
 newsletters can be recognized from Gmail's own inbox tabs, so they can act on every
@@ -121,10 +121,9 @@ account is already connected elsewhere, disconnect it there first.
 
 A Gmail account you connect goes into your own workspace (the oldest one you own, not
 one you joined as a member), and it starts out set to **Workspace**: everyone in that
-workspace gets **Read only** access to it unless you change that. They see its address
-and labels when they build a rule, and if they open a link to the account's page, they
-see the rules that use it and its rule history, including each email's sender,
-recipients, subject and AI summary. Rules they make can also act on its mail. It doesn't
+workspace gets **Read only** access to it unless you change that. They can see its address,
+the rules that use it and its rule history, including each email's sender, recipients,
+subject and AI summary. Rules they make can also act on its mail. It doesn't
 appear in their own **Settings → Gmail Accounts** list, which shows only the accounts
 each person connected. On Free and Personal you're the only person in your workspace, so
 this only matters once you invite a teammate or an assistant on Pro or Team. To keep an
@@ -184,7 +183,6 @@ from Google as below. Turning an account's sync off never removes Google access.
 find MailPrism, and choose **Remove access**.
 
 :::info What stays after you disconnect
-**Disconnect** in MailPrism deletes its copy of that account's mail and its reply tracking.
 Rule history, the activity log and some other records stay, for your plan's history (or a paid team's,
 if that is longer) or until you delete your MailPrism account. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists them.
 :::

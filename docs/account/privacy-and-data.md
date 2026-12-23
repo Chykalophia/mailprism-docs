@@ -100,7 +100,7 @@ pattern learning. As you organize emails in Gmail, those actions appear here.
 - If pattern learning is off, the log invites you to turn it on to start tracking.
 
 **What it keeps:** the sender, recipients and subject of emails you read, archive, star,
-label or delete while pattern learning is on. The entries stay after you disconnect the Gmail
+label or delete while pattern learning is on. Entries made up to 22 December 2026 can also hold a short preview of the email. The entries stay after you disconnect the Gmail
 account.
 
 **How long it's kept:** the activity log follows your plan's history length: up to 7 days on

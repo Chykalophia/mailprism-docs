@@ -82,7 +82,8 @@ When AI is on (and your plan includes it — Personal and up):
   you disconnect that Gmail account or delete your account.
 - **AI results** — kept with your rule and action history.
 - **Rule history and the activity log** — each email's sender, recipients and subject, what
-  your rules did, and AI results. They stay after you disconnect the Gmail account, for up to
+  your rules did, and AI results. Activity log entries made up to 22 December 2026 can also
+  hold a short preview of the email. They stay after you disconnect the Gmail account, for up to
   your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise.
   If you belong to a paid team, the longer of your plan's and the team's history counts.
 - **Sent mail you asked it to learn from** — if you use **Learn from your sent mail**,
@@ -147,6 +148,6 @@ copy.
 ## Questions about data handling
 
 For specifics about data processing and your rights, see MailPrism's
-**[Privacy Policy](https://mailprism.ai/privacy)** and
+**[Privacy Policy](https://app.mailprism.ai/privacy)** and
 **[Terms of Service](https://mailprism.ai/terms)**, or email
 **[hello@mailprism.ai](mailto:hello@mailprism.ai)**.
