@@ -174,8 +174,8 @@ running reminder and nudge, open **Settings → Nudge Flows**.
   keeps going. Cancel it from the **Nudge** button, or take the `@Nudge` label off
   in Gmail.
 - **Nudge Them writes as you.** It sends to the first address in the email's **To**
-  line, from your Gmail account, using your default flow template, or MailPrism's
-  built-in follow-up messages if you haven't set one. A template can hold
+  line, from your Gmail account, using your default **Nudge Them** template, or
+  MailPrism's built-in follow-up messages if you haven't set one. A template can hold
   **[your own message](./nudges-and-reminders.md#send-your-own-message)**. If you'd
   rather write each follow-up as you go, start with **Remind Me**.
 - **A rule can start them too.** The **Start Nudge Flow** and **Start Reminder

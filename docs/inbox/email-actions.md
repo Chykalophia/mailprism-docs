@@ -92,8 +92,8 @@ conversation:
 |--------|--------------|
 | **Nudge Them** | Start an automated follow-up sequence to the recipient. Its dropdown also offers **Remind Me**. |
 
-**Nudge Them** here sends your default flow template, or MailPrism's built-in messages if
-you haven't set one. A template can hold
+**Nudge Them** here sends your default **Nudge Them** flow template, or MailPrism's
+built-in messages if you haven't set one. A template can hold
 **[your own message](../tracking/nudges-and-reminders.md#send-your-own-message)**.
 AI-written follow-ups are **coming soon**. A few accounts that switched AI follow-ups on
 earlier still see **AI Instant Nudge** in the dropdown.

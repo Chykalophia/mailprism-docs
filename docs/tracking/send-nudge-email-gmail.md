@@ -42,7 +42,7 @@ follow-ups in the thread from your Gmail account, and stops once they reply.
 - For MailPrism's way: a connected Gmail account. See
   **[Connecting Gmail](../getting-started/connecting-gmail.md)**. Nudges work
   on every plan, Free included: the follow-ups are MailPrism's built-in
-  messages, or your own from a flow template, not AI-written.
+  messages, or your own if you write them in a flow template, not AI-written.
 
 </BeforeYouStart>
 </Intro>
@@ -164,8 +164,8 @@ last. Click the one you want to follow up on. See
 ## Choose Nudge Them
 
 Click the arrow next to the **Nudge** button and choose **Nudge Them**. Unless
-you've set a [default flow template](./nudges-and-reminders.md#saved-flow-templates),
-MailPrism uses its built-in timing: the first follow-up 2 days after you start,
+you've set a [default flow template](./nudges-and-reminders.md#saved-flow-templates)
+for nudges, MailPrism uses its built-in timing: the first follow-up 2 days after you start,
 the second 4 days after that, the third 7 days after that (days 2, 6 and 13), in
 the **Professional** tone.
 
@@ -222,8 +222,8 @@ shows, and the nudges stop when they reply. To see every running nudge, open
   your default, and the **Nudge** button sends them. A rule can start a template
   too. See
   **[Send your own message](./nudges-and-reminders.md#send-your-own-message)**.
-- **Not AI-written.** Scheduled follow-ups are built-in messages, or your own from
-  a flow template. **Settings → Nudge Flows** lists AI-written follow-ups as not
+- **Not AI-written.** Scheduled follow-ups are built-in messages, or your own if
+  you wrote them in a flow template. **Settings → Nudge Flows** lists AI-written follow-ups as not
   available yet. Only **AI Instant Nudge**, which a few older accounts still have,
   writes with AI, and only while **AI Data Processing** is on.
 - **All off at once.** **Enable nudge flows** under **Settings → Nudge Flows**
@@ -235,7 +235,7 @@ For every setting, see **[Nudges and reminders](./nudges-and-reminders.md)**.
 
 | | Gmail, by hand | MailPrism's Nudge Them |
 |---|---|---|
-| Who writes it | You, each time | MailPrism's built-in messages, or your own from a flow template |
+| Who writes it | You, each time | MailPrism's built-in messages, or your own if you write them in a flow template |
 | When it goes | When you send it, or a time you schedule | On the schedule you set, up to 5 follow-ups in **Quick Nudge Setup** |
 | If they reply | A scheduled nudge isn't held back, as far as Google's help says | The nudges stop by themselves |
 | Who gets it | Whoever you address | The first person on the **To** line |

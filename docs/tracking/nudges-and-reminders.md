@@ -68,9 +68,9 @@ Whether you use the quick setup popup or a saved template, a flow has these sett
 :::info Follow-ups are built-in messages or your own
 The **Nudge** button, and **Nudge Them** and **Remind Me** in its menu, send the
 messages in your default flow template for that type, or MailPrism's built-in ones if
-you haven't set a default. **Configure Nudge…** doesn't use a template: it sends the
-built-in messages for the tone you pick. A template can hold
-[your own message](#send-your-own-message).
+you haven't set a default. **Configure Nudge…** and **Configure Reminder…** don't use a
+template: they send the built-in messages, and a nudge's are in the tone you pick. A template
+can hold [your own message](#send-your-own-message).
 AI-written scheduled follow-ups are **coming soon**. Only **AI Instant Nudge** writes
 its message with AI.
 :::
@@ -196,7 +196,7 @@ whole account:
 |---------|--------------|
 | **Enable nudge flows** | Master switch for automatic follow-ups |
 | **Stop on reply** | Shown as **Always on** — a running nudge always stops as soon as someone else writes on the thread. You can't turn it off. |
-| **AI-written follow-ups** | Shown as **Coming soon**. Today, follow-ups are built-in messages, or your own from a flow template. |
+| **AI-written follow-ups** | Shown as **Coming soon**. Today, follow-ups are built-in messages, or your own if you wrote them in a flow template. |
 
 ## Related
 
