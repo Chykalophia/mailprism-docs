@@ -114,7 +114,7 @@ Only actions MailPrism can schedule show the clock icon:
 
 | Can be delayed | No delay control |
 |----------------|------------------|
-| Apply Label · Remove Label · Mark as Read / Unread · Mark as Important / Not Important · Archive · Move to Trash · Add Star / Remove Star · Forward Email | Create Draft Reply · Send Auto-Reply · Send Me a Notification Email · Unsubscribe from Sender · all **Response tracking** actions · Assign Tracking Label · Start Nudge Flow · Start Reminder Flow · Move to Spam |
+| Apply Label · Remove Label · Mark as Read / Unread · Mark as Important / Not Important · Archive · Move to Trash · Add Star / Remove Star | Forward Email · Create Draft Reply · Send Auto-Reply · Send Me a Notification Email · Unsubscribe from Sender · all **Response tracking** actions · Assign Tracking Label · Start Nudge Flow · Start Reminder Flow · Move to Spam |
 
 Actions without a delay control always run **right away**, when the rule matches.
 
@@ -192,7 +192,11 @@ preview of exactly what will be sent:
 **Custom…** also has AI options — clean tricky threads, add a summary, or pull out
 action items. They need the **AI email cleanup** add-on, available on **Pro and above**
 (or, on **Team** or higher, your own Anthropic key); otherwise they're shown locked.
-See **[Billing → Add-ons](../account/billing.md#ai-email-cleanup)**. Like other schedulable actions, a forward can also have a **delay**.
+See **[Billing → Add-ons](../account/billing.md#ai-email-cleanup)**.
+
+A forward can't be delayed. To choose yourself when an email goes out, use a rule that
+forwards each email you put a label on — see
+**[A label that forwards](../integrations/forward-multiple-emails-gmail.md#way-2-a-label-that-forwards-in-mailprism)**.
 
 ---
 

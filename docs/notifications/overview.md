@@ -46,7 +46,7 @@ appear in your Gmail **Sent** folder. See
 |---------|---------------|
 | [Auto-responder](../tracking/auto-responders.md) | Your vacation or after-hours reply |
 | [Nudges](../tracking/nudges-and-reminders.md) | Follow-ups on emails nobody answered |
-| [Rules](../rules/actions.md) | Forwards, auto-replies and scheduled sends you set up |
+| [Rules](../rules/actions.md) | Forwards and auto-replies you set up |
 | [Bulk Unsubscribe](../inbox/unsubscribe.md) | Unsubscribe requests to mailing lists |
 
 ## In the app
