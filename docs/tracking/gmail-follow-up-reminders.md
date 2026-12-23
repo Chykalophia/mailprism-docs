@@ -128,7 +128,9 @@ You get two kinds:
 
 In **Replies**, a click on the main **Nudge** button itself starts **Nudge Them**
 on an email you sent, and **Remind Me** on one you received. Use the arrow menu whenever you want to be sure which
-one you get. **Remind Me** from the menu uses MailPrism's built-in timing: a
+one you get. Unless you've set a
+[default flow template](./nudges-and-reminders.md#saved-flow-templates) for reminders,
+**Remind Me** from the menu uses MailPrism's built-in timing: a
 reminder 2 days after you start it, then 4 days after that, then 7 days after that,
 three in all. To pick your own timing, choose **Configure Reminder...** instead.
 
@@ -172,10 +174,10 @@ running reminder and nudge, open **Settings → Nudge Flows**.
   keeps going. Cancel it from the **Nudge** button, or take the `@Nudge` label off
   in Gmail.
 - **Nudge Them writes as you.** It sends to the first address in the email's **To**
-  line, from your Gmail account, using MailPrism's built-in follow-up messages. If
-  you'd rather write each follow-up yourself, start with **Remind Me**. A rule that
-  starts a saved **Nudge Them** template on an email you sent can send
-  **[your own message](./nudges-and-reminders.md#send-your-own-message)**.
+  line, from your Gmail account, using your default flow template, or MailPrism's
+  built-in follow-up messages if you haven't set one. A template can hold
+  **[your own message](./nudges-and-reminders.md#send-your-own-message)**. If you'd
+  rather write each follow-up as you go, start with **Remind Me**.
 - **A rule can start them too.** The **Start Nudge Flow** and **Start Reminder
   Flow** actions start one on every email a rule picks. See the
   **[Actions reference](../rules/actions.md)**.

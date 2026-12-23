@@ -50,7 +50,7 @@ fails, your other key is tried next, and MailPrism's own AI only after both have
 
 Scheduled nudges don't use AI yet, so they never touch your key: each follow-up is one of
 MailPrism's built-in messages, or [your own message](../tracking/nudges-and-reminders.md#send-your-own-message)
-when a rule starts the nudge from your template.
+from a flow template.
 
 The **[AI email cleanup](../account/billing.md#ai-email-cleanup)** pass is separate from
 this table: on the Team and Enterprise plans, an Anthropic key covers it
