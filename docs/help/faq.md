@@ -229,9 +229,9 @@ Yes — workspaces support members, roles, and invitations. See
 ### Can my teammates see my Gmail account?
 
 By default, yes. A newly connected account is set to **Workspace**, so everyone in your
-workspace gets **Read only** access to it: they can see its address and its rule history,
-including senders, recipients, subjects and AI summaries. Rules they make can also act on
-its mail. To
+workspace gets **Read only** access to it: they can see its address, the rules that use it
+and its rule history, including senders, recipients, subjects and AI summaries. Rules they
+make can also act on its mail. To
 keep it to yourself, open **Settings → Gmail Accounts**, click the account, and choose
 **Private** under **Visibility & Access**. Then only you and anyone you add under
 **Individual Access** can see it. See **[Who can see an account you
