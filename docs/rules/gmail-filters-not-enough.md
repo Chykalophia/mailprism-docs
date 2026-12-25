@@ -178,13 +178,13 @@ miss one. The star or label stays after you reply, until you take it off.
 **A reminder on a conversation.** This works on every plan and uses no AI. Say
 you've answered a client and need to hear back. Open their email in your
 MailPrism inbox, click the arrow next to **Nudge** and choose **Remind Me**. On
-a phone, **Nudge** may be under **More**. MailPrism emails *you* a reminder 2
-days later, another 4 days after that and a last one 7 days after that. The
-reminders stop when someone other than you writes on the thread. An automatic
-out-of-office reply stops them too. Your own reply doesn't, so cancel the
-reminder when you no longer need it. To pick other days, choose **Configure
-Reminder...** instead. See **[Nudges &
-reminders](../tracking/nudges-and-reminders.md)**.
+a phone, **Nudge** may be under **More**. With its built-in timing, MailPrism
+emails *you* a reminder 2 days later, another 4 days after that and a last one 7
+days after that. The reminders stop when someone other than you writes on the
+thread. An automatic out-of-office reply stops them too. Your own reply doesn't,
+so cancel the reminder when you no longer need it. To pick other days, choose
+**Configure Reminder...** instead. See
+**[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
 
 For a new email you sent that nobody has answered, Gmail itself can suggest a
 follow-up. **[How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md)**
