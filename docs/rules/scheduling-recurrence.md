@@ -89,9 +89,9 @@ if there's a reply** before it runs:
 > Example: *Wait 3 days, then apply the label "Follow up" — but cancel it if anyone replies.*
 
 :::tip Following up on a quiet thread
-To actually send a follow-up when nobody answers, use a
-**[nudge flow](../tracking/nudges-and-reminders.md)** (the **Start Nudge Flow**
-action). Nudges wait between steps and stop on their own when the other person replies.
+To actually send a follow-up when nobody answers, press
+**[Nudge](../tracking/nudges-and-reminders.md)** on the email you sent. Nudges wait
+between steps and stop on their own when the other person replies.
 :::
 
 ## Recurring actions
@@ -99,8 +99,8 @@ action). Nudges wait between steps and stop on their own when the other person r
 :::note Not in the rule editor
 Repeating an action on a cadence (daily, weekly, monthly) is only available through
 MailPrism's API — there's no recurrence control in the rule editor, and auto-responders
-don't use it. For repeating follow-ups, use a
-**[nudge flow](../tracking/nudges-and-reminders.md)**.
+don't use it. For repeating follow-ups, press
+**[Nudge](../tracking/nudges-and-reminders.md)** on the email you sent.
 :::
 
 ## Putting it together

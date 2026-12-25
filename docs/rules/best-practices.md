@@ -72,8 +72,9 @@ This is more dependable than relying on a single AI signal alone. See
 Forwarding, sending, and auto-replies go out **from your Gmail**. For those:
 
 - Prefer **Create Draft Reply** over **Send Auto-Reply** while you build trust in a rule.
-- For follow-ups that should only go out when a thread goes quiet, use a
-  **[nudge flow](../tracking/nudges-and-reminders.md)** — it stops when they reply.
+- For follow-ups that should only go out when a thread goes quiet, start them
+  yourself: press **[Nudge](../tracking/nudges-and-reminders.md)** on the email you
+  sent. It stops when they reply.
   Forwards, replies and drafts have no delay option; delays (with **cancel if
   replied**) work on actions like labels, archive, and mark as read. See
   **[Scheduling & recurrence](./scheduling-recurrence.md)**.
