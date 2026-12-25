@@ -51,7 +51,7 @@ the file, click **Open file**, untick any filter you don't want, and click
 (and in **All Mail**). "Mark read" takes it out of your unread count. Every
 filter that skips the inbox leaves alone any email whose subject has a word like
 *code*, *verify*, *sign in*, *login*, *password*, *security* or *new device*, so
-sign-in codes and security alerts stay in your inbox.
+most sign-in codes and security alerts stay in your inbox.
 
 | # | Filter | Catches | Label | Also |
 |---|--------|---------|-------|------|
@@ -182,7 +182,7 @@ addresses, one email at a time.
 |----------------|----------------|
 | **Tell what an email is about** | It matches words. A receipt without the word *receipt* slips past, and a client's message with an *unsubscribe* footer gets filed as a newsletter |
 | **Know what's waiting on a reply** | It sees each email on its own, not the conversation. Gmail's nudges bring some unanswered emails back, but nothing keeps a list of what you owe people, or what they owe you |
-| **Undo what it did** | Gmail keeps no record of what a filter moved. Delete the filter and the filed mail stays filed |
+| **Undo what it did** | Gmail won't show you which filter moved an email. Delete the filter and the filed mail stays filed |
 
 For each limit in detail, and the MailPrism plan that covers it, see
 **[Gmail filters not enough? What they can't do](../rules/gmail-filters-not-enough.md)**.
@@ -190,9 +190,9 @@ For each limit in detail, and the MailPrism plan that covers it, see
 ## How MailPrism handles those three
 
 MailPrism connects to your Gmail and runs **rules** on new mail: conditions and
-actions, like a filter, plus the three things above. The labels it applies are
-ordinary Gmail labels, so your starter pack labels and MailPrism's rules work
-side by side.
+actions, like a filter, that go further on each of the three limits above. The
+labels it applies are ordinary Gmail labels, so your starter pack labels and
+MailPrism's rules work side by side.
 
 **It can sort by what an email is.** On a plan with AI, a rule can use **AI
 Category** · *equals* · **Newsletter** (or **Financial/Billing**, **Social**,
@@ -207,12 +207,12 @@ and **Filter social notifications** still sort by Gmail's own tabs from the
 moment you connect, and every rule that matches on senders, subjects or words
 works as it does on any plan.
 
-**It tracks what's waiting on a reply.** **Replies** keeps a **Needs Action**
-list of conversations waiting on you, and an **Awaiting Reply** list of the ones
-waiting on someone else. Reply from MailPrism or from Gmail and the conversation
-moves on by itself. On a paid plan with AI, new emails go on the list by
-themselves. See
-**[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
+**It can point out mail that needs your reply.** On a plan with AI, with **AI
+Data Processing** on in **Settings → Privacy**, a rule with **AI: Email Needs
+Response** · *is true* can star or label new emails that the AI thinks need an
+answer from you. That's the AI's judgment, so it can miss one. The star or label
+stays until you take it off, and the rule covers what you owe people, not what
+they owe you. See **[AI analysis](../rules/conditions.md#ai-signals)**.
 
 **It shows and undoes what a rule did.** **Analytics → Rule Logs** lists every
 email a rule touched and which rule it was. Click **Undo** to take back what the
