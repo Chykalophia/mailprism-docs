@@ -296,7 +296,8 @@ job twice, delete it in Gmail's **Settings → Filters and Blocked Addresses**.
   the same mail.
 - **A rule you've switched off still counts** toward your plan's rule limit.
 - **Nothing here deletes mail.** The rules on this page label, star, archive,
-  or mark as important, and a reminder only emails you.
+  or mark as important. A reminder emails only you, and adds an `@Nudge` label
+  while it runs.
 
 ## Related guides
 
