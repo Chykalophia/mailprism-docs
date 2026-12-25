@@ -206,9 +206,9 @@ each one you answer leaves the list without you doing anything more.
   **[Exemptions](./exemptions.md)**.
 - **New mail first.** The list fills from mail that arrives after you connect your
   Gmail account, including a new message in an older conversation. **Sort my last
-  7 days**, the button in setup, labels and files recent mail, but doesn't look for
-  answers you owe. If an email from before you connected still needs one, add it
-  with **Track**.
+  7 days**, the button in setup, labels and files recent mail. It doesn't look for
+  answers you owe, unless one of your rules has **Track Response Needed**. If an
+  email from before you connected still needs an answer, add it with **Track**.
 - **It can come back.** If your reply promises something by a date, the
   conversation can come back to **Needs Action** once that date passes. And when
   they write back, it usually lands in **Needs Action** again. See

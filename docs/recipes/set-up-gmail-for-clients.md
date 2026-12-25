@@ -226,10 +226,11 @@ archive newsletters, promotions and social notifications (*Newsletters*,
 act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too.
 Archived mail stays in Gmail under its label.
 
-All of this starts with mail that arrives after they connect, so nothing already
-in the client's inbox moves by itself. If they want recent mail sorted too, they
-can click **Sort my last 7 days** during setup. Show the client the **Built-in** tab on the
-**Rules** page, and turn off any filter they'd rather not have. See
+All of this starts with mail that arrives after they connect. MailPrism doesn't go
+through what's already in the client's inbox. If they want recent mail sorted too, they
+can click **Sort my last 7 days** during setup, which runs their rules, the built-in
+filters and Spam Protection on the last 7 days of mail in the inbox. Show the client
+the **Built-in** tab on the **Rules** page, and turn off any filter they'd rather not have. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 </Step>

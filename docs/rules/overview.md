@@ -95,8 +95,8 @@ MailPrism reacts to your mail in two ways, working together:
 - **Scheduled catch-up runs** — MailPrism also checks for mail on a schedule, to
   catch anything a notification missed.
 
-Both start when you connect your Gmail account, so mail from before that stays where
-it is unless you choose to sort it. See
+Both start when you connect your Gmail account, so mail from before that is sorted
+only if you choose to sort it. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ### Catch-up frequency

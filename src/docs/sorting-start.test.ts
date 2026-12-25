@@ -24,6 +24,7 @@ describe("where sorting starts", () => {
     const page = PAGES.find(({ path }) => path === "getting-started/connecting-gmail.md");
     assert.ok(page);
     assert.match(page.text, /Mail you already have stays where it is/);
+    assert.match(page.text, /the whole conversation goes with it/);
     assert.match(page.text, /\*\*Sort my last 7 days\*\* during setup/);
   });
 
@@ -31,6 +32,6 @@ describe("where sorting starts", () => {
     const page = PAGES.find(({ path }) => path === "tracking/find-unanswered-emails-gmail.md");
     assert.ok(page);
     assert.match(page.text, /doesn't look for answers you owe/);
-    assert.match(page.text, /add it with \*\*Track\*\*/);
+    assert.match(page.text, /still needs an answer, add it with \*\*Track\*\*/);
   });
 });
