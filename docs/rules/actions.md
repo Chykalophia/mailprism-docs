@@ -114,7 +114,7 @@ Only actions MailPrism can schedule show the clock icon:
 
 | Can be delayed | No delay control |
 |----------------|------------------|
-| Apply Label · Remove Label · Mark as Read / Unread · Mark as Important / Not Important · Archive · Move to Trash · Add Star / Remove Star · Forward Email | Create Draft Reply · Send Auto-Reply · Send Me a Notification Email · Unsubscribe from Sender · all **Response tracking** actions · Assign Tracking Label · Start Nudge Flow · Start Reminder Flow · Move to Spam |
+| Apply Label · Remove Label · Mark as Read / Unread · Mark as Important / Not Important · Archive · Move to Trash · Add Star / Remove Star | Forward Email · Create Draft Reply · Send Auto-Reply · Send Me a Notification Email · Unsubscribe from Sender · all **Response tracking** actions · Assign Tracking Label · Start Nudge Flow · Start Reminder Flow · Move to Spam |
 
 Actions without a delay control always run **right away**, when the rule matches.
 
@@ -189,10 +189,15 @@ preview of exactly what will be sent:
 | **Full email (no cleaning)** | The message exactly as received. |
 | **Custom…** | Opens **Advanced cleaning**: remove signatures, remove quoted text (or keep 1–3 prior replies), and clean the subject line. |
 
-**Custom…** also has AI options — clean tricky threads, add a summary, or pull out
-action items. They need the **AI email cleanup** add-on, available on **Pro and above**
-(or, on **Team** or higher, your own Anthropic key); otherwise they're shown locked.
-See **[Billing → Add-ons](../account/billing.md#ai-email-cleanup)**. Like other schedulable actions, a forward can also have a **delay**.
+None of these presets uses AI. AI cleaning, summaries and action items for forwarded
+emails are switched off right now. Rules that use them still forward, without the AI. See
+**[Billing → AI email cleanup](../account/billing.md#ai-email-cleanup)**.
+
+The **Forward Email** action has no delay option. To forward an email some time after it
+arrives, add an **Email Age** condition with **greater than** to the rule: see
+**[Time-based fields](./conditions.md#time-based-fields)**. To choose yourself when an
+email goes out, use a rule that forwards each email you put a label on: see
+**[A label that forwards](../integrations/forward-multiple-emails-gmail.md#way-2-a-label-that-forwards-in-mailprism)**.
 
 ---
 

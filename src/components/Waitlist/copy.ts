@@ -36,7 +36,7 @@ export interface BoxCopy {
 export const LAUNCH_OFFERS_PATH = '/account/billing#launch-offers-private-beta-and-founder-price';
 
 const WHAT_IT_IS =
-  'MailPrism connects to your Gmail, runs your rules on new mail, and keeps track of the emails waiting on a reply.';
+  'MailPrism connects to your Gmail, runs your rules on new mail, and shows you which rule acted and why.';
 
 export function boxCopy(audience: Audience, inline: boolean = INLINE_FORM): BoxCopy {
   const lead =

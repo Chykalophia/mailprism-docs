@@ -52,9 +52,9 @@ Scheduled nudges don't use AI yet, so they never touch your key: each follow-up 
 MailPrism's built-in messages, or [your own message](../tracking/nudges-and-reminders.md#send-your-own-message)
 if you wrote one in a flow template.
 
-The **[AI email cleanup](../account/billing.md#ai-email-cleanup)** pass is separate from
-this table: on the Team and Enterprise plans, an Anthropic key covers it
-directly — cleanup runs against your key, so you don't need the add-on.
+AI on the emails that your rules forward isn't in this table. That's
+**[AI email cleanup](../account/billing.md#ai-email-cleanup)**: cleaning, summaries and
+action items. It's switched off right now, also with your own key.
 
 :::info When MailPrism's AI steps in
 If your key fails (for example, it hits its own limit or is revoked), MailPrism tries
