@@ -207,12 +207,12 @@ and **Filter social notifications** still sort by Gmail's own tabs from the
 moment you connect, and every rule that matches on senders, subjects or words
 works as it does on any plan.
 
-**It can point out mail that needs your reply.** On a plan with AI, a rule with
-**AI: Email Needs Response** · *is true* can star or label new emails that the AI
-thinks need an answer from you. That's the AI's judgment, so it can miss one. The
-star or label stays until you take it off, and the rule covers what you owe
-people, not what they owe you. See
-**[AI analysis](../rules/conditions.md#ai-signals)**.
+**It can point out mail that needs your reply.** On a plan with AI, with **AI
+Data Processing** on in **Settings → Privacy**, a rule with **AI: Email Needs
+Response** · *is true* can star or label new emails that the AI thinks need an
+answer from you. That's the AI's judgment, so it can miss one. The star or label
+stays until you take it off, and the rule covers what you owe people, not what
+they owe you. See **[AI analysis](../rules/conditions.md#ai-signals)**.
 
 **It shows and undoes what a rule did.** **Analytics → Rule Logs** lists every
 email a rule touched and which rule it was. Click **Undo** to take back what the
