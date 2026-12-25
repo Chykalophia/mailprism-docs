@@ -243,8 +243,8 @@ reason.
   from the Rule Logs. Click **Not spam** in Gmail, which also tells MailPrism
   that sender is fine.
 - **New mail, mostly.** It checks emails as they arrive, and again whenever
-  MailPrism processes an email once more, like when you run a rule on emails
-  already in your inbox. Other older spam already in your inbox is yours to
+  MailPrism processes an email once more, like when you click **Sort my last 7
+  days** during setup or run a rule on emails already in your inbox. Other older spam already in your inbox is yours to
   report with Way 1.
 - **Want it stricter?** The **Domain legitimacy gate**, on the same settings page
   and off unless you turn it on, labels, archives or trashes mail from sender

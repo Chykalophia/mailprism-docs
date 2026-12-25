@@ -187,8 +187,8 @@ the list when you reply, like the rest. This works on every plan.
 
 <DoneWhen>
 
-**Needs Action** shows the conversations waiting on you, and each one you answer
-leaves the list without you doing anything more.
+As new mail comes in, **Needs Action** shows the conversations waiting on you, and
+each one you answer leaves the list without you doing anything more.
 
 </DoneWhen>
 
@@ -204,9 +204,11 @@ leaves the list without you doing anything more.
 - **Noise stays out.** By default, the AI leaves newsletters, promotions,
   notifications, cold pitches and spam off the list. To keep a sender off the list for good, see
   **[Exemptions](./exemptions.md)**.
-- **New mail first.** The list fills from mail that arrives once your Gmail
-  account is connected, plus roughly the last two days before that. Older emails
-  you still owe an answer aren't on it: add them with **Track**.
+- **New mail first.** The list fills from mail that arrives after you connect your
+  Gmail account, including a new message in an older conversation. **Sort my last
+  7 days**, the button in setup, labels and files recent mail, but doesn't look for
+  answers you owe. If an email from before you connected still needs one, add it
+  with **Track**.
 - **It can come back.** If your reply promises something by a date, the
   conversation can come back to **Needs Action** once that date passes. And when
   they write back, it usually lands in **Needs Action** again. See
