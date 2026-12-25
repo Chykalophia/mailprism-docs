@@ -142,10 +142,10 @@ When an action is delayed, you can tell MailPrism to skip it if a reply lands fi
 | **Cancel if I reply** | Skip if *you* reply |
 | **Cancel if sender replies** | Skip if the *sender* replies |
 
-:::tip A safe auto-follow-up
-Want to follow up only if a conversation goes quiet? Use **Start Nudge Flow** (or
-**Start Reminder Flow** to remind just yourself). Nudge flows wait between steps and
-**stop automatically when they reply** — see
+:::tip Following up when a conversation goes quiet
+Open the email you sent and press **Nudge** on it. To be reminded yourself instead,
+choose **Remind Me** from the arrow next to **Nudge**. Both wait between steps and
+**stop by themselves when the other person replies** — see
 **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
 
 For delayed housekeeping, put a **delay** *and* **cancel if replied** on a schedulable

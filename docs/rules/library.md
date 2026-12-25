@@ -102,8 +102,9 @@ These are the kinds of automations templates handle well:
   <span class="mp-pill mp-pill--gray">cold</span> sender, label and skip the inbox.
 - **Route receipts** — label financial and transactional mail and forward copies where
   they need to go.
-- **Follow up automatically** — start a **[nudge flow](../tracking/nudges-and-reminders.md)**
-  that follows up after a few quiet days and stops if they reply.
+
+To follow up with someone who hasn't answered, you don't need a template: press
+**[Nudge](../tracking/nudges-and-reminders.md)** on the email you sent.
 
 :::tip Make it yours
 Templates are a starting line, not a finish line. The real value comes from tuning a
