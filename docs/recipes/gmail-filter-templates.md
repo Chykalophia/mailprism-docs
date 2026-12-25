@@ -190,7 +190,7 @@ For each limit in detail, and the MailPrism plan that covers it, see
 ## How MailPrism handles those three
 
 MailPrism connects to your Gmail and runs **rules** on new mail: conditions and
-actions, like a filter, plus an answer to each of the three limits above. The
+actions, like a filter, that go further on each of the three limits above. The
 labels it applies are ordinary Gmail labels, so your starter pack labels and
 MailPrism's rules work side by side.
 
@@ -210,7 +210,8 @@ works as it does on any plan.
 **It can point out mail that needs your reply.** On a plan with AI, a rule with
 **AI: Email Needs Response** · *is true* can star or label new emails that the AI
 thinks need an answer from you. That's the AI's judgment, so it can miss one. The
-star or label stays until you take it off. See
+star or label stays until you take it off, and the rule covers what you owe
+people, not what they owe you. See
 **[AI analysis](../rules/conditions.md#ai-signals)**.
 
 **It shows and undoes what a rule did.** **Analytics → Rule Logs** lists every
