@@ -84,9 +84,10 @@ ask it for:
 - **Prioritizing** — star or mark important email from specific people.
 - **Follow-ups** — label an email *Follow up* after 3 days, unless you reply first.
 
-The drafter can't add actions that write or send a reply, or start a nudge. For those,
-switch to **Rule builder** and add **[Create Draft Reply or Send Auto-Reply](./actions.md#replies--sending)**,
-or **[Start Nudge Flow](./actions.md#smart-follow-ups)**.
+The drafter can't add actions that write or send a reply, or start a nudge. To
+have a rule write or send a reply, switch to **Rule builder** and add
+**[Create Draft Reply or Send Auto-Reply](./actions.md#replies--sending)**. To follow up
+with someone, press **[Nudge](../tracking/nudges-and-reminders.md)** on the email you sent.
 
 For every field and action a rule can use, see the
 **[Conditions reference](./conditions.md)** and **[Actions reference](./actions.md)**.

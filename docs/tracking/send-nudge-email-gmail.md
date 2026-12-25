@@ -219,8 +219,7 @@ shows, and the nudges stop when they reply. To see every running nudge, open
   address, and sends at most 3 automatic replies and follow-ups to any one
   address in 24 hours.
 - **You can use your own words.** Write them in a flow template and set it as
-  your default, and the **Nudge** button sends them. A rule can start a template
-  too. See
+  your default, and the **Nudge** button sends them. See
   **[Send your own message](./nudges-and-reminders.md#send-your-own-message)**.
 - **Not AI-written.** Scheduled follow-ups are built-in messages, or your own if
   you wrote them in a flow template. **Settings → Nudge Flows** lists AI-written follow-ups as not

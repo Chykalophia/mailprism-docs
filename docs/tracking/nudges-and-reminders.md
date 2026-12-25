@@ -153,8 +153,6 @@ To use your own timing or wording, save a **flow template** under
 - You can make one template of each type your default: turn on **Set as default** in the
   template. The **Nudge** button, and **Nudge Them** and **Remind Me** in its menu, then use
   it. The quick setup popup doesn't: it uses what you set there.
-- A rule's **Start Nudge Flow** or **Start Reminder Flow** action starts the template you
-  choose, or your default one if you don't choose.
 - Edit or delete templates any time (you can't delete the default until you unset it).
 
 The template editor's **Stop Conditions** card shows **Stop when they reply** as
@@ -170,17 +168,10 @@ You can write the follow-ups yourself, on every plan:
 2. In each follow-up, set **Message Type** to **Your Own Template** and write your text
    in **Message Template**. The **Variables** button adds details such as `{{firstName}}`,
    `{{subject}}` or `{{myName}}`. No signature is added, so sign off in the text.
-3. To send it from the **Nudge** button, turn on **Set as default**. Leave it off if only a
-   rule should send it.
+3. Turn on **Set as default**, so that the **Nudge** button sends this template.
 4. Click **Create Template** at the top to save it.
 
-With **Set as default** on, that's all: **Nudge** on an email you sent now sends your message.
-
-To have a rule send it:
-
-1. In **Rules → Create Rule**, switch to **Rule builder**. Set conditions that match only
-   the emails you want followed up, and set **Run this rule on** to **Sent mail only**.
-2. Add the **Start Nudge Flow** action, choose your template, and save the rule.
+That's all: **Nudge** on an email you sent now sends your message.
 
 ## Global settings
 
