@@ -1,11 +1,11 @@
 ---
 title: "Gmail Filters Not Enough? What They Can't Do, and What to Use Next"
 sidebar_label: When Gmail filters aren't enough
-description: "Gmail filters match words and addresses, one email at a time. They can't tell what an email is about, which conversations are waiting on you, or who matters most. Here's where filters stop, and what MailPrism's rules, AI sorting and follow-ups add, with the plan each part needs."
+description: "Gmail filters match words and addresses, one email at a time. They can't tell what an email is about, which conversations are waiting on you, or who matters most. Here's where filters stop, and what MailPrism's rules, AI sorting and reminders add, with the plan each part needs."
 keywords: [gmail filters not enough, gmail filter limitations, gmail filter limits, gmail filters not working well, alternative to gmail filters, sort gmail by sender importance, gmail filters vs rules, outgrow gmail filters]
 glance:
   time: 15 minutes to read and set up a first rule
-  plan: "Rules and follow-ups: every plan, Free included. AI sorting: Personal, Pro or Team"
+  plan: "Rules and reminders: every plan, Free included. AI sorting: Personal, Pro or Team"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -42,7 +42,8 @@ can't rank people by your history with them. The full list is below.
    Processing** on.
 3. **Help with replies.** On a plan with AI, with **AI Data Processing** on, a
    rule can star or label new mail that seems to need your answer. On every
-   plan, a rule on the mail you send can remind you when nobody writes back.
+   plan, you can set a reminder on a conversation, and it stops when someone
+   writes back.
 
 </InShort>
 <BeforeYouStart>
@@ -163,34 +164,31 @@ only on a plan with AI, while **AI Data Processing** is on. See
 
 ### Mail that needs an answer
 
-Two kinds of rule help here: one for what you owe people, and one for what they
-owe you. For both, set **Run this rule on** under **Advanced Options** in the
-**Rule builder**, so the rule looks only at the mail you mean.
+Two things help here. Both start only when you set them up.
 
-**What you owe: a rule that stars it.** On a plan with AI, with **AI Data
-Processing** on, choose **Received mail only**, the condition
-**AI: Email Needs Response** · *is true*, and the action **Add Star** or
-**Apply Label**. New emails that the AI thinks need an answer from you get the
-star or label, also from people your rules don't know yet, like a new lead. To
-see them, search `is:starred` in Gmail or open the label. The AI can miss one.
-The star or label stays after you reply, until you take it off.
+**A rule that stars what needs your answer.** This needs a plan with AI, with
+**AI Data Processing** on. In the **Rule builder**, add the condition
+**AI: Email Needs Response** · *is true* and the action **Add Star** or
+**Apply Label**. Under **Advanced Options**, set **Run this rule on** to
+**Received mail only**. New emails that the AI thinks need an answer from you
+get the star or label, also from people your rules don't know yet, like a new
+lead. To see them, search `is:starred` in Gmail or open the label. The AI can
+miss one. The star or label stays after you reply, until you take it off.
 
-**What they owe you: a rule that reminds you.** This works on every plan and
-uses no AI. Choose **Sent mail only**, a condition for the emails you want
-answered, like **To (Email)** · *contains* · `@client.com`, and one of these
-actions:
+**A reminder on a conversation.** This works on every plan and uses no AI. Say
+you've answered a client and need to hear back. Open their email in your
+MailPrism inbox, click the arrow next to **Nudge** and choose **Remind Me**. On
+a phone, **Nudge** may be under **More**. MailPrism emails *you* a reminder 2
+days later, another 4 days after that and a last one 7 days after that. The
+reminders stop when someone other than you writes on the thread. An automatic
+out-of-office reply stops them too. Your own reply doesn't, so cancel the
+reminder when you no longer need it. To pick other days, choose **Configure
+Reminder...** instead. See **[Nudges &
+reminders](../tracking/nudges-and-reminders.md)**.
 
-| Action | What happens after you send a matching email |
-|--------|----------------------------------------------|
-| **Start Reminder Flow** | MailPrism emails *you* a reminder about the thread |
-| **Start Nudge Flow** | MailPrism sends *them* a short, ready-written follow-up from your Gmail |
-
-Unless you set up your own flow, the first goes out after 2 days, the next 4 days
-later and the last 7 days after that. They stop when someone other than you
-writes on the thread. An automatic out-of-office reply counts too, and another
-email from you doesn't. The rule runs on every email you send that matches, so
-keep the condition narrow. See
-**[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
+For a new email you sent that nobody has answered, Gmail itself can suggest a
+follow-up. **[How to get follow-up reminders in Gmail](../tracking/gmail-follow-up-reminders.md)**
+shows how to turn that on.
 
 ### A record you can undo
 
@@ -208,7 +206,7 @@ forwarding and trash can't be undone. See
 | Built-in filters | Promotions, social and newsletters, from Gmail's own tabs | All five with AI on, otherwise as on Free | All five with AI on, otherwise as on Free | All five with AI on, otherwise as on Free |
 | AI sorting (AI Category, AI Urgency and the other AI conditions) | No AI. **AI Category** only knows mail Gmail put in its Promotions, Social or Forums tab | With AI on | With AI on | With AI on |
 | Starring or labelling mail that needs your answer (**AI: Email Needs Response**) | No | With AI on | With AI on | With AI on |
-| Reminders and follow-ups on mail you sent, which stop when someone writes back | Yes | Yes | Yes | Yes |
+| Reminders you set on a conversation, which stop when someone writes back | Yes | Yes | Yes | Yes |
 | Rule logs and undo | Yes | Yes | Yes | Yes |
 
 *With AI on* means AI processing is allowed in **Settings → Privacy → AI Data
@@ -298,7 +296,7 @@ job twice, delete it in Gmail's **Settings → Filters and Blocked Addresses**.
   the same mail.
 - **A rule you've switched off still counts** toward your plan's rule limit.
 - **Nothing here deletes mail.** The rules on this page label, star, archive,
-  mark as important, or start a reminder or follow-up.
+  or mark as important, and a reminder only emails you.
 
 ## Related guides
 
