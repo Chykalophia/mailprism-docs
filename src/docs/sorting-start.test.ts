@@ -20,6 +20,12 @@ describe("where sorting starts", () => {
     }
   });
 
+  it("never says older mail isn't read: the app copies recent mail to show the inbox", () => {
+    for (const { path, text } of PAGES) {
+      assert.doesNotMatch(text, /doesn't (go|look) through (what's|the mail) already/i, path);
+    }
+  });
+
   it("says where mail someone already has stays, on the page the others link to", () => {
     const page = PAGES.find(({ path }) => path === "getting-started/connecting-gmail.md");
     assert.ok(page);
