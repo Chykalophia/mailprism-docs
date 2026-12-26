@@ -39,7 +39,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'Does MailPrism read my email with AI?',
     answer:
-      "Only on a paid plan, yours or your team's, and only while AI processing is allowed. On Personal, Pro and Team it's on unless you turn it off in Settings, Privacy, AI Data Processing. While it's on, an email's subject, sender, recipients and body text are sent to Google Gemini, with OpenAI as the fallback, and the providers don't use it to train their models. On the Free plan, no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan: then you use that team's AI.",
+      "Only on a paid plan, yours or your team's, and only while AI processing is allowed. On Personal, Pro and Team it's on unless you turn it off in Settings, Privacy, AI Data Processing. While it's on, an email's subject, sender, recipients and body text are sent to Google Gemini, with OpenAI as the fallback, and by their terms the providers don't use it to train their models, except that Google may use it to train the tools that catch abuse of its AI. On the Free plan, no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan: then you use that team's AI.",
   },
   {
     question: 'How much does MailPrism cost?',

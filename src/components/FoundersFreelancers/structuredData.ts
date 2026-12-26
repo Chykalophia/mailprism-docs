@@ -56,7 +56,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Is my clients' email safe with MailPrism?",
     answer:
-      "MailPrism connects through Google's own sign-in (OAuth), so it never sees your Google password, and your mail stays in Gmail. On the Free plan no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan. On Personal, Pro and Team, while AI processing is allowed, an email's subject, sender, recipients and body text go to Google Gemini, with OpenAI as the fallback, and the providers don't use it to train their models. On Team you can run AI on your own OpenAI or Anthropic key instead. You can turn AI off in Settings, Privacy, AI Data Processing at any time.",
+      "MailPrism connects through Google's own sign-in (OAuth), so it never sees your Google password, and your mail stays in Gmail. On the Free plan no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan. On Personal, Pro and Team, while AI processing is allowed, an email's subject, sender, recipients and body text go to Google Gemini, with OpenAI as the fallback, and by their terms the providers don't use it to train their models, except that Google may use it to train the tools that catch abuse of its AI. On Team you can run AI on your own OpenAI or Anthropic key instead. You can turn AI off in Settings, Privacy, AI Data Processing at any time.",
   },
   {
     question: "Can I try it today?",

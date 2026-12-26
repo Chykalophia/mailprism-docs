@@ -82,9 +82,11 @@ It helps to separate the two:
 
 Your mailbox itself stays in Gmail.
 
-:::info AI providers don't train on your data
+:::info What AI providers may do with your email
 MailPrism uses the providers' paid API services. Under those terms, your email is
-**not used to train their models**. Providers may keep requests for a limited time to
+**not used to train their models**, with one exception: Google may
+[use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
+its AI. Providers may keep requests for a limited time to
 detect abuse — the **[Privacy Policy](https://app.mailprism.ai/privacy)** lists each
 provider's retention period.
 :::

@@ -69,7 +69,10 @@ When AI is on (and your plan includes it — Personal and up):
 - The email's **subject, sender, recipients (To/Cc), and body text** are sent to an AI
   provider to produce the signals — category, urgency, sentiment, and so on. For reply
   tracking, the thread's participants and your own address are sent too.
-- Providers **don't use your data to train their models**.
+- By their terms, providers **don't use your data to train their models**, with one
+  exception: Google may
+  [use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
+  its AI.
 - The **results** are kept with your rule and action history so rules can use them.
 - Turning AI off stops new analysis; your non-AI rules keep working.
 

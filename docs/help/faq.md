@@ -89,8 +89,9 @@ up.
 ### Is my data safe?
 
 Your connection uses **Google OAuth** (no password sharing), your access tokens are
-stored **encrypted**, and you can turn AI analysis off anytime. AI providers don't train
-on your data. You can export your main account data
+stored **encrypted**, and you can turn AI analysis off anytime. By their
+terms, AI providers don't train their models on your data, except that Google may use it
+to train the tools that catch abuse of its AI. You can export your main account data
 (as JSON, from **Settings → Privacy**) or delete your account anytime. See **[Privacy & Security](./privacy-security.md)**.
 
 ### Can I connect more than one account?
@@ -168,8 +169,9 @@ See **[AI privacy & consent](../ai/privacy-and-consent.md)**.
 ### What's sent to the AI providers?
 
 The email's subject, sender, recipients (To/Cc), and body text. For reply tracking, the
-thread's participants and your own address are sent too. Providers don't use it to train
-their models. See
+thread's participants and your own address are sent too. By their terms, providers don't
+use it to train their models, except that Google may use it to train the tools that catch
+abuse of its AI. See
 **[What's sent vs. what's stored](../ai/privacy-and-consent.md#whats-sent-for-analysis-vs-what-stored)**.
 
 ### Which plans include AI?

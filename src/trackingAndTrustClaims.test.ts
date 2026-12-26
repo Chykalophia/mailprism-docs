@@ -123,3 +123,21 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
   says('rules/testing.md', /the email's subject and sender, whether it matched, and the AI's analysis if the rule uses AI\. The records stay until you delete your account/);
   says('tracking/labels-and-sync.md', /Without a link, the label shows only in MailPrism/);
 });
+
+test("a promise that AI providers don't train on mail names Google's exception", () => {
+  // Google may use logged text to train the models it uses for policy
+  // enforcement: https://ai.google.dev/gemini-api/docs/usage-policies
+  const promise = /\b(don't|do not|never|not|none)\b.*\btrain\b/i;
+  const exception = /Google may use it to train the tools that catch abuse of its AI/;
+  let found = 0;
+  for (const {path, text} of docs) {
+    const plain = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '');
+    for (const sentence of plain.split(/(?<=[.!?]) /)) {
+      if (!/providers?\b/i.test(sentence) && !/Under those terms/.test(sentence)) continue;
+      if (!promise.test(sentence)) continue;
+      found += 1;
+      assert.match(sentence, exception, `${path}: ${sentence}`);
+    }
+  }
+  assert.ok(found > 0, 'the test still finds the promise');
+});
