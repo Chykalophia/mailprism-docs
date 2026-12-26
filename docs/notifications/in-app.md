@@ -29,7 +29,7 @@ notifications you haven't read.
   caption="Click the bell to see your latest notifications. Each one links to the email, rule or setting it's about."
 />
 
-- Click a notification's link (for example **Review draft** or **Open Replies**)
+- Click a notification's link (for example **Review rules** or **Reconnect Gmail**)
   to jump straight to what it's about.
 - Use the check mark on a notification to mark it read.
 - **Mark all as read** clears the badge.

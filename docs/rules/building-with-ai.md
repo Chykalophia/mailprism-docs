@@ -76,15 +76,20 @@ getting it perfect on the first try.
 
 ## What it can build
 
-The drafter is built on the same building blocks as the manual builder, so anything
-you can express as conditions and actions is fair game:
+The drafter uses most of the conditions and actions in the rule builder. Good things to
+ask it for:
 
 - **Filing** — label and archive newsletters, receipts, or notifications.
 - **Routing** — forward certain mail to a teammate or another verified address.
 - **Prioritizing** — star or mark important email from specific people.
-- **Follow-ups** — draft a polite nudge after a few quiet days.
+- **Follow-ups** — label an email *Follow up* after 3 days, unless you reply first.
 
-For the full set of fields and actions it can draw on, see the
+The drafter can't add actions that write or send a reply, or start a nudge. To
+have a rule write or send a reply, switch to **Rule builder** and add
+**[Create Draft Reply or Send Auto-Reply](./actions.md#replies--sending)**. To follow up
+with someone, press **[Nudge](../tracking/nudges-and-reminders.md)** on the email you sent.
+
+For every field and action a rule can use, see the
 **[Conditions reference](./conditions.md)** and **[Actions reference](./actions.md)**.
 
 ## Once a rule exists
