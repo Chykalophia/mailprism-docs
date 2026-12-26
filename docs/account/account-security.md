@@ -206,9 +206,9 @@ export it first from **[Privacy & Data](./privacy-and-data.md)**.
 
 ### What gets deleted
 
-Deletion is permanent and removes everything tied to your account, including:
+Deletion is permanent and removes:
 
-- All your MailPrism data — rules, settings, contacts, and history.
+- Your MailPrism data — rules, settings, contacts, and history.
 - Your connected **Gmail accounts**. MailPrism stops watching them and removes its
   access to them at Google, except for an address that someone else still has
   connected in MailPrism, such as a teammate: that access stays, so their
@@ -221,8 +221,10 @@ Deletion is permanent and removes everything tied to your account, including:
 After deletion you're signed out and can't sign back in with the same account.
 
 :::warning Deletion is permanent
-Once you confirm, your account and data are gone for good. Export anything you
-want to keep beforehand.
+Once you confirm, you can't get your account or data back. A few records, such as our
+sign-in log and payment records at Stripe, can stay: see the
+**[Privacy Policy](https://app.mailprism.ai/privacy)**. Export anything you want to keep
+beforehand.
 :::
 
 ---
