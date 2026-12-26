@@ -63,8 +63,17 @@ plan, Free included. Cold outreach and receipts need AI analysis: a plan that
 includes AI, with AI processing allowed. A Free member of a team whose owner is
 on a paid plan uses that team's AI.
 
-The first check of a newly connected account looks back about two days, so recent
-mail already in your inbox can be sorted too.
+**Mail you already have stays where it is.** Sorting starts with mail that arrives
+after you connect. MailPrism copies your recent mail so it can show your inbox, but
+doesn't sort it. An older email can still move when a new one arrives in the same
+conversation: if the new one is archived, the whole conversation goes with it.
+
+If you want recent mail sorted too, click **Sort my last 7 days** during setup. It runs
+your rules, the built-in filters and spam protection on the last 7 days of mail in your
+inbox, newest first. If that's a lot of mail, or you're on Free, it may not get to
+all of it. It sends no replies and forwards nothing, and you can stop it at any time.
+If an older email still needs your answer, put it on your **Needs Action** list with
+**[Track](../tracking/find-unanswered-emails-gmail.md)**.
 
 Beyond that, MailPrism does not delete or send anything unless you set it up.
 

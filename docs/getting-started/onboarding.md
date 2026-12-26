@@ -36,6 +36,9 @@ promotions, social notifications, receipts and updates, and cold outreach, and m
 caught spam to Gmail's Spam. Cold outreach and receipts need AI analysis, so those two
 act only on a plan that includes AI, with AI processing allowed. You can switch each off.
 
+MailPrism doesn't sort the mail already in your inbox. To sort recent mail too,
+click **Sort my last 7 days**, on this step or the next one.
+
 → What runs by default and where to switch it off:
 **[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)** ·
 Full detail on access and permissions: **[Connecting Gmail](./connecting-gmail.md)**

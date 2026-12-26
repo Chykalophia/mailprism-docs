@@ -223,11 +223,17 @@ disconnect it there first.
 From the moment Gmail is connected, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications (*Newsletters*,
 *Promotions*, *Social*). On a plan with AI, with AI processing allowed, two more
-act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too. The
-first check looks back about two days, so recent mail already in the inbox can
-be sorted, or caught by Spam Protection, as well. Archived mail
-stays in Gmail under its label. Show the client the **Built-in** tab on the
-**Rules** page, and turn off any filter they'd rather not have. See
+act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too.
+Archived mail stays in Gmail under its label.
+
+All of this starts with mail that arrives after they connect. MailPrism doesn't sort
+what's already in the client's inbox. If they want recent mail sorted too, they can
+click **Sort my last 7 days** during setup, which runs the built-in filters and Spam
+Protection on the last 7 days of mail in the inbox. The rules you import in the next
+step act on new mail.
+
+Show the client the **Built-in** tab on the **Rules** page, and turn off any filter
+they'd rather not have. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 </Step>
@@ -283,7 +289,7 @@ they work:
 | Where | What they see |
 |-------|---------------|
 | Gmail's left sidebar | The new labels. Clicking **Leads** or **Customers** lists that mail |
-| Gmail's inbox | Customer mail and leads starred. Notifications labelled. Newsletters and promotions no longer in the inbox, but in Gmail under their labels |
+| Gmail's inbox | Customer mail and leads starred. Notifications labelled. New newsletters and promotions no longer in the inbox, but in Gmail under their labels |
 | MailPrism, **Replies** | The conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan, a rule with **Track Response Needed** adds conversations, and they can add one themselves with **Track**. On a plan with AI, or as a Free member of a paid team, and while AI processing is allowed, AI also adds new mail that needs them |
 | MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo**, where an entry offers it, takes back that rule's label, archive, read, star and importance changes, for 48 hours by default. It can't recall mail a rule sent or forwarded |
 
