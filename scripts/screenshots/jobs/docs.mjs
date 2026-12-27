@@ -94,8 +94,6 @@ add("integrations/calendar", "/settings/calendar");
 add("integrations/slack", "/settings/integrations/slack");
 add("integrations/webhooks", "/settings/integrations/webhooks");
 add("integrations/zapier", "/settings/integrations/zapier");
-add("integrations/clickup", "/settings/integrations/clickup");
-add("integrations/clickup-routing", "/settings/clickup-routing");
 add("integrations/forwarding", "/settings/forwarding");
 
 // Account

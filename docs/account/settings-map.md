@@ -48,7 +48,7 @@ page in MailPrism, in a new tab.
 | **AI Categories** <span class="mp-pill mp-pill--violet">Beta</span> <OpenInApp to="/settings/ai-categories">Open</OpenInApp> | Your own email categories and how well they're working | [Custom Categories](../ai/custom-categories.md) |
 | **Auto-Responder** <OpenInApp to="/settings/auto-responder">Open</OpenInApp> | Vacation and after-hours replies | [Auto-Responders](../tracking/auto-responders.md) |
 | **Forwarding Rules** <OpenInApp to="/settings/forwarding">Open</OpenInApp> | Verified forwarding addresses and forwarding limits | [Forward to another address](../integrations/forwarding.md) |
-| **ClickUp Routing** <OpenInApp to="/settings/clickup-routing">Open</OpenInApp> | Which ClickUp channel each sender's forwards land in | [ClickUp routing](../integrations/clickup-routing.md) |
+| **ClickUp Routing** <OpenInApp to="/settings/clickup-routing">Open</OpenInApp> | Sender-to-channel mappings for ClickUp. They do nothing: rules can't post to ClickUp | [ClickUp](../integrations/clickup-routing.md) |
 | **Gmail Accounts** <OpenInApp to="/settings/gmail">Open</OpenInApp> | Connected accounts, sync, labels, processing delay | [Managing Your Gmail Connection](./gmail-connection.md) |
 | **Calendar** <OpenInApp to="/settings/calendar">Open</OpenInApp> | Google Calendar access for availability in replies | [Google Calendar](../integrations/calendar.md) |
 | **Contacts** <OpenInApp to="/settings/contacts">Open</OpenInApp> | Which senders become contacts, contact categories | [Contacts Overview](../contacts/overview.md) |

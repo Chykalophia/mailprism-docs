@@ -122,4 +122,3 @@ to people you trust and have permission to share with.
   send a batch at once, or forward each email you give a label.
 - [Actions reference: Forward options](../rules/actions.md#forward-options)
 - [Preferences: Forwarding addresses](../account/preferences.md#forwarding-addresses)
-- [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.
