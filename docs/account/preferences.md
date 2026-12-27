@@ -169,8 +169,9 @@ you mark as spam in Gmail.
 
 - **Undo grace period** (in **Undo Settings**) — how long automated actions can be
   reversed: **24**, **48**, or **72 hours**. During this window you can undo most
-  label, archive, and read/unread changes from your logs. Moving to Trash, moving to
-  Spam, sending, and forwarding can't be undone.
+  label, archive, and read/unread changes from your logs. A run that sent or forwarded an email,
+  moved it to Trash or Spam, or unsubscribed you can't be undone, and its other changes
+  stay too.
 
 → Reverse a rule's changes: **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md)**
 
