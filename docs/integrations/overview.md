@@ -11,8 +11,7 @@ lists every integration, what it does, and whether it's available today.
 
 :::tip Available vs. Limited vs. Coming soon
 Integrations marked <span class="mp-pill mp-pill--green">Available</span> are fully
-ready. <span class="mp-pill mp-pill--amber">Limited</span> means you can connect and
-use it yourself today, but it's in early access and may have rough edges. <span class="mp-pill mp-pill--amber">Limited rollout</span> means it's
+ready. <span class="mp-pill mp-pill--amber">Limited rollout</span> means it's
 being switched on account by account, so you may not have it yet. The ones marked
 <span class="mp-pill mp-pill--gray">Coming soon</span> are not ready yet — there's
 nothing to set up.
@@ -29,7 +28,7 @@ nothing to set up.
 | **Webhooks** | Send matching emails as signed JSON to your own endpoint | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
 | **Zapier** (also Make, n8n) | Pass matching emails to thousands of other apps through a webhook | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
 | **Notion** | Save emails and data to Notion databases | <span class="mp-pill mp-pill--gray">Coming soon</span> |
-| **ClickUp** | Forward emails into ClickUp Chat channels, routed by sender | <span class="mp-pill mp-pill--amber">Limited</span> |
+| **ClickUp** | Nothing: you can't make a rule that posts to ClickUp | <span class="mp-pill mp-pill--gray">Not available</span> |
 
 ## Available now
 
@@ -51,35 +50,6 @@ If you'd rather run AI features through your own provider account, you can conne
 
 ## Limited
 
-### ClickUp
-
-A **Forward** rule can post an email into a **ClickUp Chat channel**, cleaned up for
-chat. **Settings → ClickUp Routing** lets you pick the channel automatically by who
-sent the email:
-
-- **Add Mapping** — map a **specific sender** or a **whole domain** to a ClickUp
-  channel.
-- A specific-sender match wins over a domain match.
-- If nothing matches, the rule falls back to its fixed channel (or skips the
-  forward) — the email itself is never dropped.
-
-→ Step by step: **[Route email into ClickUp Chat](./clickup-routing.md)**
-
-### Connecting ClickUp
-
-1. Go to **Settings → Integrations → ClickUp**.
-2. Click **Connect ClickUp** and approve access in ClickUp.
-3. To add more, click **Connect another workspace**. To remove one, use its
-   **Disconnect** button.
-
-Once a workspace is connected, its channels can be used by **Forward** rules and
-**ClickUp Routing**.
-
-:::note Still limited
-ClickUp is in early access, so you may see rough edges. If something doesn't work,
-email **[hello@mailprism.ai](mailto:hello@mailprism.ai)**.
-:::
-
 ### Chat apps, webhooks and Zapier
 
 Slack, Discord, Microsoft Teams, Google Chat, webhooks and Zapier all work the same
@@ -97,6 +67,14 @@ nothing to configure until it ships.
 We'll announce each one as it becomes available — keep an eye on your email or check
 the **Integrations** page in the app.
 
+## ClickUp
+
+You can't make a rule that posts email to ClickUp, so there's no reason to connect it.
+The app still has two ClickUp pages in Settings. If you've connected a workspace, you
+can disconnect it there.
+
+→ **[What the ClickUp pages do, and how to disconnect](./clickup-routing.md)**
+
 ## Where to find integrations
 
 - **Google Calendar** lives under **Settings → Calendar**.
@@ -109,6 +87,7 @@ the **Integrations** page in the app.
 <Screenshot
   src="/img/screens/integrations/overview.webp"
   alt="Settings → Integrations listing OpenAI, Anthropic, ClickUp, Slack, Discord, Microsoft Teams, Google Chat, Webhooks, Zapier and Notion with their status"
+  caption="The app still says that rules can forward to ClickUp, but you can't make one that does."
 />
 
 :::note Your keys stay private

@@ -159,15 +159,13 @@ replies.
 
 The **Forward Email** action forwards a matching email to a destination you've already
 set up. In the rule builder you pick it from a dropdown that lists your **verified
-forwarding addresses** and, if one has been set up for your account, your **ClickUp**
-destination.
+forwarding addresses**.
 
 ### Choosing a destination
 
 | You set up… | …in |
 |-------------|-----|
 | **Email addresses** | Your forwarding-address settings (each must be verified before it appears in the dropdown) |
-| **ClickUp channels** | A ClickUp destination set up for your account also appears in the same dropdown — see **[ClickUp](../integrations/overview.md#clickup)** (limited availability) |
 
 So the destination is configured **once** in settings, then selected on the Forward
 action.
