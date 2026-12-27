@@ -215,8 +215,10 @@ stays until you take it off, and the rule covers what you owe people, not what
 they owe you. See **[AI analysis](../rules/conditions.md#ai-signals)**.
 
 **It shows and undoes what a rule did.** **Analytics → Rule Logs** lists every
-email a rule touched and which rule it was. Click **Undo** to take back what the
-rule did to that email, for 48 hours by default. See
+email a rule touched and which rule it was. Where the entry offers **Undo**, it takes
+back that rule's label, archive, read, star and importance changes, for 48 hours by
+default. A run that sent or forwarded an email, moved it to Trash or Spam, or
+unsubscribed you can't be undone. See
 **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 
 <OpenInApp to="/rules/new">Open Create rule</OpenInApp>

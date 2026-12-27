@@ -77,13 +77,14 @@ Beyond that, MailPrism does not delete or send anything unless you set it up.
 | **Reply tracking** | **Settings → Tracking Labels**. |
 
 :::tip Getting mail back
-You can undo a rule run, built-in filters included, from the **Rule Logs** for
+You can undo most rule runs, built-in filters included, from the **Rule Logs** for
 48 hours by default (change the window in **Settings → Rule Defaults & Safety →
 Undo Settings**). Turning a filter off stops it from then on; it doesn't move mail it
 already archived back to your inbox. Archived mail stays in Gmail under its label
 and in **All Mail**.
-Mail moved to Spam can't be undone from the Rule Logs: open Gmail's **Spam** folder
-and mark it **Not spam**.
+A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you
+can't be undone from the Rule Logs. For mail in Spam, open Gmail's **Spam** folder and
+mark it **Not spam**.
 :::
 
 :::note Calendar (optional, separate)

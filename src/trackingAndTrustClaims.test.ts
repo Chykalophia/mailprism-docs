@@ -118,10 +118,30 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
     );
     says(page, team);
     says(page, /keeps a record of each sent email it analyzes: subject, recipients, date, greeting, sign-off, tone and length/);
+    // email_cache keeps snippet_encrypted when the body purge clears the body.
+    says(
+      page,
+      /The rest of the copy \(sender, recipients, subject, a short preview, date, and labels\) can stay until you disconnect that Gmail account in MailPrism or delete your account/,
+    );
+    // email_response_tracking: email_snippet, user_override_reason, state_reason, state_metadata.
+    says(page, /Reply tracking and nudges\*\*.*?the subject, sender, recipients, a short preview and any note you add\. Where AI read the conversation, also its summary and notes, which \*\*can quote the messages\*\*/);
   }
+  // Only a record of a sent email is kept, not the email (body_text is always null).
+  for (const {path, text} of docs) assert.doesNotMatch(text, /keeps the emails it analy[sz]ed/i, path);
   says('account/privacy-and-data.md', team);
   says('rules/testing.md', /the email's subject and sender, whether it matched, and the AI's analysis if the rule uses AI\. The records stay until you delete your account/);
   says('tracking/labels-and-sync.md', /Without a link, the label shows only in MailPrism/);
+});
+
+test('pages that offer Undo in general terms name what it cannot take back', () => {
+  // In the app: IRREVERSIBLE_ACTION_TYPES (lib/constants/irreversible-actions.ts).
+  // One of these in a run means that the whole run has no Undo.
+  const cannot = /A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you can't be undone/;
+  for (const page of ['recipes/gmail-filter-templates.md', 'getting-started/connecting-gmail.md']) {
+    const doc = docs.find((d) => d.path.endsWith(page));
+    assert.ok(doc, page);
+    assert.match(doc.text, cannot, page);
+  }
 });
 
 test("a promise that AI providers don't train on mail names Google's exception", () => {

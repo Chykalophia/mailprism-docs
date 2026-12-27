@@ -73,7 +73,9 @@ When AI is on (and your plan includes it — Personal and up):
   exception: Google may
   [use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
   its AI.
-- The **results** are kept with your rule and action history so rules can use them.
+- The **results** are kept with your rule and action history so rules can use them. For
+  conversations MailPrism tracks, the AI's summary and notes are kept with reply tracking
+  too, and can quote the messages.
 - Turning AI off stops new analysis; your non-AI rules keep working.
 
 ## What MailPrism stores
@@ -81,9 +83,16 @@ When AI is on (and your plan includes it — Personal and up):
 - **A cache of recent messages** — an **encrypted (AES-256) copy** of the messages
   MailPrism processes, so it can show your inbox. Message bodies are deleted
   **7 days** after MailPrism last fetched them, and fetched again from Gmail if you open
-  the message later; details such as sender, subject, date, and labels are kept until
-  you disconnect that Gmail account or delete your account.
-- **AI results** — kept with your rule and action history.
+  the message later. The rest of the copy (sender, recipients, subject, a short preview,
+  date, and labels) can stay until you disconnect that Gmail account in MailPrism or
+  delete your account.
+- **Reply tracking and nudges** — outside that copy, for each conversation MailPrism
+  tracks or nudges: the subject, sender, recipients, a short preview and any note you add.
+  Where AI read the conversation, also its summary and notes, which **can quote the
+  messages**. All of this can stay until you disconnect that Gmail account in MailPrism or
+  delete your account.
+- **AI results** — kept with your rule and action history and, for conversations MailPrism
+  tracks, with reply tracking.
 - **Rule history and the activity log** — each email's sender, recipients and subject, what
   your rules did, and AI results. Activity log entries made up to 22 December 2026 can also
   hold a short preview of the email. They stay after you disconnect the Gmail account, for up to
