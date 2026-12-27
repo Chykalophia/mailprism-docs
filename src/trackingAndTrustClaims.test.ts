@@ -125,7 +125,10 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
     );
     // email_response_tracking: email_snippet, user_override_reason, state_reason, state_metadata.
     says(page, /Reply tracking and nudges\*\*.*?the subject, sender, recipients, a short preview and any note you add\. Where AI read the conversation, also its summary and notes, which \*\*can quote the messages\*\*/);
+    // These belong to the person, not to the mailbox, so a disconnect leaves them.
+    says(page, /AI summaries that help recognize similar emails are kept separately\. They stay, even after you disconnect, until you use \*\*Clear AI Learning Data\*\*/);
   }
+  says('getting-started/connecting-gmail.md', /AI summaries that help recognize similar emails stay until you use \*\*Clear AI Learning Data\*\*/);
   // Only a record of a sent email is kept, not the email (body_text is always null).
   for (const {path, text} of docs) assert.doesNotMatch(text, /keeps the emails it analy[sz]ed/i, path);
   says('account/privacy-and-data.md', team);
@@ -136,8 +139,8 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
 test('pages that offer Undo in general terms name what it cannot take back', () => {
   // In the app: IRREVERSIBLE_ACTION_TYPES (lib/constants/irreversible-actions.ts).
   // One of these in a run means that the whole run has no Undo.
-  const cannot = /A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you can't be undone/;
-  for (const page of ['recipes/gmail-filter-templates.md', 'getting-started/connecting-gmail.md']) {
+  const cannot = /A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you can't be undone( from the Rule Logs)?, and its other changes stay too/;
+  for (const page of ['recipes/gmail-filter-templates.md', 'getting-started/connecting-gmail.md', 'account/preferences.md']) {
     const doc = docs.find((d) => d.path.endsWith(page));
     assert.ok(doc, page);
     assert.match(doc.text, cannot, page);

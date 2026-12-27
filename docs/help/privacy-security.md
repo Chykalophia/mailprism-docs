@@ -64,7 +64,7 @@ primary provider, with OpenAI as the fallback) to analyze your email. You
 can turn AI off at any time in **Settings → Privacy → AI Data Processing**. While it's
 off, nothing is sent for AI analysis.
 
-When AI is on (and your plan includes it — Personal and up):
+When AI is on (and your plan, or your paid team's, includes it — Personal and up):
 
 - The email's **subject, sender, recipients (To/Cc), and body text** are sent to an AI
   provider to produce the signals — category, urgency, sentiment, and so on. For reply
@@ -73,9 +73,8 @@ When AI is on (and your plan includes it — Personal and up):
   exception: Google may
   [use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
   its AI.
-- The **results** are kept with your rule and action history so rules can use them. For
-  conversations MailPrism tracks, the AI's summary and notes are kept with reply tracking
-  too, and can quote the messages.
+- The **results** are kept so rules can use them.
+  **[What MailPrism stores](#what-mailprism-stores)** says where, and for how long.
 - Turning AI off stops new analysis; your non-AI rules keep working.
 
 ## What MailPrism stores
@@ -92,7 +91,9 @@ When AI is on (and your plan includes it — Personal and up):
   messages**. All of this can stay until you disconnect that Gmail account in MailPrism or
   delete your account.
 - **AI results** — kept with your rule and action history and, for conversations MailPrism
-  tracks, with reply tracking.
+  tracks, with reply tracking. AI summaries that help recognize similar emails are kept
+  separately. They stay, even after you disconnect, until you use **Clear AI Learning
+  Data** in **Settings → Privacy** or delete your account.
 - **Rule history and the activity log** — each email's sender, recipients and subject, what
   your rules did, and AI results. Activity log entries made up to 22 December 2026 can also
   hold a short preview of the email. They stay after you disconnect the Gmail account, for up to
@@ -142,7 +143,8 @@ Full walkthrough: **[Account & Security](../account/account-security.md)**.
 - **Export your data** — download a copy of your main account data as JSON anytime. See
   **[Export your data](../account/privacy-and-data.md#export-your-data)**.
 - **Clear learning data** — permanently delete what MailPrism has learned (patterns,
-  pending suggestions, learned writing-profile data). Accepted or dismissed suggestions
+  pending suggestions, learned writing-profile data, and AI summaries that help recognize
+  similar emails). Accepted or dismissed suggestions
   and their rules, your activity log, and sender corrections are kept. See
   **[Clear learning data](../account/privacy-and-data.md#clear-learning-data)**.
 - **Delete your account** — remove your account and its data, with a typed

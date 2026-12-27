@@ -83,8 +83,8 @@ Undo Settings**). Turning a filter off stops it from then on; it doesn't move ma
 already archived back to your inbox. Archived mail stays in Gmail under its label
 and in **All Mail**.
 A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you
-can't be undone from the Rule Logs. For mail in Spam, open Gmail's **Spam** folder and
-mark it **Not spam**.
+can't be undone from the Rule Logs, and its other changes stay too. For mail in Spam, open
+Gmail's **Spam** folder and mark it **Not spam**.
 :::
 
 :::note Calendar (optional, separate)
@@ -185,7 +185,9 @@ find MailPrism, and choose **Remove access**.
 
 :::info What stays after you disconnect
 Rule history, the activity log and some other records stay, for your plan's history (or a paid team's,
-if that is longer) or until you delete your MailPrism account. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists them.
+if that is longer) or until you delete your MailPrism account. AI summaries that help recognize
+similar emails stay until you use **Clear AI Learning Data** in **Settings → Privacy** or delete
+your account. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists them.
 :::
 
 :::warning Disconnecting stops automation
