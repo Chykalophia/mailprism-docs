@@ -28,7 +28,7 @@ nothing to set up.
 | **Webhooks** | Send matching emails as signed JSON to your own endpoint | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
 | **Zapier** (also Make, n8n) | Pass matching emails to thousands of other apps through a webhook | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
 | **Notion** | Save emails and data to Notion databases | <span class="mp-pill mp-pill--gray">Coming soon</span> |
-| **ClickUp** | Nothing you can use: rules can't post email to ClickUp | <span class="mp-pill mp-pill--gray">Not available</span> |
+| **ClickUp** | Nothing: you can't make a rule that posts to ClickUp | <span class="mp-pill mp-pill--gray">Not available</span> |
 
 ## Available now
 
@@ -69,9 +69,9 @@ the **Integrations** page in the app.
 
 ## ClickUp
 
-Rules can't post email to ClickUp, so there's no reason to connect it. The app still
-has two ClickUp pages in Settings. If you've connected a workspace, you can disconnect
-it there.
+You can't make a rule that posts email to ClickUp, so there's no reason to connect it.
+The app still has two ClickUp pages in Settings. If you've connected a workspace, you
+can disconnect it there.
 
 → **[What the ClickUp pages do, and how to disconnect](./clickup-routing.md)**
 
@@ -87,7 +87,7 @@ it there.
 <Screenshot
   src="/img/screens/integrations/overview.webp"
   alt="Settings → Integrations listing OpenAI, Anthropic, ClickUp, Slack, Discord, Microsoft Teams, Google Chat, Webhooks, Zapier and Notion with their status"
-  caption="The app still says that rules can forward to ClickUp. They can't."
+  caption="The app still says that rules can forward to ClickUp, but you can't make one that does."
 />
 
 :::note Your keys stay private

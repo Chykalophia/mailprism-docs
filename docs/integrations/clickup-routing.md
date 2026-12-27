@@ -1,7 +1,7 @@
 ---
 title: ClickUp and MailPrism
 sidebar_label: ClickUp
-description: MailPrism rules can't post email to ClickUp. What the ClickUp pages in Settings do, and how to disconnect a ClickUp workspace.
+description: You can't make a MailPrism rule that posts email to ClickUp. What the ClickUp pages in Settings do, and how to disconnect a ClickUp workspace.
 glance:
   where: [Settings, Integrations, ClickUp]
   app: /settings/integrations/clickup
@@ -10,15 +10,15 @@ glance:
 
 # ClickUp and MailPrism
 
-**MailPrism rules can't post email to ClickUp.** The rule builder has no ClickUp
-option: **Forward Email** sends only to your
+**You can't make a MailPrism rule that posts email to ClickUp.** The rule builder
+has no ClickUp option: **Forward Email** offers only your
 [verified forwarding addresses](./forwarding.md). There's no reason to connect
 ClickUp to MailPrism.
 
 ## What you'll see in Settings
 
-Two ClickUp pages are still in the app, and some of their text talks about
-forwarding to ClickUp:
+Two ClickUp pages are still in the app. Some of their text says that rules can
+forward to ClickUp, but you can't make one that does:
 
 - **Settings → Integrations → ClickUp** connects a ClickUp workspace. Connecting
   one doesn't add a ClickUp option to your rules.
