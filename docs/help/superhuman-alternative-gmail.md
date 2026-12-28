@@ -20,8 +20,8 @@ tool you're weighing.
 |---|---|
 | **Which accounts does it work with?** | Gmail and Google Workspace only. Not Outlook or Microsoft 365. |
 | **Where do I read my mail?** | In Gmail, or in MailPrism's own inbox in your browser, on a computer or a phone. There are no Mac, Windows, iPhone or Android apps to install. |
-| **Who decides how my mail is sorted?** | You do, with [rules](../rules/overview.md) you write and built-in filters you can switch off. On a paid plan, or as a member of a paid team, AI can also sort by what an email is about. |
-| **Can I see why an email moved, and put it back?** | Yes. The [rule log](../analytics/rule-logs-and-undo.md) shows each email a rule acted on, which rule, and why it matched. **Undo** reverses labels, archiving and other Gmail changes for 48 hours by default. There's no Undo for a run that sent, forwarded, unsubscribed, or moved mail to Trash or Spam. |
+| **Who decides how my mail is sorted?** | You do, with [rules](../rules/overview.md) you write and built-in filters you can switch off. On a paid plan, or as a member of a paid team, AI can also sort by what an email is about, while AI processing is allowed (it's on unless you turn it off). |
+| **Can I see why an email moved, and put it back?** | Yes. The [rule log](../analytics/rule-logs-and-undo.md) shows each email a rule acted on, which rule, and why it matched. **Undo** reverses the labels, archiving and other Gmail changes that rule made, for 48 hours by default. A run that sent or forwarded an email, unsubscribed you, started a workflow, sent the email to a destination, or moved mail to Trash or Spam has no Undo. |
 | **What happens when nobody answers me?** | You can set a [nudge](../tracking/nudges-and-reminders.md): short follow-ups sent from your own Gmail on a schedule you set, which stop when the other person replies. |
 | **Can I see when someone opened my email?** | No. MailPrism has no read receipts or tracking pixels. |
 | **Can I write an email now and send it later?** | No. MailPrism's compose window doesn't schedule a send. |
@@ -54,11 +54,12 @@ them the way we check other tools, with software. See
 ## Trying MailPrism next to the app you use now
 
 If the app you use now is connected to a Gmail account, you can connect MailPrism
-to that account too, and keep your app while you try it. Two things run from the
-moment you connect:
+to that account too, and keep your app while you try it. Two things can move mail
+from the moment you connect:
 
-- **Built-in filters** label and archive some mail, such as newsletters and
-  promotions. If your other app also files mail, the two may move the same emails.
+- **Built-in filters** label and archive newsletters, promotions and social
+  notifications on every plan. With AI, they also act on receipts and cold email.
+  If your other app also files mail, the two may move the same emails.
   You can switch each filter off under **Rules → Built-in**, and the rule log shows
   what the filters moved.
 - **Spam Protection** moves what it catches to Gmail's Spam. It has its own card,

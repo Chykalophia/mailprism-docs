@@ -41,7 +41,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Which is cheapest for one person?",
     answer:
-      "Gmail's own filters are free. Among the paid tools compared here, SaneBox's Snack plan starts lowest, from $5.42 a month billed annually, with 2 features. MailPrism's Free plan costs nothing and has no AI unless you're a member of a paid team, and Personal is $12 a month ($9 a month billed yearly) with AI. Fyxer's paid plans start at $37 a seat a month billed annually.",
+      "Gmail's own filters are free. Among the paid tools compared here, SaneBox's Snack plan starts lowest, from $5.42 a month billed annually, with 2 features. MailPrism's Free plan costs nothing and has no AI unless you're a member of a paid team, and Personal is $12 a month ($9 a month billed yearly) with AI. Fyxer's paid plans started at $37 a seat a month billed annually on 18 December 2026.",
   },
   {
     question: "Can I try MailPrism next to the tool I use now?",
