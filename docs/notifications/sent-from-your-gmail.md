@@ -10,9 +10,10 @@ Some MailPrism features send email **as you**. These go out through your
 connected Gmail account, so your contacts see your name and address, and a copy
 lands in your Gmail **Sent** folder like anything else you send.
 
-MailPrism only sends these when you've set them up, with one exception: if you share
-the account with your workspace, your teammates' rules can reply from it or forward
-its mail to an address you've verified. Nothing here is turned on by default.
+MailPrism only sends these when you've set them up, and nothing here is turned on by
+default. There is one exception. If other people are in your workspace, their rules can
+send from the account too, until you make it **Private**: replies, follow-ups on emails
+you sent, and forwards to an address you've verified.
 
 | Feature | What goes out | Who writes it | Control it in |
 |---------|---------------|---------------|---------------|

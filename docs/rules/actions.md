@@ -49,9 +49,9 @@ Spam** act on the one email.
 
 :::caution These actions send mail from your account
 Anything that forwards, sends, or replies goes out **from your Gmail**, only because
-a rule told it to. On an account you share with your workspace, that can be a teammate's
-rule. **Create Draft Reply** is the safest choice — nothing
-leaves until you send it. Test the rule first (see **[Testing rules](./testing.md)**).
+a rule told it to. If other people are in your workspace, it can be one of their rules
+too, until you make the account **Private**. **Create Draft Reply** is the safest choice —
+nothing leaves until you send it. Test the rule first (see **[Testing rules](./testing.md)**).
 :::
 
 | Action | What it does |

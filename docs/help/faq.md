@@ -75,18 +75,19 @@ only on a plan that includes AI, with AI processing allowed. Each starts switche
 turned off — see **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. If you share the account with your workspace, your teammates' rules
-can act on it too. Every permission and its purpose is listed in **[What access
-MailPrism asks
+features you turn on. If other people are in your workspace, their rules can act on the
+account too, until you make it **Private**. Every permission and its purpose is listed in
+**[What access MailPrism asks
 for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 ### Does MailPrism request "send" access?
 
 Yes. **Send mail** is used when you send or reply from MailPrism, and when a feature you
 turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and
-unsubscribe requests sent by email. MailPrism sends only what you write or set
-up, with one exception: if you share the account with your workspace, your teammates'
-rules can reply from it or forward its mail to an address you've verified.
+unsubscribe requests sent by email. MailPrism sends only what you write or set up, with
+one exception. If other people are in your workspace, their rules can send from the
+account too, until you make it **Private**: replies, follow-ups on emails you sent, and
+forwards to an address you've verified.
 
 ### Is my data safe?
 
