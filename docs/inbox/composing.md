@@ -31,9 +31,10 @@ Message** — so you always know what you're sending.
 ## Forwarding an email
 
 When you forward, the original email goes along below your text, with its attachments. The
-panel lists the files that will be sent. Gmail sends 25 MB at most, so a file that doesn't
-fit is named under **Not included**. You can't take single files out here: to leave some
-out, use **[Forward in Gmail](./email-actions.md#in-gmail)**.
+panel lists the files that will be sent. Gmail sends 25 MB at most, counting the text, files
+and pictures together, so a file that doesn't fit is named under **Not included**. You can't
+take single files out here: to leave some out, use
+**[Forward in Gmail](./email-actions.md#in-gmail)**.
 
 ## Recipients with autocomplete
 

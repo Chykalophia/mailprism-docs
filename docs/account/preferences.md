@@ -201,9 +201,10 @@ to. (Set up the forwarding action itself in your rules.)
   `[FWD]`.
 
 :::warning Forward responsibly
-A rule's forward sends the whole email by default, with its attachments. To send only the
-text, turn off **Include attachments** in the rule's **Forward Email** action. Only forward
-to addresses you trust and have permission to share with.
+A rule's forward sends the whole email by default, with its attachments, up to Gmail's 25 MB
+limit. A file that doesn't fit is left out. To send only the text, turn off
+**Include attachments** in the rule's **Forward Email** action. Only forward to addresses
+you trust and have permission to share with.
 :::
 
 ---
