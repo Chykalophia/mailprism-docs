@@ -35,11 +35,13 @@ exactly what each one is for:
 |--------|--------------------|
 | **Read and modify mail** | Read senders, subjects, and content to match your rule conditions and power AI analysis; apply and remove labels, archive, star, and mark read/unread when a rule matches. |
 | **Manage labels** | Create and manage the labels your rules apply and the labels MailPrism uses for tracking. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism never sends email you didn't write or set up. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If other people are in your workspace, their rules can send from the account too, until you make it **Private**: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify which Google account you connected and show your display name in account settings. |
 
 Beyond what runs by default, described next, MailPrism acts on your mail only
-through things you do in the app, rules you create, and features you turn on.
+through things you do in the app, rules you create, and features you turn on. If other
+people are in your workspace, their rules can act on the account too, until you make it
+**Private**.
 
 ## What runs from the moment you connect
 
@@ -66,7 +68,9 @@ on a paid plan uses that team's AI.
 The first check of a newly connected account looks back about two days, so recent
 mail already in your inbox can be sorted too.
 
-Beyond that, MailPrism does not delete or send anything unless you set it up.
+Beyond that, MailPrism does not delete or send anything unless you set it up. If other
+people are in your workspace, their rules can do so too, until you make the account
+**Private**.
 
 ### Switching it off
 
