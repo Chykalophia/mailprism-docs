@@ -35,7 +35,7 @@ exactly what each one is for:
 |--------|--------------------|
 | **Read and modify mail** | Read senders, subjects, and content to match your rule conditions and power AI analysis; apply and remove labels, archive, star, and mark read/unread when a rule matches. |
 | **Manage labels** | Create and manage the labels your rules apply and the labels MailPrism uses for tracking. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism never sends email you didn't write or set up. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception: if you share the account with your workspace, your teammates' rules can reply from it or forward its mail to an address you've verified. |
 | **Email & profile** | Identify which Google account you connected and show your display name in account settings. |
 
 Beyond what runs by default, described next, MailPrism acts on your mail only

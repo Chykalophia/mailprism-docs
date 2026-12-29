@@ -35,7 +35,7 @@ The connection requests a specific, minimal set of permissions:
 |--------|---------------|
 | **Read & modify mail** | Read senders, subjects, and content to match conditions and (if enabled) run AI; apply labels, archive, star, mark read. |
 | **Manage labels** | Create and manage the labels your rules and tracking use. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism never sends email you didn't write or set up. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception: if you share the account with your workspace, your teammates' rules can reply from it or forward its mail to an address you've verified. |
 | **Email & profile** | Identify the connected Google account and show your display name. |
 
 Calendar access (read-only) is **separate and optional** — you grant it only if you opt

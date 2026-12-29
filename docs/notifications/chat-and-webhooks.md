@@ -17,8 +17,6 @@ send matching email somewhere now, have a rule
 [forward it to another address](../integrations/forwarding.md).
 :::
 
----
-
 ## What a message contains
 
 Every chat message carries the same facts, formatted for that app:
@@ -48,8 +46,6 @@ message limit.
 is a sample message, not your email."* Use it to check the channel before a rule
 relies on it.
 
----
-
 ## Webhooks
 
 Webhook destinations receive the same email as **signed JSON** in a `POST`.
@@ -58,8 +54,6 @@ headers, so your server can check it really came from MailPrism using the
 signing secret shown once when you create the destination.
 
 Zapier, Make and n8n all accept these webhooks.
-
----
 
 ## When a destination keeps failing
 

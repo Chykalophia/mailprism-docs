@@ -83,8 +83,9 @@ for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 Yes. **Send mail** is used when you send or reply from MailPrism, and when a feature you
 turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and
-unsubscribe requests sent by email. MailPrism never sends email you didn't write or set
-up.
+unsubscribe requests sent by email. MailPrism sends only what you write
+or set up, with one exception: if you share the account with your workspace, your
+teammates' rules can reply from it or forward its mail to an address you've verified.
 
 ### Is my data safe?
 
