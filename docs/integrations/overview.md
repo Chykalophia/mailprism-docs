@@ -9,12 +9,10 @@ description: What MailPrism connects to today, what's on the way, and where to s
 MailPrism connects to a few outside services to make your inbox smarter. This page
 lists every integration, what it does, and whether it's available today.
 
-:::tip Available vs. Limited vs. Coming soon
+:::tip Available vs. Coming soon
 Integrations marked <span class="mp-pill mp-pill--green">Available</span> are fully
-ready. <span class="mp-pill mp-pill--amber">Limited rollout</span> means it's
-being switched on account by account, so you may not have it yet. The ones marked
-<span class="mp-pill mp-pill--gray">Coming soon</span> are not ready yet — there's
-nothing to set up.
+ready. The ones marked <span class="mp-pill mp-pill--gray">Coming soon</span> are not
+ready yet — there's nothing to set up.
 :::
 
 ## At a glance
@@ -24,9 +22,9 @@ nothing to set up.
 | **Google Calendar** | Lets AI check your free/busy time and suggest meeting slots when you reply | <span class="mp-pill mp-pill--green">Available</span> |
 | **OpenAI** | Use your own OpenAI key for AI features (Bring Your Own Key) | <span class="mp-pill mp-pill--green">Available</span> |
 | **Anthropic** (Claude) | Use your own Anthropic key for AI features (Bring Your Own Key) | <span class="mp-pill mp-pill--green">Available</span> |
-| **Slack**, **Discord**, **Microsoft Teams**, **Google Chat** | Post matching emails to a channel | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
-| **Webhooks** | Send matching emails as signed JSON to your own endpoint | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
-| **Zapier** (also Make, n8n) | Pass matching emails to thousands of other apps through a webhook | <span class="mp-pill mp-pill--amber">Limited rollout</span> |
+| **Slack**, **Discord**, **Microsoft Teams**, **Google Chat** | Post matching emails to a channel | <span class="mp-pill mp-pill--gray">Coming soon</span> |
+| **Webhooks** | Send matching emails as signed JSON to your own endpoint | <span class="mp-pill mp-pill--gray">Coming soon</span> |
+| **Zapier** (also Make, n8n) | Pass matching emails to thousands of other apps through a webhook | <span class="mp-pill mp-pill--gray">Coming soon</span> |
 | **Notion** | Save emails and data to Notion databases | <span class="mp-pill mp-pill--gray">Coming soon</span> |
 | **ClickUp** | Nothing: you can't make a rule that posts to ClickUp | <span class="mp-pill mp-pill--gray">Not available</span> |
 
@@ -48,18 +46,21 @@ If you'd rather run AI features through your own provider account, you can conne
 
 → **[Connect a provider key (BYOK)](../ai/byok.md)** · **[About AI provider keys](./ai-providers.md)**
 
-## Limited
+## Coming soon
 
 ### Chat apps, webhooks and Zapier
 
-Slack, Discord, Microsoft Teams, Google Chat, webhooks and Zapier all work the same
-way: you add a **destination** (a channel's incoming-webhook URL, or your own
-endpoint), then point a rule at it. They're being switched on gradually: until your
-account has them, each page says **In limited rollout**.
+Slack, Discord, Microsoft Teams, Google Chat and webhooks aren't available yet, on
+any plan. They'll all work the same way: you add a **destination** (a channel's
+incoming-webhook URL, or your own endpoint), then point a rule at it. Until then, each
+page says **Not switched on for your account yet**.
 
-→ **[What MailPrism posts, and how to set one up](../notifications/chat-and-webhooks.md)**
+Zapier, Make and n8n will connect through a webhook too. Until then, the **Zapier** page
+in the app shows how a rule can start a Zap by forwarding email to it.
 
-## Coming soon
+→ **[What MailPrism will post](../notifications/chat-and-webhooks.md)**
+
+### Notion
 
 **Notion** isn't available yet. Its page shows a **Coming Soon** notice, and there's
 nothing to configure until it ships.
