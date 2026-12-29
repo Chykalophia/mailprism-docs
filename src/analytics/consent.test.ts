@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {consentScript, currentPreferences, GA4_ID, IUBENDA_POLICY_ID} from './consent.ts';
+import {consentScript, currentPreferences, GA4_ID, IUBENDA_POLICY_ID, LIVE_HOST} from './consent.ts';
 import {DOWNLOAD_EVENT, trackFilterDownload} from '../components/FilterBuilder/track.ts';
 
 /**
@@ -25,6 +25,8 @@ type Browser = {
   choiceCookie?: NonNullable<Pref>;
   usprCookie?: Record<string, boolean>;
   gpc?: boolean;
+  /** The address the page is open on; the live one unless a test says otherwise. */
+  host?: string;
 };
 
 function loadPage(stored: Pref = undefined, browser: Browser = {}) {
@@ -36,6 +38,7 @@ function loadPage(stored: Pref = undefined, browser: Browser = {}) {
   const addEventListener = (type: string, listener: () => void) => { listeners[type] = listener; };
   const page: Record<string, any> = {
     addEventListener,
+    location: {hostname: browser.host ?? 'docs.mailprism.ai'},
     navigator: {globalPrivacyControl: browser.gpc},
     localStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
@@ -545,6 +548,7 @@ test('blocked storage and unreadable cookies break nothing, and a refusal still 
     const addEventListener = () => {};
     const page: Record<string, any> = {
       addEventListener,
+      location: {hostname: LIVE_HOST},
       document: {addEventListener, cookie: `_iub_cs-${IUBENDA_POLICY_ID}=${value}`},
     };
     page.window = page;
@@ -561,4 +565,32 @@ test('currentPreferences reads iubenda safely', () => {
   assert.equal(currentPreferences({_iub: {cs: {api: {getPreferences: () => { throw new Error('x'); }}}}}), null);
   assert.equal(currentPreferences({_iub: {cs: {api: {getPreferences: () => 'yes'}}}}), null);
   assert.deepEqual(currentPreferences({_iub: {cs: {api: {getPreferences: () => ACCEPT}}}}), ACCEPT);
+});
+
+test('only the live address counts: a copy of the help site loads no GA4 and sends no event', () => {
+  assert.equal(LIVE_HOST, 'docs.mailprism.ai');
+  const copies = [
+    'localhost',
+    '127.0.0.1',
+    'mailprism-docs.vercel.app',
+    'mailprism-docs-git-some-branch.vercel.app',
+    'mailprism.ai',
+    'docs.mailprism.ai.example.com',
+  ];
+  for (const host of copies) {
+    // A US or Canadian visitor who chose nothing, and a yes on the banner.
+    for (const choice of [undefined, ACCEPT]) {
+      const p = loadPage(choice, {host});
+      p.callbacks.onPreferenceExpressedOrNotNeeded(choice);
+      assert.equal(p.page.__mpAnalyticsLoaded, undefined, host);
+      assert.equal(p.appended.length, 0, host);
+      assert.equal(p.download(), false, host);
+      // The choice itself is followed as on the live site.
+      assert.equal(p.page.__mpAnalyticsConsent, true, host);
+    }
+  }
+  const live = loadPage();
+  live.callbacks.onPreferenceExpressedOrNotNeeded(undefined);
+  assert.equal(live.appended.length, 1);
+  assert.equal(live.download(), true);
 });

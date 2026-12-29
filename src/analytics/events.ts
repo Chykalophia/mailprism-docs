@@ -9,8 +9,8 @@
  * page. As a second guard it asks iubenda for the visitor's stored choice at
  * the moment of the event, so a withdrawal counts even if no consent callback
  * has run since; after a choice was made, a stored choice it can't read
- * counts as no. On previews and in development there is no gtag at all, and
- * this does nothing.
+ * counts as no. On previews and in development there is no gtag at all, and on
+ * any address but the live one GA4 never loads, so there this does nothing.
  */
 
 import {analyticsConsentGranted, currentPreferences} from './consent.ts';

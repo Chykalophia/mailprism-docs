@@ -22,7 +22,21 @@ export const IUBENDA_SITE_ID = 4769468;
 export const IUBENDA_POLICY_ID = 74169270;
 export const GA4_ID = 'G-6GT30S8LW0';
 
-/** Trackers stay off on previews and in development; a missing value never disables production. */
+/**
+ * The only address whose visits are counted. A copy opened anywhere else, such
+ * as a local build or a vercel.app address, shows the banner and follows every
+ * choice, but loads no counter.
+ *
+ * To see counting work on a local build, let a test browser serve that build as
+ * https://docs.mailprism.ai, and block the requests that count.
+ */
+export const LIVE_HOST = 'docs.mailprism.ai';
+
+/**
+ * Whether a build carries the banner and GA4 at all: not on previews or in
+ * development. A missing value never disables production, so a local production
+ * build passes too; LIVE_HOST is what keeps that one from counting.
+ */
 export function isTrackingEnvironment(
   vercelEnv: string | undefined,
   nodeEnv: string | undefined,
@@ -120,10 +134,12 @@ gtag('consent', 'default', {
   ad_personalization: 'granted',
   analytics_storage: 'granted'
 });
+// Copies of the site on any other address load no counter.
+var ON_LIVE_HOST = window.location.hostname === ${JSON.stringify(LIVE_HOST)};
 var GA4_ID = ${JSON.stringify(GA4_ID)};
 var analyticsConsentGranted = (${analyticsConsentGranted.toString()});
 function loadAnalytics() {
-  if (window.__mpAnalyticsLoaded) return;
+  if (!ON_LIVE_HOST || window.__mpAnalyticsLoaded) return;
   window.__mpAnalyticsLoaded = true;
   gtag('js', new Date());
   gtag('config', GA4_ID);
