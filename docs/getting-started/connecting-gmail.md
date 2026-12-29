@@ -68,7 +68,9 @@ on a paid plan uses that team's AI.
 The first check of a newly connected account looks back about two days, so recent
 mail already in your inbox can be sorted too.
 
-Beyond that, MailPrism does not delete or send anything unless you set it up.
+Beyond that, MailPrism does not delete or send anything unless you set it up. If other
+people are in your workspace, their rules can do so too, until you make the account
+**Private**.
 
 ### Switching it off
 
