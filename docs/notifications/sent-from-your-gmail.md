@@ -19,7 +19,7 @@ you sent, and forwards to an address you've verified.
 |---------|---------------|---------------|---------------|
 | [Auto-responder](../tracking/auto-responders.md) | Your vacation or after-hours reply | You (subject and message) | Settings → Auto-Responder |
 | [Nudges](../tracking/nudges-and-reminders.md) | A follow-up when someone hasn't replied | MailPrism's built-in messages, in the tone you pick, or your own text, from a flow template you wrote it in; AI wording is coming soon, apart from **AI Instant Nudge** on a few older accounts, while **AI Data Processing** is on | Settings → Nudge Flows, or **Nudge** on an email |
-| [Rule: Send Auto-Reply](../rules/actions.md#replies--sending) | A reply to emails that match the rule | You, in the rule | The rule |
+| [Rule: Send Auto-Reply](../rules/actions.md#replies--sending) | A reply to emails that match the rule | Whoever made the rule | The rule |
 | [Rule: Forward Email](../rules/actions.md#forward-options) | The matching email, forwarded | The original sender | The rule, plus a [verified forwarding address](./account-emails.md#forwarding-address-verification) |
 | [Bulk Unsubscribe](../inbox/unsubscribe.md) | An unsubscribe request, only for lists that ask for one by email | MailPrism, a standard request | Unsubscribe page |
 
