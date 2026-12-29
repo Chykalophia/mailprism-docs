@@ -57,7 +57,7 @@ newest first. Filter by category with the chips at the top, or tick
 | **Response Tracking** | *Tracked email auto-resolved* | A tracked email was deleted or archived, and your settings resolve it |
 | **Security** | *Skipped a suspicious email from example-domain.biz* | A sender's domain failed the legitimacy check. Use **Allow this domain** if it's real |
 | **System** | *Gmail reconnection required* | Google revoked MailPrism's access to one of your accounts |
-| **System** | *A forwarding destination was turned off* | A Slack, Teams or webhook destination kept failing |
+| **System** | *A forwarding destination was turned off* | A Slack, Teams or webhook destination kept failing ([coming soon](./chat-and-webhooks.md)) |
 | **Label Conflicts** | *2 rules disabled due to label conflicts* | You disconnected an account whose labels those rules used |
 | **Billing** | *Your subscription is no longer paying for a workspace* | A workspace you paid for was transferred |
 | **New Features / Product Updates** | Announcements | Sent by the MailPrism team |

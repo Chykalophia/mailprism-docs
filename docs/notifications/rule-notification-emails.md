@@ -46,8 +46,8 @@ notification says so too. Unsubscribing from digest and alert emails doesn't aff
 them.
 
 :::tip Prefer chat?
-If you'd rather get these in Slack, Teams or Google Chat, use a
-[chat destination](./chat-and-webhooks.md) instead.
+Getting these in Slack, Teams or Google Chat isn't available yet. It's
+[coming soon](./chat-and-webhooks.md).
 :::
 
 ## Related

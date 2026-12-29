@@ -6,10 +6,9 @@ description: Every email and in-app notification MailPrism sends, when it sends 
 
 # Emails & Notifications Overview
 
-MailPrism reaches you in four ways: the **bell** in the app, short **toasts**
-after you act, **emails** from MailPrism, and messages it posts to your **chat
-apps**. This page lists all of them in one place, with the setting that controls
-each one.
+MailPrism reaches you in three ways: the **bell** in the app, short **toasts**
+after you act, and **emails** from MailPrism. This page lists all of them in one
+place, with the setting that controls each one.
 
 ---
 
@@ -60,5 +59,5 @@ appear in your Gmail **Sent** folder. See
 
 ## Chat apps and webhooks
 
-Rules can post a matching email to Slack, Discord, Microsoft Teams, Google Chat
-or your own webhook. See [Chat & webhook messages](./chat-and-webhooks.md).
+Coming soon: rules that post a matching email to Slack, Discord, Microsoft Teams,
+Google Chat or your own webhook. See [Chat & webhook messages](./chat-and-webhooks.md).
