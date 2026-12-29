@@ -181,10 +181,11 @@ much of your limit is used.
 
 **Good to know about MailPrism's way:**
 
-- **No attachments.** MailPrism's **Forward Email** action sends the email
-  itself, but not its attachments. If the other person needs
-  the files, such as PDF receipts for your accountant, use Gmail's own filter
-  for that mail.
+- **Attachments go along.** The email's files, such as PDF receipts for your
+  accountant, are sent with it, up to Gmail's 25 MB limit. A file that doesn't
+  fit is left out, and the forward names it. To send only the text, turn off
+  **Include attachments** in the action. See
+  **[Attachments](../rules/actions.md#attachments)**.
 - **Full email, or trimmed.** By default the action forwards the **Full email
   (no cleaning)**. You can instead pick **Trim signatures only**, which removes
   the signature but keeps the quoted thread, or **Just the new message**, which
@@ -223,7 +224,7 @@ much of your limit is used.
 
 | | Gmail filter | MailPrism rule |
 |---|---|---|
-| Attachments | Forwarded with the email | Not included |
+| Attachments | Forwarded with the email | Forwarded with the email, up to 25 MB. You can turn them off |
 | Picks emails by | Sender, recipient, words, size, attachments | Sender, recipient, words, attachments, plus how you know the sender, when it arrived, and the AI's reading of it |
 | Limits you set | None | Forwards per hour and per day |
 

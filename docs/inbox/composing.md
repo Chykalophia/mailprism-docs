@@ -28,6 +28,13 @@ email you're reading. Either way, the **compose panel** opens with everything yo
 The panel header shows the mode — **Reply**, **Reply All**, **Forward**, or **New
 Message** — so you always know what you're sending.
 
+## Forwarding an email
+
+When you forward, the original email goes along below your text, with its attachments. The
+panel lists the files that will be sent. Gmail sends 25 MB at most, so a file that doesn't
+fit is named under **Not included**. You can't take single files out here: to leave some
+out, use **[Forward in Gmail](./email-actions.md#in-gmail)**.
+
 ## Recipients with autocomplete
 
 As you type in **To**, **Cc**, or **Bcc**, MailPrism suggests matches from your

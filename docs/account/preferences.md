@@ -189,7 +189,8 @@ to. (Set up the forwarding action itself in your rules.)
   code** next to the address and type the code from that email. Use **Resend
   code** for a new code. Five wrong guesses lock the code until you request a
   new one.
-- Toggle an address on or off, send a **test** forward, or remove it.
+- Toggle an address on or off, send a **test** forward (it carries no attachments), or
+  remove it.
 
 ### Forwarding settings
 
@@ -200,8 +201,9 @@ to. (Set up the forwarding action itself in your rules.)
   `[FWD]`.
 
 :::warning Forward responsibly
-A forward sends the whole email by default, but not its attachments. Only forward to addresses you trust
-and have permission to share with.
+A rule's forward sends the whole email by default, with its attachments. To send only the
+text, turn off **Include attachments** in the rule's **Forward Email** action. Only forward
+to addresses you trust and have permission to share with.
 :::
 
 ---

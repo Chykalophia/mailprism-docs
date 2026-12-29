@@ -35,7 +35,7 @@ These open MailPrism's compose panel below the message, pre-filled and ready.
 |--------|--------------|
 | **Reply** | Reply to the sender |
 | **Reply All** | Reply to the sender and all other recipients |
-| **Forward** | Send the message on to someone else |
+| **Forward** | Send the message on to someone else, with its attachments |
 
 → Writing the response: **[Composing](./composing.md)**
 

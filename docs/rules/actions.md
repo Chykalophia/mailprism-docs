@@ -193,6 +193,22 @@ None of these presets uses AI. AI cleaning, summaries and action items for forwa
 emails are switched off right now. Rules that use them still forward, without the AI. See
 **[Billing → AI email cleanup](../account/billing.md#ai-email-cleanup)**.
 
+### Attachments
+
+When a rule forwards to an email address, the email's attachments go along. That's the
+default, also for rules you made before this switch was added. To send only the text, turn
+off **Include attachments**, below the cleaning presets.
+
+- **Up to 25 MB.** That's the most Gmail sends, and it counts the text, files and pictures
+  together. A file that doesn't fit is left out. The rest is still sent.
+- **You can see what's missing.** The forward lists each file that was left out, above the
+  email's text. The rule's entry in **[Rule Logs](../analytics/rule-logs-and-undo.md)** says
+  so too.
+- **Cleaning removes pictures in the text.** If you remove signatures or quoted text,
+  attached files still go along, but pictures shown inside the text don't.
+
+### Sending it later
+
 The **Forward Email** action has no delay option. To forward an email some time after it
 arrives, add an **Email Age** condition with **greater than** to the rule: see
 **[Time-based fields](./conditions.md#time-based-fields)**. To choose yourself when an

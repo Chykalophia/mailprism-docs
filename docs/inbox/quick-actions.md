@@ -61,7 +61,7 @@ Click **Add Action** and fill in:
 | **Star** / **Remove Star** | — |
 | **Mark as Read** / **Mark as Unread** | — |
 | **Add Label** / **Remove Label** | A Gmail label |
-| **Forward Email** | A "forward to" address (optional — without one, the shortcut opens compose in Forward mode) |
+| **Forward Email** | A "forward to" address (optional — without one, the shortcut opens compose in Forward mode). With an address, the email is sent without its attachments |
 | **Delete** | — |
 | **Start Nudge** / **Cancel Nudge** | — (starts or cancels a follow-up sequence) |
 
