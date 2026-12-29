@@ -39,7 +39,8 @@ exactly what each one is for:
 | **Email & profile** | Identify which Google account you connected and show your display name in account settings. |
 
 Beyond what runs by default, described next, MailPrism acts on your mail only
-through things you do in the app, rules you create, and features you turn on.
+through things you do in the app, rules you create, and features you turn on. If you share
+the account with your workspace, your teammates' rules can act on it too.
 
 ## What runs from the moment you connect
 

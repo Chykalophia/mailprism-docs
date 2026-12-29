@@ -53,7 +53,8 @@ a reply, and adds labels in Gmail only if you link or create them. Each starts s
 on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
 **Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking Labels**.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. Details: **[What runs from the moment you
+features you turn on. If you share the account with your workspace, your teammates' rules
+can act on it too. Details: **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
