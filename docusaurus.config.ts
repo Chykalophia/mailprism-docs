@@ -6,7 +6,8 @@ import llmsTxtPlugin from './src/llms/plugin';
 import {brandHeadTag} from './src/seo/brand';
 
 // GA4 and the consent banner, as on mailprism.ai. Off on Vercel previews and in
-// development (`npm start`). VERCEL_ENV is set during Vercel builds.
+// development (`npm start`). VERCEL_ENV is set during Vercel builds. A build
+// opened on any address but the live one counts nothing (LIVE_HOST).
 const TRACKING_ENABLED = isTrackingEnvironment(process.env.VERCEL_ENV, process.env.NODE_ENV);
 
 const config: Config = {
