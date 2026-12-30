@@ -238,6 +238,26 @@ test('no page says that Always track, or trusting a sender, tracks everything th
   }
 });
 
+test('no page says that Always track tracks an email that AI takes for cold outreach', () => {
+  // AI never says that a cold email needs something from you, so Always track has nothing to act on.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /even (when|if) (it|they) looks? (automated or )?like (a )?cold/i, path);
+    for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
+      const rest = row.replace("If AI takes the email itself for cold outreach, it still isn't tracked.", '');
+      assert.doesNotMatch(rest, /\bcold\b/i, path);
+    }
+  }
+  assert.match(
+    page('tracking/exemptions.md'),
+    /Always track\*\* \|[^|]*If AI takes the email itself for cold outreach, it still isn't tracked\./,
+  );
+  assert.match(
+    page('tracking/modes.md'),
+    /\*\*Always track\*\* sender rule lets that sender's mail past these filters, except an email that AI takes for a cold pitch\./,
+  );
+});
+
 test('the quick start says that the client rule needs addresses before Turn on', () => {
   const text = docs.find((d) => d.path.endsWith('getting-started/quick-start.md'))?.text ?? '';
   assert.match(text, /\*\*Turn on\*\* \(for mail from clients, type in their addresses or domains first\)/);

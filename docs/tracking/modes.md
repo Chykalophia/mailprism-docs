@@ -79,7 +79,7 @@ automated notice that needs action from you, isn't treated as routine: once it's
 **Needs Action** it stays there. See
 **[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
 noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
-that sender's mail past these filters.
+that sender's mail past these filters, except an email that AI takes for a cold pitch.
 
 → See **[Response tracking overview](./overview.md)** for what each state means.
 
