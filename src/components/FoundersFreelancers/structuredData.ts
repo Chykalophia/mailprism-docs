@@ -46,7 +46,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I follow up when a client goes quiet?",
     answer:
-      "Start a nudge on the email you sent. A nudge sends follow-ups to the person who hasn't replied, on the schedule you pick, and stops as soon as they write back, so nobody gets a \"did you see my last email?\" after they've answered. If someone else's email needs you instead, a reminder comes to you. Awaiting Reply lists every tracked conversation waiting on the other side.",
+      "Start a nudge on the email you sent. A nudge sends follow-ups to the person who hasn't replied, on the schedule you pick, and stops by itself as soon as they answer in that conversation. If they get back to you another way, such as by phone or in a new email, open Settings, Nudge Flows, and cancel the nudge if it's still running. If someone else's email needs you instead, a reminder comes to you. Awaiting Reply lists every tracked conversation waiting on the other side.",
   },
   {
     question: "Which email AI suits a one-person business?",
