@@ -1,7 +1,7 @@
 ---
 title: "Manage Multiple Gmail Accounts in One Inbox"
 sidebar_label: Several Gmail accounts in one inbox
-description: "Check work and personal Gmail in one place: connect several accounts, read them in one list, reply from the right address, and run rules on one or all."
+description: "Check work and personal Gmail in one place: connect several accounts, switch between them in one app, reply from the right address, and run rules on one or all."
 glance:
   time: 5 minutes, plus Google's sign-in for each account
   plan: Pro and above, for more than one account
@@ -14,8 +14,7 @@ glance:
 
 If you juggle a work address, a personal one and maybe a side project, you
 probably switch between Gmail tabs all day. MailPrism lets you connect several
-Gmail accounts and work them from one place: one list of mail, one set of rules,
-and a **From** picker so each reply leaves from the right address.
+Gmail accounts and work them from one app, with one set of rules and a **From** picker, so each reply leaves from the right address.
 
 Nothing is merged or forwarded. Each account stays its own Gmail mailbox, with
 its own labels, and MailPrism acts on each one through its own connection.
@@ -24,8 +23,8 @@ its own labels, and MailPrism acts on each one through its own connection.
 <InShort>
 
 In **Settings → Gmail Accounts**, click **Connect Account** for each extra
-address and approve Google's sign-in. Then choose **All accounts** in the
-inbox's account picker to see everything together, pick the sending address in
+address and approve Google's sign-in. Then choose which account to read in the
+inbox's account picker, pick the sending address in
 **From** when you write, and set **Apply to Account** on each rule.
 
 </InShort>
@@ -71,11 +70,11 @@ Accounts**. See
 </Step>
 <Step hint="The account picker appears once two or more accounts are connected.">
 
-## Read them in one list
+## Read each account in one place
 
 With two or more accounts connected, an account picker appears above the
-inbox list. Choose **All accounts** to see every account's mail together, or
-one address to focus on it. Your choice stays as you move around, and it
+inbox list. Choose the account whose mail you want to read. The inbox shows one
+account at a time. In **Replies** you can also choose **All accounts**. Your choice stays as you move around, and it
 combines with search and the other filters. See
 **[Search & filters](../inbox/search-and-filters.md#account)**.
 
@@ -120,7 +119,7 @@ See **[Per-account sync](./gmail-connection.md#per-account-sync)**.
 <DoneWhen>
 
 **Settings → Gmail Accounts** lists each address as **Connected**, and choosing
-**All accounts** in the inbox shows mail from all of them.
+an address in the inbox shows that account's mail.
 
 </DoneWhen>
 

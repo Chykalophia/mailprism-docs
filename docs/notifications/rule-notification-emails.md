@@ -33,7 +33,8 @@ retries the rule.
 Who made the rule doesn't change where the alert goes. For your own rule on your own
 mailbox, it comes to you. If a teammate's workspace rule matches mail in your mailbox,
 the alert comes to you, not to the teammate. If your workspace rule matches mail in a
-teammate's mailbox, it goes to them.
+teammate's mailbox, it goes to them. A rule can do this in someone else's mailbox only if
+that person gave its maker **Read & Write** or **Full Control** access to the account.
 
 ## Set it up
 

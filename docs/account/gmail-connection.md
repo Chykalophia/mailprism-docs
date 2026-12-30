@@ -106,7 +106,7 @@ uses. MailPrism requests these Google permissions at connection time:
 |--------|---------------|
 | **Read and modify mail** | Read senders, subjects, and content to match rules and power AI analysis; apply/remove labels, archive, star, and mark read/unread when a rule matches. |
 | **Manage labels** | Create and manage the labels your rules apply and the labels MailPrism uses for tracking. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If other people are in your workspace, their rules can send from the account too, until you make it **Private**: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify which Google account you connected and show your name in settings. |
 
 Calendar access is **separate and optional** — you grant it only if you opt into
@@ -127,8 +127,17 @@ access for every member, until you change it. See
 - **Visibility & Access** — make the account **Private** (only you and people you
   grant) or **Workspace** (visible to all members), and set the default access
   level for workspace members.
-- **Individual Access** — grant specific members **Read**, **Write**, or
-  **Control** access, change their level, or remove them.
+- **Individual Access** — while the account is **Private**, add single members and give
+  them **Read**, **Write** or **Control** access. You can change their level or remove them
+  at any time. A person's own level counts instead of the default.
+
+With **Read only**, members see each email's sender, recipients, subject and AI summary,
+and what rules did. With **Read & Write** or **Full Control**, rules they make also act on
+the account's mail, and they can change its tracking labels. At every level, only you can
+open the emails, or send by hand from the account in MailPrism.
+
+If you lower someone's access, actions that their rules had waiting are canceled when they
+come due.
 
 → More on teams: **[Workspaces & Teams](./workspaces-and-teams.md)**.
 
