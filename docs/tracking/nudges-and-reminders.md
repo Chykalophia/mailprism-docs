@@ -58,12 +58,15 @@ Once a nudge is running, the button changes to show its state, and the menu offe
 ## When a rule starts a nudge
 
 A rule can start one too, with the **Start Nudge Flow** or **Start Reminder Flow**
-action. It doesn't start a second one while the conversation already has follow-ups to
-that person, or reminders, running or paused.
+action. **Start Nudge Flow** starts nothing while the conversation has follow-ups to the
+same person running or paused, and **Start Reminder Flow** starts nothing while it has
+reminders running or paused. One email never has both at once.
 
-**Start Nudge Flow** works on emails you sent. It skips an email that already had all
-its follow-ups, and one that was already more than a day old when it reached MailPrism.
-Neither action runs on emails MailPrism sent by itself.
+**Start Nudge Flow** works on emails you sent. It skips an email that already had all the
+follow-ups of the same flow template (or of any template, if the rule doesn't name one). It
+also skips one that was already more than a day old when it reached MailPrism, unless you
+run the rule yourself or it starts when you add a label yourself. Neither action starts on
+MailPrism's own follow-ups, reminders or automatic replies.
 
 When nothing was started, **[Rule Logs](../analytics/rule-logs-and-undo.md)** says why.
 
@@ -181,7 +184,9 @@ You can write the follow-ups yourself, on every plan:
    and keep the **Nudge Them** flow type.
 2. In each follow-up, set **Message Type** to **Your Own Template** and write your text
    in **Message Template**. The **Variables** button adds details such as `{{firstName}}`,
-   `{{subject}}` or `{{myName}}`. No signature is added, so sign off in the text.
+   `{{subject}}` or `{{myName}}`. No signature is added by itself: sign off in the text, or
+   put `{{mySignature}}` where your default
+   [signature](../productivity/signatures.md) should go. A variable that MailPrism doesn't know is left out.
 3. Turn on **Set as default**, so that the **Nudge** button sends this template.
 4. Click **Create Template** at the top to save it.
 

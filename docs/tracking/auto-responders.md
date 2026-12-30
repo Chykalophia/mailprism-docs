@@ -73,7 +73,8 @@ working time.
 
 Both responders share the **Workflow** choice:
 
-- **Send immediately** — the reply goes out on its own, on every plan.
+- **Send immediately** — the reply goes out on its own, on every plan, until you've used up
+  your plan's emails for the month (500 on Free).
 - **Create draft for review** — MailPrism writes the reply and leaves it as a draft, so
   you can check it before anything is sent.
 
@@ -99,8 +100,9 @@ line. An email that only copied you gets none.
 
 Right before replying, MailPrism re-checks that the responder is still on, so turning it off
 during the response delay cancels the reply. A reply also isn't sent once your dates or
-after-hours times are over, or while your message still has a blank such as
-`[END_DATE]` to fill in.
+after-hours times are over, or while your message still has a blank from the sample
+text, such as `[END_DATE]`, to fill in. MailPrism doesn't spot brackets you add yourself,
+so fill those in first.
 
 While you're on **Settings → Auto-Responder**, **Recent replies** shows what became of your
 replies in the last 7 days, and why one wasn't sent.

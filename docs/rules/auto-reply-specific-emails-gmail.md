@@ -216,15 +216,15 @@ with the rule that answered it.
   the email it answers, in your own addresses or in your reply settings, or
   repeats a run of your own instructions word for word, it's saved as a draft in
   the thread for you to read instead.
-- **Forged senders get nothing.** When Gmail's checks on the sender's address fail,
-  **Send Auto-Reply** doesn't answer the email.
+- **Mail that fails Gmail's sender checks gets no automatic reply.**
 - **A sent reply can't be pulled back.** A run that sent a reply has no **Undo**
   in the Rule Logs, which is why a draft is the safer start. Undoing a run that
   made a draft leaves the draft in place: delete it in Gmail if you don't want
   it. Undo only reverses the changes that rule made to the email. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
-- **New mail only.** A rule answers emails as they arrive, not ones already in
-  your inbox.
+- **New mail only.** A rule answers emails as they arrive. It answers one already in
+  your inbox only if you run your rules on it yourself, or if the rule starts when you
+  add a label.
 - **Away for a while?** For an "I'm out until Monday" reply to everyone, use
   **[Auto-responders](../tracking/auto-responders.md)** instead.
 
