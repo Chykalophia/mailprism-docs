@@ -11,9 +11,10 @@ connected Gmail account, so your contacts see your name and address, and a copy
 lands in your Gmail **Sent** folder like anything else you send.
 
 MailPrism only sends these when you've set them up, and nothing here is turned on by
-default. There is one exception. If other people are in your workspace, their rules can
-send from the account too, until you make it **Private**: replies, follow-ups on emails
-you sent, and forwards to an address you've verified.
+default. There is one exception. If you give other people in your
+workspace **Read & Write** or **Full Control** access to the account, or **Write** or
+**Control** under **Individual Access**, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've
+verified.
 
 | Feature | What goes out | Who writes it | Control it in |
 |---------|---------------|---------------|---------------|

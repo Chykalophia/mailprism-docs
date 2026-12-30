@@ -51,7 +51,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Which email AI suits a one-person business?",
     answer:
-      "Look for one that works in the email you already use, that you can try without AI, and that you pay for by the month. If your work runs through Gmail or Google Workspace, MailPrism fits that: your mail stays in Gmail, the Free plan runs up to 3 rules with no AI (unless you join a paid team's workspace) and no card, and Personal at $12 a month ($9 a month billed yearly) adds AI sorting and AI-written replies on one Gmail account. Pro, at $24 a month ($19 a month billed yearly), is for a busy inbox or up to 3 Gmail accounts in one inbox. MailPrism doesn't work with Outlook or Microsoft 365.",
+      "Look for one that works in the email you already use, that you can try without AI, and that you pay for by the month. If your work runs through Gmail or Google Workspace, MailPrism fits that: your mail stays in Gmail, the Free plan runs up to 3 rules with no AI (unless you join a paid team's workspace) and no card, and Personal at $12 a month ($9 a month billed yearly) adds AI sorting and AI-written replies on one Gmail account. Pro, at $24 a month ($19 a month billed yearly), is for a busy inbox or up to 3 Gmail accounts in one app. MailPrism doesn't work with Outlook or Microsoft 365.",
   },
   {
     question: "Is my clients' email safe with MailPrism?",

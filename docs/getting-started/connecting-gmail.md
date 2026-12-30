@@ -123,7 +123,7 @@ You can connect multiple Gmail accounts and automate them together.
 
 When you build a rule, you can scope it to a specific connected account or apply it
 across all of them. For the whole setup, step by step, see
-**[Manage multiple Gmail accounts in one inbox](../account/multiple-gmail-accounts.md)**.
+**[Manage multiple Gmail accounts in one app](../account/multiple-gmail-accounts.md)**.
 
 :::caution One mailbox, one workspace
 Each Gmail mailbox can be active in only one MailPrism workspace at a time. If an

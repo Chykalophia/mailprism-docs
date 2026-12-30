@@ -96,7 +96,10 @@ recovery codes; if you re-enable it later, you'll get a fresh set.
 
 :::note Workspace requirement
 If a workspace you belong to **requires two-factor authentication**, you can't turn
-2FA off while you're a member — unless the workspace has exempted your membership. See
+2FA off while you're a member — unless the workspace has exempted your membership.
+If you haven't set up 2FA and aren't exempted, MailPrism opens only **Settings →
+Security** from 7 days after the workspace turned this on. If you join later than that, you
+have to set it up straight away. See
 **[Workspaces & Teams → Require two-factor authentication](./workspaces-and-teams.md#require-two-factor-authentication)**.
 :::
 

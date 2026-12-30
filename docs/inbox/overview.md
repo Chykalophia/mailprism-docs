@@ -234,7 +234,8 @@ you've saved with **Always do this**.
 
 - **Search** filters the current view by sender, subject or text. Clear it with **×**.
 - With **more than one Gmail account** connected, an account picker appears above the
-  list. Choose **All accounts** or a single account.
+  list. Choose the account you want to read. In **Replies** you can also choose
+  **All accounts**.
 - When there's more than one page, **Previous / Next** and **Page X of Y** appear at the
   bottom.
 - New mail and changes appear on their own. **Refresh** forces an update.

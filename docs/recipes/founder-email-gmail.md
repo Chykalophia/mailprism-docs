@@ -340,7 +340,7 @@ labels no-reply mail. On Free, either one takes a rule slot.
 **A second Gmail account.** Many founders have a company address and a personal
 one, and investors write to both. Pro connects up to 3 Gmail accounts, and
 each rule can run on all of them or on one, picked under **Apply to Account**.
-See **[Several Gmail accounts in one inbox](../account/multiple-gmail-accounts.md)**.
+See **[Several Gmail accounts in one app](../account/multiple-gmail-accounts.md)**.
 
 **Replies with AI.** On a plan that includes AI, with AI processing on, AI can
 draft a reply for you to edit before you send it. Each reply MailPrism's AI

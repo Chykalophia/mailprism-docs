@@ -55,8 +55,9 @@ See **[Inbox overview](./overview.md#views)** for what each one holds.
 
 ### Account
 
-If you've connected more than one Gmail account, the **account filter** lets you view
-one account at a time or all of them together. Your choice is remembered as you move
+If you've connected more than one Gmail account, the **account filter** lets you
+choose which one the inbox shows, one account at a time. In **Replies** you can
+also choose **All accounts**. Your choice is remembered as you move
 around. See **[Gmail connection](../account/gmail-connection.md)**.
 
 ### Label
