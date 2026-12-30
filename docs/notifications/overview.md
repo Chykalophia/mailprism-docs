@@ -24,6 +24,7 @@ These come from **MailPrism &lt;noreply@mail.mailprism.ai&gt;**.
 | [Rule notification](./rule-notification-emails.md) | A rule with the **Send Me a Notification Email** action matches | Edit the rule and remove the action |
 | [Welcome](./account-emails.md#welcome) | You first reach onboarding after signing up | Not optional (sent once) |
 | [Subscription confirmed](./account-emails.md#subscription-confirmed) | A paid plan starts | Not optional |
+| [Free trial](./account-emails.md#free-trial) | A free trial starts, is about to end, or has ended without a card | Not optional |
 | [Workspace invitation](./account-emails.md#workspace-invitation) | Someone invites you to their workspace | Not optional |
 | [Forwarding address verification](./account-emails.md#forwarding-address-verification) | You add a forwarding address | Not optional |
 | [Payment failed](./account-emails.md#payment-failed) | Your card is declined | Not optional |

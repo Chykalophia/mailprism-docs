@@ -201,7 +201,7 @@ You know where **Needs Action** is, why an email is on it, and how to add one wi
   up), with AI on under **Settings → Privacy → AI Data Processing**. It adds mail from
   people you've written to before. A first email from someone new that needs a reply is listed
   under **Untracked** instead: press **Track & trust sender** to add it. On the Free plan, add
-  emails with **Track**; once they're on the list, your replies still move them
+  emails with **Track** or a rule; once they're on the list, your replies still move them
   on. See **[AI, explained](../ai/overview.md)**.
 - **Noise stays out.** By default, the AI leaves newsletters, promotions,
   notifications, cold pitches and spam off the list. To keep a sender off the list for good, see

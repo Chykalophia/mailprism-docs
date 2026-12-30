@@ -140,7 +140,8 @@ shows, for the last 7, 30 or 90 days:
 reply from you. Somebody new at a client's company is listed here too. MailPrism
 doesn't track these by itself, because a stranger's question can also be a sales pitch.
 Look in **Needs Action** too: an email that asks you to do something, like sign a contract,
-can be there instead.
+can be there instead. So can an email from somebody you've marked **Trusted** in
+**[Contacts](../contacts/categories-and-relationships.md#contact-status)**.
 
 A line above **Needs Action** tells you how many are waiting. For each one:
 
@@ -159,7 +160,8 @@ Newsletters, automatic emails and what AI takes for cold outreach aren't listed.
 one of those, use **Track** on the email itself. If your website's form sends messages that
 look automatic, make a rule for them with **Track Response Needed**.
 
-The list needs AI. On the Free plan it stays empty, unless you're a member of a paid team.
+The list needs AI, with **AI Data Processing** on in **Settings → Privacy**. On the Free plan it
+stays empty, unless you're a member of a paid team.
 
 ## Related
 

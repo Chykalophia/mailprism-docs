@@ -98,8 +98,8 @@ not old mail, and not emails you re-run rules on. Specifically:
   workspace, it's the one the responder was saved with.
 - Automation is on. During **Quiet Hours**, new mail waits until they end, and so do
   replies to it.
-- **Dry run mode** is off, in a team for the workspace owner. It's on while **MailPrism is
-  only watching**. While it's on, no automatic reply is sent or drafted. A reply that comes
+- **Dry run mode** is off. In a team, the workspace owner's setting counts. It's on while
+  **MailPrism is only watching**. While it's on, no automatic reply is sent or drafted. A reply that comes
   due during that time is cancelled, and isn't sent later.
 
 To be **sent** on its own, a reply also needs one of your addresses in the email's **To**

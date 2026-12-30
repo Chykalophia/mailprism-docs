@@ -41,7 +41,7 @@ list in one of these ways:
   **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
 With AI, one kind of email waits for your word: an email from somebody you've never written
-to, that only asks for a reply. It's listed under
+to or marked **Trusted**, that only asks for a reply. It's listed under
 **[Untracked](../inbox/replies.md#the-untracked-list)** instead, also when you've written to
 somebody else at the same company. To put new enquiries on the list without a press, use a
 rule that catches them, for example by your website form's address or a word in the subject.
