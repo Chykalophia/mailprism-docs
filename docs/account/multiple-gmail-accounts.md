@@ -134,6 +134,9 @@ includes AI, with AI processing allowed; a Free member of a team whose owner is
 on a paid plan uses that team's AI. Check what they do, and how to switch them
 off, in
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
+Reply tracking makes its Gmail labels in only one account per workspace, normally the
+first one you connected. Threads in your other accounts show their state in MailPrism.
 :::
 
 ## Related guides

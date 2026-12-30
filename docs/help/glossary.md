@@ -65,8 +65,9 @@ them), <span class="mp-pill mp-pill--blue">Pending</span> (FYI / monitor),
 <span class="mp-pill mp-pill--blue">Snoozed</span> (hidden until later). See
 **[Response tracking](../tracking/overview.md#the-states-a-thread-can-be-in)**.
 
-**Tracking label** — A label that shows a thread's state in MailPrism. Link it to a Gmail
-label, and MailPrism keeps the two in sync. See **[Tracking labels & sync](../tracking/labels-and-sync.md)**.
+**Tracking label** — A label that shows a thread's state. MailPrism makes one in Gmail for
+each of Needs Action, Awaiting Reply and Resolved, in one Gmail account per workspace, or you
+can link your own, and it keeps them in sync. See **[Tracking labels & sync](../tracking/labels-and-sync.md)**.
 
 **Exemption** — A rule that keeps certain senders out of tracking. See
 **[Exemptions](../tracking/exemptions.md)**.

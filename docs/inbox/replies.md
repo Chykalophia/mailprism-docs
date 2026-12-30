@@ -26,7 +26,7 @@ read why each one needs you, then reply, nudge, archive or change its state.
 </InShort>
 <BeforeYouStart>
 
-- A connected Gmail account with [reply tracking](../tracking/overview.md) on.
+- A connected Gmail account. [Reply tracking](../tracking/overview.md) starts with it.
 - Some tracked conversations. New accounts fill up as mail arrives.
 
 </BeforeYouStart>

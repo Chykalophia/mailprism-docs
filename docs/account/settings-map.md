@@ -57,7 +57,7 @@ page in MailPrism, in a new tab.
 
 | Page | What it controls | Docs |
 |------|------------------|------|
-| **Tracking Labels** <OpenInApp to="/settings/tracking">Open</OpenInApp> | Basic or Advanced tracking mode, AI filtering, label sync | [Tracking Modes](../tracking/modes.md) |
+| **Tracking Labels** <OpenInApp to="/settings/tracking">Open</OpenInApp> | Basic or Advanced tracking mode, tracking labels, sync with Gmail | [Tracking Modes](../tracking/modes.md) |
 | **Tracking Profile** <OpenInApp to="/settings/tracking-profile">Open</OpenInApp> | Which automated email categories still need you; sender rules | [Tracking Profile Settings](../tracking/profiles.md) |
 | **Pre-Filter Rules** <OpenInApp to="/settings/pre-filter-rules">Open</OpenInApp> | Category overrides for the workspace and each account | [Tracking Profile Settings](../tracking/profiles.md) |
 

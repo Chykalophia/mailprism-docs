@@ -68,15 +68,18 @@ analysis) and organize it (apply labels, archive, star, mark read).
 
 Some of that starts as soon as you connect: five built-in filters label and archive
 incoming newsletters, promotions, social notifications, receipts and updates, and cold
-outreach; spam protection moves caught mail to Gmail's Spam; and reply tracking shows in
-MailPrism which threads need a reply. It adds labels in Gmail only if you link or create
-them. The *Cold Email* and *Receipts & Updates* filters need AI analysis, so those two act
-only on a plan that includes AI, with AI processing allowed. Each starts switched on and can be
-turned off — see **[What runs from the moment you
+outreach; spam protection archives caught mail under the label *MailPrism/Spam*, or only labels it or
+moves it to Gmail's Spam, if your spam settings say so; and reply tracking shows in MailPrism which
+threads need a reply. It also makes three labels in Gmail, *Needs Action*,
+*Awaiting Reply* and *Resolved*, and puts them on the threads it tracks. If you connect more
+than one account, only one gets these labels, normally the first. The *Cold Email* and
+*Receipts & Updates* filters need AI analysis, so those two act
+only on a plan that includes AI, with AI processing allowed. Each starts switched on. You can
+turn off the built-in filters and spam protection — see **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. If other people are in your workspace, their rules can act on the
-account too, until you make it **Private**. Every permission and its purpose is listed in
+features you turn on. If you give other people in your workspace **Read & Write** or
+**Full Control** access to the account, their rules can act on it too. Every permission and its purpose is listed in
 **[What access MailPrism asks
 for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
@@ -85,9 +88,9 @@ for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 Yes. **Send mail** is used when you send or reply from MailPrism, and when a feature you
 turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and
 unsubscribe requests sent by email. MailPrism sends only what you write or set up, with
-one exception. If other people are in your workspace, their rules can send from the
-account too, until you make it **Private**: replies, follow-ups on emails you sent, and
-forwards to an address you've verified.
+one exception. If you give other people in your workspace **Read & Write** or **Full
+Control** access to the account, their rules can send from it too: replies, follow-ups on
+emails you sent, and forwards to an address you've verified.
 
 ### Is my data safe?
 
@@ -237,7 +240,7 @@ Yes — workspaces support members, roles, and invitations. See
 By default, yes. A newly connected account is set to **Workspace**, so everyone in your
 workspace gets **Read only** access to it: they can see its address, the rules that use it
 and its rule history, including senders, recipients, subjects and AI summaries. Rules they
-make can also act on its mail. To
+make act on its mail only if you give them **Read & Write** or **Full Control**. To
 keep it to yourself, open **Settings → Gmail Accounts**, click the account, and choose
 **Private** under **Visibility & Access**. Then only you and anyone you add under
 **Individual Access** can see it. See **[Who can see an account you

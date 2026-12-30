@@ -35,7 +35,7 @@ The connection requests a specific, minimal set of permissions:
 |--------|---------------|
 | **Read & modify mail** | Read senders, subjects, and content to match conditions and (if enabled) run AI; apply labels, archive, star, mark read. |
 | **Manage labels** | Create and manage the labels your rules and tracking use. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If other people are in your workspace, their rules can send from the account too, until you make it **Private**: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify the connected Google account and show your display name. |
 
 Calendar access (read-only) is **separate and optional** — you grant it only if you opt
@@ -47,14 +47,17 @@ From the moment you connect Gmail, five **built-in filters** label and archive i
 newsletters, promotions, social notifications, receipts and updates, and cold outreach,
 so that mail skips your inbox but stays in Gmail under its label. *Cold Email* and
 *Receipts & Updates* need AI analysis, so those two act only on a plan that includes AI,
-with AI processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
-Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
-a reply, and adds labels in Gmail only if you link or create them. Each starts switched
-on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
-**Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking Labels**.
+with AI processing allowed. **Spam protection** archives mail it catches under the label
+*MailPrism/Spam*. If your spam settings say so, it only labels that mail, or moves it to
+Gmail's Spam, where Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
+a reply. It also makes three labels in Gmail, *Needs Action*, *Awaiting Reply* and
+*Resolved*, and puts them on the threads it tracks. If you connect more than one account,
+only one gets these labels, normally the first. Each starts switched on. You can turn
+off the filters in **Rules → Built-in** and spam protection in **Settings → Rule Defaults &
+Safety**. Reply tracking has no off switch of its own.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. If other people are in your workspace, their rules can act on the
-account too, until you make it **Private**. Details: **[What runs from the moment you
+features you turn on. If you give other people in your workspace **Read & Write** or
+**Full Control** access to the account, their rules can act on it too. Details: **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
