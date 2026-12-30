@@ -31,9 +31,9 @@ The Tracking Profile page has three sections.
 
 ### Categories
 
-A short whitelist of AI **categories** that should always be treated as worth your
-attention, even when the rest of that category is usually noise. Edit it as a set of
-chips.
+A short whitelist of AI **categories** whose automated emails can still be tracked, when
+AI finds that they need something from you. Edit it as a set of chips. This list doesn't
+override a sender rule set to **Mute** or **Skip automated**.
 
 ### Sender rules
 
@@ -42,10 +42,10 @@ mail from a given sender or subject pattern. Each rule has a **mode**:
 
 | Mode | What it does |
 |------|--------------|
-| **Mute** | Skip response tracking for matching mail entirely |
-| **Mute first only** | Skip tracking on the first instance, then track as normal |
-| **Alerts only** | Don't track, but still surface alerts |
-| **Always track** | Force tracking on, overriding broader mutes |
+| **Mute** | Don't track matching mail, unless its subject has urgent words like *breach* or *payment failed* |
+| **Mute first only** | Don't track the first message of each new thread, with the same exception; replies are tracked as normal |
+| **Skip automated** | Never track automated emails, alerts included; emails that a person wrote are tracked as usual |
+| **Always track** | Track matching mail even when it looks automated or like cold outreach, if AI finds that it needs something from you. If you've never written to the sender, an email that only asks for a reply can still be left out. |
 
 You add and edit these on dedicated **New** and **Edit** pages (no pop-ups), and you can
 match on a **sender pattern**, a **subject pattern**, and scope a rule to specific Gmail

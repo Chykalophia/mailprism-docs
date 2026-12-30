@@ -136,7 +136,7 @@ shows, for the last 7, 30 or 90 days:
 
 **Untracked** isn't a state. It lists emails MailPrism chose **not** to track,
 so nothing disappears silently. For each one you can **Track & trust sender**
-(track it, and always track that sender from now on) or **Dismiss** it.
+(track it, and add the sender to your trusted contacts) or **Dismiss** it.
 
 ## Related
 

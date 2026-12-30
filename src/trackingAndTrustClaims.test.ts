@@ -202,3 +202,43 @@ test('the pages on connecting say where spam protection puts caught mail', () =>
   }
   assert.match(page('getting-started/connecting-gmail.md'), /before 30 December 2026, your spam settings stay as they were/);
 });
+
+test('the pages say what Skip automated does to an urgent alert', () => {
+  // In the app: SKIP_AUTOMATED_MEANING (modules/response-tracking/contracts/skip-automated-copy.ts).
+  // The urgent subject words (always-track-keywords.ts) lift only the two Mute modes
+  // (rule-orchestrator-tracking-profile-gate.ts), so no page may promise more than that.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /\*\*Alerts only\*\*|>Alerts only<|alerts-only/i, path);
+    assert.doesNotMatch(text, /real alerts always|never quieted|surface (only )?(\*\*)?(true|alerts)/i, path);
+  }
+  for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
+    assert.match(page(name), /Skip automated(\*\*|<\/span>) \| Never track automated emails/, name);
+  }
+  assert.match(page('getting-started/onboarding.md'), /automated emails are never tracked, whatever the subject says/);
+  assert.match(page('tracking/exemptions.md'), /an automated security or payment alert from that sender isn't tracked/);
+  // retroactive-exemption-apply/route.ts matches on patterns alone: no check for people or urgent words.
+  assert.match(page('tracking/exemptions.md'), /untracks every open conversation that matches, including emails that a person wrote/);
+});
+
+test('no page says that Always track, or trusting a sender, tracks everything they send', () => {
+  // Both only lift filters (pre-filter.ts, initial-state-eligibility.ts). AI must still find that the
+  // email needs something (action-item.evaluator.ts, inbound-response.evaluator.ts), and Free has no AI.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);
+    for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
+      assert.match(row, /if AI finds that (it needs|they need) something from you/, path);
+      // Always track doesn't lift the check on senders never written to (resolveFallbackTrust, context-builder.ts).
+      assert.match(row, /never written to (them|the sender|this sender), an email that only asks for a reply can still be left out/, path);
+    }
+  }
+  for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
+    assert.match(page(name), /Always track(\*\*|<\/span>) \|/, name);
+  }
+});
+
+test('the quick start says that the client rule needs addresses before Turn on', () => {
+  const text = docs.find((d) => d.path.endsWith('getting-started/quick-start.md'))?.text ?? '';
+  assert.match(text, /\*\*Turn on\*\* \(for mail from clients, type in their addresses or domains first\)/);
+});

@@ -199,8 +199,10 @@ In each card you can:
 
 - **Categories kept out of the action queue** — check more categories to filter, or
   uncheck a default to let it surface again.
-- **Always treat as urgent** — add categories that always stay actionable. The locked
-  ones can't be removed.
+- **Always treat as urgent** — add categories whose automated emails can still need action.
+  The locked ones can't be removed. This doesn't override a
+  [sender rule](../tracking/exemptions.md#the-four-modes) set to **Mute** or
+  **Skip automated**.
 - **Pre-filter enabled** — **Inherit (default)**, **On**, or **Off**.
 
 Click **Save overrides** to apply. The most specific setting wins:
