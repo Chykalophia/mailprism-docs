@@ -41,8 +41,9 @@ reusable reply (see **[Templates](../productivity/templates.md)**).
 **sentiment**, and yes/no flags like **is spam**, **is automated**, **is cold
 outreach**. See **[Classification](../ai/classification.md)**.
 
-**Confidence** — How sure the AI is about a signal, from `0.0` to `1.0`. You can
-require a minimum for the AI conditions in all your rules with **AI confidence cutoff**.
+**Confidence** — How sure the AI is about a signal, from `0.0` to `1.0`. Turn
+on **AI confidence cutoff** to require a minimum for the AI conditions in all your rules. It
+starts off.
 
 **Consent** — You agree to AI processing when you sign up, and can turn it off anytime
 in **Settings → Privacy → AI Data Processing**; while it's off, nothing is sent for AI
