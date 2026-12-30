@@ -223,8 +223,8 @@ with the rule that answered it.
   it. Undo only reverses the changes that rule made to the email. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **New mail only.** A rule answers emails as they arrive. It answers one already in
-  your inbox only if you run your rules on it yourself, or if the rule starts when you
-  add a label.
+  your inbox only if you run your rules on it yourself, if the rule starts when you add or remove a
+  label, or if the rule waits until an email is old enough.
 - **Away for a while?** For an "I'm out until Monday" reply to everyone, use
   **[Auto-responders](../tracking/auto-responders.md)** instead.
 

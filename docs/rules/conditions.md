@@ -319,9 +319,9 @@ great for chaining automations off another rule's labelling. **Apply Label** and
 chained rule still fires.
 
 On an email that was more than a day old when it reached MailPrism, a rule that starts
-with a label can still answer or forward it when you added the label yourself. Use a
-label that none of your rules puts on: on older mail, MailPrism can't tell your label
-from a rule's, and doesn't answer or forward it.
+with a label change can still answer or forward it when you added or removed the label
+yourself. Use a label that none of your rules adds or removes: on older mail, MailPrism
+can't tell your change from a rule's, and doesn't answer or forward it.
 
 :::caution Loop guard
 If rules change the labels on one conversation 10 times within an hour —

@@ -65,7 +65,7 @@ reminders running or paused. One email never has both at once.
 **Start Nudge Flow** works on emails you sent. It skips an email that already had all the
 follow-ups of the same flow template (or of any template, if the rule doesn't name one). It
 also skips one that was already more than a day old when it reached MailPrism, unless you
-run the rule yourself or it starts when you add a label yourself. Neither action starts on
+run the rule yourself or it starts when you add or remove a label yourself. Neither action starts on
 MailPrism's own follow-ups, reminders or automatic replies.
 
 When nothing was started, **[Rule Logs](../analytics/rule-logs-and-undo.md)** says why.

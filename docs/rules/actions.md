@@ -128,7 +128,7 @@ Some actions run on new mail only: **Forward Email**, **Create Draft Reply**, **
 Auto-Reply**, **Unsubscribe from Sender** and **Start Nudge Flow** skip an email that was
 already more than a day old when it reached MailPrism. The rule's other actions still run.
 There are two exceptions: when you run your rules on an email yourself, for example with
-**Reprocess**, and when a rule starts because you added a label yourself: see
+**Reprocess**, and when a rule starts because you added or removed a label yourself: see
 **[Label changes](./conditions.md#label-changes)**.
 
 ### Delay
