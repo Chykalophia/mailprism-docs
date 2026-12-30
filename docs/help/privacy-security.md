@@ -47,8 +47,9 @@ From the moment you connect Gmail, five **built-in filters** label and archive i
 newsletters, promotions, social notifications, receipts and updates, and cold outreach,
 so that mail skips your inbox but stays in Gmail under its label. *Cold Email* and
 *Receipts & Updates* need AI analysis, so those two act only on a plan that includes AI,
-with AI processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
-Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
+with AI processing allowed. **Spam protection** archives mail it catches under the label
+*MailPrism/Spam*, or moves it to Gmail's Spam, where Gmail deletes it after 30 days, if your
+spam settings say so. **Reply tracking** shows in MailPrism which threads need
 a reply. It also makes three labels in Gmail, *Needs Action*, *Awaiting Reply* and
 *Resolved*, and puts them on the threads it tracks. If you connect more than one account,
 only one gets these labels, normally the first. Each starts switched on. You can turn

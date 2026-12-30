@@ -41,7 +41,7 @@ In Advanced mode you can link a state to a Gmail label of your own instead.
 |--------------|---------|
 | <span class="mp-pill mp-pill--red">Needs Action</span> | Inbound emails requiring your attention. |
 | <span class="mp-pill mp-pill--amber">Awaiting Reply</span> | Outbound emails waiting for a recipient's response. |
-| <span class="mp-pill mp-pill--blue">Pending</span> | Low-priority items to track without urgency. MailPrism doesn't make a Gmail label for this one. |
+| <span class="mp-pill mp-pill--blue">Pending</span> | Low-priority items to track without urgency. MailPrism makes a Gmail label for this one only if you add a custom label for it. |
 | <span class="mp-pill mp-pill--green">Resolved</span> | Completed or closed threads. |
 
 ## Custom tracking labels (Advanced mode)
@@ -52,7 +52,7 @@ In Advanced mode you can designate your own labels as tracking labels. Each one 
 |---------|--------------|
 | **Label name** | What it's called. |
 | **Tracking state** | Which MailPrism state the label represents — Needs Action, Awaiting Reply, Pending, or Resolved. |
-| **Gmail label** | An existing Gmail label to link to, for two-way sync (optional). If you leave it empty and no other label stands for that state, MailPrism makes a Gmail label with this name. |
+| **Gmail label** | An existing Gmail label to link to, for two-way sync (optional). If you leave it empty and no other label stands for that state, MailPrism makes a Gmail label with this name, usually within the hour. If your label with that name already holds mail, it adds *(MailPrism)* to the name. |
 | **Colour** | A colour for the label, chosen from the palette. |
 | **Default for state** | Mark a label as the one MailPrism uses by default for its state. |
 | **Mode** | **Active** or **Passive** — see below. |

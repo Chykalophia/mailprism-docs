@@ -32,8 +32,8 @@ sees your password.
 
 Once Gmail is connected, MailPrism's five built-in filters and spam protection start
 working on new mail, before you create a rule. They label and archive newsletters,
-promotions, social notifications, receipts and updates, and cold outreach, and move
-caught spam to Gmail's Spam. Cold outreach and receipts need AI analysis, so those two
+promotions, social notifications, receipts and updates, and cold outreach, and archive
+caught spam under the label *MailPrism/Spam*. Cold outreach and receipts need AI analysis, so those two
 act only on a plan that includes AI, with AI processing allowed. You can switch each off.
 MailPrism also makes three labels in your Gmail for reply tracking: *Needs Action*,
 *Awaiting Reply* and *Resolved*.

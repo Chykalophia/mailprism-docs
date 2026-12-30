@@ -53,9 +53,11 @@ you create any rule:
   outreach, so that mail skips your inbox. It stays in Gmail under its label
   (*Newsletters*, *Promotions*, *Social*, *Receipts & Updates*, *Cold Email*).
   Archiving moves the whole conversation out of the inbox.
-- **Spam protection, on.** It moves mail it catches, such as a fake follow-up from a
-  stranger you never wrote to, to Gmail's **Spam**, where Gmail deletes it after
-  30 days.
+- **Spam protection, on.** It archives mail it catches, such as a fake follow-up from a
+  stranger you never wrote to, under the label *MailPrism/Spam*. MailPrism moves nothing to
+  Gmail's **Spam**, where Gmail deletes mail after 30 days, unless you choose that. If you
+  connected Gmail to MailPrism before 30 December 2026, your spam settings stay as they
+  were: unless you changed them, caught mail goes to Gmail's **Spam**.
 - **Reply tracking, on.** It shows in MailPrism which threads need a reply. It also makes
   three labels in your Gmail, *Needs Action*, *Awaiting Reply* and *Resolved*, and puts the
   matching one on the threads it tracks. If you've linked a label of your own, it uses that
@@ -80,7 +82,7 @@ their rules can do so too.
 | What | Where to change it |
 |------|--------------------|
 | **Built-in filters** | **Rules → Built-in** tab. Turn each filter off on its own. |
-| **Spam protection** | **Settings → Rule Defaults & Safety**, the **Spam Protection** card. Turn it off, or have it archive or only label instead of moving mail to Spam. |
+| **Spam protection** | **Settings → Rule Defaults & Safety**, the **Spam Protection** card. Turn it off, or choose what happens to caught mail: archive it, only label it, or move it to Gmail's Spam. |
 | **Reply tracking** | It has no off switch of its own. To stop AI adding new mail, turn off **Settings → Privacy → AI Data Processing**, which turns off MailPrism's other AI too. To leave out certain senders, use **[Exemptions](../tracking/exemptions.md)**. The three labels stay, and MailPrism makes them again if you delete them. |
 
 :::tip Getting mail back
@@ -91,7 +93,9 @@ already archived back to your inbox. Archived mail stays in Gmail under its labe
 and in **All Mail**.
 A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you
 can't be undone from the Rule Logs, and its other changes stay too. For mail in Spam, open
-Gmail's **Spam** folder and mark it **Not spam**.
+Gmail's **Spam** folder and mark it **Not spam**. Spam protection's catches aren't in the
+Rule Logs. If one was archived, open it under *MailPrism/Spam* in Gmail and click **Move to
+Inbox**.
 :::
 
 :::note Calendar (optional, separate)

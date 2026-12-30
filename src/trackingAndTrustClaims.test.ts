@@ -144,7 +144,7 @@ test('the pages say that MailPrism makes its tracking labels in Gmail', () => {
     assert.doesNotMatch(text, /AI(-powered)? filtering/i, path);
   }
   assert.match(page('tracking/labels-and-sync.md'), /MailPrism makes a Gmail label for Needs Action, Awaiting Reply and Resolved/);
-  assert.match(page('tracking/labels-and-sync.md'), /Pending<\/span> \|[^|]*MailPrism doesn't make a Gmail label for this one/);
+  assert.match(page('tracking/labels-and-sync.md'), /Pending<\/span> \|[^|]*MailPrism makes a Gmail label for this one only if you add a custom label for it/);
   for (const name of ['getting-started/connecting-gmail.md', 'help/faq.md', 'help/privacy-security.md']) {
     assert.match(page(name), /three labels in (your )?Gmail, \*Needs Action\*, \*Awaiting Reply\* and \*Resolved\*/, name);
   }
@@ -186,4 +186,19 @@ test("a promise that AI providers don't train on mail names Google's exception",
     }
   }
   assert.ok(found > 0, 'the test still finds the promise');
+});
+
+test('the pages on connecting say where spam protection puts caught mail', () => {
+  // In the app: GENTLE_START in lib/services/spam-protection/spam-store.ts. New customers
+  // start with Archive; people who connected before 30 December 2026 keep their settings.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const name of [
+    'getting-started/connecting-gmail.md',
+    'getting-started/onboarding.md',
+    'help/faq.md',
+    'help/privacy-security.md',
+  ]) {
+    assert.match(page(name), /under the label \*MailPrism\/Spam\*/, name);
+  }
+  assert.match(page('getting-started/connecting-gmail.md'), /before 30 December 2026, your spam settings stay as they were/);
 });
