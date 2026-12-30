@@ -88,7 +88,7 @@ Custom on-reply actions can't be set up on this page. If a label already has the
 
 ## Bidirectional Gmail sync
 
-Each tracking label works with a **Gmail label**, and changes flow both ways. MailPrism makes
+A tracking label works with the **Gmail label** it's linked to, and changes flow both ways. MailPrism makes
 the labels for Needs Action, Awaiting Reply and Resolved in **one Gmail account per
 workspace**, normally the first one you connected. Threads in your other accounts show their
 state only in MailPrism.

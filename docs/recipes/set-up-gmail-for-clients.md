@@ -221,7 +221,8 @@ disconnect it there first.
 ## Walk through what runs straight away
 
 MailPrism makes three labels in the client's Gmail for reply tracking: *Needs Action*,
-*Awaiting Reply* and *Resolved*. Tell the client to expect them.
+*Awaiting Reply* and *Resolved*. Tell the client to expect them. If they connect more than
+one account, only one gets the labels, normally the first.
 
 From the moment Gmail is connected, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications (*Newsletters*,
@@ -290,8 +291,8 @@ they work:
 | MailPrism, **Replies** | The conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan, a rule with **Track Response Needed** adds conversations, and they can add one themselves with **Track**. On a plan with AI, or as a Free member of a paid team, and while AI processing is allowed, AI also adds new mail that needs them |
 | MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo**, where an entry offers it, takes back that rule's label, archive, read, star and importance changes, for 48 hours by default. It can't recall mail a rule sent or forwarded |
 
-The *Needs Action*, *Awaiting Reply* and *Resolved* labels in Gmail are MailPrism's own. More
-on the reply list in
+The *Needs Action*, *Awaiting Reply* and *Resolved* labels in Gmail are for MailPrism's reply
+tracking. More on the reply list in
 **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
 
 ## A handover note to leave behind

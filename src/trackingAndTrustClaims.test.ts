@@ -141,9 +141,10 @@ test('the pages say that MailPrism makes its tracking labels in Gmail', () => {
   const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
   for (const {path, text} of docs) {
     assert.doesNotMatch(text, /only if you link or create them/i, path);
-    assert.doesNotMatch(text, /AI-powered filtering/i, path);
+    assert.doesNotMatch(text, /AI(-powered)? filtering/i, path);
   }
   assert.match(page('tracking/labels-and-sync.md'), /MailPrism makes a Gmail label for Needs Action, Awaiting Reply and Resolved/);
+  assert.match(page('tracking/labels-and-sync.md'), /Pending<\/span> \|[^|]*MailPrism doesn't make a Gmail label for this one/);
   for (const name of ['getting-started/connecting-gmail.md', 'help/faq.md', 'help/privacy-security.md']) {
     assert.match(page(name), /three labels in (your )?Gmail, \*Needs Action\*, \*Awaiting Reply\* and \*Resolved\*/, name);
   }

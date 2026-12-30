@@ -59,7 +59,8 @@ you create any rule:
 - **Reply tracking, on.** It shows in MailPrism which threads need a reply. It also makes
   three labels in your Gmail, *Needs Action*, *Awaiting Reply* and *Resolved*, and puts the
   matching one on the threads it tracks. If you've linked a label of your own, it uses that
-  one. Without AI analysis, you choose which threads to track.
+  one. If you connect more than one Gmail account, only one of them gets the labels,
+  normally the first. Without AI analysis, you choose which threads to track.
 
 Which filters can act depends on your plan. Promotions, social notifications and
 newsletters can be recognized from Gmail's own inbox tabs, so they can act on every

@@ -21,7 +21,7 @@ The two modes are **mutually exclusive** — turning one on turns the other off.
 
 No setup. MailPrism uses its built-in **system labels** for the core states, so you
 don't create or manage any labels yourself. It makes the *Needs Action*, *Awaiting Reply*
-and *Resolved* labels in Gmail for you.
+and *Resolved* labels in Gmail for you, in one Gmail account per workspace.
 
 ### How new mail gets into Needs Action
 
@@ -47,7 +47,7 @@ track a new conversation just because someone wrote to you.
 | **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |
 | **Personal, Pro, Team or Enterprise** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
 
-AI reads new mail only while at least one of your active rules uses AI. The built-in
+AI adds new mail to the list only while at least one of your active rules uses AI. The built-in
 filters do, so keep at least one of them on, or have an AI rule of your own.
 
 AI also stops adding new mail while **AI Data Processing** is off, and once the month's

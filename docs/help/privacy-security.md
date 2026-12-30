@@ -50,7 +50,8 @@ so that mail skips your inbox but stays in Gmail under its label. *Cold Email* a
 with AI processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
 Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
 a reply. It also makes three labels in Gmail, *Needs Action*, *Awaiting Reply* and
-*Resolved*, and puts them on the threads it tracks. Each starts switched on. You can turn
+*Resolved*, and puts them on the threads it tracks. If you connect more than one account,
+only one gets these labels, normally the first. Each starts switched on. You can turn
 off the filters in **Rules → Built-in** and spam protection in **Settings → Rule Defaults &
 Safety**. Reply tracking has no off switch of its own.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and

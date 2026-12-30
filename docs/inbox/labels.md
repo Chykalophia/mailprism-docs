@@ -8,7 +8,7 @@ description: Apply and remove Gmail labels, control which labels show, and find 
 
 MailPrism uses your existing **Gmail labels** — the same ones you see in Gmail. Apply
 and remove them here, and they sync straight back to your mailbox. It also makes a few of
-its own, such as *Needs Action* and *Awaiting Reply* for
+its own in Gmail, such as *Needs Action*, *Awaiting Reply* and *Resolved* for
 [reply tracking](../tracking/labels-and-sync.md).
 
 ## Applying and removing a label
