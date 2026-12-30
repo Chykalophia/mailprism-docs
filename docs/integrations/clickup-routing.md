@@ -2,10 +2,6 @@
 title: ClickUp and MailPrism
 sidebar_label: ClickUp
 description: You can't make a MailPrism rule that posts email to ClickUp. If you connected a ClickUp workspace earlier, here is how to disconnect it.
-glance:
-  where: [Settings, Integrations, ClickUp]
-  app: /settings/integrations/clickup
-  appLabel: Open ClickUp settings
 ---
 
 # ClickUp and MailPrism
@@ -30,7 +26,7 @@ make one that does:
 
 If you've already connected a workspace, you can remove it:
 
-1. Go to **Settings → Integrations → ClickUp**.
+1. Go to **Settings → Integrations → ClickUp**. <OpenInApp to="/settings/integrations/clickup">Open</OpenInApp>
 2. Next to the workspace, click **Disconnect**.
 3. Click **Disconnect** again to confirm.
 
