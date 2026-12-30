@@ -75,15 +75,30 @@ The **plan comparison** on the Billing page highlights your current plan against
 the others. (Unlimited accounts don't see the comparison — there's nothing to
 upgrade to.)
 
+### Free trial
+
+Unless you use a [launch offer](#launch-offers-private-beta-and-founder-price), your
+first paid plan starts with 7 free days, once per person:
+
+- **Personal** needs no card. While the trial runs, your Billing page shows when it
+  ends, with an **Add a card** button. If you add one, it's charged when the trial
+  ends, and the plan then renews until you cancel. If you don't, the trial ends by
+  itself, nothing is charged, and you move to Free.
+- **Pro and Team** need a card at the start. It's charged when the trial ends, unless
+  you cancel before then.
+
+What you get, and what changes when you move to Free: [Try Personal free for 7
+days](./plans.md#try-personal-free-for-7-days-with-no-card).
+
 ### Change your plan
 
 - **On Free?** Use **Upgrade** on the Current Plan card, pick a paid plan, and
   check out.
-- **Already on a paid plan?** You can't switch plans yourself — not to a higher or
-  lower plan, and not between **monthly** and **annual**. The Stripe portal doesn't
-  switch plans, and checkout won't start a second subscription for the same
-  workspace. **[Contact support](../help/contact-support.md)** and we'll make the
-  change for you.
+- **Already on a paid plan, or on its free trial?** You can't switch plans yourself —
+  not to a higher or lower plan, and not between **monthly** and **annual**. The
+  Stripe portal doesn't switch plans, and checkout won't start a second subscription
+  for the same workspace. **[Contact support](../help/contact-support.md)** and we'll
+  make the change for you.
 - **Want to stop paying?** Cancel yourself with **Manage Subscription** — see
   [Manage your subscription](#manage-your-subscription-stripe).
 
@@ -101,6 +116,11 @@ move to the founder price during the free months: see
 This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing?utm_source=docs-billing&utm_medium=guide)**
 has the regular prices, and once you've used your invite, the app's beta pricing
 page shows your offer with its price.
+
+:::caution Take your offer before anything else
+Starting any other plan or free trial uses it up, the 7 days of Personal without a
+card included.
+:::
 
 ### Private beta: 2 months of Pro free
 
@@ -194,7 +214,8 @@ The **Payment Method** card shows the card on file (brand and last four digits,
 plus expiry when available). Use **Update** to change it in the Stripe portal.
 
 If you're on Free, activated your account with a gift code, or have no card saved,
-this card shows an empty state instead.
+this card shows an empty state instead. On a trial of Personal without a card, that's
+expected: you only need to add one to keep the plan.
 
 ---
 

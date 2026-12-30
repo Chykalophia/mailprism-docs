@@ -61,7 +61,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Can I try it today?",
     answer:
-      "MailPrism is in an invite-only private beta. Joining the waitlist is free, with no card, and we'll email you when your invite is ready. The Free plan needs no card either.",
+      "MailPrism is in an invite-only private beta. Joining the waitlist is free, with no card, and we'll email you when your invite is ready. Once you're in, you need no card for the Free plan, or to try Personal and its AI for 7 days.",
   },
 ];
 
