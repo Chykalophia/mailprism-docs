@@ -14,7 +14,7 @@ everywhere.
 :::note Only shows up with more than one account
 The account scope option appears only when you have **two or more** Gmail accounts
 connected. With a single account there's nothing to choose — every rule runs on that
-account. See **[Connecting Gmail](../getting-started/connecting-gmail.md)** to add
+account. The picker lists only your own accounts. See **[Connecting Gmail](../getting-started/connecting-gmail.md)** to add
 another account.
 :::
 
@@ -25,7 +25,7 @@ When you create or edit a rule, the **Basic Information** section includes an
 
 | Option | What it means |
 |--------|---------------|
-| **All connected accounts** | The rule runs on email from every Gmail account you've connected. |
+| **All connected accounts** | The rule runs on email from every Gmail account you've connected. In a shared workspace it also runs on teammates' accounts where you have **Read & Write** or **Full Control**, or **Write** or **Control** under **Individual Access**. |
 | *A specific account* (by address) | The rule runs only on email arriving in that one account. |
 
 That's the whole control — pick "all" or pick one account, then save the rule.

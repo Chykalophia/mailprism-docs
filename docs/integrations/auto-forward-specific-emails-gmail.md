@@ -241,7 +241,6 @@ much of your limit is used.
   forwarding setting.
 - [Actions reference: Forward options](../rules/actions.md#forward-options)
 - [Create your first rule](../getting-started/first-rule.md)
-- [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.
 
 ## Try MailPrism
 

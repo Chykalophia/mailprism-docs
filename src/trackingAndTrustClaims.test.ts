@@ -118,8 +118,153 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
     );
     says(page, team);
     says(page, /keeps a record of each sent email it analyzes: subject, recipients, date, greeting, sign-off, tone and length/);
+    // email_cache keeps snippet_encrypted when the body purge clears the body.
+    says(
+      page,
+      /The rest of the copy \(sender, recipients, subject, a short preview, date, and labels\) can stay until you disconnect that Gmail account in MailPrism or delete your account/,
+    );
+    // email_response_tracking: email_snippet, user_override_reason, state_reason, state_metadata.
+    says(page, /Reply tracking and nudges\*\*.*?the subject, sender, recipients, a short preview and any note you add\. Where AI read the conversation, also its summary and notes, which \*\*can quote the messages\*\*/);
+    // These belong to the person, not to the mailbox, so a disconnect leaves them.
+    says(page, /AI summaries that help recognize similar emails are kept separately\. They stay, even after you disconnect, until you use \*\*Clear AI Learning Data\*\*/);
   }
+  says('getting-started/connecting-gmail.md', /AI summaries that help recognize similar emails stay until you use \*\*Clear AI Learning Data\*\*/);
+  // Only a record of a sent email is kept, not the email (body_text is always null).
+  for (const {path, text} of docs) assert.doesNotMatch(text, /keeps the emails it analy[sz]ed/i, path);
   says('account/privacy-and-data.md', team);
   says('rules/testing.md', /the email's subject and sender, whether it matched, and the AI's analysis if the rule uses AI\. The records stay until you delete your account/);
-  says('tracking/labels-and-sync.md', /Without a link, the label shows only in MailPrism/);
+});
+
+test('the pages say that MailPrism makes its tracking labels in Gmail', () => {
+  // In the app: lib/services/label-sync/tracking-gmail-labels.ts runs when an account
+  // connects and again every hour, and makes a label for these three states, not Pending.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /only if you link or create them/i, path);
+    assert.doesNotMatch(text, /AI(-powered)? filtering/i, path);
+  }
+  assert.match(page('tracking/labels-and-sync.md'), /MailPrism makes a Gmail label for Needs Action, Awaiting Reply and Resolved/);
+  assert.match(page('tracking/labels-and-sync.md'), /Pending<\/span> \|[^|]*MailPrism makes a Gmail label for this one only if you add a custom label for it/);
+  for (const name of ['getting-started/connecting-gmail.md', 'help/faq.md', 'help/privacy-security.md']) {
+    assert.match(page(name), /three labels in (your )?Gmail, \*Needs Action\*, \*Awaiting Reply\* and \*Resolved\*/, name);
+  }
+});
+
+test("the pages say which access lets a teammate's rules act on an account", () => {
+  // In the app: lib/services/gmail-account-access/rule-author-access.ts asks for write or control.
+  for (const name of ['getting-started/connecting-gmail.md', 'help/faq.md', 'help/privacy-security.md']) {
+    const text = docs.find((d) => d.path.endsWith(name))?.text ?? '';
+    assert.match(text, /If you give other people in your workspace \*\*Read & Write\*\* or \*\*Full Control\*\* access to the account, their rules can (send from|act on) it too/, name);
+    assert.doesNotMatch(text, /If other people are in your workspace, their rules can/, name);
+  }
+});
+
+test('pages that offer Undo in general terms name what it cannot take back', () => {
+  // In the app: IRREVERSIBLE_ACTION_TYPES (lib/constants/irreversible-actions.ts).
+  // One of these in a run means that the whole run has no Undo.
+  const cannot = /A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribed you can't be undone( from the Rule Logs)?, and its other changes stay too/;
+  for (const page of ['recipes/gmail-filter-templates.md', 'getting-started/connecting-gmail.md', 'account/preferences.md']) {
+    const doc = docs.find((d) => d.path.endsWith(page));
+    assert.ok(doc, page);
+    assert.match(doc.text, cannot, page);
+  }
+});
+
+test("a promise that AI providers don't train on mail names Google's exception", () => {
+  // Google may use logged text to train the models it uses for policy
+  // enforcement: https://ai.google.dev/gemini-api/docs/usage-policies
+  const promise = /\b(don't|do not|never|not|none)\b.*\btrain\b/i;
+  const exception = /Google may use it to train the tools that catch abuse of its AI/;
+  let found = 0;
+  for (const {path, text} of docs) {
+    const plain = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '');
+    for (const sentence of plain.split(/(?<=[.!?]) /)) {
+      if (!/providers?\b/i.test(sentence) && !/Under those terms/.test(sentence)) continue;
+      if (!promise.test(sentence)) continue;
+      found += 1;
+      assert.match(sentence, exception, `${path}: ${sentence}`);
+    }
+  }
+  assert.ok(found > 0, 'the test still finds the promise');
+});
+
+test('the pages on connecting say where spam protection puts caught mail', () => {
+  // In the app: GENTLE_START in lib/services/spam-protection/spam-store.ts. New customers
+  // start with Archive; people who connected before 30 December 2026 keep their settings.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const name of [
+    'getting-started/connecting-gmail.md',
+    'getting-started/onboarding.md',
+    'help/faq.md',
+    'help/privacy-security.md',
+  ]) {
+    assert.match(page(name), /archives?\b[^.;]*under the label\s+\*MailPrism\/Spam\*/, name);
+  }
+  assert.match(page('getting-started/connecting-gmail.md'), /before 30 December 2026, your spam settings stay as they were/);
+});
+
+test('the pages say what Skip automated does to an urgent alert', () => {
+  // In the app: SKIP_AUTOMATED_MEANING (modules/response-tracking/contracts/skip-automated-copy.ts).
+  // The urgent subject words (always-track-keywords.ts) lift only the two Mute modes
+  // (rule-orchestrator-tracking-profile-gate.ts), so no page may promise more than that.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /\*\*Alerts only\*\*|>Alerts only<|alerts-only/i, path);
+    assert.doesNotMatch(text, /real alerts always|never quieted|surface (only )?(\*\*)?(true|alerts)/i, path);
+  }
+  for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
+    assert.match(page(name), /Skip automated(\*\*|<\/span>) \| Never track automated emails/, name);
+  }
+  assert.match(page('getting-started/onboarding.md'), /automated emails are never tracked, whatever the subject says/);
+  assert.match(page('tracking/exemptions.md'), /an automated security or payment alert from that sender isn't tracked/);
+  // retroactive-exemption-apply/route.ts matches on patterns alone: no check for people or urgent words.
+  assert.match(page('tracking/exemptions.md'), /untracks every open conversation that matches, including emails that a person wrote/);
+});
+
+test('no page says that Always track, or trusting a sender, tracks everything they send', () => {
+  // Both only lift filters (pre-filter.ts, initial-state-eligibility.ts). AI must still find that the
+  // email needs something (action-item.evaluator.ts, inbound-response.evaluator.ts), and Free has no AI.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  // Always track doesn't lift the app's checks on senders never written to, and there are several.
+  // So all four places give the rule, one example and the way out, in the same words, and no list.
+  const neverWritten =
+    "If you've never written to the sender, some emails that need something from you can still be left out, " +
+    'such as one that only asks for a reply. To let those through, mark the sender **Trusted** in ' +
+    '**[Contacts](../contacts/categories-and-relationships.md#contact-status)** too.';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);
+    for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
+      assert.match(row, /if AI finds that (it needs|they need) something from you/, path);
+      assert.ok(row.includes(neverWritten), path);
+    }
+  }
+  assert.ok(page('tracking/modes.md').includes(neverWritten), 'tracking/modes.md');
+  for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
+    assert.match(page(name), /Always track(\*\*|<\/span>) \|/, name);
+  }
+});
+
+test('no page says that Always track tracks an email that AI takes for cold outreach', () => {
+  // AI never says that a cold email needs something from you, so Always track has nothing to act on.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /even (when|if) (it|they) looks? (automated or )?like (a )?cold/i, path);
+    for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
+      const rest = row.replace("If AI takes the email itself for cold outreach, it still isn't tracked.", '');
+      assert.doesNotMatch(rest, /\bcold\b/i, path);
+    }
+  }
+  assert.match(
+    page('tracking/exemptions.md'),
+    /Always track\*\* \|[^|]*If AI takes the email itself for cold outreach, it still isn't tracked\./,
+  );
+  assert.match(
+    page('tracking/modes.md'),
+    /\*\*Always track\*\* sender rule lets that sender's mail past these filters, if AI finds that it needs something from you\. .*An email that AI takes for a cold pitch still isn't tracked\./,
+  );
+});
+
+test('the quick start says that the client rule needs addresses before Turn on', () => {
+  const text = docs.find((d) => d.path.endsWith('getting-started/quick-start.md'))?.text ?? '';
+  assert.match(text, /\*\*Turn on\*\* \(for mail from clients, type in their addresses or domains first\)/);
 });

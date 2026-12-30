@@ -1,210 +1,90 @@
 ---
-title: "A Superhuman Alternative for Gmail: How MailPrism Compares"
+title: "A Superhuman Alternative for Gmail: What MailPrism Does and Doesn't Do"
 sidebar_label: Superhuman alternative for Gmail
-description: "Looking for a Superhuman alternative for Gmail? What Superhuman does, where MailPrism works differently (rules, reply tracking, automatic follow-ups, price), and who should stay with Superhuman."
+description: "Looking for a Superhuman alternative for Gmail? What MailPrism does on your Gmail account, what it doesn't do, what it costs, and eight questions to ask before you choose."
 ---
 
 # A Superhuman Alternative for Gmail
 
-You like what Superhuman promises: an inbox you get through fast, mail sorted
-before you see it, and nothing left without a reply. But maybe you'd rather keep
-using Gmail itself, or you want automation you set up once and stop thinking
-about, or the per-member price is more than a one-person business wants to pay.
+Superhuman is best known as an email app of its own, one you read and write your
+mail in. MailPrism works on the Gmail account you already have. It can take over
+the sorting and the follow-ups while you keep using Gmail, but it isn't a
+like-for-like replacement for an email app.
 
-This page says plainly what Superhuman does, where MailPrism is different, and
-who is better off staying with Superhuman. What we say about Superhuman comes
-from its own public pages, read on **14 December 2026**, and each fact links to
-the page it came from. Products change, so check those pages before you decide.
+This page answers eight questions about MailPrism that are worth asking of any
+tool you're weighing.
 
-<Intro>
-<InShort>
+## Eight questions, and MailPrism's answers
 
-**Superhuman** is an email app you read and write your mail in, for Gmail and
-Microsoft 365, on the web, Mac, Windows, iPhone and Android.
+| Ask this | MailPrism's answer |
+|---|---|
+| **Which accounts does it work with?** | Gmail and Google Workspace only. Not Outlook or Microsoft 365. |
+| **Where do I read my mail?** | In Gmail, or in MailPrism's own inbox in your browser, on a computer or a phone. There are no Mac, Windows, iPhone or Android apps to install. |
+| **Who decides how my mail is sorted?** | You do, with [rules](../rules/overview.md) you write and built-in filters you can switch off. On a paid plan, or as a member of a paid team, AI can also sort by what an email is about, while AI processing is allowed (it's on unless you turn it off). |
+| **Can I see why an email moved, and put it back?** | Yes. The [rule log](../analytics/rule-logs-and-undo.md) shows each email a rule acted on, which rule, and why it matched. **Undo** reverses the labels, archiving and other Gmail changes that rule made, for 48 hours by default. A run that sent or forwarded an email, unsubscribed you, started a workflow, sent the email to a destination, or moved mail to Trash or Spam has no Undo. |
+| **What happens when nobody answers me?** | You can set a [nudge](../tracking/nudges-and-reminders.md): short follow-ups sent from your own Gmail on a schedule you set, which stop when the other person replies. |
+| **Can I see when someone opened my email?** | No. MailPrism has no read receipts or tracking pixels. |
+| **Can I write an email now and send it later?** | No. MailPrism's compose window doesn't schedule a send. |
+| **What does it cost for one person?** | Personal is $12 a month, or $9 a month billed yearly. Pro is $24 a month, or $19 a month billed yearly. The Free plan has no AI, unless you're a member of a paid team's workspace. |
 
-**MailPrism** works on your Gmail account in the background: rules and AI sort
-your mail, it keeps track of whose turn it is in each conversation, and it can
-send follow-ups for you. You can keep reading your mail in Gmail, or use
-MailPrism's own inbox in your browser.
+[Plans and what's included](../account/plans.md) has every limit, and the
+[pricing page](https://mailprism.ai/pricing?utm_source=docs-superhuman-alternative-gmail&utm_medium=guide)
+always has the current prices.
 
-</InShort>
-<BeforeYouStart>
+**We don't list Superhuman's features or prices here.** Its rules don't let us check
+them the way we check other tools, with software. See
+[Superhuman's own site](https://superhuman.com/) for what it offers and costs today.
 
-- MailPrism works with **Gmail and Google Workspace accounts only**. If your mail
-  is on Outlook or Microsoft 365, MailPrism isn't for you yet.
-- Your mail stays in Gmail either way. Nothing here asks you to move it.
+## MailPrism isn't the right pick if you
 
-</BeforeYouStart>
-</Intro>
+- use **Outlook or Microsoft 365**;
+- want **a new app** for reading and writing mail on your computer and phone;
+- rely on **read receipts** or **scheduled sending**.
 
-## What Superhuman does
-
-Superhuman is now one product in a suite: the company that made Grammarly took
-the Superhuman name, and its suite includes Mail, Docs and Grammarly
-([About Superhuman](https://superhuman.com/company/about)). The mail part,
-according to Superhuman's own pages:
-
-- **Split Inbox** divides your inbox into sections, such as Important and
-  Other. You can make your own splits from sender, recipient and subject
-  searches, or from Auto Labels
-  ([Split Inbox](https://help.superhuman.com/hc/en-us/articles/46005793275277)).
-- **Auto Labels** tag mail like Marketing, News, Pitch and Social, and **Auto
-  Archive** can keep chosen labels out of your inbox. Labels you describe as an
-  AI prompt are on the Business plan
-  ([Auto Labels](https://help.superhuman.com/hc/en-us/articles/40127432866323-Auto-Labels),
-  [Auto Archive](https://help.superhuman.com/hc/en-us/articles/46005662460813-Auto-Archive)).
-- **Remind Me** brings a conversation back to the top of your inbox at a time
-  you choose, by default only if nobody replied
-  ([Remind Me](https://help.superhuman.com/hc/en-us/articles/43822934607251-Remind-Me)).
-- **AI writing**: Instant Reply, Write with Voice, Auto Summarize and Ask AI
-  ([Superhuman AI](https://superhuman.com/products/mail/ai)).
-- **Read Statuses** show when someone opened your email
-  ([Read Statuses](https://help.superhuman.com/hc/en-us/articles/46005603745293)),
-  and **Send Later** is listed among its plan features
-  ([Mail plans](https://superhuman.com/plans/mail),
-  [Superhuman for executives](https://help.superhuman.com/hc/en-us/articles/47718700548621-Executives)).
-- **Apps** for the web (with a Chrome extension), Mac, Windows, iOS and Android
-  ([Superhuman apps](https://superhuman.com/apps/mail)), for **Gmail and
-  Microsoft 365** accounts
-  ([Managing accounts](https://help.superhuman.com/hc/en-us/articles/38456013850899-Managing-Accounts)).
-
-**Price.** Superhuman's Mail plans page lists **Starter at $25** and **Business
-at $33** per member a month, billed annually
-([Mail plans](https://superhuman.com/plans/mail)). Its suite plans page lists
-Business at $40 per member a month when billed monthly
-([Plans](https://superhuman.com/plans)). Its pages differ on free trials, so
-check there for the offer that applies to you.
-
-## Where MailPrism is different
-
-### It works on Gmail, so you can keep Gmail
-
-Superhuman is the app you read your mail in. MailPrism works on your Gmail
-account itself: its rules add Gmail labels, archive, star or forward, and you
-see the result in Gmail on the web and in Gmail's phone apps. You can also read
-and answer mail in MailPrism's own inbox in your browser, with keyboard
-shortcuts and a command palette (`Cmd+K` or `Ctrl+K`); see
-**[Keyboard shortcuts](../inbox/keyboard-shortcuts.md)**.
-
-MailPrism has no Mac, Windows or app-store apps. On a phone, you'd use Gmail's
-app and let MailPrism work in the background.
-
-### Rules you write, with a record of what each one did
-
-Superhuman sorts with labels, splits and Auto Archive. MailPrism's main tool is
-the **rule**: when an email matches your conditions, your actions run.
-
-- **Conditions** can be the sender, subject or recipients, but also how often a
-  sender writes, whether it's their first email to you, when it arrived, or what
-  MailPrism's AI reads in it, like **AI Category** *Financial/Billing*. See the
-  **[Conditions reference](../rules/conditions.md)**.
-- **Actions** include labeling, archiving, starring, forwarding, drafting a
-  reply, unsubscribing, and starting a follow-up. See the
-  **[Actions reference](../rules/actions.md)**.
-- **Every action is logged.** **Analytics → Rule Logs** lists each email a rule
-  acted on, which rule, and why it matched. **Undo** reverses the labels, archiving
-  and other Gmail changes the rule made, for 48 hours by default. A run that sent,
-  forwarded, unsubscribed, trashed or moved mail to Spam, ran a **Start Workflow**
-  action, or sent the email to a destination has no Undo, since a sent message can't be
-  recalled. See **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
-- **Try before it acts.** Preview a rule on your recent emails (see
-  **[Testing rules](../rules/testing.md)**), or turn on **Dry run mode** so your
-  rules only log what they *would* do (see
-  **[Preferences and tuning](../ai/preferences-tuning.md)**).
-
-### Whose turn it is, and follow-ups that send themselves
-
-MailPrism's **response tracking** marks each tracked conversation **Needs
-Action** (waiting on you) or **Awaiting Reply** (waiting on them), and moves it
-as people reply. See **[Response tracking](../tracking/overview.md)**.
-
-On a thread where you're waiting, a **nudge** sends a short follow-up from your
-own Gmail on a schedule you set, up to five in the quick setup, and stops by
-itself when someone replies. Superhuman's reminders bring the thread back to you
-so you can write the follow-up. See
-**[Nudges and reminders](../tracking/nudges-and-reminders.md)**.
-
-Good to know: on a plan with AI, MailPrism reads new mail and decides whether it
-needs you. Without AI, a conversation is tracked when you, a rule or a linked
-Gmail label adds it.
-
-### No read receipts
-
-MailPrism tracks the state of a conversation, not whether someone opened your
-email. It has no read receipts or tracking pixels. If seeing when your email was
-opened matters to you, that's a reason to stay with Superhuman.
-
-### AI help, and a plan without AI
-
-MailPrism's AI can sort mail by what it's about, judge whether an email needs
-you, summarize, and write replies: drafts you edit before sending, or replies
-that a rule you set up sends for you. See
-**[AI features](../ai/overview.md)**. AI starts on the Personal plan: Personal
-includes 50 AI credits a month and Pro 1,000, and each reply MailPrism's AI
-writes uses one. The Free plan has no AI, unless you're a member of a team whose owner is
-on a paid plan.
-
-## Price side by side
-
-| | Superhuman (Mail plans) | MailPrism |
-|---|---|---|
-| Lowest paid plan | Starter, $25 per member a month, billed annually | Personal, $12 a month, or $9 a month billed yearly |
-| Main plan | Business, $33 per member a month, billed annually | Pro, $24 a month, or $19 a month billed yearly |
-| For a team | Starter or Business, up to 25 seats ([Mail plans](https://superhuman.com/plans/mail)); Enterprise beyond | Team, $22 a seat a month, or $18 a seat a month billed yearly, for at least 2 seats |
-| Free plan | See Superhuman's [Plans](https://superhuman.com/plans) | Yes, without AI |
-
-Superhuman's prices are from its own pages on 14 December 2026. MailPrism's are
-in US dollars on the same day; the [pricing page](https://mailprism.ai/pricing?utm_source=docs-superhuman-alternative-gmail&utm_medium=guide)
-always has the current ones.
-
-## Who should stay with Superhuman
-
-Superhuman is the better fit if you:
-
-- **use Outlook or Microsoft 365**: MailPrism works with Gmail only;
-- **want desktop and phone apps** built for reading and writing mail;
-- **rely on read statuses** to see when someone opened your email;
-- **want to send emails later**: Superhuman lists Send Later, and MailPrism's
-  compose window doesn't schedule a send;
-- **use Grammarly or Superhuman Docs** and want them in one suite.
-
-## Who MailPrism suits
-
-MailPrism is built for people whose mail is their pipeline, like founders,
-freelancers and consultants, who:
+## MailPrism suits you if you
 
 - want to **keep Gmail** and have the sorting happen there;
-- want **rules they can check**, with a log of every action and an undo;
-- send proposals and quotes, and want **follow-ups that go out on their own**
-  until the other side replies;
-- want a **lower price** for one person.
+- want **rules you can check**, with a record of what each one did;
+- send proposals and quotes, and want **follow-ups that go out on a
+  schedule** once you press **Nudge**, until the other side replies;
+- want to see which conversations are **waiting on you** and which are waiting on
+  someone else. Without AI, you choose which ones to track. See **[Response
+  tracking](../tracking/overview.md)**.
 
-## Trying MailPrism next to Superhuman
+## Trying MailPrism next to the app you use now
 
-Both work on the same Gmail account, so you can try MailPrism without giving
-Superhuman up. One thing to know first: from the moment you connect, MailPrism's
-five **built-in filters** are on, to label and archive newsletters, promotions,
-social notifications, receipts and updates, and cold outreach, and spam
-protection is on. The receipts and cold outreach filters act only on a plan
-with AI, with AI processing allowed. If
-Superhuman's Auto Archive is also on, two tools may move the same mail. You can
-switch each built-in filter off under **Rules → Built-in**, and see what moved an
-email in the Rule Logs. See **[What runs from the moment you
+If the app you use now is connected to a Gmail account, you can connect MailPrism
+to that account too, and keep your app while you try it. With **Watch first**, which is
+already picked when you're new, MailPrism lists what it would do and changes nothing in your
+Gmail. So you can compare the two before you press **Start sorting**.
+
+Once MailPrism sorts, two things can move mail before you make a rule:
+
+- **Built-in filters** label and archive newsletters, promotions and social
+  notifications on every plan. With AI, they also act on receipts and cold email.
+  If your other app also files mail, the two may move the same emails.
+  You can switch each filter off under **Rules → Built-in**, and the rule log shows
+  what the filters moved.
+- **Spam Protection** archives mail it catches under the label *MailPrism/Spam*, or only labels
+  it or moves it to Gmail's Spam, if your spam settings say so. It has its own card,
+  with its catches and its switch, under **Settings → Rule Defaults & Safety**.
+
+See **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
+To go back to watching later, turn on **Dry run mode**. Your rules, the built-in filters
+and Spam Protection then only log what they *would* do. See **[Preferences and tuning](../ai/preferences-tuning.md)**.
 
 ## Related guides
 
+- [Gmail email tools compared](./gmail-email-tools-compared.mdx): Gmail's own
+  filters, SaneBox, Fyxer and MailPrism side by side, with sources.
 - [How to send a nudge email in Gmail](../tracking/send-nudge-email-gmail.md): what to write in a follow-up, and how to send it.
-- [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): see every thread that's waiting on you.
-- [Gmail filters for freelancers and founders](../recipes/gmail-rules-for-freelancers.md): rules worth setting up first.
+- [How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md): see which threads are waiting on you.
 - [How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md): get the mail that matters to the top.
-- [How to write email replies with AI in Gmail](../ai/write-email-replies-with-ai-gmail.md): AI drafts you check before they go.
 
 ## Try MailPrism
 
-MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
-billing. A card is needed to start, and nothing is charged if you cancel within
-the first 60 days. After that, Pro yearly carries on, with any first-year discount
-your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+The pricing page shows what each plan includes, and how to get an account today.
 
-**[Request an invite](https://mailprism.ai/?utm_source=docs-superhuman-alternative-gmail&utm_medium=guide#signup)**
+**[See the plans and how to start](https://mailprism.ai/pricing?utm_source=docs-superhuman-alternative-gmail&utm_medium=guide)**

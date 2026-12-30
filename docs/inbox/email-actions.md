@@ -92,9 +92,11 @@ conversation:
 |--------|--------------|
 | **Nudge Them** | Start an automated follow-up sequence to the recipient. Its dropdown also offers **Remind Me**. |
 
-AI-written follow-ups are **coming soon**: follow-ups are sent from built-in message
-templates for now. A few accounts that switched AI follow-ups on earlier still see
-**AI Instant Nudge** in the dropdown.
+**Nudge Them** here sends your default **Nudge Them** flow template, or MailPrism's
+built-in messages if you haven't set one. A template can hold
+**[your own message](../tracking/nudges-and-reminders.md#send-your-own-message)**.
+AI-written follow-ups are **coming soon**. A few accounts that switched AI follow-ups on
+earlier still see **AI Instant Nudge** in the dropdown.
 
 → Details: **[Nudges & reminders](../tracking/nudges-and-reminders.md)**
 
@@ -103,7 +105,7 @@ templates for now. A few accounts that switched AI follow-ups on earlier still s
 | Action | What it does |
 |--------|--------------|
 | **Test Rules** | See which of your rules would match this email, and why |
-| **Reprocess** | Run your rules against this email again |
+| **Reprocess** | Run your rules against this email again. If a rule replies, writes a draft, forwards, unsubscribes or starts a nudge flow, this can do it on old mail too |
 | **Email Details** · **Thread Details** | Open the full details page for this email or conversation — see **[Reading an email](./reading-email.md#the-email-details-page)** |
 
 :::note Not available in the Inbox yet

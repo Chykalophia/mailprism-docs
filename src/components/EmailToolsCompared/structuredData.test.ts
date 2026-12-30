@@ -90,13 +90,13 @@ test('the founder offer reads as the billing page has it: 40% off Pro or Team, y
 
 test('wherever it says Free has no AI, it says a paid team\u2019s members use that team\u2019s AI', () => {
   const noAi = FAQ.filter((entry) => /\bFree\b[^.]*\bno AI\b/.test(entry.answer));
-  assert.ok(noAi.length >= 2);
+  assert.ok(noAi.length >= 1);
   for (const entry of noAi) assert.match(entry.answer, /paid team/, entry.question);
   assert.match(flat, /Its Free plan has no AI, unless you're a member of a paid team's workspace\./);
   assert.doesNotMatch(flat, /Free plan,? without AI|no AI of its own/);
   // Every sentence or table cell on the page that puts Free beside "no AI" names the paid-team exception.
   const pieces = flat.split(/(?<=[.!?|])\s+/).filter((piece) => /\bFree\b/.test(piece) && /\bno AI\b/.test(piece));
-  assert.ok(pieces.length >= 4);
+  assert.ok(pieces.length >= 3);
   for (const piece of pieces) assert.match(piece, /paid team/, piece);
 });
 
@@ -110,7 +110,7 @@ test('AI features are qualified: paid plans with AI processing allowed, or a pai
 
 test('it says MailPrism is Gmail only, and never that it works with Outlook', () => {
   assert.match(flat, /MailPrism works with \*\*Gmail and Google Workspace accounts only\*\*/);
-  assert.match(flat, /MailPrism and Shortwave need a Gmail or Google Workspace account\./);
+  assert.match(flat, /MailPrism needs a Gmail or Google Workspace account\./);
   assert.doesNotMatch(flat, /MailPrism (also )?(works|supports)[^.]*Outlook/);
 });
 
@@ -125,7 +125,7 @@ test('undo is 48 hours by default, and runs that send, forward, unsubscribe or t
 
 test('every mention of MailPrism\u2019s Undo is limited to runs that can be reversed', () => {
   const allowed = /can be reversed|has no Undo|\*\*Undo\*\* reverses|Rule logs and undo|no undo for a filter|let you undo it/i;
-  const sentences = flat.split(/(?<=[.;])\s+/).filter((s) => /\bundo\b/i.test(s) && !/announcing-scheduled-send-and-undo-send/.test(s));
+  const sentences = flat.split(/(?<=[.;])\s+/).filter((s) => /\bundo\b/i.test(s));
   assert.ok(sentences.length >= 8, `expected the page's Undo mentions, found ${sentences.length}`);
   for (const s of sentences) assert.match(s, allowed, s);
   for (const { answer } of FAQ) {
@@ -137,14 +137,15 @@ test('every claim about another tool links to that tool\u2019s own site, and the
   const hosts = new Set(
     [...body.matchAll(/\]\((https:\/\/[^)]+)\)/g)]
       .map((m) => new URL(m[1]).hostname)
-      .filter((host) => host !== 'mailprism.ai'),
+      // Shortwave and Superhuman are linked by name only, with no claim (src/docs/fair-sources.test.ts).
+      .filter((host) => !['mailprism.ai', 'www.shortwave.com', 'superhuman.com'].includes(host)),
   );
-  const own = ['support.google.com', 'blog.google', 'www.sanebox.com', 'www.fyxer.com', 'support.fyxer.com', 'www.shortwave.com'];
+  const own = ['support.google.com', 'blog.google', 'www.sanebox.com', 'www.fyxer.com', 'support.fyxer.com'];
   assert.deepEqual([...hosts].sort(), [...own].sort());
   assert.match(flat, /read on \*\*18 December 2026\*\*/);
   assert.match(flat, /Other tools' prices are from their own pages on 18 December 2026/);
   // Each rival section names where it is better than MailPrism.
-  for (const tool of ['Gmail is better', 'SaneBox is better', 'Fyxer is better', 'Shortwave is better']) {
+  for (const tool of ['Gmail is better', 'SaneBox is better', 'Fyxer is better']) {
     assert.ok(flat.includes(`Where ${tool}.`), tool);
   }
 });

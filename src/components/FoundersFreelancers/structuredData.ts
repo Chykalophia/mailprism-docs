@@ -21,12 +21,12 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I stop drowning in client email?",
     answer:
-      "Move the mail that isn't from clients out of your inbox, and keep one list of the conversations that are waiting on you. MailPrism does both in Gmail. From the moment you connect, its built-in filters label and archive newsletters, promotions and social notifications, and on Personal and up, with AI processing allowed, Receipts & Updates and Cold Email too. Your own rules label and star client mail so it stands out, and reply tracking lists each conversation that needs your answer. Archived mail stays in Gmail under its label, so nothing is lost.",
+      "Move the mail that isn't from clients out of your inbox, and keep one list of the conversations that are waiting on you. MailPrism does both in Gmail. It starts by watching, and changes nothing in your Gmail until you press Start sorting. From then on, its built-in filters label and archive newsletters, promotions and social notifications, and on Personal and up, with AI processing allowed, Receipts & Updates and Cold Email too. Your own rules label and star client mail so it stands out, and reply tracking lists each conversation that needs your answer. Archived mail stays in Gmail under its label, so nothing is lost.",
   },
   {
     question: "How do I triage my inbox when I work alone?",
     answer:
-      "Decide each email's fate once: it needs you, it's waiting on someone else, or it can be filed. MailPrism's reply tracking shows whose turn it is in each tracked conversation, Needs Action (waiting on you) or Awaiting Reply (waiting on someone else), and moves it as people write back. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, AI adds new mail that needs you to that list by itself and sorts mail by category and urgency. On Free you add conversations to tracking yourself, with Track or a rule.",
+      "Decide each email's fate once: it needs you, it's waiting on someone else, or it can be filed. MailPrism's reply tracking shows whose turn it is in each tracked conversation, Needs Action (waiting on you) or Awaiting Reply (waiting on someone else), and moves it as people write back. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, AI adds new mail that needs you from people you've written to before to that list by itself, and sorts mail by category and urgency. On Free, and for a first email from someone new, you add the conversation yourself, with Track or a rule.",
   },
   {
     question: "How do I make sure no client email goes unanswered?",
@@ -51,12 +51,12 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Which email AI suits a one-person business?",
     answer:
-      "Look for one that works in the email you already use, that you can try without AI, and that you pay for by the month. If your work runs through Gmail or Google Workspace, MailPrism fits that: your mail stays in Gmail, the Free plan runs up to 3 rules with no AI (unless you join a paid team's workspace) and no card, and Personal at $12 a month ($9 a month billed yearly) adds AI sorting and AI-written replies on one Gmail account. Pro, at $24 a month ($19 a month billed yearly), is for a busy inbox or up to 3 Gmail accounts in one inbox. MailPrism doesn't work with Outlook or Microsoft 365.",
+      "Look for one that works in the email you already use, that you can try without AI, and that you pay for by the month. If your work runs through Gmail or Google Workspace, MailPrism fits that: your mail stays in Gmail, the Free plan runs up to 3 rules with no AI (unless you join a paid team's workspace) and no card, and Personal at $12 a month ($9 a month billed yearly) adds AI sorting and AI-written replies on one Gmail account. Pro, at $24 a month ($19 a month billed yearly), is for a busy inbox or up to 3 Gmail accounts in one app. MailPrism doesn't work with Outlook or Microsoft 365.",
   },
   {
     question: "Is my clients' email safe with MailPrism?",
     answer:
-      "MailPrism connects through Google's own sign-in (OAuth), so it never sees your Google password, and your mail stays in Gmail. On the Free plan no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan. On Personal, Pro and Team, while AI processing is allowed, an email's subject, sender, recipients and body text go to Google Gemini, with OpenAI as the fallback, and the providers don't use it to train their models. On Team you can run AI on your own OpenAI or Anthropic key instead. You can turn AI off in Settings, Privacy, AI Data Processing at any time.",
+      "MailPrism connects through Google's own sign-in (OAuth), so it never sees your Google password, and your mail stays in Gmail. On the Free plan no AI reads your mail, unless you're a member of a team workspace whose owner is on a paid plan. On Personal, Pro and Team, while AI processing is allowed, an email's subject, sender, recipients and body text go to Google Gemini, with OpenAI as the fallback, and by their terms the providers don't use it to train their models, except that Google may use it to train the tools that catch abuse of its AI. On Team you can run AI on your own OpenAI or Anthropic key instead. You can turn AI off in Settings, Privacy, AI Data Processing at any time.",
   },
   {
     question: "Can I try it today?",

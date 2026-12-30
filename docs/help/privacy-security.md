@@ -35,7 +35,7 @@ The connection requests a specific, minimal set of permissions:
 |--------|---------------|
 | **Read & modify mail** | Read senders, subjects, and content to match conditions and (if enabled) run AI; apply labels, archive, star, mark read. |
 | **Manage labels** | Create and manage the labels your rules and tracking use. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism never sends email you didn't write or set up. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify the connected Google account and show your display name. |
 
 Calendar access (read-only) is **separate and optional** — you grant it only if you opt
@@ -43,17 +43,26 @@ into Calendar features. Full detail:
 **[What access MailPrism asks for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 :::note What MailPrism does on its own
-From the moment you connect Gmail, five **built-in filters** label and archive incoming
+If you're new, MailPrism only watches at first. It lists what it would do with each new email,
+and nothing changes in your Gmail until you press **Start sorting**, unless you choose to
+start sorting right away. Watching still means reading: on a paid plan with AI processing
+allowed, AI reads new mail then too.
+
+Once MailPrism sorts, five **built-in filters** label and archive incoming
 newsletters, promotions, social notifications, receipts and updates, and cold outreach,
 so that mail skips your inbox but stays in Gmail under its label. *Cold Email* and
 *Receipts & Updates* need AI analysis, so those two act only on a plan that includes AI,
-with AI processing allowed. **Spam protection** moves mail it catches to Gmail's Spam, where
-Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
-a reply, and adds labels in Gmail only if you link or create them. Each starts switched
-on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
-**Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking Labels**.
+with AI processing allowed. **Spam protection** archives mail it catches under the label
+*MailPrism/Spam*. If your spam settings say so, it only labels that mail, or moves it to
+Gmail's Spam, where Gmail deletes it after 30 days. **Reply tracking** shows in MailPrism which threads need
+a reply. It also makes three labels in Gmail, *Needs Action*, *Awaiting Reply* and
+*Resolved*, and puts them on the threads it tracks. If you connect more than one account,
+only one gets these labels, normally the first. Each starts switched on. You can turn
+off the filters in **Rules → Built-in** and spam protection in **Settings → Rule Defaults &
+Safety**. Reply tracking has no off switch of its own.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. Details: **[What runs from the moment you
+features you turn on. If you give other people in your workspace **Read & Write** or
+**Full Control** access to the account, their rules can act on it too. Details: **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
@@ -64,13 +73,17 @@ primary provider, with OpenAI as the fallback) to analyze your email. You
 can turn AI off at any time in **Settings → Privacy → AI Data Processing**. While it's
 off, nothing is sent for AI analysis.
 
-When AI is on (and your plan includes it — Personal and up):
+When AI is on (and your plan, or your paid team's, includes it — Personal and up):
 
 - The email's **subject, sender, recipients (To/Cc), and body text** are sent to an AI
   provider to produce the signals — category, urgency, sentiment, and so on. For reply
   tracking, the thread's participants and your own address are sent too.
-- Providers **don't use your data to train their models**.
-- The **results** are kept with your rule and action history so rules can use them.
+- By their terms, providers **don't use your data to train their models**, with one
+  exception: Google may
+  [use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
+  its AI.
+- The **results** are kept so rules can use them.
+  **[What MailPrism stores](#what-mailprism-stores)** says where, and for how long.
 - Turning AI off stops new analysis; your non-AI rules keep working.
 
 ## What MailPrism stores
@@ -78,9 +91,18 @@ When AI is on (and your plan includes it — Personal and up):
 - **A cache of recent messages** — an **encrypted (AES-256) copy** of the messages
   MailPrism processes, so it can show your inbox. Message bodies are deleted
   **7 days** after MailPrism last fetched them, and fetched again from Gmail if you open
-  the message later; details such as sender, subject, date, and labels are kept until
-  you disconnect that Gmail account or delete your account.
-- **AI results** — kept with your rule and action history.
+  the message later. The rest of the copy (sender, recipients, subject, a short preview,
+  date, and labels) can stay until you disconnect that Gmail account in MailPrism or
+  delete your account.
+- **Reply tracking and nudges** — outside that copy, for each conversation MailPrism
+  tracks or nudges: the subject, sender, recipients, a short preview and any note you add.
+  Where AI read the conversation, also its summary and notes, which **can quote the
+  messages**. All of this can stay until you disconnect that Gmail account in MailPrism or
+  delete your account.
+- **AI results** — kept with your rule and action history and, for conversations MailPrism
+  tracks, with reply tracking. AI summaries that help recognize similar emails are kept
+  separately. They stay, even after you disconnect, until you use **Clear AI Learning
+  Data** in **Settings → Privacy** or delete your account.
 - **Rule history and the activity log** — each email's sender, recipients and subject, what
   your rules did, and AI results. Activity log entries made up to 22 December 2026 can also
   hold a short preview of the email. They stay after you disconnect the Gmail account, for up to
@@ -130,7 +152,8 @@ Full walkthrough: **[Account & Security](../account/account-security.md)**.
 - **Export your data** — download a copy of your main account data as JSON anytime. See
   **[Export your data](../account/privacy-and-data.md#export-your-data)**.
 - **Clear learning data** — permanently delete what MailPrism has learned (patterns,
-  pending suggestions, learned writing-profile data). Accepted or dismissed suggestions
+  pending suggestions, learned writing-profile data, and AI summaries that help recognize
+  similar emails). Accepted or dismissed suggestions
   and their rules, your activity log, and sender corrections are kept. See
   **[Clear learning data](../account/privacy-and-data.md#clear-learning-data)**.
 - **Delete your account** — remove your account and its data, with a typed

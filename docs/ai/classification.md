@@ -130,9 +130,10 @@ whole thread's state rather than judging a single message.
 ## Confidence
 
 Every classification carries a **confidence** score from `0.0` to `1.0` — how sure the
-AI is about its answer. You can use this to keep automations conservative: the global
-**AI confidence threshold** (**Settings → Rule Defaults & Safety → AI Configuration**,
-50–100%) sets how sure the AI must be before an AI condition matches.
+AI is about its answer. You can use this to keep automations conservative: turn on
+**AI confidence cutoff** (**Settings → Rule Defaults & Safety → AI Configuration**), and an
+AI condition matches only when the AI is at least that sure, from 50% to 100%. It starts
+off. While it's off, AI conditions match whatever the confidence.
 
 Two related, optional values may also be present:
 

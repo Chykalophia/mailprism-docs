@@ -49,8 +49,11 @@ Spam** act on the one email.
 
 :::caution These actions send mail from your account
 Anything that forwards, sends, or replies goes out **from your Gmail**, only because
-a rule you built told it to. **Create Draft Reply** is the safest choice — nothing
-leaves until you send it. Test the rule first (see **[Testing rules](./testing.md)**).
+a rule told it to. If you give other people in your workspace **Read & Write** or **Full
+Control**, or **Write** or **Control** under **Individual Access**, it can be one of their
+rules too. **Create Draft Reply**
+is the safest choice —
+nothing leaves until you send it. Test the rule first (see **[Testing rules](./testing.md)**).
 :::
 
 | Action | What it does |
@@ -60,9 +63,14 @@ leaves until you send it. Test the rule first (see **[Testing rules](./testing.m
 | **Send Auto-Reply** | Send a reply automatically |
 | **Unsubscribe from Sender** | Attempt to unsubscribe from the sender |
 
-**Create Draft Reply** and **Send Auto-Reply** use a **template** —
-either a canned response or an AI-generated template. Build your templates in settings
-before using these actions.
+**Create Draft Reply** and **Send Auto-Reply** use a quick reply or an AI template from
+**Settings → Email Templates**. With **AI Generated (no template)**, the AI writes each
+reply itself.
+
+**Send Auto-Reply** needs a plan with AI, yours or your team's, and AI processing allowed
+in **Settings → Privacy → AI Data Processing**, even with a quick reply: the AI first checks that the
+email should get an automatic reply. **Create Draft Reply** with a quick reply works on
+every plan.
 
 ## Response tracking
 
@@ -92,7 +100,7 @@ These start a follow-up flow on the email. See
 
 | Action | What it does |
 |--------|---------------|
-| **Start Nudge Flow** | Begin a nudge flow (a gentle follow-up sequence) |
+| **Start Nudge Flow** | Begin a nudge flow (a gentle follow-up sequence) on an email you sent |
 | **Start Reminder Flow** | Begin a reminder flow |
 
 ## Notify
@@ -116,7 +124,14 @@ Only actions MailPrism can schedule show the clock icon:
 |----------------|------------------|
 | Apply Label · Remove Label · Mark as Read / Unread · Mark as Important / Not Important · Archive · Move to Trash · Add Star / Remove Star | Forward Email · Create Draft Reply · Send Auto-Reply · Send Me a Notification Email · Unsubscribe from Sender · all **Response tracking** actions · Assign Tracking Label · Start Nudge Flow · Start Reminder Flow · Move to Spam |
 
-Actions without a delay control always run **right away**, when the rule matches.
+Actions without a delay control run **right away**, when the rule matches.
+
+Some actions run on new mail only: **Forward Email**, **Create Draft Reply**, **Send
+Auto-Reply**, **Unsubscribe from Sender** and **Start Nudge Flow** skip an email that was
+already more than a day old when it reached MailPrism. The rule's other actions still run.
+There are two exceptions: when you run your rules on an email yourself, for example with
+**Reprocess**, and when a rule starts because you added or removed a label yourself: see
+**[Label changes](./conditions.md#label-changes)**.
 
 ### Delay
 
@@ -159,15 +174,13 @@ replies.
 
 The **Forward Email** action forwards a matching email to a destination you've already
 set up. In the rule builder you pick it from a dropdown that lists your **verified
-forwarding addresses** and, if one has been set up for your account, your **ClickUp**
-destination.
+forwarding addresses**.
 
 ### Choosing a destination
 
 | You set up… | …in |
 |-------------|-----|
 | **Email addresses** | Your forwarding-address settings (each must be verified before it appears in the dropdown) |
-| **ClickUp channels** | A ClickUp destination set up for your account also appears in the same dropdown — see **[ClickUp](../integrations/overview.md#clickup)** (limited availability) |
 
 So the destination is configured **once** in settings, then selected on the Forward
 action.
@@ -180,13 +193,13 @@ There's no Slack destination today — Slack is
 ### Cleaning up what's forwarded
 
 Once you pick a destination, the Forward action shows cleaning presets and a live
-preview of exactly what will be sent:
+preview of the text that will be sent:
 
 | Preset | What's forwarded |
 |--------|------------------|
 | **Just the new message** (recommended) | The latest reply only — signatures and quoted history removed. |
 | **Trim signatures only** | The quoted thread stays for context; the signature goes. |
-| **Full email (no cleaning)** | The message exactly as received. |
+| **Full email (no cleaning)** | The whole message, with nothing removed. If the email also has a plain-text version, that's the one that is sent, so it can look plainer than the original. |
 | **Custom…** | Opens **Advanced cleaning**: remove signatures, remove quoted text (or keep 1–3 prior replies), and clean the subject line. |
 
 None of these presets uses AI. AI cleaning, summaries and action items for forwarded
@@ -211,7 +224,8 @@ off **Include attachments**, below the cleaning presets.
 
 The **Forward Email** action has no delay option. To forward an email some time after it
 arrives, add an **Email Age** condition with **greater than** to the rule: see
-**[Time-based fields](./conditions.md#time-based-fields)**. To choose yourself when an
+**[Time-based fields](./conditions.md#time-based-fields)**. This works for mail that
+reached MailPrism within a day of arriving in Gmail. To choose yourself when an
 email goes out, use a rule that forwards each email you put a label on: see
 **[A label that forwards](../integrations/forward-multiple-emails-gmail.md#way-2-a-label-that-forwards-in-mailprism)**.
 

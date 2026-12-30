@@ -89,7 +89,8 @@ against that one message **for real**.
 :::caution Execute is not a test — it runs the actions
 Unlike testing, **Execute** actually applies the rule's actions to that email (labels,
 archive, forward, and so on). Use **Test Why** first if you're unsure whether the rule
-will match.
+will match. While **MailPrism is only watching**, **Execute** too only records what the rule
+would do.
 :::
 
 ## Which tool to use

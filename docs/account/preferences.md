@@ -92,9 +92,8 @@ being processed. The window uses your timezone from [Date & Time](#date--time).
 | Setting | What it controls |
 |---------|------------------|
 | **Catch-up frequency** | **Every scheduled run (as often as your plan allows)**, **Scheduled catch-up at most once per hour**, or **Scheduled catch-up at most once per day** — paces MailPrism's scheduled catch-up run |
-| **Batch size** | Maximum emails processed per scheduled run (the rest process next time) |
-| **Cooldown** | Minimum minutes between processing runs |
-| **Max executions per hour** | A rate limit to prevent runaway processing |
+| **Cooldown** | The least time, in minutes, between two catch-up runs |
+| **Max catch-up runs per hour** | The most scheduled catch-up runs in an hour. New mail doesn't count toward it |
 
 :::note Catch-up frequency doesn't hold back new mail
 New mail is processed as it arrives, whatever **Catch-up frequency** says (outside
@@ -106,28 +105,43 @@ quiet hours, which hold it until they end). See
 
 ## Safety
 
-Under **Settings → Rule Defaults & Safety**, set the guardrails around automation. We recommend
-keeping confirmations and bulk approval on, especially while you're building new
-rules.
+Under **Settings → Rule Defaults & Safety**, set the guardrails around automation.
+While you're building new rules, **Dry run mode** on the same page lets you see what they
+would do before they change anything. See **[Preferences & tuning](../ai/preferences-tuning.md)**.
 
 ### Execution limits
 
-- **Max emails per execution** — cap per rule run (recommended: 50).
-- **Daily action limit** — total actions across all rules per day, from **1** to
-  **10,000**.
-- **Hourly action limit** — actions per hour, from **1** to **1,000**.
+- **Max emails per execution** — the most emails you can run a rule on at once by hand
+  (recommended: 50). If you pick more, the run doesn't start. It doesn't affect new mail.
+- **Daily action limit** — how many actions all rules in the workspace may take in a day,
+  from **1** to **10,000**. Days start at midnight UTC.
+- **Hourly action limit** — the same for any 60 minutes, from **1** to **1,000**.
 
-There's no "unlimited" setting — `0` isn't accepted.
+Actions are counted, not emails: labeling and archiving one email is two. The page shows
+the usual limit for your plan. It applies until a workspace owner or admin sets another
+number.
 
-If a rule matches more emails than a limit allows, it processes them in batches over
-time.
+On every plan the lowest limit is `1`; `0` isn't accepted.
+
+When an action limit is reached, your rules pause and you get a notification (at most one
+a day for each limit), unless you've turned those off. Email that arrives during the pause
+stays in your inbox, and your rules don't sort it later. After the daily limit, rules start again at midnight UTC. After the hourly limit, they start again as
+the earlier actions get more than an hour old. Actions that can't be undone, such as
+trashing or forwarding, can pause sooner. The page shows when.
 
 ### Confirmations
 
-- **Confirm critical actions** — ask before archive, delete, or label operations.
-  (Recommended.)
-- **Require approval for bulk actions** — manual approval when a rule affects 10 or
-  more emails at once. (Recommended.)
+- **Confirm critical actions** and **Require approval for bulk actions** — these two
+  switches don't do anything yet. Your rules run without asking you first, whichever way
+  they're set. To watch your rules before they act, use **Dry run mode**. It holds all
+  your rules, the built-in filters and spam protection, not just the new rule. Reply labels
+  that are already in your Gmail keep following your conversations. When you turn **Dry run
+  mode** off, or press **Start sorting** on the dashboard, mail that arrived while it was on
+  stays where it is, unless you run a rule on it yourself. One thing can still move it: when
+  a new reply matches a rule, an action like **Archive** or **Move to Trash** takes the whole
+  conversation, older emails included. So before you turn **Dry run mode** off, look through the **Rule Logs**
+  and switch off every rule and filter that you don't want to act. To check a single rule,
+  use its **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
 - **Prevent duplicate actions** — block the same action on the same email within 24
   hours. **Apply Label** and **Remove Label** are never blocked, so rules can chain
   off each other's labels.
@@ -151,16 +165,24 @@ you mark as spam in Gmail.
 
 - **Catch spam automatically** — **On by default.** Catches mail from senders you
   reported as spam, and *fake follow-ups*: a stranger you never wrote to, sent to
-  "undisclosed recipients", posing as a reply or carrying an unsubscribe link. Anyone
-  you've written to or trusted is never caught.
-- **What to do with caught email** — **Move to Spam (Gmail deletes it after 30 days)**
-  (the default; it also tells Gmail, which helps its own filter), **Archive (keep it,
-  out of the inbox)**, or **Label only (keep it in the inbox)**.
+  "undisclosed recipients", posing as a reply or carrying an unsubscribe link. Someone
+  you've written to is caught only if you reported them as spam. A sender you marked
+  **Trusted** in **Contacts** is never caught.
+- **What to do with caught email** — **Archive (keep it, out of the inbox)**, which is
+  where you start if you're new to MailPrism; **Move to Spam (Gmail deletes it after 30
+  days)**, which also tells Gmail and helps its own filter; or **Label only (keep it in the
+  inbox)**. If you connected Gmail to MailPrism before 30 December 2026 and haven't changed
+  this, it's **Move to Spam**.
+- **Treat repeat cold outreach as spam** — catches a sender whose emails AI has flagged as
+  cold outreach twice, for 90 days after the last flag (needs AI). It starts **off** if you're new to MailPrism, and then
+  those emails go through your rules and filters like any other. If you connected Gmail to
+  MailPrism before 30 December 2026 and haven't changed it, it's **on**.
 - **Label for caught email** — added to every caught email so you can find them,
   including in Spam. Default: `MailPrism/Spam`.
 - **Learn from my spam clicks** — **On by default.** When you mark an email as spam in
   Gmail, future mail from that sender is caught too. Moving one of MailPrism's catches
-  out of Spam tells it that sender is fine.
+  out of Spam tells it that sender is fine. Moving an archived catch back to the inbox
+  doesn't, so mark that sender **Trusted** in **Contacts** instead.
 
 **Learned senders** lists the senders it has learned, each with a **Forget** button.
 **Caught in the last 30 days** lists recent catches with the reason for each.
@@ -169,8 +191,9 @@ you mark as spam in Gmail.
 
 - **Undo grace period** (in **Undo Settings**) — how long automated actions can be
   reversed: **24**, **48**, or **72 hours**. During this window you can undo most
-  label, archive, and read/unread changes from your logs. Moving to Trash, moving to
-  Spam, sending, and forwarding can't be undone.
+  label, archive, and read/unread changes from your logs. A run that sent or forwarded an email,
+  moved it to Trash or Spam, or unsubscribed you can't be undone, and its other changes
+  stay too.
 
 → Reverse a rule's changes: **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md)**
 

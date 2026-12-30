@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Exemptions
-description: Mute the noise — per-sender and per-domain rules that skip tracking, surface only true alerts, or force tracking, with retroactive cleanup.
+description: Mute the noise — per-sender and per-domain rules that skip tracking, skip only automated emails, or let a sender past MailPrism's filters, with retroactive cleanup.
 ---
 
 # Exemptions
@@ -21,8 +21,8 @@ MailPrism ships with **curated defaults** that handle most of the common noise. 
 need exemptions when you want to tune behaviour for a specific sender.
 
 :::note Exemptions vs. tracking
-Exemptions shape what *enters* tracking. To control how tracked threads move and resolve,
-see **[Tracking profiles](./profiles.md)**; to map states to Gmail labels, see
+Exemptions shape what *enters* tracking. For how tracked threads move and resolve, see
+**[Tracking modes](./modes.md#once-a-conversation-is-tracked)**; to map states to Gmail labels, see
 **[Tracking labels & sync](./labels-and-sync.md)**.
 :::
 
@@ -47,21 +47,32 @@ A rule's **mode** decides what happens when a matching email arrives.
 |------|--------------|
 | **Mute** | Skip state evaluation entirely — the email never gets a tracking state. Best for high-noise senders you trust. |
 | **Mute first only** | Skip the first message of a new thread; replies track normally. |
-| **Alerts only** | Pass through, but surface **only true incidents** (failed payment, account locked, breach) and filter the rest. |
-| **Always track** | Force tracking past the cold-outreach and automated filters — for senders MailPrism's filters incorrectly hide. |
+| **Skip automated** | Never track automated emails from this sender, whatever the subject says. Emails that a person wrote are tracked as usual. |
+| **Always track** | Track this sender's emails even when they look automated, if AI finds that they need something from you. For senders that MailPrism's filters leave out by mistake. If you've never written to the sender, some emails that need something from you can still be left out, such as one that only asks for a reply. To let those through, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)** too. If AI takes the email itself for cold outreach, it still isn't tracked. |
 
-:::info Mute vs. pass-through
-**Mute** and **Mute first only** *skip* tracking. **Alerts only** and **Always track**
-let the email through but *change how it's evaluated*. That distinction matters for the
-retroactive tool below.
+Apart from your own rules and tracking labels, MailPrism starts tracking an incoming email
+only when AI finds that it needs something from you, whichever mode you pick. The Free plan
+has no AI: see **[Tracking modes](./modes.md#how-new-mail-gets-into-needs-action)**.
+
+:::info Which urgent emails still get past a rule
+**Mute** and **Mute first only** step aside when the subject has urgent words, such as
+*breach*, *suspended*, or *payment failed*. Those emails are handled as usual.
+
+**Skip automated** has no such exception: an automated security or payment alert from that
+sender isn't tracked. If you need to act on a sender's alerts, don't use this mode for it.
+Only in Advanced mode, a default tracking label or **AI label assignment** can still put a
+tracking label on one.
+
+None of the modes moves or deletes an email. They only decide whether MailPrism tracks it
+by itself: a rule of your own with **Track Response Needed** still tracks it.
 :::
 
 ## The audit view ("Why this fired")
 
 Every exemption keeps a history of its recent decisions, reachable from the rule's
-**History** link. Each entry shows the timestamp, what the rule did
-(skipped, passed as alerts-only, forced tracking, or retroactively untracked), and the
-email it acted on.
+**History** link (only the workspace owner can open it). Each entry shows the timestamp,
+what the rule did (**Not tracked**, **Not tracked if automated**, **Always tracked**, or
+**Past email untracked**), and the email it acted on.
 
 Each rule also shows a **match counter** — how many times it has fired and when it last
 did — so you can spot rules that are doing nothing, or doing too much. Older audit
@@ -78,8 +89,7 @@ subjects, so you understand the blast radius.
 
 :::caution Retroactive is one-way
 Untracking is not automatically reversed if you later change or delete the rule — you'd
-re-track those threads manually from the inbox. For very large batches, MailPrism asks
-you to type the rule's name to confirm.
+re-track those threads manually from the inbox.
 :::
 
 ### Retroactive only works on Mute rules
@@ -87,13 +97,14 @@ you to type the rule's name to confirm.
 Retroactive apply is available for **Mute** and **Mute first only** rules — the ones that
 *skip* tracking, so there's a clear "untrack these past emails" action.
 
-It is **not** available for **Alerts only** or **Always track**, because those change how
-*new* emails are evaluated rather than skipping them — there's nothing past to undo. To
-clean up history for one of those senders, temporarily switch the rule to **Mute**, run
-Retroactive, then switch it back.
+It is **not** available for **Skip automated** or **Always track**, because those rules
+only change how *new* emails are handled. To clean up history for one of those senders,
+temporarily switch the rule to **Mute**, run Retroactive, then switch it back. Check the
+preview first: this untracks every open conversation that matches, including emails that
+a person wrote and ones with urgent words in the subject.
 
 ## Related
 
-- **[Tracking profiles](./profiles.md)** — conditions, per-state labels, actions, and reminders.
+- **[Tracking profiles](./profiles.md)** — the categories and sender rules that decide what gets tracked, and suggestions for new rules.
 - **[Tracking labels & sync](./labels-and-sync.md)** — designate Gmail labels and sync both ways.
 - **[Response tracking overview](./overview.md)** — the states and the Replies view.

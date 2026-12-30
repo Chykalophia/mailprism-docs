@@ -81,7 +81,7 @@ test('every price and plan limit the page states is the one the plans page state
   // plans.md: reply tracking by rules and by hand on every plan; AI that adds new mail from Personal up.
   assert.match(plans, /\*\*Reply tracking\*\* by your rules and by hand \| Yes \| Yes \| Yes \| Yes \|/);
   assert.match(plans, /\*\*AI that adds new mail to reply tracking\*\*[^|]*\| No \| Yes \| Yes \| Yes \|/);
-  assert.match(body, /\| AI that adds mail from people no rule names \| No \| Yes \| Yes \| Yes \|/);
+  assert.match(body, /\| AI that adds mail from people you've written to before, without a rule \| No \| Yes \| Yes \| Yes \|/);
 });
 
 test('wherever it says Free has no AI, it says a paid team\u2019s Free members use that team\u2019s AI', () => {

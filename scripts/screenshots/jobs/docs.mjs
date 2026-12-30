@@ -11,7 +11,8 @@ const add = (name, route, o = {}) => j.push({ name, route, ...o });
 
 // Getting started
 add("getting-started/dashboard", "/dashboard", { dark: true });
-add("getting-started/onboarding", "/onboarding");
+// A new person: no saved settings, mailbox or rule, so "Watch first" is already picked.
+add("getting-started/onboarding", "/onboarding", { mocks: { "/api/onboarding/status": { hasRules: false, start: { watchFirst: true, saved: false } } } });
 add("getting-started/connecting-gmail", "/settings/gmail");
 add("getting-started/sign-in", "/signin", { anon: true });
 add("getting-started/sign-up", "/signup", { anon: true });
@@ -94,8 +95,6 @@ add("integrations/calendar", "/settings/calendar");
 add("integrations/slack", "/settings/integrations/slack");
 add("integrations/webhooks", "/settings/integrations/webhooks");
 add("integrations/zapier", "/settings/integrations/zapier");
-add("integrations/clickup", "/settings/integrations/clickup");
-add("integrations/clickup-routing", "/settings/clickup-routing");
 add("integrations/forwarding", "/settings/forwarding");
 
 // Account

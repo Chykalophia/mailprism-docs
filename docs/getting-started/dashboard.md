@@ -16,9 +16,17 @@ widgets, then points you to the main areas of the app.
   alt="The MailPrism dashboard: the left sidebar, a Welcome back greeting, and a Needs you list of emails waiting on your reply"
 />
 
+## While MailPrism is only watching
+
+If you're new and kept **Watch first**, a bar at the top says **MailPrism is only watching**.
+MailPrism lists what it would do with each new email, and does none of it until you say so.
+**See the list** opens the Rule Logs. **Start sorting** turns sorting on, from your next new
+email. See
+**[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
 ## At a glance
 
-The top of the dashboard shows four stat cards:
+The dashboard starts with four stat cards:
 
 | Stat | What it means |
 |------|----------------|

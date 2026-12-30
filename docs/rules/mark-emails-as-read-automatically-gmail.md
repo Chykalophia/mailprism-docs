@@ -281,9 +281,9 @@ it.
   newsletter, promotion and social filters act, on mail Gmail already put in
   its **Forums**, **Promotions** or **Social** tab. If you want those read too,
   this rule does it.
-- **Not sure yet?** Turn on **Dry run** mode in **Settings → Rule Defaults &
-  Safety**. Your rules still match and show up in the log, but none of them
-  act. Switch it off once the matches look right.
+- **Not sure yet?** If you're new, MailPrism only watches: your rules match and show up
+  in the log, but none of them act until you press **Start sorting** on the dashboard.
+  Later, **Dry run mode** in **Settings → Rule Defaults & Safety** does the same.
 
 ## Which way to use
 

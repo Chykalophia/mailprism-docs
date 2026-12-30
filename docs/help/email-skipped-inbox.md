@@ -25,8 +25,9 @@ happening again.
 Search Gmail with `in:anywhere` to find the email. Then search **Analytics →
 Rule Logs** in MailPrism by subject or sender: it names the rule that moved the
 email and why. Click **Undo**, if the entry offers it, or move the email back
-in Gmail, then change or switch off that rule. Mail sent to Spam may instead be
-a **Spam Protection** catch, listed on its own card. If MailPrism shows nothing, check your Gmail filters.
+in Gmail, then change or switch off that rule. Mail that was archived under
+*MailPrism/Spam*, or sent to Spam, may instead be a **Spam Protection** catch, listed on
+its own card. If MailPrism shows nothing, check your Gmail filters.
 
 </InShort>
 <BeforeYouStart>
@@ -51,8 +52,8 @@ Where you find it tells you what happened:
 
 | Where it is | What happened |
 |-------------|---------------|
-| Under a label, but not in **Inbox** | It was **archived**: moved out of the inbox and kept. |
-| In **Spam** | Gmail's spam check or a blocked address sent it there, or, if you use it, MailPrism's **Spam Protection**. |
+| Under a label, but not in **Inbox** | It was **archived**: moved out of the inbox and kept. Under *MailPrism/Spam*, it was MailPrism's **Spam Protection**. |
+| In **Spam** | Gmail's spam check or a blocked address sent it there, or MailPrism's **Spam Protection**, if it's set to move mail to Spam. |
 | In **Trash** | Something deleted it. Gmail keeps Trash for 30 days. |
 | In the **Promotions**, **Social** or **Updates** tab | It didn't skip the inbox. Gmail's tabs sorted it out of **Primary**. |
 
@@ -79,7 +80,11 @@ Expand the entry. For each rule that ran you'll see:
   alt="Rule Logs: summary stats, filters, and execution history entries with Undo buttons"
 />
 
-Out of the box, MailPrism's built-in filters label and archive bulk mail. On a
+If the dashboard says **MailPrism is only watching**, MailPrism didn't move this email: it
+changes nothing in your Gmail until you press **Start sorting**. The Rule Logs then list
+what it would have done.
+
+Once it sorts, MailPrism's built-in filters label and archive bulk mail. On a
 plan that includes AI, with AI processing allowed, they sort newsletters,
 promotions, social notifications, receipts and updates, and cold outreach. A Free
 member of a team whose owner is on a paid plan uses that team's AI. Without AI,
@@ -92,10 +97,10 @@ important or it comes from someone you already write to. See
 </Step>
 <Step hint="Spam Protection's catches are on its own card, not in Rule Logs.">
 
-## In Spam? Check Spam Protection's catches
+## In Spam, or under *MailPrism/Spam*? Check Spam Protection's catches {#in-spam-check-spam-protections-catches}
 
-MailPrism's **Spam Protection** checks mail before any rule runs, and it
-doesn't write to the Rule Logs. Open **Settings → Rule Defaults & Safety** and
+MailPrism's **Spam Protection** checks mail before any rule runs, and the
+Rule Logs don't list what it caught. Open **Settings → Rule Defaults & Safety** and
 look at the **Spam Protection** card, under **Caught in the last 30 days**. Each
 catch shows the subject, the sender, the date and the reason, such as:
 
@@ -105,8 +110,11 @@ catch shows the subject, the sender, the date and the reason, such as:
 - repeat cold outreach;
 - one of your rules.
 
-By default a catch goes to **Spam**. If the card is set to **Archive** or
-**Label only**, its catches are archived or only labeled instead.
+If the reason is one of your rules, the email is in Gmail's **Spam**, whatever the card
+says. Every other catch gets the label *MailPrism/Spam*, unless you chose another. If you're new to
+MailPrism, it's then archived: out of the inbox, and kept in Gmail. If you connected Gmail to
+MailPrism before 30 December 2026 and haven't changed this, caught mail goes to Gmail's
+**Spam**. The card shows which it is, under **What to do with caught email**.
 
 </Step>
 <Step hint="Undo reverses labels, archive, read state, stars and importance.">
@@ -132,7 +140,9 @@ Undo Settings**. See **[Rule Logs & Undo](../analytics/rule-logs-and-undo.md#und
 
 No **Undo** button? Then put it back in Gmail yourself:
 
-- **Archived:** open the email in Gmail and click **Move to Inbox**.
+- **Archived:** open the email in Gmail and click **Move to Inbox**. If it was a Spam
+  Protection catch, also mark the sender **Trusted (Allowlist)** in **Contacts**, or their
+  next email can be caught again.
 - **In Spam:** open it and click **Not spam**. A move to Spam can't be undone
   from the Rule Logs. For a Spam Protection catch, moving it out of Spam tells
   MailPrism that the sender is fine, while learning from your spam marks is on.
@@ -160,13 +170,12 @@ Fix the rule that moved it, rather than moving each email back by hand:
   Turning a filter off stops it from then on; it doesn't bring back mail it
   already archived.
 - **A sender you screened out:** MailPrism archives each new email from a
-  sender you chose **Screen out** for, and this isn't in the Rule Logs. Open one
+  sender you chose **Screen out** for, and the Rule Logs don't list this. Open one
   of their emails' details, choose **Sender page**, then **Let in** or **Clear
   decision**.
 - **Spam Protection:** in **Settings → Rule Defaults & Safety**, the **Spam
-  Protection** card can be turned off, or set to archive or only label instead
-  of moving mail to Spam. Its **Treat repeat cold outreach as spam** switch
-  can be turned off on its own.
+  Protection** card can be turned off, and you can choose there what happens to caught
+  mail. **Treat repeat cold outreach as spam** has its own switch.
 
 </Step>
 <Step hint="Look for filters with Skip the Inbox.">

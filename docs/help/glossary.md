@@ -14,6 +14,11 @@ covers it in full.
 **Rule** — An automation: *when* an email matches your **conditions**, MailPrism runs
 your **actions**. See **[How rules work](../rules/overview.md)**.
 
+**Watch first** — How MailPrism starts for new customers: it lists what it would do with each
+new email, and nothing changes in Gmail until you press **Start sorting**. Later, **Dry run
+mode** does the same. See
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
 **Condition** — A test an email must pass for a rule to apply (e.g. *From contains
 "newsletter"*). See **[Conditions reference](../rules/conditions.md)**.
 
@@ -41,8 +46,9 @@ reusable reply (see **[Templates](../productivity/templates.md)**).
 **sentiment**, and yes/no flags like **is spam**, **is automated**, **is cold
 outreach**. See **[Classification](../ai/classification.md)**.
 
-**Confidence** — How sure the AI is about a signal, from `0.0` to `1.0`. You can
-require a minimum in rules.
+**Confidence** — How sure the AI is about a signal, from `0.0` to `1.0`. Turn
+on **AI confidence cutoff** to require a minimum for the AI conditions in all your rules. It
+starts off.
 
 **Consent** — You agree to AI processing when you sign up, and can turn it off anytime
 in **Settings → Privacy → AI Data Processing**; while it's off, nothing is sent for AI
@@ -65,8 +71,9 @@ them), <span class="mp-pill mp-pill--blue">Pending</span> (FYI / monitor),
 <span class="mp-pill mp-pill--blue">Snoozed</span> (hidden until later). See
 **[Response tracking](../tracking/overview.md#the-states-a-thread-can-be-in)**.
 
-**Tracking label** — A label that shows a thread's state in MailPrism. Link it to a Gmail
-label, and MailPrism keeps the two in sync. See **[Tracking labels & sync](../tracking/labels-and-sync.md)**.
+**Tracking label** — A label that shows a thread's state. MailPrism makes one in Gmail for
+each of Needs Action, Awaiting Reply and Resolved, in one Gmail account per workspace, or you
+can link your own, and it keeps them in sync. See **[Tracking labels & sync](../tracking/labels-and-sync.md)**.
 
 **Exemption** — A rule that keeps certain senders out of tracking. See
 **[Exemptions](../tracking/exemptions.md)**.

@@ -31,8 +31,9 @@ choose **Block**. For mail you once signed up for, unsubscribe instead.
 
 **In MailPrism:** go to **Settings → Rule Defaults & Safety** and check the
 **Spam Protection** card: **Catch spam automatically** and **Learn from my spam
-clicks** are on from the moment you connect Gmail. Choose what happens to caught
-mail, and click **Save**.
+clicks** are switched on when you connect Gmail. Choose what happens to caught
+mail, and click **Save**. If the dashboard says **MailPrism is only watching**, press
+**Start sorting** there.
 
 </InShort>
 <BeforeYouStart>
@@ -123,8 +124,9 @@ MailPrism's, are in
 Spam Protection checks each new email before your rules and MailPrism's AI
 run. It catches mail from senders you've reported, and
 the pattern most of the leftover spam shares: a stranger, writing to nobody by
-name, dressed up as a reply or carrying an unsubscribe link. It's on from the
-moment you connect Gmail, on every plan, and needs no AI.
+name, dressed up as a reply or carrying an unsubscribe link. It's switched on when you
+connect Gmail, on every plan, and needs no AI. If you're new, it first only lists what it
+would catch, until you press **Start sorting**.
 
 <Steps id="mailprism">
 <Step
@@ -157,16 +159,19 @@ Under **What to do with caught email**, pick one:
 
 | Choice | Where the email goes | Getting it back |
 |--------|----------------------|-----------------|
-| **Move to Spam (Gmail deletes it after 30 days)** | Gmail's **Spam**. This is the default. | In Gmail, open it in **Spam** and click **Not spam** |
-| **Archive (keep it, out of the inbox)** | Out of the inbox, in **All Mail** | Move it back to the inbox in Gmail |
+| **Move to Spam (Gmail deletes it after 30 days)** | Gmail's **Spam** | In Gmail, open it in **Spam** and click **Not spam** |
+| **Archive (keep it, out of the inbox)** | Out of the inbox, in **All Mail**. If you're new to MailPrism, you start with this. | In Gmail, open it under its label and click **Move to Inbox** |
 | **Label only (keep it in the inbox)** | Stays in your inbox, labelled | Nothing to undo |
+
+If you connected Gmail to MailPrism before 30 December 2026 and haven't changed this,
+caught mail goes to Gmail's **Spam**.
 
 Every caught email also gets the label under **Label for caught email**,
 *MailPrism/Spam* unless you change it, so you can find them all in Gmail, even in
 Spam. Click **Save** at the top of the card.
 
-Not sure yet? Pick **Label only** for a week, look under the label in Gmail, then
-switch to **Move to Spam** once it only ever holds junk.
+Not sure yet? Choose **Archive** or **Label only** for a week, click **Save**, and look under the label
+in Gmail. Once it only ever holds junk, you can switch to **Move to Spam**.
 
 </Step>
 <Step hint="Report spam in Gmail on any device, and MailPrism learns the sender.">
@@ -180,14 +185,17 @@ have.
 
 The senders it has learned are under **Learned senders**, with how many times you
 reported each. Click **Forget** next to one to stop catching them. Clicking **Not
-spam** in Gmail on one of their emails clears it too.
+spam** in Gmail on one of their emails clears it too. Moving an archived email back to
+the inbox doesn't.
 
 </Step>
 <Step hint="Needs a plan that includes AI.">
 
 ## Catch cold senders who keep following up
 
-Check that **Treat repeat cold outreach as spam** is on (it starts on). Once
+Turn on **Treat repeat cold outreach as spam** (if you're new to MailPrism, it starts
+off), and click **Save**. While it's off, these emails go through your rules and filters like
+any other. Once
 MailPrism's AI has flagged two emails from a sender as cold outreach, their
 later ones get the action you chose, for 90 days after the last flag. Senders
 you've written to are never caught this way. This needs a plan that includes
@@ -216,8 +224,8 @@ domain), set **Status** to **Trusted (Allowlist)**, and click **Add Contact**. S
 
 <DoneWhen>
 
-The next fake follow-up or email from a reported sender is caught and labelled
-*MailPrism/Spam*: in Spam, archived, or (with **Label only**) still in your inbox. On
+MailPrism sorts your mail, and the next fake follow-up or email from a reported sender is caught and labelled
+*MailPrism/Spam*: archived, in Spam, or still in your inbox, whichever you chose. On
 the **Spam Protection** card, **Caught in the last 30 days** lists it, with the
 reason.
 
@@ -238,7 +246,11 @@ reason.
 - **Caught mail skips your rules.** Spam Protection runs first, so your rules,
   the built-in filters and MailPrism's AI don't act on a caught email. It's not
   in **Analytics → Rule Logs** either: find it by its label, or in the card's
-  **Caught in the last 30 days** list.
+  **Caught in the last 30 days** list. Only while MailPrism is watching do the Rule Logs
+  say what Spam Protection would have caught.
+- **An archived catch comes back in Gmail.** Open it under its label and click **Move to
+  Inbox**. That alone doesn't tell MailPrism the sender is fine, so also mark them
+  **Trusted (Allowlist)** in **Contacts**, or their next email can be caught again.
 - **Undo works in Gmail, not in MailPrism.** Mail moved to Spam can't be undone
   from the Rule Logs. Click **Not spam** in Gmail, which also tells MailPrism
   that sender is fine.
@@ -256,7 +268,7 @@ reason.
 | Spam you report | Moves it to Spam; Gmail may send that sender's future mail there | Catches later email from that address, until you **Forget** it, mark it **Trusted**, or click **Not spam** on one |
 | A sender who keeps writing | **Block**, one address at a time | Learned from your **Report spam** click |
 | Fake "Re:" follow-ups from strangers | Only if Gmail's filter spots them | Caught, with no setup |
-| Cold pitches that keep coming | Report or block each one | **Treat repeat cold outreach as spam** (needs AI) |
+| Cold pitches that keep coming | Report or block each one | **Treat repeat cold outreach as spam**, once you turn it on (needs AI) |
 | Shows what it caught, and why | No | **Caught in the last 30 days**, with the reason |
 | Keeps people you trust out of it | A filter with **Never send it to Spam** | **Trusted (Allowlist)** in Contacts |
 

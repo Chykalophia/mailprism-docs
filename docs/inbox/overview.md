@@ -71,7 +71,8 @@ first, until MailPrism sees mail you've sent them. Each row offers **Let in** or
 from someone you let in, but your own rules still act on it: a rule that archives
 or moves mail can still take theirs out of your inbox. Mail from someone you screen
 out skips it: MailPrism archives each new email from them as it arrives, so it stays
-in Gmail under **All Mail**, and no rule runs on it. Changed your mind? Open one of their emails' details, choose
+in Gmail under **All Mail**, and no rule runs on it. While MailPrism only watches, that
+email stays in your inbox too. Changed your mind? Open one of their emails' details, choose
 **Sender page**, then **Let in** or **Clear decision**.
 
 <Screenshot
@@ -234,7 +235,8 @@ you've saved with **Always do this**.
 
 - **Search** filters the current view by sender, subject or text. Clear it with **×**.
 - With **more than one Gmail account** connected, an account picker appears above the
-  list. Choose **All accounts** or a single account.
+  list. Choose the account you want to read. In **Replies** you can also choose
+  **All accounts**.
 - When there's more than one page, **Previous / Next** and **Page X of Y** appear at the
   bottom.
 - New mail and changes appear on their own. **Refresh** forces an update.

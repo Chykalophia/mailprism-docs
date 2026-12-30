@@ -60,7 +60,7 @@ Each card gives you enough to decide at a glance:
 
 | Action | What happens |
 |--------|--------------|
-| **Accept** | Creates a rule from the suggestion's conditions and actions, and starts running it on future email |
+| **Accept** | Creates a rule from the suggestion's conditions and actions, and switches it on for future email |
 | **Dismiss** | Removes this one suggestion — similar ones can still appear later |
 | **Mute** | Stops this kind of suggestion from coming back |
 
@@ -68,14 +68,15 @@ Each card gives you enough to decide at a glance:
 Unlike a template from the **[Rule Library](./library.md)** (which is created
 *disabled* so you can review it first), an **accepted suggestion's rule is enabled
 immediately**. If you'd rather check it before it acts, open it in **Rules**, turn it
-off, run a quick **[test](./testing.md)**, then turn it back on once you're happy.
+off, run a quick **[test](./testing.md)**, then turn it back on once you're happy. While
+**MailPrism is only watching**, the rule just lists what it would do.
 :::
 
 ### Accept several at once
 
 When a tab has more than one pending suggestion, an **Accept All** button appears so
 you can turn the whole batch into rules in one click. Use it only when you're
-confident in the group — every accepted rule goes live right away.
+confident in the group — every accepted rule is switched on right away.
 
 ## Choosing an account
 

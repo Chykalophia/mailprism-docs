@@ -46,7 +46,11 @@ fails, your other key is tried next, and MailPrism's own AI only after both have
 
 | Runs on your key | Stays on MailPrism's AI |
 |------------------|-------------------------|
-| Email classification and analysis in your rules, the **Preview Rule** card, manual **Analyze** on a single email, thread and reply detection, tracking-label decisions, contact categories, AI rule drafting, rule and category suggestions, smart filtering, AI replies and drafts, nudge follow-ups, summaries, writing-style analysis | Follow-up safety checks and contact **AI Fix** |
+| Email classification and analysis in your rules, the **Preview Rule** card, manual **Analyze** on a single email, thread and reply detection, tracking-label decisions, contact categories, AI rule drafting, rule and category suggestions, smart filtering, AI replies and drafts, summaries, writing-style analysis, and **AI Instant Nudge** on the few older accounts that have it | The safety check on an **AI Instant Nudge** message, and contact **AI Fix** |
+
+Scheduled nudges don't use AI yet, so they never touch your key: each follow-up is one of
+MailPrism's built-in messages, or [your own message](../tracking/nudges-and-reminders.md#send-your-own-message)
+if you wrote one in a flow template.
 
 AI on the emails that your rules forward isn't in this table. That's
 **[AI email cleanup](../account/billing.md#ai-email-cleanup)**: cleaning, summaries and

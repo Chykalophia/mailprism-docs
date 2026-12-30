@@ -41,11 +41,11 @@ What it does today:
 | While it's on… | Result |
 |----------------|--------|
 | A member who **has** 2FA set up | Can't turn their 2FA off (unless their membership has been exempted). |
-| A member who **hasn't** set up 2FA | Can **still sign in** — the requirement doesn't lock anyone out yet. |
+| A member who **hasn't** set up 2FA | Can keep using MailPrism until 7 days after the requirement was turned on. After that, MailPrism opens only **Settings → Security** until they set it up (unless their membership has been exempted). Someone who joins later than that has to set it up straight away. This counts for you as the owner too. |
 
-:::tip Ask members to turn 2FA on
-Because members without 2FA aren't blocked, ask your team to enable it themselves
-under **Settings → Security**. See
+:::tip Tell your team first
+Tell your team before you turn this on, so they can set up 2FA under **Settings →
+Security** in time. See
 **[Two-factor authentication](./account-security.md#two-factor-authentication-2fa)**.
 :::
 
@@ -80,15 +80,17 @@ badge. Roles control what a member can do:
 | Role | What they can do |
 |------|------------------|
 | <span class="mp-pill mp-pill--violet">Owner</span> | Full control, including billing and ownership. There is one owner. |
-| <span class="mp-pill mp-pill--green">Admin</span> | Manage the team and rules, add Gmail accounts, view history — **but not billing**. |
-| <span class="mp-pill mp-pill--amber">Editor</span> | Create and edit rules, and view history. Cannot manage the team, accounts, or delete rules. |
+| <span class="mp-pill mp-pill--green">Admin</span> | Manage the team and rules, and view history — **but not billing**. |
+| <span class="mp-pill mp-pill--amber">Editor</span> | Create and edit rules, and view history. Cannot manage the team or accounts, or delete rules that someone else made. |
 | <span class="mp-pill mp-pill--gray">Viewer</span> | Read-only access to rules and history. |
 
 :::note Who sees each Gmail account
 A member's role doesn't decide which Gmail accounts they see: each account's own
 **Visibility & Access** setting does. A newly connected account is shared with every
 member, Viewers included, with **Read only** access, until the person who connected
-it changes that. See
+it changes that. Whatever the level, only the person who connected
+an account can open its emails. With **Read only**, rules that members make don't act on
+them either. See
 **[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
 :::
 
@@ -99,7 +101,8 @@ Open the **⋯** menu next to any non-owner member to:
 - **Make Admin**, **Make Editor**, or **Make Viewer** — change their role.
 - **Make *Role name*** — give them one of your [custom roles](#roles--permissions).
   These appear below a divider once the workspace has custom roles.
-- **Remove from Team** — revoke their access.
+- **Remove from Team** — end their access. Rules they made stop acting on other people's
+  accounts, and invitations they sent that nobody has answered are canceled.
 
 The owner's role can't be changed from this menu. Invitations always use a built-in
 role — to give a new member a custom role, assign it from this menu after they join.
@@ -126,6 +129,9 @@ to someone can't be deleted.
 ## Invitations
 
 Use **Invite** (in the Team Members section) to open the full invitation page.
+If a Gmail account is shared with the workspace, the page first says what the people you
+invite can see, and links your own shared accounts so you can set them to **Private**.
+
 You can invite people three ways:
 
 <Screenshot
@@ -158,12 +164,18 @@ with the workspace owner.
 ### Managing pending invitations
 
 Both the Workspace page and the invite page show a **Pending Invitations** list.
-For each invitation you can:
-
-- **Cancel** it before it's accepted.
-- **Resend** it if it has expired.
+You can **Cancel** an invitation on either page. On the invite page you can also
+**Resend** it, expired or not. The earlier link then stops working.
 
 Invitations that pass their expiry date are marked **Expired**.
+
+:::note If the Team plan is canceled
+The team can't add seats once its plan is canceled. Until the plan ends, you can still
+invite someone to a seat you've paid for, as long as no member or open invitation is using
+it. When someone leaves or you remove them, the team gives up their seat too, so it isn't free
+for someone else. A team always keeps at least two seats. To add more people, the owner can
+first keep the plan in **Settings → Billing → Manage Subscription**.
+:::
 
 ### Accepting an invitation
 
@@ -188,11 +200,14 @@ bar for each item:
 - **Emails Processed** (this month)
 - **AI Analyses** (this month)
 
-When a limit is reached, the bar turns amber and then red as you approach it.
+As you get close to a limit, the bar turns amber, then red.
 Unlimited items show as **Unlimited**.
 
 :::info Limits depend on your plan
-The exact numbers come from your current plan. To see or change them, see
+Most of these numbers come from the workspace's plan. **AI Analyses** shows your own use, or
+your team's when a team plan covers you. How many rules you can add goes by your own plan. A
+Gmail account has to fit the workspace's plan, and there's also a limit for each person
+across all their workspaces. To see or change them, see
 **[Billing & Plans](./billing.md)** or the in-app Billing page — this page never
 hardcodes plan limits.
 :::
@@ -220,7 +235,7 @@ Click **Add Label Sync** to step through a short wizard:
    - **Use one label for all** — every account uses the same Gmail label,
      created automatically if it's missing.
    - **Customize per account** — pick a different label for each account, or skip
-     accounts that don't need it.
+     accounts that don't need it. The wizard lists only your own accounts.
 3. **Accounts** (customize only) — for each account, choose **Same as rule
    label**, an **existing Gmail label**, a label you type in, or **Do not sync**.
 
@@ -246,7 +261,7 @@ unlocks.
 
 :::danger This can't be undone
 Deleting a workspace permanently removes everything inside it. Export anything
-you want to keep first — see **[Privacy & Data](./account-security.md)**.
+you want to keep first — see **[Privacy & Data](./privacy-and-data.md)**.
 :::
 
 ---

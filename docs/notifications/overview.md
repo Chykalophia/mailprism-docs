@@ -6,10 +6,9 @@ description: Every email and in-app notification MailPrism sends, when it sends 
 
 # Emails & Notifications Overview
 
-MailPrism reaches you in four ways: the **bell** in the app, short **toasts**
-after you act, **emails** from MailPrism, and messages it posts to your **chat
-apps**. This page lists all of them in one place, with the setting that controls
-each one.
+MailPrism reaches you in three ways: the **bell** in the app, short **toasts**
+after you act, and **emails** from MailPrism. This page lists all of them in one
+place, with the setting that controls each one.
 
 ---
 
@@ -46,7 +45,7 @@ appear in your Gmail **Sent** folder. See
 |---------|---------------|
 | [Auto-responder](../tracking/auto-responders.md) | Your vacation or after-hours reply |
 | [Nudges](../tracking/nudges-and-reminders.md) | Follow-ups on emails nobody answered |
-| [Rules](../rules/actions.md) | Forwards and auto-replies you set up |
+| [Rules](../rules/actions.md) | Forwards, auto-replies and follow-ups from your rules, or from the rules of people you gave **Read & Write** or **Full Control**, or **Write** or **Control** under **Individual Access** |
 | [Bulk Unsubscribe](../inbox/unsubscribe.md) | Unsubscribe requests to mailing lists |
 
 ## In the app
@@ -60,5 +59,5 @@ appear in your Gmail **Sent** folder. See
 
 ## Chat apps and webhooks
 
-Rules can post a matching email to Slack, Discord, Microsoft Teams, Google Chat
-or your own webhook. See [Chat & webhook messages](./chat-and-webhooks.md).
+Coming soon: rules that post a matching email to Slack, Discord, Microsoft Teams,
+Google Chat or your own webhook. See [Chat & webhook messages](./chat-and-webhooks.md).

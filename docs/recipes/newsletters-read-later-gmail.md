@@ -63,7 +63,7 @@ Newsletters come in three kinds, and each gets a different answer:
 | The newsletter | What to do |
 |----------------|------------|
 | One you read and like | This recipe: **Read Later** |
-| One you skim now and then | Let it be filed. MailPrism's built-in **Filter newsletters** labels and archives newsletters from the moment you connect (see below) |
+| One you skim now and then | Let it be filed. MailPrism's built-in **Filter newsletters** labels and archives newsletters once MailPrism sorts your mail (see below) |
 | One you never open | Unsubscribe. See **[How to unsubscribe from emails in Gmail](../inbox/unsubscribe-emails-gmail.md)** |
 
 ## Way 1: A Gmail filter
@@ -189,7 +189,7 @@ lists each one, with the rule that moved it.
 
 **Good to know:**
 
-- **The built-in filter files the rest.** From the moment you connect, MailPrism's
+- **The built-in filter files the rest.** Once you've pressed **Start sorting**, MailPrism's
   built-in **Filter newsletters** labels newsletters *Newsletters* and archives
   them, and **Filter promotions** does the same for promotions. On a plan with AI
   they go by what the email is; without AI they go by Gmail's own tabs. A favourite

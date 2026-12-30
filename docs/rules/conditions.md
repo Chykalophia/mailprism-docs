@@ -178,7 +178,8 @@ at 17:00. An overnight range works too: `22:00-06:00` matches from 10 pm until
 :::note "Older than" conditions wait for the email
 An **Email Age** condition using **greater than** is re-checked when the email
 reaches that age, so the rule still runs on mail that was too new when it
-arrived. The maximum is 365 days (8,760 hours). The same cap applies to
+arrived. It can still answer or forward that email, if it reached MailPrism within a day
+of arriving in Gmail. The maximum is 365 days (8,760 hours). The same cap applies to
 **greater than** on **Time Awaiting Reply** and **Time Since Last Message**.
 :::
 
@@ -316,6 +317,11 @@ These trigger on the moment a label is **added** or **removed**, which makes the
 great for chaining automations off another rule's labelling. **Apply Label** and
 **Remove Label** are never blocked by the 24-hour duplicate-action guard, so a
 chained rule still fires.
+
+On an email that was more than a day old when it reached MailPrism, a rule that starts
+with a label change can still answer or forward it when you added or removed the label
+yourself. Use a label that none of your rules adds or removes: on older mail, MailPrism
+can't tell your change from a rule's, and doesn't answer or forward it.
 
 :::caution Loop guard
 If rules change the labels on one conversation 10 times within an hour —

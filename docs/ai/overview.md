@@ -73,8 +73,10 @@ sure before acting. For the full breakdown of every signal and its meaning, see
 
 By default, AI analysis runs through **MailPrism's managed AI**. **Google Gemini** is
 the primary provider, with **OpenAI** as the fallback — MailPrism selects the provider
-and model for each task, so you don't choose one. None of these
-providers use your data to train their models.
+and model for each task, so you don't choose one. By their terms, these
+providers don't use your data to train their models, with one exception: Google may
+[use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
+its AI.
 
 If you'd rather use your own account and API keys, you can bring your own — but
 **BYOK supports OpenAI and Anthropic only** (Gemini isn't available as a BYOK

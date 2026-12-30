@@ -65,6 +65,10 @@ Click **Add Action** and fill in:
 | **Delete** | — |
 | **Start Nudge** / **Cancel Nudge** | — (starts or cancels a follow-up sequence) |
 
+The address is optional only for the built-in **Forward**. A **Forward Email** action you
+add yourself needs one: pick one of your
+[verified addresses](../integrations/forwarding.md).
+
 :::tip Keep custom shortcuts simple
 Single keys like `e`, or combos like `shift+l` and `g+a`, are easiest to remember.
 Shortcuts use lowercase letters, numbers, and `+` for modifiers.

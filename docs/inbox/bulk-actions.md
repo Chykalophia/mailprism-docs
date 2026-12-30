@@ -47,11 +47,11 @@ Delete is the only bulk action that prompts you to confirm. It moves messages to
 you change your mind.
 :::
 
-## Works across multiple accounts
+## With several accounts {#works-across-multiple-accounts}
 
-If you've connected more than one Gmail account, a bulk action correctly targets each
-email's *own* mailbox. You can select emails from different accounts in the same list
-and one click applies the action to all of them, account by account.
+A bulk action goes to each email's *own* mailbox. The Inbox shows one account at a time, so
+choose the next account and repeat the action there. In **Replies**, choose **All accounts**
+to select emails from different accounts together.
 
 ## When some succeed and some don't
 

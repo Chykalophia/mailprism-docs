@@ -45,6 +45,11 @@ When a rule matches, it can label, archive, star, mark read, forward, draft or
 send a reply, unsubscribe, update response tracking, start a nudge, notify you,
 and more. Actions within a rule run **in order**, top to bottom.
 
+Rules send or draft replies, forward, unsubscribe and start nudges on new mail only. If an
+email was already more than a day old when it reached MailPrism, your rules still sort it,
+but they don't do those, unless you run the rules on it yourself, or the rule starts when
+you [add or remove a label yourself](./conditions.md#label-changes).
+
 → The full list: **[Actions reference](./actions.md)**
 
 ## The order rules run in
@@ -88,6 +93,10 @@ full.
 
 ## How often rules run
 
+New customers start by watching, unless they choose otherwise. While **MailPrism is only
+watching**, your rules match new mail and list what they would do, and none of their actions
+run until you press **Start sorting** at the top of the dashboard.
+
 MailPrism reacts to your mail in two ways, working together:
 
 - **Gmail push notifications** — Gmail tells MailPrism the moment new mail arrives,
@@ -95,8 +104,8 @@ MailPrism reacts to your mail in two ways, working together:
 - **Scheduled catch-up runs** — MailPrism also checks for mail on a schedule, to
   catch anything a notification missed.
 
-Both start when you connect your Gmail account, so mail from before that is sorted
-only if you choose to sort it. See
+Both start when you press **Start sorting**, or when you connect your Gmail account if you
+chose to sort right away. Mail from before that is sorted only if you choose to sort it. See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ### Catch-up frequency
@@ -113,9 +122,8 @@ option you pick. Choosing hourly or daily does **not** hold new mail back until 
 next hour or day.
 :::
 
-The same **Execution Settings** card also lets you tune **batch size** (how many emails a
-single scheduled run handles), a **cooldown** between runs, and a **per-hour rate
-limit**.
+The same **Execution Settings** card also lets you set a **cooldown** between catch-up
+runs and the most catch-up runs in an hour.
 
 ### Quiet hours
 
@@ -131,7 +139,9 @@ dropped without being processed.
 
 :::note Plan limits
 How much MailPrism can process each month depends on your plan. See your current
-limits and usage in **Billing** rather than relying on a number here.
+limits and usage in **Billing** rather than relying on a number here. Rules also pause at a
+daily and an hourly **action limit**. See
+**[Execution limits](../account/preferences.md#execution-limits)**.
 :::
 
 ## Where rules run: applies to
@@ -197,8 +207,10 @@ In each card you can:
 
 - **Categories kept out of the action queue** — check more categories to filter, or
   uncheck a default to let it surface again.
-- **Always treat as urgent** — add categories that always stay actionable. The locked
-  ones can't be removed.
+- **Always treat as urgent** — add categories whose automated emails can still need action.
+  The locked ones can't be removed. This doesn't override a
+  [sender rule](../tracking/exemptions.md#the-four-modes) set to **Mute** or
+  **Skip automated**.
 - **Pre-filter enabled** — **Inherit (default)**, **On**, or **Off**.
 
 Click **Save overrides** to apply. The most specific setting wins:

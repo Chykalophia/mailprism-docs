@@ -143,7 +143,7 @@ email and activity. The confirmation dialog lists exactly what happens:
 
 | Outcome | Examples |
 |--|---------|
-| **Deleted** | Detected patterns, pending suggestions, learned writing data (analysed sent emails, unreviewed greetings and closings, edit patterns), saved training replies, contact relationships MailPrism worked out on its own |
+| **Deleted** | Detected patterns, pending suggestions, learned writing data (analysed sent emails, unreviewed greetings and closings, edit patterns), saved training replies, AI summaries that help recognize similar emails, contact relationships MailPrism worked out on its own |
 | **Kept, but emptied** | Writing profiles keep their names, instructions, and settings, but lose learned tone, formality, length, and samples |
 | **Not touched** | Your **activity log** (reply tracking relies on it), your **sender corrections**, accepted or dismissed suggestions and their rules, your settings, contacts, and account |
 

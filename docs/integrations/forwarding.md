@@ -86,7 +86,9 @@ count toward your limits, but it does start the day over. After that, it
 remembers for 7 days which rule sent the email to which address and doesn't
 send it there again; a repeat it skips this way does count toward your limits.
 After 7 days, a rule that runs on the email again, for example because you
-labelled it again, forwards it again.
+labelled it again, forwards it again. Use a label that none of your rules puts on: on an
+email more than a day old, MailPrism can't tell your label from a rule's, and doesn't
+forward it.
 
 </Step>
 <Step app="/rules/new" hint="Pick the verified address from the Forward Email dropdown.">
@@ -126,4 +128,3 @@ to people you trust and have permission to share with.
   send a batch at once, or forward each email you give a label.
 - [Actions reference: Forward options](../rules/actions.md#forward-options)
 - [Preferences: Forwarding addresses](../account/preferences.md#forwarding-addresses)
-- [ClickUp routing](./clickup-routing.md): forward into ClickUp Chat instead.

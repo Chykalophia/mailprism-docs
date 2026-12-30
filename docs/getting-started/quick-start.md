@@ -54,7 +54,11 @@ You'll then land in a short setup flow that walks you through the next two steps
 
 ### 2. Connect Gmail
 
-Click **Connect Gmail**. Google asks you to choose your account and approve the
+Choose how MailPrism should start. **Watch first** is already picked: MailPrism lists what
+it would do with each new email, and nothing changes in your Gmail until you press **Start
+sorting**. Or pick **Start sorting right away**.
+
+Then click **Connect Gmail**. Google asks you to choose your account and approve the
 access MailPrism needs to read and organize your mail.
 
 This uses Google's standard OAuth — MailPrism never sees your Google password.
@@ -63,8 +67,17 @@ This uses Google's standard OAuth — MailPrism never sees your Google password.
 
 ### 3. Create your first rule
 
-A rule is a simple **"when this email arrives, do that"** instruction. You can
-build one from scratch or start from the **Rule Library** of ready-made templates.
+A rule is a simple **"when this email arrives, do that"** instruction. The quickest
+start is one of the four **ready-made rules** that setup offers: newsletters and
+promotions, receipts and invoices, notifications from tools, and mail from clients.
+Click **Turn on** (for mail from clients, type in their addresses or domains first). The
+rule lists what it would do with new mail, and sorts it once you press **Start sorting**, or
+from then on if you chose to sort right away. They need no AI and work on every plan. Free has
+room for three rules, so there you can turn on three of the four. What each one does:
+**[Create Rules](./onboarding.md#step-2--create-rules)**.
+
+You can also build a rule from scratch, or start from a template in the
+**[Rule Library](../rules/library.md)**.
 
 **Create Rule** opens on the AI drafter: describe what you want (*"label newsletters and
 archive them"*), review the draft, then create it. The drafter needs a paid plan, or
@@ -77,25 +90,26 @@ membership of a team workspace whose owner is on one. On Free, or to build it yo
 
 → A guided walkthrough: **[Create your first rule](./first-rule.md)**
 
-That's it — onboarding is complete and your automation is live.
+That's it, setup is complete. If you kept **Watch first**, the dashboard says **MailPrism is
+only watching**. Look at the list, and press **Start sorting** when you like what it shows.
 
 ## What happens next
 
-When a new email matches a rule, the rule's actions run automatically. MailPrism
+Once MailPrism sorts, a rule's actions run automatically when a new email matches it. MailPrism
 listens for Gmail's own notifications about new mail, so rules usually run within
 moments of an email arriving.
 
 Timing controls live in **Settings → Rule Defaults & Safety**: the **Quiet Hours**
 card pauses rule processing during a window (mail that arrives then is held until it
-ends; see [Quiet hours](../rules/overview.md#quiet-hours)), and the **Execution Settings** card's batch size, cooldown, and rate limits keep
-big runs in check. (The **Catch-up frequency** option there only paces MailPrism's
-scheduled catch-up run — see
+ends; see [Quiet hours](../rules/overview.md#quiet-hours)), and the
+**Execution Settings** card paces MailPrism's scheduled catch-up run, which picks up mail
+that Gmail's notifications missed. New mail doesn't wait for it. (See
 **[How often rules run](../rules/overview.md#how-often-rules-run)**.)
 
 You can watch everything it does in **Analytics** and the **Rule Logs**, and you can
 pause or change any rule at any time.
 
-→ Fine-tune timing, quiet hours, and batch size: **[How rules work](../rules/overview.md)**
+→ Fine-tune timing and quiet hours: **[How rules work](../rules/overview.md)**
 
 ## Where to go next
 

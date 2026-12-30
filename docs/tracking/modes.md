@@ -12,7 +12,7 @@ Response tracking runs in one of two modes. **Basic** needs no setup;
 
 <Screenshot
   src="/img/screens/tracking/settings.webp"
-  alt="Settings → Tracking Labels: Basic Mode and Advanced Mode cards, AI-powered filtering and label exclusivity switches"
+  alt="Settings → Tracking Labels: Basic Mode and Advanced Mode cards, a note on when AI tracks new mail, and the label exclusivity switch"
 />
 
 The two modes are **mutually exclusive** — turning one on turns the other off.
@@ -20,30 +20,41 @@ The two modes are **mutually exclusive** — turning one on turns the other off.
 ## Basic mode
 
 No setup. MailPrism uses its built-in **system labels** for the core states, so you
-don't create or manage any labels yourself.
+don't create or manage any labels yourself. It makes the *Needs Action*, *Awaiting Reply*
+and *Resolved* labels in Gmail for you, in one Gmail account per workspace. While
+**MailPrism is only watching**, it makes no labels, and your tracking shows only in MailPrism.
 
 ### How new mail gets into Needs Action
 
 A new conversation goes on your <span class="mp-pill mp-pill--red">Needs Action</span>
 list in one of these ways:
 
-- **AI reads it** and finds it asks something of you. This needs AI: see the table
+- **AI reads it** and finds it asks something of you, and you've written to the sender
+  before or marked them **Trusted**. This needs AI: see the table
   below.
 - **You track it yourself**: mark it from the inbox or the Replies view, or press
   **Track & trust sender** in the **Untracked** list.
 - **A rule of yours** runs a tracking action, such as *Track response needed*. See the
   **[Actions reference](../rules/actions.md#response-tracking)**.
-- **You label it in Gmail** with the Gmail label linked to Needs Action, where there is
-  one (see **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
+- **You label it in Gmail** with the *Needs Action* label MailPrism made, or the one you
+  linked instead (see
+  **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
+
+A first email from someone new usually doesn't go on the list by itself, with AI or without:
+it stays in your inbox. For new enquiries, press **Track**, or use a rule that catches them,
+for example by your website form's address or a word in the subject.
 
 Without AI, an incoming email does **not** go on the list by itself. MailPrism doesn't
 track a new conversation just because someone wrote to you.
 
-| Your plan | New mail that needs you |
+| Your plan | New mail that needs you, from people you've written to before |
 |-----------|-------------------------|
 | **Free** | Not added by itself: the Free plan has no AI. Track it yourself, or with a rule. |
 | **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |
 | **Personal, Pro, Team or Enterprise** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
+
+AI adds new mail to the list only while at least one of your active rules uses AI. The built-in
+filters do, so keep at least one of them on, or have an AI rule of your own.
 
 AI also stops adding new mail while **AI Data Processing** is off, and once the month's
 **AI Analyses** run out (your plan's, or your team's on a paid team: see
@@ -74,13 +85,11 @@ automated notice that needs action from you, isn't treated as routine: once it's
 **Needs Action** it stays there. See
 **[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
 noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
-that sender's mail past these filters.
-
-:::note The AI-powered filtering switch
-Basic mode shows an **AI-powered filtering** switch. In the current app, this filtering
-is part of how AI reads new mail, so it happens while AI is on, whichever way the switch
-is set. With AI off there is nothing to filter, because new mail isn't added by itself.
-:::
+that sender's mail past these filters, if AI finds that it needs something from you. If
+you've never written to the sender, some emails that need something from you can still be
+left out, such as one that only asks for a reply. To let those through, mark the sender
+**Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**
+too. An email that AI takes for a cold pitch still isn't tracked.
 
 → See **[Response tracking overview](./overview.md)** for what each state means.
 
@@ -103,7 +112,8 @@ mode you can map each one to a Gmail label of your choice.
 
 ## Settings that apply to both modes
 
-A few tracking settings work the same regardless of mode.
+These settings work the same in both modes, except **AI label assignment**, which is only
+in Advanced mode.
 
 ### Enforce label exclusivity
 
@@ -113,13 +123,14 @@ and an active tracking label in Gmail at the same time — so a conversation can
 
 ### When tracked emails are deleted
 
-Choose what happens to tracking when a tracked email is trashed or deleted in Gmail:
+Choose what happens to tracking when a tracked email is trashed or deleted in Gmail,
+or its whole conversation is moved to Spam:
 
 | Option | What happens |
 |--------|---------------|
 | **Auto-resolve** *(default)* | The thread leaves active tracking immediately. |
 | **Notify then resolve** | You get a notification first, then it resolves. |
-| **Keep tracking** | Deletion doesn't change the tracking state. |
+| **Keep tracking** | Moving the conversation to Spam changes nothing. After you trash or delete an email, its thread can still be resolved, for example when you open **Replies**. |
 
 ### Reopen on reply, After you reply, and AI label assignment
 
@@ -129,7 +140,7 @@ Three cards on the same page save **as soon as you flip them** — no Save butto
 |------|--------------|
 | **Reopen on reply** | Brings a resolved conversation back when someone replies. Off by default. |
 | **After you reply** | One toggle, **Keep it simple: any reply means Awaiting Reply**. Off (the default, recommended): if your reply asks them something, it waits on them; if you also promised them something by a date, it comes back to you once that date passes. On: every reply moves the conversation to <span class="mp-pill mp-pill--amber">Awaiting Reply</span>, nothing else. |
-| **AI label assignment** | Lets AI pick a tracking label when none of your rules match (one AI call per such email). Your rules always run first. Only takes effect while AI is on and your plan includes AI analysis (Personal and up). |
+| **AI label assignment** | Advanced mode only. Lets AI pick a tracking label when none of your rules match (one AI call per such email). Your rules always run first. Only takes effect while AI is on and your plan includes AI analysis (Personal and up). |
 
 :::tip Save your other changes
 The mode switch and the other settings on this page (everything except the three cards

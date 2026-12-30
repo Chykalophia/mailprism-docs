@@ -18,7 +18,7 @@ email you're reading. Either way, the **compose panel** opens with everything yo
 | **To / Cc / Bcc** | Recipients. Cc and Bcc are hidden until you click the **Cc** or **Bcc** toggle. |
 | **Subject** | The subject line *(new messages and forwards only — replies keep the thread's subject)*. |
 | **Message body** | Where you write. Type plain text, and use **/** for templates. |
-| **Original message** | On a reply or forward, click **Show original message** to view the quoted thread. |
+| **Original message** | A reply quotes the email you're answering, and a forward carries the whole email with its files. Click **Show original message** to see it. To leave it out of a reply, untick **Include the original message**. |
 
 <Screenshot
   src="/img/screens/inbox/compose.webp"

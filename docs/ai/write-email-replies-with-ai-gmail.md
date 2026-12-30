@@ -154,8 +154,10 @@ draft goes into the reply box. Nothing goes out until you click **Send**.
 2. On the **Learn from your sent mail** card, click **Analyse my writing**.
    MailPrism reads your recent sent emails and learns your greetings, sign-offs,
    tone and usual length. It sends no email to anyone, but the text of those
-   emails goes to MailPrism's AI provider to be analysed, and MailPrism keeps
-   the emails it analysed until you click **Forget**.
+   emails goes to MailPrism's AI provider to be analysed. MailPrism keeps a
+   record of each one (its subject, recipients, date, greeting, sign-off, tone and
+   length) until you click **Forget**, clear your learning data, or delete your
+   account.
 3. To tune it by hand, edit your default profile: pick a **Tone**, a **Length
    Preference** and a **Formality Level**, and add **Custom Instructions**,
    like *"Never use exclamation marks"*.

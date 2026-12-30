@@ -7,10 +7,10 @@ description: "How to send a nudge email automatically: follow up with people who
 
 # Nudges & Reminders
 
-A **nudge** is an automatic follow-up. You start it on an email, and MailPrism keeps
-the thread on your radar — sending a polite chase or a reminder on a schedule you set,
-then stopping itself when someone writes on the thread, when its last follow-up has
-gone out, or when you stop it.
+A **nudge** is an automatic follow-up. You or one of your rules starts it on an
+email, and MailPrism keeps the thread on your radar — sending a polite chase or a
+reminder on a schedule you set, then stopping itself when someone writes on the thread,
+when its last follow-up has gone out, or when you stop it.
 
 There are two kinds, and MailPrism picks the right one for you automatically.
 
@@ -24,18 +24,20 @@ There are two kinds, and MailPrism picks the right one for you automatically.
 :::tip MailPrism auto-detects which one
 When you click **Nudge** on an email, MailPrism checks the sender. If *you* sent the
 email, it starts a **Nudge Them** flow. If someone else sent it, it starts a
-**Remind Me** flow. This works the same in **Replies**. You can always override
-this from the dropdown.
+**Remind Me** flow. This works the same in **Replies**. On an email you
+sent, you can pick **Remind Me** from the dropdown instead. **Nudge Them** follow-ups
+only go out for emails you sent.
 :::
 
 ## Starting a nudge on an email
 
 Every email has a **Nudge** split-button:
 
-- **Click the main button** to start a nudge with the auto-detected flow and your
-  default settings.
+- **Click the main button** to start a nudge with the auto-detected flow. It uses
+  your [default flow template](#saved-flow-templates), or MailPrism's built-in timing
+  and messages if you haven't set one.
 - **Click the chevron** to open the menu and choose exactly what you want:
-  - **Nudge Them** — start a recipient follow-up right away.
+  - **Nudge Them** — start a recipient follow-up right away. This is for emails you sent.
   - **Remind Me** — start a self-reminder right away.
   - **Configure Nudge… / Configure Reminder…** — open a quick setup popup to tweak
     the timing and tone *before* starting.
@@ -53,6 +55,21 @@ Every email has a **Nudge** split-button:
 Once a nudge is running, the button changes to show its state, and the menu offers
 **Pause Nudge**, **Resume Nudge**, **View Schedule**, **Edit Settings…**, and **Cancel Nudge**.
 
+## When a rule starts a nudge
+
+A rule can start one too, with the **Start Nudge Flow** or **Start Reminder Flow**
+action. **Start Nudge Flow** starts nothing while the conversation has follow-ups to the
+same person running or paused, and **Start Reminder Flow** starts nothing while it has
+reminders running or paused. One email never has both at once.
+
+**Start Nudge Flow** works on emails you sent. It skips an email that already had all the
+follow-ups of the same flow template (or of any template, if the rule doesn't name one). It
+also skips one that was already more than a day old when it reached MailPrism, unless you
+run the rule yourself or it starts when you add or remove a label yourself. Neither action starts on
+MailPrism's own follow-ups, reminders or automatic replies.
+
+When nothing was started, **[Rule Logs](../analytics/rule-logs-and-undo.md)** says why.
+
 ## Flow configuration
 
 Whether you use the quick setup popup or a saved template, a flow has these settings.
@@ -64,11 +81,14 @@ Whether you use the quick setup popup or a saved template, a flow has these sett
 | **Tone** | Which built-in follow-up message is sent: **Professional**, **Friendly**, **Casual**, **Formal**, or **Urgent** |
 | **Max follow-ups** | The most messages this flow will ever send — **1–5** in the quick setup popup, up to **10** in a saved flow template (depending on your plan) — so you're never pushy |
 
-:::info Follow-ups use built-in templates
-Scheduled follow-ups are sent from MailPrism's built-in messages for the tone you
-pick. AI-written scheduled follow-ups are **coming soon** — the quick setup popup's
-**AI-generated messages** switch doesn't change what's sent yet. Only **AI Instant
-Nudge** writes its message with AI.
+:::info Follow-ups are built-in messages or your own
+The **Nudge** button, and **Nudge Them** and **Remind Me** in its menu, send the
+messages in your default flow template for that type, or MailPrism's built-in ones if
+you haven't set a default. **Configure Nudge…** and **Configure Reminder…** don't use a
+template: they send the built-in messages, and a nudge's are in the tone you pick. A template
+can hold [your own message](#send-your-own-message).
+AI-written scheduled follow-ups are **coming soon**. Only **AI Instant Nudge** writes
+its message with AI.
 :::
 
 ### Reading the schedule
@@ -90,6 +110,7 @@ A running nudge ends as soon as **any** of these happens:
 | **The last follow-up goes out** | The flow has sent its maximum number of follow-ups (always on) |
 | **You take the `@Nudge` label off** | The `@Nudge` label is removed from the email — for example, in Gmail |
 | **You cancel it** | You choose **Cancel Nudge** on the nudge |
+| **A teammate can no longer send from the account** | A teammate's rule started it, and they've left the workspace or no longer have more than **Read only** access. It ends when its next follow-up is due, and that one isn't sent. Nudges you started go on |
 
 Messages you send yourself and drafts you save don't count as a new message.
 An automatic reply, such as an out-of-office message, does count, so it ends the
@@ -114,7 +135,7 @@ If someone writes back while a nudge is paused, the reply ends it, just as it wo
 a running one. When you resume a nudge, MailPrism checks the thread first: if they
 already replied, the nudge ends instead of sending. On **Settings → Nudge Flows**
 you'll see "They already replied, so this nudge has ended." From the email's
-**Nudge** button there's no message: the button just goes back to plain **Nudge**.
+**Nudge** button you'll see "A reply came in while this was paused, so the nudge has ended."
 :::
 
 ## Active-nudge states
@@ -124,8 +145,8 @@ A running nudge moves through these states:
 | State | Meaning |
 |-------|---------|
 | <span class="mp-pill mp-pill--green">Active</span> | Running and waiting for the next scheduled send |
-| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you — resume it any time. A new message on the thread still ends it |
-| <span class="mp-pill mp-pill--gray">Completed</span> | Finished (a new message came in, the last follow-up went out, or the `@Nudge` label was taken off) |
+| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you, or by MailPrism when its sends keep failing — resume it any time. A new message on the thread still ends it |
+| <span class="mp-pill mp-pill--gray">Completed</span> | Finished (a new message came in, the last follow-up went out, the `@Nudge` label was taken off, or the teammate whose rule started it can no longer send from the account) |
 | <span class="mp-pill mp-pill--gray">Cancelled</span> | Stopped early by you |
 
 You can see every active nudge — its progress bar, how long it's been waiting, and
@@ -134,24 +155,42 @@ when the next message goes out — under **Settings → Nudge Flows**.
 ## The @Nudge label
 
 While a nudge is active, MailPrism adds a Gmail label called **`@Nudge`** to the email.
-It's automatically applied when the nudge starts, and removed when the nudge ends: a
-new message comes in, the last follow-up goes out, or you cancel it. The label shows up in Gmail (with an amber color) so you
-can spot which threads are being followed up — even from the Gmail app.
+It's automatically applied when the nudge starts, and removed when the nudge ends. The
+label shows up in Gmail (with an amber color) so you can spot which threads are being followed up — even from
+the Gmail app.
 
 Taking the label off yourself ends the nudge, whether it's running or paused.
 
 ## Saved flow templates
 
-If you reuse the same timing again and again, save it as a **flow template** under
+To use your own timing or wording, save a **flow template** under
 **Settings → Nudge Flows → Flow Templates**. A template stores a name, a flow type
 (Nudge Them or Remind Me), and its full configuration.
 
-- Mark one template per type as your **default**, so the plain **Nudge** button uses it.
+- You can make one template of each type your default: turn on **Set as default** in the
+  template. The **Nudge** button, and **Nudge Them** and **Remind Me** in its menu, then use
+  it. The quick setup popup doesn't: it uses what you set there.
 - Edit or delete templates any time (you can't delete the default until you unset it).
 
 The template editor's **Stop Conditions** card shows **Stop when they reply** as
 **Always on**: every nudge ends when a new message comes in, so there's nothing to
 switch. Archiving never stops a nudge. See [When a nudge stops](#when-a-nudge-stops).
+
+### Send your own message
+
+You can write the follow-ups yourself, on every plan:
+
+1. Under **Settings → Nudge Flows → Flow Templates**, click **Create Template**, name it,
+   and keep the **Nudge Them** flow type.
+2. In each follow-up, set **Message Type** to **Your Own Template** and write your text
+   in **Message Template**. The **Variables** button adds details such as `{{firstName}}`,
+   `{{subject}}` or `{{myName}}`. No signature is added by itself: sign off in the text, or
+   put `{{mySignature}}` where your default
+   [signature](../productivity/signatures.md) should go. A variable that MailPrism doesn't know is left out.
+3. Turn on **Set as default**, so that the **Nudge** button sends this template.
+4. Click **Create Template** at the top to save it.
+
+That's all: **Nudge** on an email you sent now sends your message.
 
 ## Global settings
 
@@ -167,7 +206,7 @@ whole account:
 |---------|--------------|
 | **Enable nudge flows** | Master switch for automatic follow-ups |
 | **Stop on reply** | Shown as **Always on** — a running nudge always stops as soon as someone else writes on the thread. You can't turn it off. |
-| **AI-written follow-ups** | Shown as **Coming soon**. Follow-ups are sent from built-in message templates today. |
+| **AI-written follow-ups** | Shown as **Coming soon**. Today, follow-ups are built-in messages, or your own if you wrote them in a flow template. |
 
 ## Related
 

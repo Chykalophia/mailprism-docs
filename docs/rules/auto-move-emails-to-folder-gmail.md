@@ -226,13 +226,13 @@ In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
   select them in Gmail and use **Move to**.
 - **It stays in Gmail.** Nothing is deleted. The emails sit under the label and
   in **All Mail**, and search finds them as always.
-- **Want to watch first?** Turn on **Dry run mode** in **Settings → Rule
-  Defaults & Safety**. Your rules then log what they *would* do and move
-  nothing, until you switch it off. See
+- **Watch first.** If you're new, MailPrism only watches: your rules log what they
+  *would* do and move nothing, until you press **Start sorting** on the dashboard. To
+  watch again later, turn on **Dry run mode** in **Settings → Rule Defaults &
+  Safety**. See
   **[Preferences and tuning](../ai/preferences-tuning.md)**.
-- **Some sorting already happens.** MailPrism's built-in filters label and
-  archive bulk mail, like newsletters and promotions, from the moment you
-  connect. See **[What runs from the moment you
+- **Some sorting needs no rule.** Once MailPrism sorts, its built-in filters label and
+  archive bulk mail, like newsletters and promotions. See **[What runs from the moment you
   connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ## Which way to use

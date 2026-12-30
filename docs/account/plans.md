@@ -48,7 +48,7 @@ shared by the whole team, with unlimited rules.
 | **AI analyses a month** (AI sorting) | None | 3,500 | 13,000 | 13,000 per seat, shared |
 | **AI credits a month** (AI-written replies) | None | 50 | 1,000 | 1,000 per seat, shared |
 | **Reply tracking** by your rules and by hand | Yes | Yes | Yes | Yes |
-| **AI that adds new mail to reply tracking** (while AI processing is allowed) | No | Yes | Yes | Yes |
+| **AI that adds new mail to reply tracking** (from people you've written to before, while AI processing is allowed) | No | Yes | Yes | Yes |
 | **Gmail accounts** | 1 | 1 | 3 | Up to 25 |
 | **People in your workspace** | Just you | Just you | Up to 3 | Up to 25 (2 to 25 seats) |
 | **Bring your own AI key** | No | No | No | Yes |
@@ -82,12 +82,20 @@ conversation to **Awaiting Reply**. You can also add any conversation by hand wi
 
 - the **cold outreach** and **receipts and updates** built-in filters;
 - AI that reads new mail and adds the conversations that **need your reply**, or
-  are **waiting** on someone else, to reply tracking by itself, with no rule;
+  are **waiting** on someone else, to reply tracking by itself, with no rule, when you've
+  written to the sender before;
 - AI rule conditions, AI summaries, and AI help writing replies.
 
 Free covers **500 emails a month** on **1 Gmail account**. When a plan's monthly
 email allowance runs out, MailPrism stops processing new mail until the next
-month starts or you upgrade. Your mail still arrives in Gmail as usual.
+month starts or you upgrade. Your mail still arrives in Gmail as usual. Each email you
+receive or send counts once, however many rules act on it. Drafts don't count.
+
+If you move your own plan up in the same month (UTC), MailPrism also starts sorting the
+skipped mail that is still in your inbox at its next scheduled run: newest first, up to
+500 emails for each Gmail account, in at most five accounts, as far as your action limits
+allow, so some may stay unsorted. It doesn't reply to that mail or forward it. Joining a
+team or adding seats doesn't start this.
 
 :::note On a team? You may already have AI
 If you're a member of a team workspace whose owner is on a paid plan, you use

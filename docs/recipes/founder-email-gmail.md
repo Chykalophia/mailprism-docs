@@ -71,7 +71,8 @@ some needs a home, and some needs to get out of the way:
 | **Cold pitches** | Move it out of the inbox, or flag it | **[Cold sales emails](./filter-cold-sales-emails-gmail.md)** |
 | **Newsletters and promotions** | Already handled | The built-in filters, on every plan |
 
-From the moment you connect Gmail, MailPrism's built-in filters label and
+If you're new, MailPrism only watches at first, and changes nothing in your Gmail until you
+press **Start sorting**. From then on, its built-in filters label and
 archive newsletters, promotions and social notifications, on Free too: they go
 by Gmail's own inbox tabs, so they need no AI. Without AI, they sort only
 mail Gmail itself put in its **Promotions**, **Social** or **Forums** tab.
@@ -289,7 +290,9 @@ How much MailPrism decides for you depends on your plan:
   Only where AI itself puts the conversation somewhere else does its call
   stand: an email you're only CC'd on, where the sender expects a reply from
   someone else, can go to **Awaiting Reply**. AI also adds mail that needs you
-  from people your rules don't know yet, like a new lead or a warm intro. See
+  from people you've written to before, even if no rule names them. A first email
+  from someone new, like a lead, stays in your inbox: add it with **Track**, or make a
+  rule for such mail. See
   **[Tracking modes](../tracking/modes.md)**.
 
 ## Fundraising follow-ups
@@ -340,7 +343,7 @@ labels no-reply mail. On Free, either one takes a rule slot.
 **A second Gmail account.** Many founders have a company address and a personal
 one, and investors write to both. Pro connects up to 3 Gmail accounts, and
 each rule can run on all of them or on one, picked under **Apply to Account**.
-See **[Several Gmail accounts in one inbox](../account/multiple-gmail-accounts.md)**.
+See **[Several Gmail accounts in one app](../account/multiple-gmail-accounts.md)**.
 
 **Replies with AI.** On a plan that includes AI, with AI processing on, AI can
 draft a reply for you to edit before you send it. Each reply MailPrism's AI
@@ -370,9 +373,12 @@ reply written on your own AI key spends no credit
 - **A rule you've switched off still counts.** Switched-off rules count toward
   your plan's rule limit, so on Free, delete one when you need the slot.
 - **Free covers 500 emails a month.** When the month's allowance runs out,
-  MailPrism stops processing new mail until the next month starts. Your mail
-  still arrives in Gmail as usual. A founder's inbox usually fits better on
-  Personal or Pro.
+  MailPrism stops processing new mail until the next month starts or you upgrade.
+  Your mail still arrives in Gmail as usual. If you move your own plan up in the same
+  month, MailPrism also starts sorting the skipped mail that is still in your inbox.
+  Some may stay unsorted. See
+  **[Plans](../account/plans.md)**. A founder's inbox usually fits
+  better on Personal or Pro.
 
 ## Related guides
 

@@ -74,17 +74,20 @@ It helps to separate the two:
 
 | What | How long |
 |------|----------|
-| **A cache of recent messages** | To display your inbox, MailPrism keeps an **encrypted (AES-256) copy** of the messages it processes. Message bodies are deleted **7 days** after MailPrism last fetched them, and fetched again from Gmail if you open the message later. Details such as sender, subject, date, and labels are kept until you disconnect that Gmail account or delete your account. |
-| **AI results** | The signals and summaries AI produces are kept with your rule and action history, so rules can use them and you can see why something happened. |
+| **A cache of recent messages** | To display your inbox, MailPrism keeps an **encrypted (AES-256) copy** of the messages it processes. Message bodies are deleted **7 days** after MailPrism last fetched them, and fetched again from Gmail if you open the message later. The rest of the copy (sender, recipients, subject, a short preview, date, and labels) can stay until you disconnect that Gmail account in MailPrism or delete your account. |
+| **Reply tracking and nudges** | Outside that copy, for each conversation MailPrism tracks or nudges: the subject, sender, recipients, a short preview and any note you add. Where AI read the conversation, also its summary and notes, which **can quote the messages**. All of this can stay until you disconnect that Gmail account in MailPrism or delete your account. |
+| **AI results** | The signals and summaries AI produces are kept with your rule and action history, so rules can use them and you can see why something happened. For conversations MailPrism tracks, they're also kept with reply tracking, as above. AI summaries that help recognize similar emails are kept separately. They stay, even after you disconnect, until you use **Clear AI Learning Data** in **Settings → Privacy** or delete your account. |
 | **Sent mail you asked MailPrism to learn from** | If you use **[Learn from your sent mail](./writing-profiles.md#learn-from-your-sent-mail)**, MailPrism keeps a record of each sent email it analyzes: subject, recipients, date, greeting, sign-off, tone and length. It stays until you press **Forget** under **Forget what was learned** on that profile, clear your learning data, or delete your account. |
 | **Rule history and the activity log** | Each email's sender, recipients and subject, what your rules did, and AI results. Activity log entries made up to 22 December 2026 can also hold a short preview of the email. They stay after you disconnect the Gmail account, for up to your plan's history: 7 days on Free, 30 on Personal, and 90 on Pro, Team and Enterprise. If you belong to a paid team, the longer of your plan's and the team's history counts. |
 | **A few other records** | Such as replies that rules or AI wrote, rule tests, contacts and sender statistics. The **[Privacy Policy](https://app.mailprism.ai/privacy)** lists each one and how long it's kept. |
 
 Your mailbox itself stays in Gmail.
 
-:::info AI providers don't train on your data
+:::info What AI providers may do with your email
 MailPrism uses the providers' paid API services. Under those terms, your email is
-**not used to train their models**. Providers may keep requests for a limited time to
+**not used to train their models**, with one exception: Google may
+[use it to train the tools](https://ai.google.dev/gemini-api/docs/usage-policies) that catch abuse of
+its AI. Providers may keep requests for a limited time to
 detect abuse — the **[Privacy Policy](https://app.mailprism.ai/privacy)** lists each
 provider's retention period.
 :::

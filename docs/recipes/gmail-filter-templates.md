@@ -203,8 +203,8 @@ Rule builder**: add the condition, add **Apply Label** and **Archive** as
 actions, and save. See the **[Conditions reference](../rules/conditions.md)**.
 The Free plan has no AI (a Free member of a team on a paid plan uses the team's
 AI). There, MailPrism's built-in **Filter newsletters**, **Filter promotions**
-and **Filter social notifications** still sort by Gmail's own tabs from the
-moment you connect, and every rule that matches on senders, subjects or words
+and **Filter social notifications** still sort by Gmail's own tabs once you press
+**Start sorting**, and every rule that matches on senders, subjects or words
 works as it does on any plan.
 
 **It can point out mail that needs your reply.** On a plan with AI, with **AI
@@ -215,8 +215,10 @@ stays until you take it off, and the rule covers what you owe people, not what
 they owe you. See **[AI analysis](../rules/conditions.md#ai-signals)**.
 
 **It shows and undoes what a rule did.** **Analytics → Rule Logs** lists every
-email a rule touched and which rule it was. Click **Undo** to take back what the
-rule did to that email, for 48 hours by default. See
+email a rule touched and which rule it was. Where the entry offers **Undo**, it takes
+back that rule's label, archive, read, star and importance changes, but not tracking
+labels, for 48 hours by default. A run that sent or forwarded an email, moved it to
+Trash or Spam, or unsubscribed you can't be undone, and its other changes stay too. See
 **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 
 <OpenInApp to="/rules/new">Open Create rule</OpenInApp>
