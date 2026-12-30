@@ -18,7 +18,7 @@ email you're reading. Either way, the **compose panel** opens with everything yo
 | **To / Cc / Bcc** | Recipients. Cc and Bcc are hidden until you click the **Cc** or **Bcc** toggle. |
 | **Subject** | The subject line *(new messages and forwards only — replies keep the thread's subject)*. |
 | **Message body** | Where you write. Type plain text, and use **/** for templates. |
-| **Original message** | On a reply or forward, click **Show original message** to view the quoted thread. |
+| **Original message** | A reply quotes the email you're answering, and a forward carries the whole email with its files. Click **Show original message** to see it. To leave it out of a reply, untick **Include the original message**. |
 
 <Screenshot
   src="/img/screens/inbox/compose.webp"
@@ -27,6 +27,14 @@ email you're reading. Either way, the **compose panel** opens with everything yo
 
 The panel header shows the mode — **Reply**, **Reply All**, **Forward**, or **New
 Message** — so you always know what you're sending.
+
+## Forwarding an email
+
+When you forward, the original email goes along below your text, with its attachments. The
+panel lists the files that will be sent. Gmail sends 25 MB at most, counting the text, files
+and pictures together, so a file that doesn't fit is named under **Not included**. You can't
+take single files out here: to leave some out, use
+**[Forward in Gmail](./email-actions.md#in-gmail)**.
 
 ## Recipients with autocomplete
 
@@ -106,13 +114,17 @@ AI-written replies have your default signature added at the end. Manage signatur
 | Button | What it does |
 |--------|--------------|
 | **Send** | Sends the message. You need at least one recipient. |
-| **Minimize** (–) | Closes the panel. What you wrote isn't kept. |
-| **Discard** (trash) | Closes the panel without sending. On a reply or forward, it also deletes every Gmail draft in that conversation. |
+| **Minimize** (–) | Closes the panel and keeps what you wrote for now, so you can go on later. |
+| **Discard** (trash) | Closes the panel without sending and drops what you wrote. On a reply or forward, it also deletes every Gmail draft in that conversation. |
 
 - Press **Ctrl/Cmd + Enter** anywhere in the body to send.
-- **A message isn't saved until you send it.** MailPrism doesn't keep what you
-  wrote, in the browser or in Gmail's **Drafts**: close or minimize the panel, or
-  leave the page, and it's gone. Copy anything you want to keep first.
+- **To go on with a message you minimized,** click the same button again: **Compose** for
+  a new message, or **Reply**, **Reply All** or **Forward** in that conversation. What you
+  wrote also stays while you open other emails or MailPrism pages. If you had picked
+  another **From** address, check it before you send.
+- **It isn't saved as a draft.** MailPrism doesn't put what you wrote in Gmail's
+  **Drafts**. If you reload the page, close the tab, switch workspaces or sign out, it's
+  gone. Copy anything you want to keep first.
 - **Discard** on a reply or forward goes further and deletes every Gmail draft in that
   conversation, so a draft a **Create Draft Reply** rule wrote there goes too.
 

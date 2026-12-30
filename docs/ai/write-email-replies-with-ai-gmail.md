@@ -193,9 +193,10 @@ profile it used, and your default signature at the end.
 ## Edit, then send
 
 Read the draft and change anything you like: it's ordinary text in the reply
-box. Click **Send** when it's right. Changed your mind? Close the reply box.
-**Discard** also deletes every Gmail draft in that conversation, including one
-a **Create Draft Reply** rule wrote.
+box. Click **Send** when it's right. Not ready yet? **Minimize** (–) closes the
+reply box and keeps the text for now. Changed your mind? **Discard** drops it,
+and also deletes every Gmail draft in that conversation, including one a
+**Create Draft Reply** rule wrote.
 
 </Step>
 </Steps>
@@ -231,11 +232,11 @@ thread, only when you click **Send**.
   goes to that key's provider (OpenAI or Anthropic) instead. You agree to this
   at sign-up.
   See **[Privacy & consent](./privacy-and-consent.md)**.
-- **A reply isn't saved until you send it.** MailPrism doesn't keep what you
-  wrote in the reply box, in the browser or in Gmail's **Drafts**: close the
-  box and it's gone. **Discard** goes further and deletes every Gmail draft in
-  that conversation, so a draft a **Create Draft Reply** rule wrote there goes
-  too.
+- **A minimized reply is kept, but not as a draft.** Click **Reply** (or
+  **Reply All**, if you used that) in the same conversation, and your text is
+  back. MailPrism doesn't put it in Gmail's **Drafts**, though: if you reload
+  the page, close the tab, switch workspaces or sign out, it's gone. Wait until
+  the AI has finished before you minimize, or its draft is lost.
 
 ## Which way to use
 
