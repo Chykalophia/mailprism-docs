@@ -61,7 +61,7 @@ plus an **Untracked** queue, which isn't a state (see below):
 
 **Untracked** lists emails MailPrism chose **not** to auto-track, so nothing
 disappears silently. For each one you can **Track & trust sender** (track it, and
-always track future email from that sender) or **Dismiss** it.
+add the sender to your trusted contacts) or **Dismiss** it.
 
 The **Needs Action** count is the one that follows you around — it's the badge you'll
 see elsewhere in the app, because it's the work that's genuinely waiting on you.

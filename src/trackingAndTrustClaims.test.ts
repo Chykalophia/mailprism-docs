@@ -221,6 +221,21 @@ test('the pages say what Skip automated does to an urgent alert', () => {
   assert.match(page('tracking/exemptions.md'), /untracks every open conversation that matches, including emails that a person wrote/);
 });
 
+test('no page says that Always track, or trusting a sender, tracks everything they send', () => {
+  // Both only lift filters (pre-filter.ts, initial-state-eligibility.ts). AI must still find that the
+  // email needs something (action-item.evaluator.ts, inbound-response.evaluator.ts), and Free has no AI.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);
+    for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
+      assert.match(row, /if AI finds that (it needs|they need) something from you/, path);
+    }
+  }
+  for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
+    assert.match(page(name), /Always track(\*\*|<\/span>) \|/, name);
+  }
+});
+
 test('the quick start says that the client rule needs addresses before Turn on', () => {
   const text = docs.find((d) => d.path.endsWith('getting-started/quick-start.md'))?.text ?? '';
   assert.match(text, /\*\*Turn on\*\* \(for mail from clients, type in their addresses or domains first\)/);

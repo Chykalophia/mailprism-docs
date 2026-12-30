@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Exemptions
-description: Mute the noise — per-sender and per-domain rules that skip tracking, skip only automated emails, or force tracking, with retroactive cleanup.
+description: Mute the noise — per-sender and per-domain rules that skip tracking, skip only automated emails, or let a sender past MailPrism's filters, with retroactive cleanup.
 ---
 
 # Exemptions
@@ -21,8 +21,8 @@ MailPrism ships with **curated defaults** that handle most of the common noise. 
 need exemptions when you want to tune behaviour for a specific sender.
 
 :::note Exemptions vs. tracking
-Exemptions shape what *enters* tracking. To control how tracked threads move and resolve,
-see **[Tracking profiles](./profiles.md)**; to map states to Gmail labels, see
+Exemptions shape what *enters* tracking. For how tracked threads move and resolve, see
+**[Tracking modes](./modes.md#once-a-conversation-is-tracked)**; to map states to Gmail labels, see
 **[Tracking labels & sync](./labels-and-sync.md)**.
 :::
 
@@ -48,7 +48,11 @@ A rule's **mode** decides what happens when a matching email arrives.
 | **Mute** | Skip state evaluation entirely — the email never gets a tracking state. Best for high-noise senders you trust. |
 | **Mute first only** | Skip the first message of a new thread; replies track normally. |
 | **Skip automated** | Never track automated emails from this sender, whatever the subject says. Emails that a person wrote are tracked as usual. |
-| **Always track** | Force tracking past the cold-outreach and automated filters — for senders MailPrism's filters incorrectly hide. |
+| **Always track** | Track this sender's emails even when they look automated or like cold outreach, if AI finds that they need something from you. For senders that MailPrism's filters leave out by mistake. |
+
+Apart from your own rules and tracking labels, MailPrism starts tracking an incoming email
+only when AI finds that it needs something from you, whichever mode you pick. The Free plan
+has no AI: see **[Tracking modes](./modes.md#how-new-mail-gets-into-needs-action)**.
 
 :::info Which urgent emails still get past a rule
 **Mute** and **Mute first only** step aside when the subject has urgent words, such as
@@ -56,6 +60,8 @@ A rule's **mode** decides what happens when a matching email arrives.
 
 **Skip automated** has no such exception: an automated security or payment alert from that
 sender isn't tracked. If you need to act on a sender's alerts, don't use this mode for it.
+Only in Advanced mode, a default tracking label or **AI label assignment** can still put a
+tracking label on one.
 
 None of the modes moves or deletes an email. They only decide whether MailPrism tracks it
 by itself: a rule of your own with **Track Response Needed** still tracks it.
@@ -83,8 +89,7 @@ subjects, so you understand the blast radius.
 
 :::caution Retroactive is one-way
 Untracking is not automatically reversed if you later change or delete the rule — you'd
-re-track those threads manually from the inbox. For very large batches, MailPrism asks
-you to type the rule's name to confirm.
+re-track those threads manually from the inbox.
 :::
 
 ### Retroactive only works on Mute rules
@@ -100,6 +105,6 @@ a person wrote and ones with urgent words in the subject.
 
 ## Related
 
-- **[Tracking profiles](./profiles.md)** — conditions, per-state labels, actions, and reminders.
+- **[Tracking profiles](./profiles.md)** — the categories, sender rules and suggested rules that decide what gets tracked.
 - **[Tracking labels & sync](./labels-and-sync.md)** — designate Gmail labels and sync both ways.
 - **[Response tracking overview](./overview.md)** — the states and the Replies view.

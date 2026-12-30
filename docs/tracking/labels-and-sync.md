@@ -119,7 +119,7 @@ auto-resolve it, notify you and then resolve, or keep tracking it.
 
 ## Related
 
-- **[Tracking profiles](./profiles.md)** — bundle conditions, labels, actions, and reminders together.
+- **[Tracking profiles](./profiles.md)** — the categories, sender rules and suggested rules that decide what gets tracked.
 - **[Exemptions](./exemptions.md)** — stop noisy senders from being tracked at all.
 - **[Response tracking overview](./overview.md)** — the states and the Replies view.
 - **[Inbox labels](../inbox/labels.md)** — applying and managing labels on individual emails.
