@@ -73,7 +73,8 @@ See **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 To go back to watching later, turn on **Dry run mode**. Your rules, the built-in filters
-and Spam Protection then only log what they *would* do. See **[Preferences and tuning](../ai/preferences-tuning.md)**.
+and Spam Protection then only log what they *would* do. Reply labels already in your Gmail
+keep following your conversations. See **[Preferences and tuning](../ai/preferences-tuning.md)**.
 
 ## Related guides
 

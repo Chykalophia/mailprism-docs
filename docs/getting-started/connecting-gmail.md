@@ -64,7 +64,7 @@ moves none of that mail, then or later.
 On a paid plan with AI processing allowed, MailPrism also reads new mail with AI while it
 only watches. If you used MailPrism before 30 December 2026, your settings stay as they were.
 You can go back to watching at any time: turn on **Dry run mode** in **Settings → Rule
-Defaults & Safety**.
+Defaults & Safety**. Reply labels already in your Gmail keep following your conversations.
 
 Three things are switched on before you create any rule. This is what they do once MailPrism
 sorts:
