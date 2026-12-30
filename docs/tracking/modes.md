@@ -113,13 +113,14 @@ and an active tracking label in Gmail at the same time — so a conversation can
 
 ### When tracked emails are deleted
 
-Choose what happens to tracking when a tracked email is trashed or deleted in Gmail:
+Choose what happens to tracking when a tracked email is trashed or deleted in Gmail,
+or its whole conversation is moved to Spam:
 
 | Option | What happens |
 |--------|---------------|
 | **Auto-resolve** *(default)* | The thread leaves active tracking immediately. |
 | **Notify then resolve** | You get a notification first, then it resolves. |
-| **Keep tracking** | Deletion doesn't change the tracking state. |
+| **Keep tracking** | None of these changes the tracking state. |
 
 ### Reopen on reply, After you reply, and AI label assignment
 
