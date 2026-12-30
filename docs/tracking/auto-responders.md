@@ -96,8 +96,11 @@ not old mail, and not emails you re-run rules on. Specifically:
   your backlog).
 - It arrived in the workspace owner's main Gmail account. If that account isn't in this
   workspace, it's the one the responder was saved with.
-- Automation is on, and MailPrism isn't only watching. During **Quiet Hours**, new mail waits until they end, and so do
+- Automation is on. During **Quiet Hours**, new mail waits until they end, and so do
   replies to it.
+- **Dry run mode** is off, in a team for the workspace owner. It's on while **MailPrism is
+  only watching**. While it's on, no automatic reply is sent or drafted. A reply that comes
+  due during that time is cancelled, and isn't sent later.
 
 To be **sent** on its own, a reply also needs one of your addresses in the email's **To**
 line. An email that only copied you gets none.

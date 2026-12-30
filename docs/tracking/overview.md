@@ -59,10 +59,12 @@ plus an **Untracked** queue, which isn't a state (see below):
 <span class="mp-pill mp-pill--green">Resolved</span>
 <span class="mp-pill mp-pill--violet">Untracked</span>
 
-**Untracked** isn't a list of everything that MailPrism left out. A first email from someone
-new, for example, usually isn't in it: use **Track** on that email yourself. For any email
-that it does list, you can **Track & trust sender** (track it, and add the sender to your
-trusted contacts) or **Dismiss** it.
+**Untracked** lists emails from people you've never written to, when AI finds that they need a
+reply from you. Somebody new at a client's company is listed here too. MailPrism
+doesn't track these by itself, because a stranger's question can also be a sales pitch.
+**Track & trust sender** moves one to Needs Action and adds the sender to your trusted
+contacts. **Dismiss** takes it off the list. More in
+**[The Untracked list](../inbox/replies.md#the-untracked-list)**.
 
 The **Needs Action** count is the one that follows you around — it's the badge you'll
 see elsewhere in the app, because it's the work that's genuinely waiting on you.
@@ -82,11 +84,10 @@ A conversation can start being tracked in several ways:
 | **A rule** | A rule you built runs a tracking action (for example, *Track response needed*). |
 | **Manually** | You mark a thread yourself from the inbox or Replies view. |
 | **Label import** | You sync a Gmail label you already use into MailPrism's tracking. |
-| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. It adds mail from people you've written to before or marked **Trusted**. Otherwise, you, a rule, or a linked Gmail label adds it to tracking. |
+| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. It adds mail that needs you. One kind waits for your word: an email from somebody you've never written to or marked **Trusted**, that only asks for a reply. It's listed under **Untracked**. |
 
-A first email from someone new usually isn't tracked by itself, with AI or without. If it
-needs an answer, press **Track**, or make a rule with *Track response needed* for such mail,
-like messages from your website's form.
+If you don't want to wait for your own press, make a rule with *Track response needed* for
+mail from new people, like messages from your website's form.
 
 Without AI, an incoming email isn't tracked by itself. Once a thread is tracked, your
 replies and theirs move it between states whatever your plan. See

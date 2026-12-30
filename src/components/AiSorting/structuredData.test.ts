@@ -158,8 +158,8 @@ test('the preview, confidence cutoff and undo read as the app has them', () => {
   // Receipts and cold email need AI, so they act only with AI Data Processing on.
   assert.match(flat, /On a plan with AI, with \*\*AI Data Processing\*\* on, all five can act/);
   assert.doesNotMatch(body, /Why\?\*\* button|"Why\?" button/);
-  // feature-groups.ts: Quiet senders has inboxRuleName null and a Curated badge; it lists senders reply tracking skips.
-  assert.match(flat, /\*\*Quiet senders\*\*, has no switch: it lists the routine sign-in, security-scan and bot senders that reply tracking leaves alone, and it doesn't move or label mail/);
+  // feature-groups.ts: Quiet senders has inboxRuleName null and a Curated badge; it lists the senders that setup suggests, picked or not.
+  assert.match(flat, /\*\*Quiet senders\*\*, has no switch: it lists the sign-in, security-scan and bot senders that setup offers to keep out of reply tracking, and it doesn't move or label mail\. The ones you applied are under \*\*Settings → Tracking Profile\*\*/);
   assert.doesNotMatch(flat, /Quiet senders\*\*, mutes/);
 });
 

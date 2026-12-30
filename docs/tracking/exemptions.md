@@ -48,11 +48,22 @@ A rule's **mode** decides what happens when a matching email arrives.
 | **Mute** | Skip state evaluation entirely — the email never gets a tracking state. Best for high-noise senders you trust. |
 | **Mute first only** | Skip the first message of a new thread; replies track normally. |
 | **Skip automated** | Never track automated emails from this sender, whatever the subject says. Emails that a person wrote are tracked as usual. |
-| **Always track** | Track this sender's emails even when they look automated, if AI finds that they need something from you. For senders that MailPrism's filters leave out by mistake. If you've never written to the sender, some emails that need something from you can still be left out, such as one that only asks for a reply. To let those through, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)** too. If AI takes the email itself for cold outreach, it still isn't tracked. |
+| **Always track** | Track this sender's emails even when they look automated, if AI finds that they need something from you. For senders that MailPrism's filters leave out by mistake. If you've never written to the sender, an email that only asks for a reply is listed under **[Untracked](../inbox/replies.md#the-untracked-list)** instead. To have those tracked too, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**. If AI takes the email itself for cold outreach, it still isn't tracked. |
 
 Apart from your own rules and tracking labels, MailPrism starts tracking an incoming email
 only when AI finds that it needs something from you, whichever mode you pick. The Free plan
 has no AI: see **[Tracking modes](./modes.md#how-new-mail-gets-into-needs-action)**.
+
+:::info Three rules from setup leave people you know alone
+**Order / shipping confirmations**, **Password reset / verify email** and **Out-of-office
+auto-replies** go by the subject. They don't apply to new email from people you've written to,
+or from others at their company. A shared provider like gmail.com doesn't count as a company.
+Automatic replies stay muted. Automatic addresses, like no-reply@, stay muted too, unless
+you've written to that very address.
+
+A rule that you make yourself applies to everybody. So does one of these three once you
+change its words or add a sender to it.
+:::
 
 :::info Which urgent emails still get past a rule
 **Mute** and **Mute first only** step aside when the subject has urgent words, such as
@@ -90,6 +101,9 @@ subjects, so you understand the blast radius.
 :::caution Retroactive is one-way
 Untracking is not automatically reversed if you later change or delete the rule — you'd
 re-track those threads manually from the inbox.
+
+It also untracks matching email from people you've written to, even with the three rules
+from setup that leave their new email alone. Look at the example subjects first.
 :::
 
 ### Retroactive only works on Mute rules

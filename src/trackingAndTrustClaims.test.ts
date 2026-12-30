@@ -225,12 +225,12 @@ test('no page says that Always track, or trusting a sender, tracks everything th
   // Both only lift filters (pre-filter.ts, initial-state-eligibility.ts). AI must still find that the
   // email needs something (action-item.evaluator.ts, inbound-response.evaluator.ts), and Free has no AI.
   const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
-  // Always track doesn't lift the app's checks on senders never written to, and there are several.
-  // So all four places give the rule, one example and the way out, in the same words, and no list.
+  // Always track doesn't lift the app's check on senders never written to: their mail waits in Untracked.
+  // So all four places say where it goes and the way out, in the same words.
   const neverWritten =
-    "If you've never written to the sender, some emails that need something from you can still be left out, " +
-    'such as one that only asks for a reply. To let those through, mark the sender **Trusted** in ' +
-    '**[Contacts](../contacts/categories-and-relationships.md#contact-status)** too.';
+    "If you've never written to the sender, an email that only asks for a reply is listed under " +
+    '**[Untracked](../inbox/replies.md#the-untracked-list)** instead. To have those tracked too, mark the sender ' +
+    '**Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**.';
   for (const {path, text} of docs) {
     assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);
     for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {

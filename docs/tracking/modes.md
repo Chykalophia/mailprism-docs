@@ -30,8 +30,7 @@ tracking then shows only in MailPrism.
 A new conversation goes on your <span class="mp-pill mp-pill--red">Needs Action</span>
 list in one of these ways:
 
-- **AI reads it** and finds it asks something of you, and you've written to the sender
-  before or marked them **Trusted**. This needs AI: see the table
+- **AI reads it** and finds that it needs something from you. This needs AI: see the table
   below.
 - **You track it yourself**: mark it from the inbox or the Replies view, or press
   **Track & trust sender** in the **Untracked** list.
@@ -41,14 +40,25 @@ list in one of these ways:
   linked instead (see
   **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
-A first email from someone new usually doesn't go on the list by itself, with AI or without.
-For new enquiries, press **Track**, or use a rule that catches them,
-for example by your website form's address or a word in the subject.
+With AI, one kind of email waits for your word: an email from somebody you've never written
+to, that only asks for a reply. It's listed under
+**[Untracked](../inbox/replies.md#the-untracked-list)** instead, also when you've written to
+somebody else at the same company. To put new enquiries on the list without a press, use a
+rule that catches them, for example by your website form's address or a word in the subject.
+
+AI adds a new email only when it's addressed to you: **To** or **Cc** holds your connected
+Gmail address, or one that you have under **Send mail as** in Gmail.
+
+- **Clients write to another address of yours,** like info@? Add it to **Send mail as** in
+  Gmail, and MailPrism counts it as yours within about an hour.
+- **Mail to a group, or forwarded from another account,** isn't added by itself unless you
+  add that address too. Otherwise, track it yourself, or make a rule: **To (Email)** ·
+  *contains* · that address, with **Track Response Needed**.
 
 Without AI, an incoming email does **not** go on the list by itself. MailPrism doesn't
 track a new conversation just because someone wrote to you.
 
-| Your plan | New mail that needs you, from people you've written to before |
+| Your plan | New mail that needs you |
 |-----------|-------------------------|
 | **Free** | Not added by itself: the Free plan has no AI. Track it yourself, or with a rule. |
 | **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |
@@ -87,10 +97,11 @@ automated notice that needs action from you, isn't treated as routine: once it's
 **[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
 noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
 that sender's mail past these filters, if AI finds that it needs something from you. If
-you've never written to the sender, some emails that need something from you can still be
-left out, such as one that only asks for a reply. To let those through, mark the sender
-**Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**
-too. An email that AI takes for a cold pitch still isn't tracked.
+you've never written to the sender, an email that only asks for a reply is listed under
+**[Untracked](../inbox/replies.md#the-untracked-list)** instead. To have those tracked
+too, mark the sender **Trusted** in
+**[Contacts](../contacts/categories-and-relationships.md#contact-status)**. An email that
+AI takes for a cold pitch still isn't tracked.
 
 → See **[Response tracking overview](./overview.md)** for what each state means.
 
@@ -103,6 +114,9 @@ top of that you build your own workflow:
 - **Link them to Gmail labels** for two-way sync.
 - **Use rules** to assign tracking labels automatically when emails match your
   conditions.
+
+A default tracking label or **AI label assignment** can also track an email that would
+otherwise wait under **Untracked**.
 
 The built-in **system labels** for the core states are still available — in Advanced
 mode you can map each one to a Gmail label of your choice.

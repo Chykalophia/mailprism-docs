@@ -10,7 +10,7 @@ description: "How to send a nudge email automatically: follow up with people who
 A **nudge** is an automatic follow-up. You or one of your rules starts it on an
 email, and MailPrism keeps the thread on your radar — sending a polite chase or a
 reminder on a schedule you set, then stopping itself when someone writes on the thread,
-when its last follow-up has gone out, or when you stop it.
+when you resolve the conversation, when its last follow-up has gone out, or when you stop it.
 
 There are two kinds, and MailPrism picks the right one for you automatically.
 
@@ -109,6 +109,7 @@ A running nudge ends as soon as **any** of these happens:
 | What happens | The nudge ends when… |
 |--------------|----------------------|
 | **A new message arrives** | Someone other than you writes on the thread — the person you nudged, or anyone else on it (always on, even while the nudge is paused) |
+| **You resolve the conversation** | You press **Resolve** in MailPrism, or **Mark Resolved** for several in Replies, or put its *Resolved* label on in Gmail. **Done** does the same for a conversation that MailPrism tracks. A paused nudge ends too |
 | **The last follow-up goes out** | The flow has sent its maximum number of follow-ups (always on) |
 | **You take the `@Nudge` label off** | The `@Nudge` label is removed from the email — for example, in Gmail |
 | **You cancel it** | You choose **Cancel Nudge** on the nudge |
@@ -116,8 +117,14 @@ A running nudge ends as soon as **any** of these happens:
 
 Messages you send yourself and drafts you save don't count as a new message.
 An automatic reply, such as an out-of-office message, does count, so it ends the
-nudge too. Archiving the email doesn't end a nudge, and neither does removing any other label.
-To stop one early, cancel it or take its `@Nudge` label off.
+nudge too. Archiving the email doesn't end a nudge. Taking its *Needs Action* or *Awaiting
+Reply* label off in Gmail does, because that resolves the conversation. Removing other labels
+doesn't. To stop a nudge early, resolve the conversation, cancel the nudge or take its
+`@Nudge` label off.
+
+When you undo a **Resolve**, the conversation comes back, but its follow-ups stay stopped.
+Press **Nudge** on the email to start new ones. When MailPrism resolves a conversation by
+itself, or a rule does, its nudges go on.
 
 :::tip Stop on reply keeps you polite
 Stopping on a new message is always on. The moment they write back on the thread,
@@ -129,8 +136,8 @@ reply it hadn't caught yet still stops the send.
 
 :::caution A Remind Me keeps going after you reply
 Because your own messages don't count, a **Remind Me** keeps reminding you even after
-you've answered the email. Cancel it, or take the `@Nudge` label off, once you've
-dealt with it. It also ends on its own if anyone else writes again on the thread.
+you've answered the email. Once you've dealt with it, resolve the conversation, cancel the
+reminder or take the `@Nudge` label off. It also ends on its own if anyone else writes again on the thread.
 :::
 
 :::info A paused nudge still ends on a reply
@@ -141,6 +148,32 @@ you'll see "They already replied, so this nudge has ended." From the email's
 **Nudge** button you'll see "A reply came in while this was paused, so the nudge has ended."
 :::
 
+## When a nudge pauses by itself
+
+Sometimes MailPrism holds a follow-up back and leaves the choice to you. **Settings → Nudge
+Flows** says why, and so does **View Schedule** in the menu beside the email's **Nudge**
+button. You don't get a notification, so look there now and then.
+
+- **They write to you in a new email.** MailPrism pauses the **Nudge Them** follow-ups, in
+  case that was the answer. You see who wrote, to which of your accounts, and when. Press
+  **Resume** if you still need an answer, or **Cancel** if you have it.
+- **You move the conversation to Trash in Gmail.** The nudge pauses when its next message is
+  due, so nothing goes out. To carry on, move the conversation out of Trash, then press
+  **Resume**. If you're done with it, cancel the nudge. **Delete** in MailPrism's inbox also
+  resolves a conversation that MailPrism tracks, so there its nudges end.
+- **One of your other Gmail accounts can't be checked.** MailPrism holds the **Nudge Them**
+  follow-up and tries again by itself, about every hour. Press **Check Gmail accounts** to
+  see if one needs reconnecting.
+
+Before each **Nudge Them** follow-up, MailPrism looks in all your connected Gmail accounts,
+Spam included, for a newer email from the people in your email's **To** line.
+
+- **What doesn't count:** automatic mail, such as out-of-office replies, newsletters and delivery
+  reports.
+- **What MailPrism can't match:** a new email from a colleague of theirs, or from another
+  address of the same person. If that was your answer, cancel the nudge yourself.
+- **Accounts with sync turned off** aren't checked, and don't hold a follow-up back.
+
 ## Active-nudge states
 
 A running nudge moves through these states:
@@ -148,8 +181,8 @@ A running nudge moves through these states:
 | State | Meaning |
 |-------|---------|
 | <span class="mp-pill mp-pill--green">Active</span> | Running and waiting for the next scheduled send |
-| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you, or by MailPrism when its sends keep failing — resume it any time. A new message on the thread still ends it |
-| <span class="mp-pill mp-pill--gray">Completed</span> | Finished (a new message came in, the last follow-up went out, the `@Nudge` label was taken off, or the teammate whose rule started it can no longer send from the account) |
+| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you, or by MailPrism: see [When a nudge pauses by itself](#when-a-nudge-pauses-by-itself). It also pauses when its sends keep failing. Then, and for a conversation in Trash, **Settings → Nudge Flows** shows **Stopped**. Resume it any time. A new message on the thread still ends it |
+| <span class="mp-pill mp-pill--gray">Completed</span> | Finished (a new message came in, you resolved the conversation, the last follow-up went out, the `@Nudge` label was taken off, or the teammate whose rule started it can no longer send from the account) |
 | <span class="mp-pill mp-pill--gray">Cancelled</span> | Stopped early by you |
 
 You can see every active nudge — its progress bar, how long it's been waiting, and
@@ -176,7 +209,7 @@ To use your own timing or wording, save a **flow template** under
 - Edit or delete templates any time (you can't delete the default until you unset it).
 
 The template editor's **Stop Conditions** card shows **Stop when they reply** as
-**Always on**: every nudge ends when a new message comes in, so there's nothing to
+**Always on**: every nudge ends when a new message comes in on the thread, so there's nothing to
 switch. Archiving never stops a nudge. See [When a nudge stops](#when-a-nudge-stops).
 
 ### Send your own message
@@ -207,8 +240,8 @@ whole account:
 
 | Setting | What it does |
 |---------|--------------|
-| **Enable nudge flows** | Master switch for automatic follow-ups |
-| **Stop on reply** | Shown as **Always on** — a running nudge always stops as soon as someone else writes on the thread. You can't turn it off. |
+| **Enable nudge flows** | Master switch for automatic follow-ups. While it's off, no new nudges start, and scheduled ones wait until you turn it back on |
+| **Stop on reply** | Shown as **Always on** — a running nudge always stops as soon as someone else writes on the thread. Follow-ups also pause when the person writes to you in a new email. You can't turn it off. |
 | **AI-written follow-ups** | Shown as **Coming soon**. Today, follow-ups are built-in messages, or your own if you wrote them in a flow template. |
 
 ## Related

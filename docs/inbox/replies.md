@@ -66,8 +66,10 @@ Start with **Needs Action**. What each state means is in
 
 ## Open the top conversation
 
-Click a row to open it on the right. Under each subject, a short line says why
-it's in this list, so you can pick the most urgent one at a glance. Use the
+Click a row to open it on the right. Each row shows who wrote to you last in that
+conversation, what they wrote and when. An out-of-office reply doesn't count. Under each
+subject, a short line says why it's in this list, so you can pick the most urgent one at a
+glance. Use the
 search box to find a sender or subject.
 
 </Step>
@@ -134,10 +136,30 @@ shows, for the last 7, 30 or 90 days:
 
 ## The Untracked list
 
-**Untracked** isn't a state, and it isn't a list of everything that MailPrism left out. A
-first email from someone new, for example, usually isn't in it: use **Track** on that email
-yourself. For any email that it does list, you can **Track & trust sender** (track it, and
-add the sender to your trusted contacts) or **Dismiss** it.
+**Untracked** lists emails from people you've never written to, when AI finds that they need a
+reply from you. Somebody new at a client's company is listed here too. MailPrism
+doesn't track these by itself, because a stranger's question can also be a sales pitch.
+Look in **Needs Action** too: an email that asks you to do something, like sign a contract,
+can be there instead.
+
+A line above **Needs Action** tells you how many are waiting. For each one:
+
+- Click the subject to read the email first.
+- **Track & trust sender** moves it to Needs Action and adds the sender to your trusted
+  contacts.
+- **Dismiss** takes it off the list. Later emails in the same conversation aren't listed
+  either.
+
+An email also leaves the list when you track it, answer or forward it in the same
+conversation, or move it to Trash or Spam. If you take it back out of Trash or Spam, it isn't
+listed again. Otherwise it leaves after 30 days without another email there that needs a
+reply.
+
+Newsletters, automatic emails and what AI takes for cold outreach aren't listed. To track
+one of those, use **Track** on the email itself. If your website's form sends messages that
+look automatic, make a rule for them with **Track Response Needed**.
+
+The list needs AI. On the Free plan it stays empty, unless you're a member of a paid team.
 
 ## Related
 

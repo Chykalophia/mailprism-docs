@@ -213,9 +213,9 @@ processing on, AI reads each new email as well, but the rule still puts each
 client email on **Needs Action**. The exception is an email you're only CC'd
 on, where the client expects a reply from someone else: it can go to
 **Awaiting Reply**. What AI adds is new mail that needs you from
-people you've written to before, even if no rule names them. A first email from someone
-new, like a lead, usually isn't added by itself: add it with **Track**, or make a rule for such
-mail. The full setup, with a label per
+people you've written to before, even if no rule names them. A first email from a new
+lead that needs a reply is listed in **Replies**, under **Untracked**: one press on
+**Track & trust sender** moves it to **Needs Action**. The full setup, with a label per
 client, is in
 **[How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md)**.
 

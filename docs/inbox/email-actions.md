@@ -82,7 +82,7 @@ conversation:
 | Action | What it does |
 |--------|--------------|
 | **Track** | Start (or stop) tracking this thread |
-| **Needs Action** · **Awaiting Reply** · **Pending** · **Resolve** | Set the thread to <span class="mp-pill mp-pill--red">Needs Action</span>, <span class="mp-pill mp-pill--amber">Awaiting Reply</span>, <span class="mp-pill mp-pill--blue">Pending</span>, or <span class="mp-pill mp-pill--green">Resolved</span> |
+| **Needs Action** · **Awaiting Reply** · **Pending** · **Resolve** | Set the thread to <span class="mp-pill mp-pill--red">Needs Action</span>, <span class="mp-pill mp-pill--amber">Awaiting Reply</span>, <span class="mp-pill mp-pill--blue">Pending</span>, or <span class="mp-pill mp-pill--green">Resolved</span>. **Resolve** also stops the conversation's [nudges and reminders](../tracking/nudges-and-reminders.md#when-a-nudge-stops) |
 
 → Details: **[Response tracking](../tracking/overview.md)**
 

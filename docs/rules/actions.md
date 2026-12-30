@@ -74,6 +74,13 @@ in **Settings → Privacy → AI Data Processing**, even with a quick reply: the
 email should get an automatic reply. **Create Draft Reply** with a quick reply works on
 every plan.
 
+- **If AI advises against a Send Auto-Reply,** nothing is sent and no draft is saved. You get a
+  notification with the reason, and the rule doesn't try that email again.
+- **Where the reply goes.** Some emails ask for answers at another address than the one they
+  came from, as many website contact forms do. A draft is addressed to that person. A reply
+  that would be sent by itself waits in your Gmail drafts instead, and you get a notification,
+  because anyone can write any address there. Check the address, then send it.
+
 ## Response tracking
 
 Keep conversations organized automatically. See
