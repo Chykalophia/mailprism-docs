@@ -172,7 +172,8 @@ Invitations that pass their expiry date are marked **Expired**.
 :::note If the Team plan is canceled
 The team can't add seats once its plan is canceled. Until the plan ends, you can still
 invite someone to a seat you've paid for, as long as no member or open invitation is using
-it. Removing someone doesn't free their seat for someone else. To add more people, the owner can
+it. When someone leaves or you remove them, the team gives up their seat too, so it isn't free
+for someone else. A team always keeps at least two seats. To add more people, the owner can
 first keep the plan in **Settings → Billing → Manage Subscription**.
 :::
 
