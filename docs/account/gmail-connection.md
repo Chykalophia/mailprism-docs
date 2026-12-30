@@ -89,7 +89,7 @@ section lists your custom labels with an email count for each. From here you can
 - **Edit** a label's name or color.
 - **Delete** a label. Emails currently carrying it lose the label, but the emails
   themselves stay in Gmail. If you delete one of MailPrism's reply tracking labels,
-  MailPrism makes it again.
+  MailPrism makes it again, unless it's only watching.
 
 :::note System labels aren't shown
 Gmail's built-in labels (Inbox, Sent, Spam, and so on) aren't editable here — only

@@ -43,7 +43,7 @@ read why each one needs you, then reply, nudge, archive or change its state.
 
 ## Open Replies and pick a list
 
-Open the **Replies page** from a reply card on the dashboard, or press **G** then
+Open the **Replies page** with **Check Replies** on the dashboard, or press **G** then
 **R**. The filter at the top picks which list you see, each with a live count:
 
 <span class="mp-pill mp-pill--gray">All</span>
@@ -134,9 +134,10 @@ shows, for the last 7, 30 or 90 days:
 
 ## The Untracked list
 
-**Untracked** isn't a state. It lists emails MailPrism chose **not** to track,
-so nothing disappears silently. For each one you can **Track & trust sender**
-(track it, and add the sender to your trusted contacts) or **Dismiss** it.
+**Untracked** isn't a state, and it isn't a list of everything that MailPrism left out. A
+first email from someone new, for example, usually isn't in it: use **Track** on that email
+yourself. For any email that it does list, you can **Track & trust sender** (track it, and
+add the sender to your trusted contacts) or **Dismiss** it.
 
 ## Related
 

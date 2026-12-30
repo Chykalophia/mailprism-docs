@@ -39,7 +39,7 @@ waiting on. It's the inbox narrowed to tracked conversations, with the same rows
 chips and actions. See **[Inbox overview](../inbox/overview.md#views)**.
 
 For the full tracking workspace, with state filters, sources, holds and analytics,
-open the **Replies page**: click a reply card on the dashboard, or press **G** then
+open the **Replies page**: click **Check Replies** on the dashboard, or press **G** then
 **R**. It's a split view, with tracked threads on the left and the selected
 conversation on the right.
 
@@ -59,9 +59,10 @@ plus an **Untracked** queue, which isn't a state (see below):
 <span class="mp-pill mp-pill--green">Resolved</span>
 <span class="mp-pill mp-pill--violet">Untracked</span>
 
-**Untracked** lists emails MailPrism chose **not** to auto-track, so nothing
-disappears silently. For each one you can **Track & trust sender** (track it, and
-add the sender to your trusted contacts) or **Dismiss** it.
+**Untracked** isn't a list of everything that MailPrism left out. A first email from someone
+new, for example, usually isn't in it: use **Track** on that email yourself. For any email
+that it does list, you can **Track & trust sender** (track it, and add the sender to your
+trusted contacts) or **Dismiss** it.
 
 The **Needs Action** count is the one that follows you around — it's the badge you'll
 see elsewhere in the app, because it's the work that's genuinely waiting on you.
@@ -81,7 +82,11 @@ A conversation can start being tracked in several ways:
 | **A rule** | A rule you built runs a tracking action (for example, *Track response needed*). |
 | **Manually** | You mark a thread yourself from the inbox or Replies view. |
 | **Label import** | You sync a Gmail label you already use into MailPrism's tracking. |
-| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. Otherwise, you, a rule, or a linked Gmail label adds it to tracking. |
+| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. It adds mail from people you've written to before or marked **Trusted**. Otherwise, you, a rule, or a linked Gmail label adds it to tracking. |
+
+A first email from someone new usually isn't tracked by itself, with AI or without. If it
+needs an answer, press **Track**, or make a rule with *Track response needed* for such mail,
+like messages from your website's form.
 
 Without AI, an incoming email isn't tracked by itself. Once a thread is tracked, your
 replies and theirs move it between states whatever your plan. See

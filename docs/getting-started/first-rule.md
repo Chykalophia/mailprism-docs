@@ -102,7 +102,9 @@ searchable in Gmail. Every action is in the **[Actions reference](../rules/actio
 ## Save and switch it on
 
 Save the rule and check that **Enabled** is on. From now on, MailPrism labels
-and archives matching mail as it arrives. During **quiet hours** it waits until
+and archives matching mail as it arrives. If the dashboard says **MailPrism is only
+watching**, the rule lists what it would do instead, until you press **Start sorting**
+there. During **quiet hours** it waits until
 the window ends. See **[How rules work](../rules/overview.md#how-often-rules-run)**.
 
 </Step>
@@ -125,7 +127,9 @@ with Undo where an action can be reversed.
 <DoneWhen>
 
 A new newsletter arrives, carries the **Newsletters** label, and is no longer in
-your inbox. If nothing matched yet, wait for the next one or widen the condition.
+your inbox. While MailPrism only watches, the newsletter stays put, and the **Rule Logs**
+say what the rule would have done. If nothing matched yet, wait for the next one or widen
+the condition.
 
 </DoneWhen>
 

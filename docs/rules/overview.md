@@ -93,12 +93,20 @@ full.
 
 ## How often rules run
 
+New customers start by watching, unless they choose otherwise. While **MailPrism is only
+watching**, your rules match new mail and list what they would do, and none of their actions
+run until you press **Start sorting** at the top of the dashboard.
+
 MailPrism reacts to your mail in two ways, working together:
 
 - **Gmail push notifications** — Gmail tells MailPrism the moment new mail arrives,
   and MailPrism processes it right away.
 - **Scheduled catch-up runs** — MailPrism also checks for mail on a schedule, to
   catch anything a notification missed.
+
+Sorting starts when you press **Start sorting**, or when you connect your Gmail account if you
+chose to sort right away. Mail from before that is sorted only if you choose to sort it. See
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ### Catch-up frequency
 

@@ -116,7 +116,7 @@ so click until your replies star shows.
 
 MailPrism follows each conversation and knows whose turn it is. With AI on, it
 reads each new email and puts the ones that ask something of you in **Needs
-Action**. When you reply, from MailPrism, from Gmail or from your phone, the
+Action**, if they're from people you've written to before. When you reply, from MailPrism, from Gmail or from your phone, the
 conversation leaves your list, usually for **Awaiting Reply**.
 
 <Steps id="mailprism">
@@ -174,7 +174,7 @@ action** says why MailPrism put it on the list, when it recorded a reason.
   conversation.
 
 </Step>
-<Step hint="For the Free plan, older emails, or one the AI missed.">
+<Step hint="For the Free plan, older emails, or a first email from someone new.">
 
 ## Add one by hand
 
@@ -187,8 +187,8 @@ the list when you reply, like the rest. This works on every plan.
 
 <DoneWhen>
 
-**Needs Action** shows the conversations waiting on you, and each one you answer
-leaves the list without you doing anything more.
+You know where **Needs Action** is, why an email is on it, and how to add one with
+**Track**. When you answer, the conversation usually leaves the list by itself.
 
 </DoneWhen>
 
@@ -198,15 +198,20 @@ leaves the list without you doing anything more.
 
 - **The automatic list needs AI.** MailPrism's AI decides which new emails ask
   something of you, so the list fills itself only on a paid plan (Personal and
-  up), with AI on under **Settings → Privacy → AI Data Processing**. On the Free plan, add
+  up), with AI on under **Settings → Privacy → AI Data Processing**. It adds mail from
+  people you've written to before. A first email from someone new usually isn't added by itself: add
+  it with **Track**, or make a rule for such mail. On the Free plan, add
   emails with **Track**; once they're on the list, your replies still move them
   on. See **[AI, explained](../ai/overview.md)**.
 - **Noise stays out.** By default, the AI leaves newsletters, promotions,
   notifications, cold pitches and spam off the list. To keep a sender off the list for good, see
   **[Exemptions](./exemptions.md)**.
-- **New mail first.** The list fills from mail that arrives once your Gmail
-  account is connected, plus roughly the last two days before that. Older emails
-  you still owe an answer aren't on it: add them with **Track**.
+- **New mail first.** MailPrism looks for answers you owe in mail that arrives after you
+  connect your Gmail account, including a new message in an older conversation. The button in setup for
+  your last 7 days labels and files recent mail, or lists what it would do. It doesn't look for
+  answers you owe, unless one of your rules has **Track Response Needed**. If an
+  email from before you connected still needs an answer, add it with **Track** and star it in
+  Gmail as well, as in **Way 1**.
 - **It can come back.** If your reply promises something by a date, the
   conversation can come back to **Needs Action** once that date passes. And when
   they write back, it usually lands in **Needs Action** again. See

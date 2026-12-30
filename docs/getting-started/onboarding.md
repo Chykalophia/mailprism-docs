@@ -13,13 +13,13 @@ When you first sign in, MailPrism walks you through a short guided setup. It has
 
 | Step | What you do |
 |------|-------------|
-| **1. Connect Gmail** | Link the Gmail account you want to automate. |
+| **1. Connect Gmail** | Choose how MailPrism should start, and link the Gmail account you want to automate. |
 | **2. Create Rules** | Turn on a ready-made rule, start from a template, or build your own. |
 | **3. Go Live** | Finish setup and head to your dashboard. |
 
 <Screenshot
   src="/img/screens/getting-started/onboarding.webp"
-  alt="The onboarding screen: Welcome to MailPrism, three steps (Connect Gmail, Create Rules, Go Live) and the Connect Your Gmail Account card"
+  alt="The onboarding screen: Welcome to MailPrism, three steps (Connect Gmail, Create Rules, Go Live) and the Connect Your Gmail Account card, which asks how MailPrism should start, with Watch first picked"
 />
 
 The progress bar at the top shows where you are. Completed steps are checked, and
@@ -27,16 +27,27 @@ you can click back to any step you've finished.
 
 ### Step 1 — Connect Gmail
 
-Click **Connect Gmail** and approve access in Google's own window. MailPrism never
+First, choose how MailPrism should start:
+
+- **Watch first**, already picked if you're new. MailPrism reads new mail and lists what it
+  would have done with each email. Nothing changes in your Gmail until you press **Start
+  sorting**.
+- **Start sorting right away.** Labels, filters and spam protection work on new mail from the
+  start.
+
+Then click **Connect Gmail** and approve access in Google's own window. MailPrism never
 sees your password.
 
-Once Gmail is connected, MailPrism's five built-in filters and spam protection start
-working on new mail, before you create a rule. They label and archive newsletters,
+Five built-in filters and spam protection are ready before you create a rule. Once MailPrism
+sorts, they label and archive newsletters,
 promotions, social notifications, receipts and updates, and cold outreach, and archive
 caught spam under the label *MailPrism/Spam*. Cold outreach and receipts need AI analysis, so those two
 act only on a plan that includes AI, with AI processing allowed. You can switch each off.
-MailPrism also makes three labels in your Gmail for reply tracking: *Needs Action*,
-*Awaiting Reply* and *Resolved*.
+Once it sorts, MailPrism also makes three labels in your Gmail for reply tracking: *Needs
+Action*, *Awaiting Reply* and *Resolved*.
+
+MailPrism doesn't sort the mail already in your inbox. A button on this step and the
+next one tries it on recent mail: see **Step 2**.
 
 → What runs by default and where to switch it off:
 **[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)** ·
@@ -44,15 +55,17 @@ Full detail on access and permissions: **[Connecting Gmail](./connecting-gmail.m
 
 :::tip Not ready yet?
 **Skip for now** skips the **whole setup** — it marks onboarding done and takes you
-to the dashboard. Connect Gmail later from **Settings → Gmail Accounts**. Automation
-won't run until an account is connected.
+to the dashboard. Connect Gmail later from **Settings → Gmail Accounts**. Nothing runs
+until an account is connected. If you're new and picked nothing, MailPrism then only
+watches at first.
 :::
 
 ### Step 2 — Create Rules
 
 A **rule** tells MailPrism how to handle matching email automatically. This step has
-four **ready-made rules**. Click **Turn on** and a rule starts sorting new mail right
-away. They work on every plan, without AI:
+four **ready-made rules**. Click **Turn on** to switch one on. While MailPrism only watches,
+the rule lists what it would do with new mail. Once MailPrism sorts, so does the rule. They
+work on every plan, without AI:
 
 | Rule | What it does |
 |------|--------------|
@@ -65,9 +78,15 @@ Only the first one moves mail out of your inbox. Each rule you turn on counts to
 the number of rules your plan allows. Free has room for three, so there you can turn on
 three of the four. See **[Plans](../account/plans.md)**.
 
-Once Gmail is connected, **Sort my last 7 days** is at the top of this step. It runs your
-rules and the built-in filters on recent mail that's still in your inbox. It sorts each
-email once, so turn on the rules you want before you click it.
+Once Gmail is connected, a button at the top of this step tries your rules and the built-in
+filters on recent mail that's still in your inbox. Turn on the rules you want before you
+click it:
+
+- **Check my last 7 days** is there while MailPrism only watches. It lists what would have
+  happened and moves nothing. That mail also stays where it is when you press **Start
+  sorting** later.
+- **Sort my last 7 days** is there if you chose to sort right away. It really sorts that mail,
+  each email once.
 
 To make your own rule instead:
 
@@ -85,12 +104,16 @@ You can also choose **I'll create rules later** and move straight to the final s
 ### Step 3 — Go Live
 
 The last step shows a checklist — *Gmail connected* and *First rule created* — so
-you can see what's done. Click **Activate & Go to Dashboard** to finish.
+you can see what's done. Click **Go to Dashboard** to finish. If you chose to sort right
+away, the button is **Activate & Go to Dashboard**.
 
-The built-in filters and spam protection have been running since you connected Gmail.
-Two of the filters, cold outreach and receipts, act only on a plan that includes AI,
+If you kept **Watch first**, the bar at the top of the dashboard says **MailPrism is only
+watching**. Click **See the list** there now and then to see what MailPrism would have done.
+When you like it, press **Start sorting** in the same bar.
+Two of the built-in filters, cold outreach and receipts, act only on a plan that includes AI,
 with AI processing allowed.
-From here, your own rules run as new mail arrives too. Timing controls such as quiet hours
+Once MailPrism sorts, the filters, spam protection and your own rules work on new mail as it
+arrives. Timing controls such as quiet hours
 live in **Settings → Rule Defaults & Safety** (the **Quiet Hours** and **Execution
 Settings** cards). You can test any rule manually from its **Edit**
 page (open it from **Rules**), and review or undo what rules did from the **Rule Logs**.
@@ -114,7 +137,7 @@ notifications, calendar reminders, and one-time account emails.
   **Skip for now** to dismiss the screen. You won't be sent here again.
 - Next, you land on your dashboard, or on the page you left setup for: the Rule Library
   if you clicked **Browse Templates**, a new rule if you clicked **Create Custom Rule**,
-  or the rule log if you opened it after sorting your last 7 days.
+  or the rule log if you opened it after the button for your last 7 days.
 
 Each suggestion has a **mode** that controls how strictly it's quieted:
 

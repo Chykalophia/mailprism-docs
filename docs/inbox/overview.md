@@ -52,8 +52,8 @@ The four views sit in the sidebar and as pills above the list.
 />
 
 **Replies** is the same list, narrowed to [tracked conversations](../tracking/overview.md).
-The full Replies page, with its analytics and holds, is still there: open it from the
-dashboard's reply cards, or press **G** then **R**.
+The full Replies page, with its analytics and holds, is still there: open it with
+**Check Replies** on the dashboard, or press **G** then **R**.
 
 **Later** lists each set-aside email with its reason and the time it comes back.
 
@@ -71,7 +71,8 @@ first, until MailPrism sees mail you've sent them. Each row offers **Let in** or
 from someone you let in, but your own rules still act on it: a rule that archives
 or moves mail can still take theirs out of your inbox. Mail from someone you screen
 out skips it: MailPrism archives each new email from them as it arrives, so it stays
-in Gmail under **All Mail**, and no rule runs on it. Changed your mind? Open one of their emails' details, choose
+in Gmail under **All Mail**, and no rule runs on it. While MailPrism only watches, that
+email stays in your inbox too. Changed your mind? Open one of their emails' details, choose
 **Sender page**, then **Let in** or **Clear decision**.
 
 <Screenshot

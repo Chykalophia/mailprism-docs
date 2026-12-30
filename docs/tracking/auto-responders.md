@@ -71,6 +71,10 @@ working time.
 
 ## Draft vs. send
 
+If the dashboard says **MailPrism is only watching**, press **Start sorting** there first. New
+customers start by watching, and until then no reply is sent and no draft is made. The same
+goes while **Dry run mode** is on.
+
 Both responders share the **Workflow** choice:
 
 - **Send immediately** — the reply goes out on its own, on every plan, until you've used up
@@ -92,7 +96,7 @@ not old mail, and not emails you re-run rules on. Specifically:
   your backlog).
 - It arrived in the workspace owner's main Gmail account. If that account isn't in this
   workspace, it's the one the responder was saved with.
-- Automation is on. During **Quiet Hours**, new mail waits until they end, and so do
+- Automation is on, and MailPrism isn't only watching. During **Quiet Hours**, new mail waits until they end, and so do
   replies to it.
 
 To be **sent** on its own, a reply also needs one of your addresses in the email's **To**

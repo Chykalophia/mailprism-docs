@@ -153,8 +153,8 @@ analyses run out, AI conditions work as they do without AI until the allowance
 resets. Every AI condition is in the
 **[Conditions reference](./conditions.md#ai-signals)**.
 
-From the moment you connect Gmail, MailPrism's built-in filters also label and
-archive mail for you. On Free, without AI, three of them sort only mail Gmail
+MailPrism's built-in filters also label and archive mail for you. If you're new, they
+only list what they would do until you press **Start sorting**. On Free, without AI, three of them sort only mail Gmail
 itself put in its **Promotions**, **Social** or **Forums** tab: **Filter
 promotions**, **Filter social notifications** and **Filter newsletters**. They
 leave alone mail Gmail marks important and mail from senders you already know.

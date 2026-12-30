@@ -46,7 +46,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Can I try MailPrism next to the tool I use now?",
     answer:
-      "Yes. Gmail's filters, SaneBox, Fyxer and MailPrism can all work on the same Gmail account, so nothing has to go. MailPrism's built-in filters are on from the moment you connect, so if another tool also moves newsletters or promotions, two tools may move the same mail. You can switch each built-in filter off under Rules, then Built-in, and see what moved an email in the Rule Logs.",
+      "Yes. Gmail's filters, SaneBox, Fyxer and MailPrism can all work on the same Gmail account, so nothing has to go. With Watch first, MailPrism moves nothing until you press Start sorting, so you can compare first. After that, if another tool also moves newsletters or promotions, two tools may move the same mail. You can switch each built-in filter off under Rules, then Built-in, and see what moved an email in the Rule Logs.",
   },
 ];
 

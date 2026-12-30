@@ -21,14 +21,17 @@ The two modes are **mutually exclusive** — turning one on turns the other off.
 
 No setup. MailPrism uses its built-in **system labels** for the core states, so you
 don't create or manage any labels yourself. It makes the *Needs Action*, *Awaiting Reply*
-and *Resolved* labels in Gmail for you, in one Gmail account per workspace.
+and *Resolved* labels in Gmail for you, in one Gmail account per workspace. While
+**MailPrism is only watching**, it makes no new labels. If you're new, your
+tracking then shows only in MailPrism.
 
 ### How new mail gets into Needs Action
 
 A new conversation goes on your <span class="mp-pill mp-pill--red">Needs Action</span>
 list in one of these ways:
 
-- **AI reads it** and finds it asks something of you. This needs AI: see the table
+- **AI reads it** and finds it asks something of you, and you've written to the sender
+  before or marked them **Trusted**. This needs AI: see the table
   below.
 - **You track it yourself**: mark it from the inbox or the Replies view, or press
   **Track & trust sender** in the **Untracked** list.
@@ -38,10 +41,14 @@ list in one of these ways:
   linked instead (see
   **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
+A first email from someone new usually doesn't go on the list by itself, with AI or without.
+For new enquiries, press **Track**, or use a rule that catches them,
+for example by your website form's address or a word in the subject.
+
 Without AI, an incoming email does **not** go on the list by itself. MailPrism doesn't
 track a new conversation just because someone wrote to you.
 
-| Your plan | New mail that needs you |
+| Your plan | New mail that needs you, from people you've written to before |
 |-----------|-------------------------|
 | **Free** | Not added by itself: the Free plan has no AI. Track it yourself, or with a rule. |
 | **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |

@@ -16,24 +16,32 @@ widgets, then points you to the main areas of the app.
   alt="The MailPrism dashboard: the left sidebar, a Welcome back greeting, and a Needs you list of emails waiting on your reply"
 />
 
-## At a glance
+## While MailPrism is only watching
 
-The top of the dashboard shows four stat cards:
+If you're new and kept **Watch first**, a bar at the top says **MailPrism is only watching**.
+MailPrism lists what it would do with each new email, and does none of it until you say so.
+**See the list** opens the Rule Logs. **Start sorting** turns sorting on, from your next new
+email. See
+**[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
-| Stat | What it means |
-|------|----------------|
-| **Needs Action** | Emails that look like they need a reply or action from you. |
-| **Awaiting Reply** | Emails where you're waiting on someone else to respond. |
-| **Rules Triggered** | How many times your automations ran today. |
-| **Active Rules** | How many of your rules are currently switched on. |
+## Needs you
 
-The first two cards show a small **sparkline** — a recent trend line — so you can
-see whether a number is climbing or settling. Each card links straight to the
-matching view, so you can go from a number to the actual emails behind it in one
-click.
-
-*Needs Action* and *Awaiting Reply* come from response tracking — see
+The dashboard opens with **Needs you**: conversations on your *Needs Action* list, and ones where
+you've waited at least 3 days for an answer. Click one to open it, or **All replies** to
+see the whole list. They come from reply tracking: see
 **[Response tracking](../tracking/overview.md)**.
+
+Two smaller parts follow:
+
+- **Worth knowing** says how many emails MailPrism processed in the last 24 hours, and how
+  many of them your rules matched.
+- **Worth doing** lists suggestions, such as a rule to try. You only see it when there is one.
+
+:::tip Looking for the numbers?
+The four cards with counts, *Needs Action*, *Awaiting Reply*, *Rules Triggered* and *Active
+Rules*, are at the top of **[Analytics](../analytics.md)**. **Stats and analytics**, under
+**Quick Actions**, takes you there.
+:::
 
 ## AI insights
 
@@ -53,6 +61,7 @@ Shortcut buttons for the things you do most:
 
 - **View Inbox** — open your mail.
 - **Check Replies** — jump to *Needs Action* and *Awaiting Reply*.
+- **Stats and analytics** — see your counts and charts.
 - **New Rule** — start building an automation.
 
 ## Getting around the app
@@ -87,7 +96,7 @@ box.
 
 The dashboard is customizable. You can:
 
-- **Show or hide** each widget (stats, AI insights, recent activity, quick actions).
+- **Show or hide** AI insights, recent activity and quick actions.
 - Choose a **layout density** — compact or comfortable.
 - Turn on **auto-refresh** and pick a refresh interval.
 

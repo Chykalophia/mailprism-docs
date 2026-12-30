@@ -109,7 +109,8 @@ card also says what happens to caught mail: archive it, only label it, or move i
 
 The next cold pitch skips your inbox and shows up under *Cold Email* in Gmail (or
 in Spam, if you chose it). In MailPrism, **Analytics → Rule Logs** lists it, with
-the filter that moved it and, for an AI decision, the reason. Repeat senders
+the filter that moved it and, for an AI decision, the reason. If the dashboard says
+**MailPrism is only watching**, press **Start sorting** first. Repeat senders
 caught by Spam Protection don't show in the Rule Logs: they carry the label you
 set on the Spam Protection card.
 

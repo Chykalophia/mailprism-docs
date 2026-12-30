@@ -203,8 +203,8 @@ Rule builder**: add the condition, add **Apply Label** and **Archive** as
 actions, and save. See the **[Conditions reference](../rules/conditions.md)**.
 The Free plan has no AI (a Free member of a team on a paid plan uses the team's
 AI). There, MailPrism's built-in **Filter newsletters**, **Filter promotions**
-and **Filter social notifications** still sort by Gmail's own tabs from the
-moment you connect, and every rule that matches on senders, subjects or words
+and **Filter social notifications** still sort by Gmail's own tabs once you press
+**Start sorting**, and every rule that matches on senders, subjects or words
 works as it does on any plan.
 
 **It can point out mail that needs your reply.** On a plan with AI, with **AI

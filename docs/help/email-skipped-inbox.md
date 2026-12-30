@@ -80,7 +80,11 @@ Expand the entry. For each rule that ran you'll see:
   alt="Rule Logs: summary stats, filters, and execution history entries with Undo buttons"
 />
 
-Out of the box, MailPrism's built-in filters label and archive bulk mail. On a
+While the dashboard says **MailPrism is only watching**, MailPrism moves no new mail, and the
+Rule Logs list what it would have done. If it has only watched since you connected Gmail, it
+didn't move this email.
+
+Once it sorts, MailPrism's built-in filters label and archive bulk mail. On a
 plan that includes AI, with AI processing allowed, they sort newsletters,
 promotions, social notifications, receipts and updates, and cold outreach. A Free
 member of a team whose owner is on a paid plan uses that team's AI. Without AI,
@@ -95,8 +99,8 @@ important or it comes from someone you already write to. See
 
 ## In Spam, or under *MailPrism/Spam*? Check Spam Protection's catches {#in-spam-check-spam-protections-catches}
 
-MailPrism's **Spam Protection** checks mail before any rule runs, and it
-doesn't write to the Rule Logs. Open **Settings → Rule Defaults & Safety** and
+MailPrism's **Spam Protection** checks mail before any rule runs, and the
+Rule Logs don't list what it caught. Open **Settings → Rule Defaults & Safety** and
 look at the **Spam Protection** card, under **Caught in the last 30 days**. Each
 catch shows the subject, the sender, the date and the reason, such as:
 
@@ -166,7 +170,7 @@ Fix the rule that moved it, rather than moving each email back by hand:
   Turning a filter off stops it from then on; it doesn't bring back mail it
   already archived.
 - **A sender you screened out:** MailPrism archives each new email from a
-  sender you chose **Screen out** for, and this isn't in the Rule Logs. Open one
+  sender you chose **Screen out** for, and the Rule Logs don't list this. Open one
   of their emails' details, choose **Sender page**, then **Let in** or **Clear
   decision**.
 - **Spam Protection:** in **Settings → Rule Defaults & Safety**, the **Spam
