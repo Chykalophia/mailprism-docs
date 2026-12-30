@@ -55,8 +55,8 @@ Four headline numbers for that time:
 
 ## Rule Checks
 
-Each email that arrives is checked against your active rules. This card splits
-those checks:
+Each email that arrives is checked against your active rules, in order of
+priority, until one with **Stop processing** matches. This card splits those checks:
 
 - **Matched** — the email met the rule's conditions.
 - **Not Matched** — it didn't, so the rule left it alone.
@@ -86,9 +86,8 @@ any row to open that rule's own
 
 ## Actions by type
 
-Next to the table, a card counts your rules' actions by type, up to six: labels
-applied, archived, forwarded, AI drafts, auto-replies, marked read, starred, and
-so on. The line under its title says which actions it counts.
+Next to the table, a card counts your rules' actions by type, up to six, such as
+labels applied, archived, forwarded or AI drafts. The line under its title says which actions it counts.
 
 ## AI usage
 

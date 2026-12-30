@@ -62,9 +62,9 @@ Free is rule-based automation with **no AI**. No AI reads your mail on Free.
 
 **Your own rules run.** You can have **3 rules**, each with up to **2 actions**.
 A rule matches on things like the sender, the subject or words in the email, and
-then labels, archives, stars, forwards or marks it read. If you're new,
-your rules only list what they would do until you press **Start sorting** on the
-dashboard, unless you chose to sort right away. See
+then labels, archives, stars, forwards or marks it read. While
+**[MailPrism is only watching](../getting-started/dashboard.md#while-mailprism-is-only-watching)**,
+your rules only list what they would do. **Start sorting** on the dashboard ends that. See
 [Rules overview](../rules/overview.md).
 
 **Three built-in filters sort mail for you.** When you connect Gmail, five

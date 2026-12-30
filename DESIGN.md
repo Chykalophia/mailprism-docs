@@ -130,8 +130,10 @@ Other components:
 - `<Screenshot src=… srcDark=… alt=… caption=… />`: a framed screenshot.
 - `<WatchingNote />`: one line for new customers whose MailPrism still only
   watches. Put it last inside `<DoneWhen>` on a guide that sets up a MailPrism
-  rule, or right after the step that switches a rule on. Not on pages where only
-  a Gmail filter does the work.
+  rule, or at the end of the `<Step>` that switches a rule on, inside it. On a
+  page that only explains rules, put it beside the part it is about. Where the
+  reader has to do something the rule acts on, like adding a label, say it before
+  that step instead. Not on pages where only a Gmail filter does the work.
 - `<JoinWaitlist />`: the free waitlist box. On the filter builder, recipes and
   Gmail guides, right after `<DoneWhen>` when the page has one, else before its
   closing links. On a page whose steps need MailPrism, so the reader may already

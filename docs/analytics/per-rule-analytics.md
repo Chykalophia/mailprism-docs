@@ -48,7 +48,8 @@ Three numbers summarize the rule's activity in the selected range:
 
 A breakdown of the rule's action types, each with a count and a percentage bar — so
 you can confirm it's doing what you expect (for example,
-*labeling* far more often than *forwarding*).
+*labeling* far more often than *forwarding*). The line under its title says which
+actions it counts.
 
 ## Activity over time
 
