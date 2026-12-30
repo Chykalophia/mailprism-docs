@@ -25,8 +25,8 @@ There are two kinds, and MailPrism picks the right one for you automatically.
 When you click **Nudge** on an email, MailPrism checks the sender. If *you* sent the
 email, it starts a **Nudge Them** flow. If someone else sent it, it starts a
 **Remind Me** flow. This works the same in **Replies**. On an email you
-sent, you can pick **Remind Me** from the dropdown instead. Follow-ups only go out for
-emails you sent.
+sent, you can pick **Remind Me** from the dropdown instead. **Nudge Them** follow-ups
+only go out for emails you sent.
 :::
 
 ## Starting a nudge on an email

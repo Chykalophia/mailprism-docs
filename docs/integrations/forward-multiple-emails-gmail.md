@@ -95,8 +95,8 @@ the **Forward Email** action, and labelling becomes forwarding. Select twenty
 emails in Gmail, add the label, and each one is forwarded as its own email,
 from your Gmail account.
 
-Use a label that none of your rules puts on. On an older email, MailPrism can't tell your
-label from a rule's, and doesn't forward it.
+Use a label that none of your rules puts on. On an email more than a day old,
+MailPrism can't tell your label from a rule's, and doesn't forward it.
 
 <Steps id="mailprism">
 <Step

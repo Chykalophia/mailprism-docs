@@ -115,8 +115,8 @@ auto-reply loop. These protections are always on:
 - **Automated and system mail is skipped** — newsletters, promotions, notifications and
   spam don't get a reply, so you avoid loops.
 - **Calendar invites are skipped** — and so are notices that someone shared a file.
-- **The AI looks too, on a plan with AI** — with AI Data Processing on, the AI reads the
-  email before a reply is sent. If it says the email shouldn't get one, for example a
+- **The AI looks too, on a plan with AI, yours or your team's** — with AI Data Processing
+  on, the AI reads the email before a reply is sent. If it says the email shouldn't get one, for example a
   receipt or a promotion, none goes out.
 - **Auto-replies are skipped** — mail that is itself an auto-reply (or a bounce) never
   gets one back, so two responders can't loop.

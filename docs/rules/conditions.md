@@ -179,7 +179,7 @@ at 17:00. An overnight range works too: `22:00-06:00` matches from 10 pm until
 An **Email Age** condition using **greater than** is re-checked when the email
 reaches that age, so the rule still runs on mail that was too new when it
 arrived. It can still answer or forward that email, if it reached MailPrism within a day
-of being sent. The maximum is 365 days (8,760 hours). The same cap applies to
+of arriving in Gmail. The maximum is 365 days (8,760 hours). The same cap applies to
 **greater than** on **Time Awaiting Reply** and **Time Since Last Message**.
 :::
 

@@ -87,7 +87,8 @@ remembers for 7 days which rule sent the email to which address and doesn't
 send it there again; a repeat it skips this way does count toward your limits.
 After 7 days, a rule that runs on the email again, for example because you
 labelled it again, forwards it again. Use a label that none of your rules puts on: on an
-older email, MailPrism can't tell your label from a rule's, and doesn't forward it.
+email more than a day old, MailPrism can't tell your label from a rule's, and doesn't
+forward it.
 
 </Step>
 <Step app="/rules/new" hint="Pick the verified address from the Forward Email dropdown.">

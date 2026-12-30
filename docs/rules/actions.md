@@ -65,8 +65,8 @@ nothing leaves until you send it. Test the rule first (see **[Testing rules](./t
 **Settings → Email Templates**. With **AI Generated (no template)**, the AI writes each
 reply itself.
 
-**Send Auto-Reply** needs a plan with AI, and AI processing allowed in **Settings →
-Privacy → AI Data Processing**, even with a quick reply: the AI first checks that the
+**Send Auto-Reply** needs a plan with AI, yours or your team's, and AI processing allowed
+in **Settings → Privacy → AI Data Processing**, even with a quick reply: the AI first checks that the
 email should get an automatic reply. **Create Draft Reply** with a quick reply works on
 every plan.
 
@@ -127,6 +127,8 @@ Actions without a delay control run **right away**, when the rule matches.
 Some actions run on new mail only: **Forward Email**, **Create Draft Reply**, **Send
 Auto-Reply**, **Unsubscribe from Sender** and **Start Nudge Flow** skip an email that was
 already more than a day old when it reached MailPrism. The rule's other actions still run.
+A rule that starts when you add a label yourself is the exception: see
+**[Label changes](./conditions.md#label-changes)**.
 
 ### Delay
 
