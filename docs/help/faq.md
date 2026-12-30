@@ -75,8 +75,8 @@ only on a plan that includes AI, with AI processing allowed. Each starts switche
 turned off — see **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. If you give other people in your workspace **Read & Write** or
-**Full Control** access to the account, their rules can act on it too. Every permission and its purpose is listed in
+features you turn on. If other people are in your workspace, their rules can act on the
+account too, until you make it **Private**. Every permission and its purpose is listed in
 **[What access MailPrism asks
 for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
@@ -85,8 +85,8 @@ for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 Yes. **Send mail** is used when you send or reply from MailPrism, and when a feature you
 turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and
 unsubscribe requests sent by email. MailPrism sends only what you write or set up, with
-one exception. If you give other people in your workspace **Read & Write** or **Full
-Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and
+one exception. If other people are in your workspace, their rules can send from the
+account too, until you make it **Private**: replies, follow-ups on emails you sent, and
 forwards to an address you've verified.
 
 ### Is my data safe?
@@ -236,7 +236,7 @@ Yes — workspaces support members, roles, and invitations. See
 By default, yes. A newly connected account is set to **Workspace**, so everyone in your
 workspace gets **Read only** access to it: they can see its address, the rules that use it
 and its rule history, including senders, recipients, subjects and AI summaries. Rules they
-make don't act on its mail unless you give them **Read & Write** or **Full Control**. To
+make can also act on its mail. To
 keep it to yourself, open **Settings → Gmail Accounts**, click the account, and choose
 **Private** under **Visibility & Access**. Then only you and anyone you add under
 **Individual Access** can see it. See **[Who can see an account you

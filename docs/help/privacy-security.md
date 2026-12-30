@@ -35,7 +35,7 @@ The connection requests a specific, minimal set of permissions:
 |--------|---------------|
 | **Read & modify mail** | Read senders, subjects, and content to match conditions and (if enabled) run AI; apply labels, archive, star, mark read. |
 | **Manage labels** | Create and manage the labels your rules and tracking use. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If other people are in your workspace, their rules can send from the account too, until you make it **Private**: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify the connected Google account and show your display name. |
 
 Calendar access (read-only) is **separate and optional** — you grant it only if you opt
@@ -53,8 +53,8 @@ a reply, and adds labels in Gmail only if you link or create them. Each starts s
 on, and you can turn each off: the filters in **Rules → Built-in**, spam protection in
 **Settings → Rule Defaults & Safety**, reply tracking in **Settings → Tracking Labels**.
 Beyond that, MailPrism acts only through things you do in the app, rules you create, and
-features you turn on. If you give other people in your workspace **Read & Write** or
-**Full Control** access to the account, their rules can act on it too. Details: **[What runs from the moment you
+features you turn on. If other people are in your workspace, their rules can act on the
+account too, until you make it **Private**. Details: **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 :::
 
