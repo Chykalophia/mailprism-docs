@@ -123,7 +123,7 @@ Each suggestion has a **mode** that controls how strictly it's quieted:
 | <span class="mp-pill mp-pill--gray">Mute</span> | Don't surface this sender as something to act on. |
 | <span class="mp-pill mp-pill--gray">Mute first only</span> | Skip only the first message in a thread; follow-ups are tracked normally. |
 | <span class="mp-pill mp-pill--amber">Skip automated</span> | Never track automated emails from this sender. Emails that a person wrote are tracked as usual. |
-| <span class="mp-pill mp-pill--green">Always track</span> | This sender's emails are tracked even when they look automated, if AI finds that they need something from you. If you've never written to them, an email that only asks for a reply can still be left out. |
+| <span class="mp-pill mp-pill--green">Always track</span> | This sender's emails are tracked even when they look automated, if AI finds that they need something from you. If you've never written to the sender, some emails that need something from you can still be left out, such as one that only asks for a reply. To let those through, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)** too. |
 
 :::info What happens to an urgent alert
 Quieting a sender doesn't move or delete its emails. They just aren't tracked, so they
