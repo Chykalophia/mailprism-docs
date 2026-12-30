@@ -282,6 +282,8 @@ an email now and then, so glance under the label for the first week. With a send
 condition, it's mail from that sender. If the old Gmail filter now does the same
 job twice, delete it in Gmail's **Settings → Filters and Blocked Addresses**.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

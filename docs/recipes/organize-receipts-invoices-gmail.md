@@ -189,6 +189,8 @@ The next receipt or invoice arrives with the **Receipts & Invoices** label on it
 In Gmail, click the label in the left sidebar to see them all. In MailPrism,
 **Analytics → Rule Logs** lists each one, with the rule that labelled it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

@@ -128,6 +128,10 @@ Other components:
 
 - `<OpenInApp to="/settings/security">Open</OpenInApp>`: an inline deep link chip.
 - `<Screenshot src=… srcDark=… alt=… caption=… />`: a framed screenshot.
+- `<WatchingNote />`: one line for new customers whose MailPrism still only
+  watches. Put it last inside `<DoneWhen>` on a guide that sets up a MailPrism
+  rule, or right after the step that switches a rule on. Not on pages where only
+  a Gmail filter does the work.
 - `<JoinWaitlist />`: the free waitlist box. On the filter builder, recipes and
   Gmail guides, right after `<DoneWhen>` when the page has one, else before its
   closing links. On a page whose steps need MailPrism, so the reader may already

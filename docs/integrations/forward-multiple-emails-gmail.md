@@ -174,6 +174,8 @@ as it isn't in Gmail's **Spam** and is within your forwarding limits. Each one i
 listed under **Forwarding Activity** on the **Forwarding Rules** page, which also
 shows how much of your limit is used.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

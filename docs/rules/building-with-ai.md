@@ -50,6 +50,8 @@ The drafter is a short conversation. You type what you want; it replies with a
    the **Rules** page. Click **Edit Details** instead to open the draft in the rule
    builder and check every field first.
 
+<WatchingNote />
+
 :::note When Create (Off) is unavailable
 If a draft is missing conditions or actions, only **Edit Details** is available. A
 draft is also blocked when it wouldn't work as written — the problems are listed under

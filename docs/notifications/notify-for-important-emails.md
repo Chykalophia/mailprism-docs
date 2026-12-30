@@ -120,6 +120,8 @@ The next matching email brings an alert from MailPrism with the subject
 subject of the email that matched, and has a **View rule** button. See
 **[Rule notification emails](./rule-notification-emails.md)**.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

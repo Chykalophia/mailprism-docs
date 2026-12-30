@@ -213,6 +213,8 @@ Reply**, and when the client writes back, it returns to **Needs Action**. On a
 plan with AI, the rule still puts the client's reply back on **Needs Action**,
 a quick "thanks!" too, apart from the few AI sorts itself (see below).
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

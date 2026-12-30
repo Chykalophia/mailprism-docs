@@ -243,6 +243,8 @@ arrives (or when quiet hours end): it goes to Spam, Trash or All Mail, depending
 on the action. In MailPrism,
 **Analytics → Rule Logs** lists each one, with the rule that moved it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

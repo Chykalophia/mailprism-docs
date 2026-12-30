@@ -16,6 +16,8 @@ This page covers three related ideas:
 - **Auto-disable** — turning a scheduled rule off automatically when its window ends.
 - **Delayed actions** — running an action later, not instantly.
 
+<WatchingNote />
+
 ## Rule schedules
 
 A **schedule** limits *when* a rule is active. There are two kinds.

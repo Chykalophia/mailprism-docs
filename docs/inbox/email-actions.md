@@ -105,7 +105,7 @@ earlier still see **AI Instant Nudge** in the dropdown.
 | Action | What it does |
 |--------|--------------|
 | **Test Rules** | See which of your rules would match this email, and why |
-| **Reprocess** | Run your rules against this email again. If a rule replies, writes a draft, forwards, unsubscribes or starts a nudge flow, this can do it on old mail too |
+| **Reprocess** | Run your rules against this email again. If a rule replies, writes a draft, forwards, unsubscribes or starts a nudge flow, this can do it on old mail too. While **MailPrism is only watching**, your rules just list what they would do |
 | **Email Details** · **Thread Details** | Open the full details page for this email or conversation — see **[Reading an email](./reading-email.md#the-email-details-page)** |
 
 :::note Not available in the Inbox yet

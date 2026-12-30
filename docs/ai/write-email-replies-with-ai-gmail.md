@@ -224,7 +224,8 @@ thread, only when you click **Send**.
 - **Drafts for a whole kind of email.** A rule with the **Create Draft Reply**
   action and **AI Generated (no template)** writes a reply draft into Gmail's
   **Drafts** for every email it picks, like each new enquiry. You read and send
-  each one yourself. (The **Send Auto-Reply** action sends without your review,
+  each one yourself. While **MailPrism is only watching**, it writes none, so press
+  **Start sorting** on the dashboard first. (The **Send Auto-Reply** action sends without your review,
   so start with drafts.) See
   **[How to auto-reply to specific emails](../rules/auto-reply-specific-emails-gmail.md)**.
 - **Who reads the email.** To write a reply, the email goes to MailPrism's AI

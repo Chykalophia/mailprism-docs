@@ -11,42 +11,48 @@ function series(days, scale = 1) {
   }
   return out;
 }
+// Each of the 12 active rules is checked against every email, and most rules match few of them.
+const EMAILS = 6248;
+// id, name, emails it matched, actions done
 const rules = [
-  ["r-01", "Needs Response triage", 4128, 97, 4310],
-  ["r-02", "Block cold outreach", 3364, 99, 3364],
-  ["r-03", "Archive newsletters", 2871, 96, 5742],
-  ["r-04", "AI project drafts", 1942, 92, 1942],
-  ["r-05", "3-day follow-up nudge", 1530, 95, 1688],
-  ["r-06", "Receipts to Finance", 1104, 98, 2208],
+  ["r-03", "Archive newsletters", 1412, 2824],
+  ["r-02", "Block cold outreach", 968, 2904],
+  ["r-01", "Needs Response triage", 731, 731],
+  ["r-06", "Receipts to Finance", 402, 804],
+  ["r-04", "AI project drafts", 318, 318],
 ];
 function analytics(u) {
   const off = +(u.searchParams.get("offset") || 0);
   const range = u.searchParams.get("dateRange") || "30d";
   const days = range === "7d" ? 7 : range === "90d" ? 90 : 30;
   const scale = off ? 0.8 : 1;
-  const ts = series(days, scale);
-  const ok = ts.reduce((s, p) => s + p.successful, 0), bad = ts.reduce((s, p) => s + p.failed, 0);
-  const total = ok + bad;
-  const rate = off ? 0.89 : 0.94;
-  const matched = Math.round(total * rate);
   const f = days / 30 * scale;
+  const emails = Math.round(EMAILS * f), total = emails * 12, matched = Math.round(4367 * f);
+  // The same days as before, sized so that they add up to the checks above.
+  const shape = series(days), sum = shape.reduce((s, p) => s + p.successful + p.failed, 0);
+  const ts = shape.map((p) => {
+    const checks = Math.round(((p.successful + p.failed) / sum) * total);
+    const ok = Math.round(checks * (matched / total));
+    return { date: p.date, successful: ok, failed: checks - ok };
+  });
   return {
     dateRange: "Last 30 Days",
-    overview: { totalRules: 14, activeRules: 12, totalExecutions: total, successRate: Math.round(rate * 100), emailsProcessed: Math.round(6248 * f), totalActions: Math.round(21870 * f) },
+    overview: { totalRules: 14, activeRules: 12, totalExecutions: total, successRate: Math.round((matched / total) * 100), emailsProcessed: emails, totalActions: Math.round(8940 * f) },
     executionBreakdown: { successful: matched, failed: total - matched },
-    topRules: rules.map(([id, name, e, sr, a]) => ({ id, name, executions: Math.round(e * f), successRate: sr, actions: Math.round(a * f) })),
+    topRules: rules.map(([id, name, m, a]) => ({ id, name, executions: emails, matches: Math.round(m * f), successRate: Math.round((m * f / emails) * 100), actions: Math.round(a * f) })),
     rulesWithExecutions: 12,
     timeSeries: ts, timeSeriesTruncated: false,
     actionDistribution: [
-      { type: "apply_label", count: Math.round(7420 * f) },
-      { type: "archive", count: Math.round(5180 * f) },
-      { type: "assign_tracking_label", count: Math.round(3260 * f) },
-      { type: "draft_reply", count: Math.round(1942 * f) },
-      { type: "start_nudge", count: Math.round(1210 * f) },
-      { type: "unsubscribe", count: Math.round(486 * f) },
-      { type: "mark_read", count: Math.round(2372 * f) },
+      { type: "apply_label", count: Math.round(3114 * f) },
+      { type: "archive", count: Math.round(2406 * f) },
+      { type: "mark_read", count: Math.round(1187 * f) },
+      { type: "assign_tracking_label", count: Math.round(1049 * f) },
+      { type: "start_nudge", count: Math.round(612 * f) },
+      { type: "draft_reply", count: Math.round(318 * f) },
+      { type: "unsubscribe", count: Math.round(254 * f) },
     ],
     actionDistributionTruncated: false,
+    actionsDoneOnly: true,
   };
 }
 export default {

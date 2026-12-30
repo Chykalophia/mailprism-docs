@@ -175,6 +175,8 @@ The next matching email arrives in the other inbox, and it is listed under
 **Forwarding Activity** on the **Forwarding Rules** page, which also shows how
 much of your limit is used.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

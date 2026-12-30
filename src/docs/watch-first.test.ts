@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
+import { WATCHING_NOTE, SITE } from "../llms/build.ts";
 
 const read = (dir: URL, wanted: RegExp) =>
   (readdirSync(dir, { recursive: true }) as string[])
@@ -59,6 +60,64 @@ describe("how MailPrism starts for a new customer", () => {
       assert.doesNotMatch(text, /doesn't hold everything|does not hold spam protection|Spam Protection keeps working/i, path);
     }
     assert.match(page("account/preferences.md"), /holds all your rules, the built-in filters and spam protection/);
+  });
+});
+
+// While MailPrism only watches, a rule lists what it would do and does nothing
+// (lib/services/rule-engine/rule-action-suppression.ts). A page that has
+// people switch a rule on says so once, with <WatchingNote /> or in a step.
+describe("what a new customer's rules do while MailPrism only watches", () => {
+  const RAW = (path: string) => readFileSync(new URL(`../../docs/${path}`, import.meta.url), "utf8");
+
+  it("has the shared note, once and on a line of its own, where a rule is switched on", () => {
+    for (const path of [
+      "ai/smart-rules.md",
+      "contacts/whitelist-email-address-gmail.md",
+      "notifications/rule-notification-emails.md",
+      "recipes/client-email-response-time-gmail.md",
+      "recipes/founder-email-gmail.md",
+      "recipes/freelancer-client-email-gmail.md",
+      "rules/actions.md",
+      "rules/best-practices.md",
+      "rules/building-with-ai.md",
+      "rules/import-export.md",
+      "rules/library.md",
+      "rules/scheduling-recurrence.md",
+      "tracking/nudges-and-reminders.md",
+    ]) {
+      assert.equal(RAW(path).split("\n\n<WatchingNote />\n\n").length, 2, path);
+    }
+  });
+
+  it("says it on every guide whose last card is about a MailPrism rule", () => {
+    let guides = 0;
+    for (const { path } of PAGES) {
+      const card = RAW(path).match(/<DoneWhen>([\s\S]*?)<\/DoneWhen>/)?.[1];
+      if (!card || !/Rule Logs|Forwarding Activity|\*MailPrism: Rule/.test(card)) continue;
+      guides += 1;
+      assert.ok(
+        card.includes("\n\n<WatchingNote />\n\n") || /only\s+watching/.test(RAW(path)),
+        `${path}: add <WatchingNote /> at the end of <DoneWhen>`,
+      );
+    }
+    assert.ok(guides >= 15, `only ${guides} guides found`);
+  });
+
+  it("reads the same on the site and in llms-full.txt", () => {
+    const component = COMPONENTS.find((c) => c.path === "Guide/WatchingNote.tsx");
+    assert.ok(component);
+    const onSite = component.text
+      .replace(/^.*?<p[^>]*>/, "")
+      .replace(/<\/p>.*$/, "")
+      .replace(/\{' '\}/g, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const inFile = WATCHING_NOTE.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+    assert.equal(onSite, inFile);
+    const link = "/getting-started/dashboard#while-mailprism-is-only-watching";
+    assert.ok(component.text.includes(`to="${link}"`));
+    assert.ok(WATCHING_NOTE.includes(`(${SITE}${link})`));
   });
 });
 

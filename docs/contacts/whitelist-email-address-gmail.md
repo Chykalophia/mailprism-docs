@@ -193,6 +193,8 @@ same company domain is trusted, so trusting one person at a supplier would star
 everyone who writes from that supplier. See
 **[How to prioritize emails in Gmail](../rules/prioritize-emails-gmail.md)**.
 
+<WatchingNote />
+
 ## Which way to use
 
 | | Gmail filter | Not spam | MailPrism Trusted |

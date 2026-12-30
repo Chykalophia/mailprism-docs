@@ -200,6 +200,8 @@ set, its conversation goes to Gmail's Trash. Gmail keeps it there for 30 days be
 deleting it for good. In MailPrism, **Analytics → Rule Logs** lists each one, with
 the rule that moved it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

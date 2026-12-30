@@ -43,6 +43,8 @@ that person gave its maker **Read & Write** or **Full Control** access to the ac
 2. Under **Actions**, add **Send Me a Notification Email**.
 3. Save.
 
+<WatchingNote />
+
 To stop the emails, remove the action or turn the rule off. The footer of every
 notification says so too. Unsubscribing from digest and alert emails doesn't affect
 them.

@@ -112,6 +112,8 @@ A matching email arrives in the other inbox, and it appears under
 **Forwarding Activity** on the Forwarding Rules page, which also shows how
 much of your limit is used.
 
+<WatchingNote />
+
 </DoneWhen>
 
 :::warning Forward responsibly
