@@ -55,9 +55,12 @@ Good to know before you start:
   in Gmail, under its label and in **All Mail**, and a rule's changes can be undone
   from **Analytics → Rule Logs** for 48 hours by default. Two things can send
   mail to Spam instead: the cold pitch recipe if you choose Spam, and Spam
-  Protection, which has its own card in **Settings → Rule Defaults & Safety**.
+  Protection if its card in **Settings → Rule Defaults & Safety** says so. If you connected
+  Gmail to MailPrism before 30 December 2026 and haven't changed that card, it does.
   Gmail clears Spam after 30 days, and you rescue an email there with Gmail's
-  **Not spam**, not with Undo.
+  **Not spam**, not with Undo. What Spam Protection archives is under *MailPrism/Spam*, unless
+  you chose another label. You move it back in Gmail too, and mark its sender **Trusted
+  (Allowlist)** in **Contacts** so that it isn't caught again.
 - **Rules act on new mail.** For mail you already have, each recipe's Gmail filter
   can label it in one go.
 - **Gmail filters for several recipes at once.** The free

@@ -92,15 +92,15 @@ week or two. Once it only ever holds pitches, switch to **Spam** if you like.
   app="/settings/rule-defaults-safety"
   shot="/img/screens/rules/defaults-safety.webp"
   shotAlt="Settings, Rule Defaults and Safety, with the Spam Protection card"
-  hint="Senders you've written to are never caught.">
+  hint="Senders you've written to are never caught this way.">
 
 ## Catch the ones who keep following up
 
 Open **Settings → Rule Defaults & Safety** and find the **Spam Protection** card.
-Turn on **Treat repeat cold outreach as spam**. Once MailPrism has flagged two
-emails from a sender as cold outreach, their later ones get Spam Protection's
-action, for 90 days after the last flag. Senders you've written to, or marked as not spam, are never caught. The
-card also lets you have it archive or only label, instead of moving mail to Spam.
+Turn on **Treat repeat cold outreach as spam**, and click **Save**. Once MailPrism has
+flagged two emails from a sender as cold outreach, their later ones get Spam Protection's
+action, for 90 days after the last flag. Senders you've written to, or marked as not spam, are never caught this way. The
+card also says what happens to caught mail: archive it, only label it, or move it to Spam.
 
 </Step>
 </Steps>
@@ -220,18 +220,19 @@ For the same sender again and again, Gmail's **Block** works. See
 - **This recipe deletes nothing** unless you choose Spam, which Gmail clears after
   30 days. Archived pitches stay in Gmail under their label and in **All Mail**.
   Spam Protection has its own action on its card in **Settings → Rule Defaults &
-  Safety**, and it can send some strangers' mail to Spam whatever you pick here.
-  Check it there.
+  Safety**, whatever you pick here. If you connected Gmail to MailPrism before 30 December
+  2026 and haven't changed it, caught mail goes to Gmail's **Spam**. Check it there.
 - **A client got caught?** The Gmail filter above only adds a label, so that
   email is still in your inbox: remove the label in Gmail. If a MailPrism
   filter or rule archived it, open **Analytics → Rule Logs**, find the email, and click **Undo** (48 hours by default). If Spam
   Protection caught it, it's listed under **Caught in the last 30 days** on its
-  card, and you move it back in Gmail. If it went to Spam,
+  card, and you move it back in Gmail: if it was archived, open it under *MailPrism/Spam*
+  (or the label you chose on the card) and click **Move to Inbox**. If it went to Spam,
   open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
   If **Filter cold emails** sent it there, Rule Logs offers no **Undo + leave
   sender out** for it: to stop it happening again,
   [leave the sender out by hand](../analytics/rule-logs-and-undo.md#leave-a-sender-out-by-hand).
-  If Spam Protection sent it there, mark the sender **Trusted (Allowlist)** in
+  If Spam Protection caught it, mark the sender **Trusted (Allowlist)** in
   **Contacts** instead.
   To stop a MailPrism filter or rule catching them again, click **Undo + leave
   sender out** in **Rule Logs** instead of **Undo** (it sits beside Undo while

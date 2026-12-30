@@ -307,7 +307,7 @@ in your own words, that answers these:
 | "An email didn't land in my inbox." | Search Gmail with `in:anywhere from:name@example.com`, with the sender's address in place of the example, then look it up in **Rule Logs**. See **[Why did an email skip my inbox?](../help/email-skipped-inbox.md)** |
 | "I have a new customer." | Add a condition with their address to the **Customers** rule |
 | "A rule is doing something I don't want." | Switch it off on the **Rules** page. Nothing is deleted |
-| "Can I get it back?" | **Undo** in **Rule Logs**, where the entry offers it, within 48 hours by default. Mail in Spam comes back with Gmail's **Not spam**. If **Spam Protection** caught it (its card is in **Settings → Rule Defaults & Safety**), also mark the sender **Trusted (Allowlist)** in **Contacts** |
+| "Can I get it back?" | **Undo** in **Rule Logs**, where the entry offers it, within 48 hours by default. Mail in Spam comes back with Gmail's **Not spam**, and mail archived under *MailPrism/Spam* with **Move to Inbox**. If **Spam Protection** caught it (its card is in **Settings → Rule Defaults & Safety**), also mark the sender **Trusted (Allowlist)** in **Contacts** |
 | "Who do I ask?" | You. Put your name and how to reach you at the top of the note |
 
 ## Which plan for your client

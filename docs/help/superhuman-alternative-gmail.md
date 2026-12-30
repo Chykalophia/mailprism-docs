@@ -62,7 +62,8 @@ from the moment you connect:
   If your other app also files mail, the two may move the same emails.
   You can switch each filter off under **Rules → Built-in**, and the rule log shows
   what the filters moved.
-- **Spam Protection** moves what it catches to Gmail's Spam. It has its own card,
+- **Spam Protection** archives mail it catches under the label *MailPrism/Spam*, or only labels
+  it or moves it to Gmail's Spam, if your spam settings say so. It has its own card,
   with its catches and its switch, under **Settings → Rule Defaults & Safety**.
 
 See **[What runs from the moment you
