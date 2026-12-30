@@ -100,4 +100,4 @@ in the app without filling your inbox.
 - **[Billing & Plans](./billing.md)** — billing-related notifications and your
   plan.
 - **[Response tracking](../tracking/overview.md)** — the follow-up states
-  behind Response Tracking notifications.
+  behind **Tracking** notifications.

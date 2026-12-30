@@ -89,7 +89,7 @@ Timing controls live in **Settings → Rule Defaults & Safety**: the **Quiet Hou
 card pauses rule processing during a window (mail that arrives then is held until it
 ends; see [Quiet hours](../rules/overview.md#quiet-hours)), and the
 **Execution Settings** card paces MailPrism's scheduled catch-up run, which picks up mail
-that was missed on arrival. New mail doesn't wait for it. (See
+that Gmail's notifications missed. New mail doesn't wait for it. (See
 **[How often rules run](../rules/overview.md#how-often-rules-run)**.)
 
 You can watch everything it does in **Analytics** and the **Rule Logs**, and you can

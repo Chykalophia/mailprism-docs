@@ -123,7 +123,8 @@ number.
 
 There's no "unlimited" setting — `0` isn't accepted.
 
-When an action limit is reached, your rules pause and you get a notification. Email that
+When an action limit is reached, your rules pause and you get a notification, unless you've
+turned those off. Email that
 arrives during the pause stays in your inbox, and your rules don't sort it later. After the
 daily limit, rules start again at midnight UTC. After the hourly limit, they start again as
 the earlier actions get more than an hour old. Actions that can't be undone, such as
