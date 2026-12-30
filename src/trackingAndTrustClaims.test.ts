@@ -198,7 +198,7 @@ test('the pages on connecting say where spam protection puts caught mail', () =>
     'help/faq.md',
     'help/privacy-security.md',
   ]) {
-    assert.match(page(name), /under the label \*MailPrism\/Spam\*/, name);
+    assert.match(page(name), /archives?\b[^.;]*under the label\s+\*MailPrism\/Spam\*/, name);
   }
   assert.match(page('getting-started/connecting-gmail.md'), /before 30 December 2026, your spam settings stay as they were/);
 });

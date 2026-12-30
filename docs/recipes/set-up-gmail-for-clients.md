@@ -221,8 +221,10 @@ disconnect it there first.
 ## Walk through what runs straight away
 
 MailPrism makes three labels in the client's Gmail for reply tracking: *Needs Action*,
-*Awaiting Reply* and *Resolved*. Tell the client to expect them. If they connect more than
-one account, only one gets the labels, normally the first.
+*Awaiting Reply* and *Resolved*. Tell the client to expect them. If a label with one of
+those names already holds mail, MailPrism leaves it alone and makes its own beside it, such as
+*Needs Action (MailPrism)*. If they connect more than one account, only one gets the labels,
+normally the first.
 
 From the moment Gmail is connected, MailPrism's built-in filters label and
 archive newsletters, promotions and social notifications (*Newsletters*,

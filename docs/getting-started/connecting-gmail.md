@@ -95,7 +95,8 @@ A run that sent or forwarded an email, moved it to Trash or Spam, or unsubscribe
 can't be undone from the Rule Logs, and its other changes stay too. For mail in Spam, open
 Gmail's **Spam** folder and mark it **Not spam**. Spam protection's catches aren't in the
 Rule Logs. If one was archived, open it under *MailPrism/Spam* in Gmail and click **Move to
-Inbox**.
+Inbox**. To keep that sender's next emails from being caught, mark them **Trusted (Allowlist)** in
+**Contacts**.
 :::
 
 :::note Calendar (optional, separate)
