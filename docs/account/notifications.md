@@ -71,17 +71,13 @@ The categories are:
 
 | Category | Covers |
 |----------|--------|
-| **Rule Execution** | When your rules run on emails. |
-| **Response Tracking** | Changes to conversation follow-up states. |
-| **AI Insights** | AI suggestions and observations. |
-| **System** | General system messages. |
-| **System Alerts** | Important system-level alerts. |
-| **Billing** | Plan, payment, and invoice events. |
-| **Security** | Sign-in and account security events. |
-| **New Features** | Newly shipped features. |
-| **Product Updates** | Product news and changes. |
-| **Digest** | Digest-related messages. |
-| **Label Conflicts** | When synced labels clash across accounts. |
+| **Rule problems and AI replies** | A rule that couldn't finish, rules paused at your action limit, older mail left unsorted after an upgrade, and replies or drafts the AI sent or wrote for you later. |
+| **AI decisions to double-check** | When a rule's AI marks an email important or moves one to Trash. |
+| **Tracking** | A tracked email that was resolved for you because it was deleted or archived. |
+| **Suspicious senders** | An email skipped because its sender's domain failed the legitimacy check. |
+| **Label conflicts** | Rules turned off because their labels conflict with each other. |
+| **Connection problems** | A Gmail account that needs reconnecting. |
+| **Billing** | Changes to who pays for a workspace. |
 
 :::tip Turn off email, keep in-app
 Set a category's **Email** toggle off but leave **In-app** on to keep seeing it

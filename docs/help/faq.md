@@ -132,7 +132,8 @@ Rules run in **priority order** — the **lowest priority number runs first**. T
 ### Why didn't my rule run?
 
 The usual reasons: the rule is **disabled**, the **conditions don't match**, **AI is
-off** for an AI condition, you're inside **quiet hours**, or you've hit a **plan limit**.
+off** for an AI condition, you're inside **quiet hours**, your rules paused at an **action
+limit**, or you've hit a **plan limit**.
 The fastest way to debug is the built-in **Test** tool and the **Rule Logs**. See
 **[Troubleshooting → A rule isn't firing](./troubleshooting.md#a-rule-isnt-firing)**.
 

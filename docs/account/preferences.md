@@ -92,9 +92,8 @@ being processed. The window uses your timezone from [Date & Time](#date--time).
 | Setting | What it controls |
 |---------|------------------|
 | **Catch-up frequency** | **Every scheduled run (as often as your plan allows)**, **Scheduled catch-up at most once per hour**, or **Scheduled catch-up at most once per day** — paces MailPrism's scheduled catch-up run |
-| **Batch size** | Maximum emails processed per scheduled run (the rest process next time) |
-| **Cooldown** | Minimum minutes between processing runs |
-| **Max executions per hour** | A rate limit to prevent runaway processing |
+| **Cooldown** | The least time, in minutes, between two catch-up runs |
+| **Max catch-up runs per hour** | The most scheduled catch-up runs in an hour. New mail doesn't count toward it |
 
 :::note Catch-up frequency doesn't hold back new mail
 New mail is processed as it arrives, whatever **Catch-up frequency** says (outside
@@ -106,28 +105,35 @@ quiet hours, which hold it until they end). See
 
 ## Safety
 
-Under **Settings → Rule Defaults & Safety**, set the guardrails around automation. We recommend
-keeping confirmations and bulk approval on, especially while you're building new
-rules.
+Under **Settings → Rule Defaults & Safety**, set the guardrails around automation.
+While you're building new rules, **Dry run mode** on the same page lets you see what they
+would do before they change anything. See **[Preferences & tuning](../ai/preferences-tuning.md)**.
 
 ### Execution limits
 
-- **Max emails per execution** — cap per rule run (recommended: 50).
-- **Daily action limit** — total actions across all rules per day, from **1** to
-  **10,000**.
-- **Hourly action limit** — actions per hour, from **1** to **1,000**.
+- **Max emails per execution** — the most emails you can run a rule on at once by hand
+  (recommended: 50). If you pick more, the run doesn't start. It doesn't affect new mail.
+- **Daily action limit** — how many actions all rules in the workspace may take in a day,
+  from **1** to **10,000**. Days start at midnight UTC.
+- **Hourly action limit** — the same for any 60 minutes, from **1** to **1,000**.
+
+Actions are counted, not emails: labeling and archiving one email is two. The page shows
+the usual limit for your plan. It applies until a workspace owner or admin sets another
+number.
 
 There's no "unlimited" setting — `0` isn't accepted.
 
-If a rule matches more emails than a limit allows, it processes them in batches over
-time.
+When an action limit is reached, your rules pause and you get a notification. Email that
+arrives during the pause stays in your inbox, and your rules don't sort it later. After the
+daily limit, rules start again at midnight UTC. After the hourly limit, they start again as
+the earlier actions get more than an hour old. Actions that can't be undone, such as
+trashing or forwarding, can pause sooner. The page shows when.
 
 ### Confirmations
 
-- **Confirm critical actions** — ask before archive, delete, or label operations.
-  (Recommended.)
-- **Require approval for bulk actions** — manual approval when a rule affects 10 or
-  more emails at once. (Recommended.)
+- **Confirm critical actions** and **Require approval for bulk actions** — these two
+  switches don't do anything yet. Your rules run without asking you first, whichever way
+  they're set. To watch a rule before it acts, use **Dry run mode**.
 - **Prevent duplicate actions** — block the same action on the same email within 24
   hours. **Apply Label** and **Remove Label** are never blocked, so rules can chain
   off each other's labels.

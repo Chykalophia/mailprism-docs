@@ -52,6 +52,7 @@ newest first. Filter by category with the chips at the top, or tick
 | Category | Example you might see | Why it was sent |
 |----------|----------------------|-----------------|
 | **Rules** | *Rule "Receipts → Finance" failed* | A rule hit an error on an email |
+| **Rules** | *Your rules paused at the daily action limit* | Your rules took as many actions as the limit allows |
 | **Rules** | *Paused rules that kept changing one email's labels* | Two rules kept undoing each other on one conversation |
 | **AI Insights** | *"Block cold outreach" moved an email to Trash* | An AI-driven rule trashed, starred, or marked an email important |
 | **Response Tracking** | *Tracked email auto-resolved* | A tracked email was deleted or archived, and your settings resolve it |

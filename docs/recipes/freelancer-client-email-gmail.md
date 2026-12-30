@@ -326,8 +326,8 @@ chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders]
   default. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
 - **Free covers 500 emails a month.** When the month's allowance runs out,
-  MailPrism stops processing new mail until the next month starts. Your mail
-  still arrives in Gmail as usual. A busy inbox fits better on Personal or Pro.
+  MailPrism stops processing new mail until the next month starts or you upgrade.
+  Your mail still arrives in Gmail as usual. A busy inbox fits better on Personal or Pro.
 
 ## Related guides
 

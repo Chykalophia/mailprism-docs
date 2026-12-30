@@ -87,15 +87,15 @@ moments of an email arriving.
 
 Timing controls live in **Settings → Rule Defaults & Safety**: the **Quiet Hours**
 card pauses rule processing during a window (mail that arrives then is held until it
-ends; see [Quiet hours](../rules/overview.md#quiet-hours)), and the **Execution Settings** card's batch size, cooldown, and rate limits keep
-big runs in check. (The **Catch-up frequency** option there only paces MailPrism's
-scheduled catch-up run — see
+ends; see [Quiet hours](../rules/overview.md#quiet-hours)), and the
+**Execution Settings** card paces MailPrism's scheduled catch-up run, which picks up mail
+that was missed on arrival. New mail doesn't wait for it. (See
 **[How often rules run](../rules/overview.md#how-often-rules-run)**.)
 
 You can watch everything it does in **Analytics** and the **Rule Logs**, and you can
 pause or change any rule at any time.
 
-→ Fine-tune timing, quiet hours, and batch size: **[How rules work](../rules/overview.md)**
+→ Fine-tune timing and quiet hours: **[How rules work](../rules/overview.md)**
 
 ## Where to go next
 
