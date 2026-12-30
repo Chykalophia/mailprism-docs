@@ -50,6 +50,8 @@ It works exactly like any rule — you just pick an AI field as the condition:
 3. Add your actions.
 4. Save and enable.
 
+<WatchingNote />
+
 ## Examples worth copying
 
 **Surface urgent mail**

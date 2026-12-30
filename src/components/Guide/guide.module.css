@@ -61,6 +61,23 @@
 .cardBody p, .cardBody li { font-size: inherit !important; line-height: var(--mp-read-leading); }
 .cardBody ul { margin-bottom: 0.6rem; }
 
+/* The line for people who still have "Watch first" on */
+.watchingNote {
+  margin: 1.25rem 0 !important;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--mp-border);
+  border-radius: var(--mp-radius);
+  background: var(--mp-surface);
+}
+.cardBody .watchingNote {
+  margin: 0.8rem 0 0.4rem !important;
+  padding: 0.7rem 0 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--mp-done) 30%, var(--mp-border));
+  border-radius: 0;
+  background: none;
+}
+
 /* ---------- Switcher ---------- */
 .guide { margin: 2rem 0 1rem; }
 .switcher {

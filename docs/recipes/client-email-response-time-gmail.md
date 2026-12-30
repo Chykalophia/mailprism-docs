@@ -333,6 +333,8 @@ Action**, it leaves the list as soon as you reply, and **Reopen on reply** is
 on. After a week,
 **Response Analytics** shows your average reply time.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

@@ -215,6 +215,8 @@ instead, and the button says so. A preview never runs the actions. See
 The next email from any address on your list gets the actions. In MailPrism,
 **Analytics → Rule Logs** lists it, with the rule and why it matched.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

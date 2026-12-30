@@ -198,6 +198,8 @@ The next matching email gets your reply: a draft waiting in its Gmail thread, or
 sent reply in the thread. In MailPrism, **Analytics → Rule Logs** lists the email,
 with the rule that answered it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

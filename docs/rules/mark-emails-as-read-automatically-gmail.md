@@ -256,6 +256,8 @@ after the delay you set). Gmail's unread count no longer goes up for it. In
 MailPrism, **Analytics → Rule Logs** lists each one, with the rule that marked
 it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

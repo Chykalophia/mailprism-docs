@@ -10,6 +10,8 @@ When a rule's conditions match, it runs its **actions** — in order, top to bot
 A single rule can run several actions together (for example: *apply a label*, then
 *archive*, then *notify me*).
 
+<WatchingNote />
+
 This page is the complete list of actions and the **options** you can set on each
 action in the rule builder (a **delay** and **cancel if replied**, on actions that can
 be scheduled).

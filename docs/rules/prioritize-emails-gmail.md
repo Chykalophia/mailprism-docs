@@ -232,6 +232,8 @@ end). With the matching Gmail inbox type (**Important first** for the marker,
 **Starred first** for the star), it sits at the top. In MailPrism, **Analytics → Rule Logs** lists each one, with the rule that
 caught it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

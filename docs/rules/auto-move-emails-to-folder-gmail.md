@@ -209,6 +209,8 @@ emails it would have moved. A preview never runs the actions, so nothing moves. 
 The next matching email skips your inbox and shows up under its label in Gmail.
 In MailPrism, **Analytics → Rule Logs** lists it, with the rule that moved it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

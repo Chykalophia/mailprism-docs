@@ -83,4 +83,6 @@ Open each imported rule, check it with **[Testing rules](./testing.md)**, then t
 on.
 :::
 
+<WatchingNote />
+
 → Next: **[Rule Library](./library.md)** · **[Best practices](./best-practices.md)**

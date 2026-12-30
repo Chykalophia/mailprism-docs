@@ -7,6 +7,7 @@ import {
   SECTIONS,
   SITE,
   SUMMARY,
+  WATCHING_NOTE,
   llmsFullTxt,
   llmsTxt,
   namedIds,
@@ -98,6 +99,11 @@ test('llms-full.txt holds the key pages as plain Markdown, with full links', () 
   assert.ok(full.includes('[Join the free waitlist](https://mailprism.ai/?utm_source=docs-llms&utm_medium=guide#signup)'));
   // The facts page's answers come through as text.
   assert.ok(full.includes('MailPrism works with Gmail and Google Workspace accounts only.'));
+});
+
+test('the note for people who still only watch comes through as text', () => {
+  const text = plainMarkdown('Save the rule.\n\n<WatchingNote />\n\n</DoneWhen>\n', 'docs/rules/x.md', new Map());
+  assert.equal(text, `Save the rule.\n\n${WATCHING_NOTE}`);
 });
 
 test('AI replies are drafts you edit, or sent by a rule you set up: never "always edited first"', () => {

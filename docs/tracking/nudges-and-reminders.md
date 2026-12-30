@@ -62,6 +62,8 @@ action. **Start Nudge Flow** starts nothing while the conversation has follow-up
 same person running or paused, and **Start Reminder Flow** starts nothing while it has
 reminders running or paused. One email never has both at once.
 
+<WatchingNote />
+
 **Start Nudge Flow** works on emails you sent. It skips an email that already had all the
 follow-ups of the same flow template (or of any template, if the rule doesn't name one). It
 also skips one that was already more than a day old when it reached MailPrism, unless you

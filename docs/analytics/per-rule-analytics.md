@@ -7,12 +7,12 @@ description: Drill into a single rule — its stats, trends, hourly pattern, and
 # Per-rule analytics
 
 The main **[Analytics](../analytics.md)** page shows the big picture. To dig into one
-rule, open its **analytics page** — from the Top performing rules table (click the
+rule, open its **analytics page** — from the **Busiest Rules** table (click the
 arrow on a row) or from the rule itself.
 
 <Screenshot
   src="/img/screens/rules/analytics.webp"
-  alt="Analytics for one rule: stats, action distribution and activity over time"
+  alt="Analytics for one rule: matches, checks, its actions and activity over time"
 />
 
 This view is all about a single rule: how often it runs, when it runs, what it does,
@@ -40,29 +40,30 @@ Three numbers summarize the rule's activity in the selected range:
 
 | Stat | What it means |
 |------|----------------|
-| **Executions** | How many times the rule **matched and ran**. |
-| **Evaluations** | How many emails were **checked** against the rule. |
-| **Not Matched** | How many of those did **not** match. |
+| **Matches** | How many emails the rule matched. |
+| **Checks** | How many emails were checked against the rule. |
+| **Not Matched** | How many of those did **not** match, so the rule left them alone. |
 
-## Action distribution
+## The rule's actions
 
-A breakdown of the action types this rule has carried out, each with a count and a
-percentage bar — so you can confirm it's doing what you expect (for example,
-*labeling* far more often than *forwarding*).
+A breakdown of the rule's action types, each with a count and a percentage bar — so
+you can confirm it's doing what you expect (for example,
+*labeling* far more often than *forwarding*). The line under its title says which
+actions it counts.
 
 ## Activity over time
 
-A line chart of the rule's **daily executions** across the range, so you can spot
+A line chart of the rule's **matches per day** across the range, so you can spot
 when it's busy and when it goes quiet.
 
 ## Hourly activity pattern
 
-A 24-hour heatmap showing **when** this rule typically matches emails — darker cells
+A 24-hour heatmap showing **when** this rule checks emails — darker cells
 mean more activity in that hour. This only appears once there's hourly data to show.
 
-## Execution history
+## Checked emails
 
-A list of the most recent emails this rule processed, split into two tabs:
+A list of the most recent emails this rule checked, split into two tabs:
 
 - **Matched** — emails the rule applied to, with the number of actions taken.
 - **Not Matched** — emails that were checked but didn't match.
@@ -92,7 +93,8 @@ actions were applied — handy for backfilling an email the rule missed.
 
 :::note Execute respects your rule's actions
 Execute runs the rule's real actions on that email (the same ones it would run
-automatically). If it doesn't match, nothing changes — use **Test Why** to see why.
+automatically). If it doesn't match, nothing changes — use **Test Why** to see why. While
+**MailPrism is only watching**, Execute just lists what the rule would do.
 :::
 
 ---

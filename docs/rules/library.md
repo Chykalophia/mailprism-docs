@@ -61,6 +61,8 @@ keyword), then **enable** it when you're ready. Customizing an installed templat
 never affects the original — you can always come back for a fresh copy.
 :::
 
+<WatchingNote />
+
 Once installed, the card shows **Edit Rule**, which opens the rule so you can fine-tune
 it like any rule you built yourself.
 

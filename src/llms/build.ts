@@ -16,6 +16,9 @@ export const SITE = 'https://docs.mailprism.ai';
 export const WAITLIST_URL = 'https://mailprism.ai/?utm_source=docs-llms&utm_medium=guide#signup';
 export const PRICING_URL = 'https://mailprism.ai/pricing?utm_source=docs-llms&utm_medium=guide';
 
+/** The words of <WatchingNote /> (src/components/Guide/WatchingNote.tsx), as Markdown. */
+export const WATCHING_NOTE = `**New to MailPrism?** If the dashboard says [MailPrism is only watching](${SITE}/getting-started/dashboard#while-mailprism-is-only-watching), press **Start sorting** there first. Until then, your rules only list what they would do.`;
+
 export interface DocInfo {
   /** The doc id, e.g. "account/plans". */
   id: string;
@@ -200,6 +203,10 @@ export function plainMarkdown(source: string, sourcePath: string, bySource: Map<
     // The waitlist box: its link, as text.
     if (/^<JoinWaitlist\b/.test(trimmed)) {
       out.push(`[Join the free waitlist](${WAITLIST_URL})`);
+      continue;
+    }
+    if (/^<WatchingNote\b/.test(trimmed)) {
+      out.push(WATCHING_NOTE);
       continue;
     }
     // A component on lines of its own: <Intro>, </Step>, <Screenshot />, or a

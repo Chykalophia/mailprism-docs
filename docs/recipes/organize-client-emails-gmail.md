@@ -195,6 +195,8 @@ Gmail, click **Clients** in the left sidebar to see all client mail, or
 **Clients/Acme** for one client. In MailPrism, **Analytics → Rule Logs** lists
 each one, with the rule that labelled it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />

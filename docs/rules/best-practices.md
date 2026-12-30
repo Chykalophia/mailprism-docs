@@ -85,6 +85,8 @@ After enabling a rule, glance at **Analytics** and the **Rule Logs** to confirm 
 matching the right mail. If it's catching too much or too little, tighten or loosen
 its conditions. See **[Analytics](../analytics.md)**.
 
+<WatchingNote />
+
 ## Disable instead of delete (at first)
 
 If a rule misbehaves, **turn it off** rather than deleting it. You keep the setup and

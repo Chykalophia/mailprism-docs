@@ -213,6 +213,8 @@ Reply**, and when the client writes back, it returns to **Needs Action**. On a
 plan with AI, the rule still puts the client's reply back on **Needs Action**,
 a quick "thanks!" too, apart from the few AI sorts itself (see below).
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />
@@ -255,7 +257,8 @@ How much MailPrism decides for you depends on your plan:
   you're only CC'd on, where the client expects a reply from someone else, can
   go to **Awaiting Reply**. AI also adds mail that needs you from people you've
   written to before, even if no rule names them. A first email from someone new, like a
-  lead, usually isn't added by itself: add it with **Track**, or make a rule for such mail. See
+  lead, usually isn't added by itself: add it with **Track**, or make a rule
+  with **Track Response Needed** for such mail. See
   **[Tracking modes](../tracking/modes.md)**.
 
 Something that isn't from a client still needs an answer? Track it by hand

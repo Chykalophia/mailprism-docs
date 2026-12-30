@@ -124,6 +124,7 @@ function analytics(url) {
     rule: { id: r.id, name: r.name, description: r.description, enabled: r.enabled, priority: r.priority },
     dateRange: "30d",
     stats: { totalExecutions: 1012, totalEvaluations: 4386, notMatched: 3374, successRate: 23.1 },
+    actionsDoneOnly: true,
     actionDistribution: r.actions.map((x, i) => ({ type: x.type, count: 1012 - i * 3 })),
     timeSeries: series,
     hourlyPattern: Array.from({ length: 24 }, (_, h) => {

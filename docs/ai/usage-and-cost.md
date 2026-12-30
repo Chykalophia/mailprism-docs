@@ -25,7 +25,7 @@ The AI Usage card shows:
 | **Operations** | How many AI operations ran (each analysis, summary, or generation). |
 | **Total Cost** | The total estimated spend for those operations. |
 | **Tokens Used** | The total tokens consumed across all operations. |
-| **BYOK share** | The percentage of operations that ran on **your own keys** (shown when you've used BYOK). |
+| **Using Your Own Keys** | The percentage of operations that ran on **your own keys** (shown when you've used BYOK). |
 | **Provider Distribution** | The split of operations by provider, as a percentage each. |
 
 :::info BYOK indicator
@@ -43,7 +43,7 @@ key has handled, alongside its status and when it was last tested.
 
 The Analytics page can export your data to **CSV** from the **More → Export Data**
 menu. The export includes an AI usage section with total operations, total tokens,
-total cost, and BYOK share for the selected time range.
+total cost, and BYOK usage for the selected time range.
 
 ## Why a cost might read as zero
 

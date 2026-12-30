@@ -11,7 +11,7 @@ weight. It also doubles as your audit trail, alongside the **Rule Logs**.
 
 <Screenshot
   src="/img/screens/analytics/overview.webp"
-  alt="The Analytics page: right-now counts, 7, 30 and 90 day ranges, totals, execution breakdown and action distribution"
+  alt="The Analytics page: right-now counts, 7, 30 and 90 day ranges, totals, rule checks and actions by type"
 />
 
 :::tip Two sides of the same coin
@@ -40,8 +40,7 @@ Pick a time range for the rest of the page:
 - **30 Days** (the default)
 - **90 Days**
 
-Several numbers also show a **trend** — how the current period compares to the one
-before it (for example, executions this period vs. the previous period).
+**Rule Checks** also shows a **trend**: how the period compares to the one before it.
 
 ## Overview
 
@@ -50,45 +49,45 @@ Four headline numbers for that time:
 | Metric | What it tells you |
 |--------|--------------------|
 | **Total Rules** | How many rules you have, with a note of how many are **active**. |
-| **Rules Executed** | How many times rules ran in the period, with a trend. |
-| **Success Rate** | The share of executions that **matched** out of the total evaluated. |
+| **Rule Checks** | How many times a rule was checked against an email in the period, matched or not, with a trend. |
+| **Match Rate** | The share of those checks that matched. |
 | **Emails Processed** | How many emails MailPrism handled in the period. |
 
-## Execution breakdown
+## Rule Checks
 
-A clear split of what happened across every time a rule was evaluated:
+Each email that arrives is checked against your active rules, in order of
+priority, until one with **Stop processing** matches. This card splits those checks:
 
-- **Matched** — the conditions were met (the rule applied).
-- **Not matched** — the rule was evaluated but didn't apply.
+- **Matched** — the email met the rule's conditions.
+- **Not Matched** — it didn't, so the rule left it alone.
 
-Each is shown as a count, a percentage of the total, and a bar — plus the **total
-executions** for the period.
+Each is shown as a count, a percentage and a bar, with the **Total Checks** for
+the period below.
 
-:::note Why the two may not add up to 100%
-Executions that were **skipped** or **failed** count toward the total but are neither
-matched nor not matched, so the two percentages can total less than 100%.
+:::note A low match rate is normal
+Most rules are written for a few emails, so most checks don't match.
 :::
 
-## Top performing rules
+## Busiest Rules
 
-A table of your busiest rules, sorted by how often they ran:
+A table of up to five of your busiest rules:
 
 | Column | Meaning |
 |--------|---------|
 | **Rule Name** | The rule. |
-| **Executions** | How many times it ran in the period. |
-| **Success Rate** | The share that matched, shown as a bar (green / amber / red). |
-| **Actions** | How many actions it carried out. |
+| **Matches** | How many times an email matched it in the period. |
+| **Checks** | How many times it was checked against an email. |
+| **Match Rate** | The share of its checks that matched. |
+| **Actions** | The last column counts the rule's actions, like a label added. |
 
-Click the arrow on any row to open that rule's own
+On a phone, the table leaves out **Checks** and **Match Rate**. Click the arrow on
+any row to open that rule's own
 **[per-rule analytics](./analytics/per-rule-analytics.md)** for a closer look.
 
-## Action distribution
+## Actions by type
 
-A breakdown of *which actions* your rules took most — labels applied, archived,
-forwarded, AI drafts created, auto-replies sent, tracking labels, marked read,
-starred, nudges, and so on. Each shows a count and a bar, so you can see
-where the automation is actually happening.
+Next to the table, a card counts your rules' actions by type, up to six, such as
+labels applied, archived, forwarded or AI drafts. The line under its title says which actions it counts.
 
 ## AI usage
 
@@ -99,10 +98,10 @@ If your rules use AI features, this section keeps spending transparent:
 | **Operations** | Total AI operations in the period. |
 | **Total Cost** | The estimated cost of those operations. |
 | **Tokens Used** | Total tokens consumed. |
-| **BYOK** | The share of operations that ran on **your own** API keys. |
-| **Provider distribution** | The split between providers (for example, OpenAI vs. Anthropic). |
+| **Using Your Own Keys** | The share of operations that ran on **your own** API keys. |
+| **Provider Distribution** | The split between providers (for example, OpenAI vs. Anthropic). |
 
-The **BYOK** badge only appears once some operations run on your own keys. See
+**Using Your Own Keys** only appears once some operations run on your own keys. See
 **[Bring your own key (BYOK)](./ai/byok.md)** for how to bring your own keys.
 
 ## Export & refresh
@@ -110,8 +109,8 @@ The **BYOK** badge only appears once some operations run on your own keys. See
 Open the **More** menu (top right) for two options:
 
 - **Refresh** — pull the latest numbers.
-- **Export Data** — download a CSV that includes the overview, top rules, action
-  distribution, AI usage, and a day-by-day breakdown for the selected range.
+- **Export Data** — download a CSV that includes the overview, busiest rules, actions,
+  AI usage, and a day-by-day breakdown for the selected range.
 
 ## Rule Logs
 

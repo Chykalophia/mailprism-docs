@@ -69,7 +69,7 @@ some needs a home, and some needs to get out of the way:
 | **Hiring**: your hiring tool, recruiters | Label it | A fourth rule, on a paid plan |
 | **Vendors and tools**: receipts, renewals, notices | File it under one label | **[Receipts and invoices](./organize-receipts-invoices-gmail.md)**, **[Notifications from tools](./gmail-rules-for-freelancers.md#notifications-from-tools)** |
 | **Cold pitches** | Move it out of the inbox, or flag it | **[Cold sales emails](./filter-cold-sales-emails-gmail.md)** |
-| **Newsletters and promotions** | Already handled | The built-in filters, on every plan |
+| **Newsletters and promotions** | Nothing to set up | The built-in filters, on every plan |
 
 If you're new, MailPrism only watches at first, and changes nothing in your Gmail until you
 press **Start sorting**. From then on, its built-in filters label and
@@ -248,6 +248,8 @@ it shows in **Replies** under **Needs Action**; when you answer it, it moves to
 **Awaiting Reply**, and when they write back, it returns to **Needs Action**.
 On a plan with AI, the rule still puts their reply back on **Needs Action**,
 a quick "thanks!" too, apart from the few AI sorts itself (see below).
+
+<WatchingNote />
 
 </DoneWhen>
 

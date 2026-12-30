@@ -155,6 +155,11 @@ code** for a new one. Rules can forward only to verified addresses.
 
 ## Add the label to the emails
 
+If the dashboard says
+**[MailPrism is only watching](../getting-started/dashboard.md#while-mailprism-is-only-watching)**,
+press **Start sorting** there first. A label you add while it only watches
+forwards nothing.
+
 A ticked conversation is every email in it: with Gmail's conversation view on,
 the label goes on each one, and MailPrism forwards each one. Check what's in a
 thread before you label it, because a forward can't be called back.

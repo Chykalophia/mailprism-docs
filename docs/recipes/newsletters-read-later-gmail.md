@@ -183,6 +183,8 @@ The next issue of each newsletter skips your inbox and shows up, unread, under
 **Read Later** in Gmail's left sidebar. In MailPrism, **Analytics → Rule Logs**
 lists each one, with the rule that moved it.
 
+<WatchingNote />
+
 </DoneWhen>
 
 <JoinWaitlist />
