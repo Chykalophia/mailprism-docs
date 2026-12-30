@@ -217,10 +217,19 @@
   transition: all 260ms var(--mp-ease);
   pointer-events: none;
 }
+/* Covers the picture. The space before the bubble gives way when the bubble wouldn't fit,
+   so its text is never cut off at the edge. */
+.caption { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; align-items: flex-start; pointer-events: none; }
+.captionBelow { flex-direction: column; }
+.caption::before { content: ''; flex: 0 1 calc(var(--spot-y) + 8px); }
 .bubble {
-  position: absolute;
+  --bubble-min: 11rem;
+  flex: none;
   max-width: 40%;
-  min-width: 11rem;
+  min-width: var(--bubble-min);
+  margin: 6px;
+  margin-left: min(var(--spot-x), 100% - var(--bubble-min) - 6px);
+  pointer-events: auto;
   padding: 0.6rem 0.8rem;
   border-radius: var(--mp-radius);
   background: var(--mp-text);
