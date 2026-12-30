@@ -48,7 +48,7 @@ page in MailPrism, in a new tab.
 | **AI Categories** <span class="mp-pill mp-pill--violet">Beta</span> <OpenInApp to="/settings/ai-categories">Open</OpenInApp> | Your own email categories and how well they're working | [Custom Categories](../ai/custom-categories.md) |
 | **Auto-Responder** <OpenInApp to="/settings/auto-responder">Open</OpenInApp> | Vacation and after-hours replies | [Auto-Responders](../tracking/auto-responders.md) |
 | **Forwarding Rules** <OpenInApp to="/settings/forwarding">Open</OpenInApp> | Verified forwarding addresses and forwarding limits | [Forward to another address](../integrations/forwarding.md) |
-| **ClickUp Routing** <OpenInApp to="/settings/clickup-routing">Open</OpenInApp> | Sender-to-channel mappings for ClickUp. They do nothing without a rule that posts to ClickUp, and you can't make one | [ClickUp](../integrations/clickup-routing.md) |
+| **ClickUp Routing** <OpenInApp to="/settings/clickup-routing">Open</OpenInApp> | Sender-to-channel mappings for ClickUp. In the menu only if you've connected a ClickUp workspace. They do nothing without a rule that posts to ClickUp, and you can't make one | [ClickUp](../integrations/clickup-routing.md) |
 | **Gmail Accounts** <OpenInApp to="/settings/gmail">Open</OpenInApp> | Connected accounts, sync, labels, processing delay | [Managing Your Gmail Connection](./gmail-connection.md) |
 | **Calendar** <OpenInApp to="/settings/calendar">Open</OpenInApp> | Google Calendar access for availability in replies | [Google Calendar](../integrations/calendar.md) |
 | **Contacts** <OpenInApp to="/settings/contacts">Open</OpenInApp> | Which senders become contacts, contact categories | [Contacts Overview](../contacts/overview.md) |
@@ -74,7 +74,7 @@ page in MailPrism, in a new tab.
 | Page | What it controls | Docs |
 |------|------------------|------|
 | **Billing** <OpenInApp to="/settings/billing">Open</OpenInApp> | Your plan, usage, payment method, gift codes | [Billing & Plans](./billing.md) |
-| **Integrations** <OpenInApp to="/settings/integrations">Open</OpenInApp> | AI keys (BYOK), ClickUp, Zapier, chat destinations and webhooks (coming soon) | [Integrations overview](../integrations/overview.md) |
+| **Integrations** <OpenInApp to="/settings/integrations">Open</OpenInApp> | AI keys (BYOK), Zapier, chat destinations and webhooks (coming soon) | [Integrations overview](../integrations/overview.md) |
 | **Privacy** <OpenInApp to="/settings/privacy">Open</OpenInApp> | Pattern learning, AI consent, classification feedback, your data | [Privacy & Data](./privacy-and-data.md) |
 
 ## Help & Learning
@@ -82,7 +82,7 @@ page in MailPrism, in a new tab.
 | Page | What it controls | Docs |
 |------|------------------|------|
 | **Learning Center** <OpenInApp to="/settings/learning-center">Open</OpenInApp> | Step-by-step tutorials inside the app | — |
-| **Settings Lab** <span class="mp-pill mp-pill--violet">Beta</span> <OpenInApp to="/settings/lab">Open</OpenInApp> | Experimental features you can try early | — |
+| **Settings Lab** <span class="mp-pill mp-pill--violet">Beta</span> <OpenInApp to="/settings/lab">Open</OpenInApp> | Experimental features you can try early. In the menu only when there is one for your account | — |
 
 <Screenshot
   src="/img/screens/account/learning-center.webp"

@@ -1,7 +1,7 @@
 ---
 title: ClickUp and MailPrism
 sidebar_label: ClickUp
-description: You can't make a MailPrism rule that posts email to ClickUp. What the ClickUp pages in Settings do, and how to disconnect a ClickUp workspace.
+description: You can't make a MailPrism rule that posts email to ClickUp. If you connected a ClickUp workspace earlier, here is how to disconnect it.
 glance:
   where: [Settings, Integrations, ClickUp]
   app: /settings/integrations/clickup
@@ -12,16 +12,17 @@ glance:
 
 **You can't make a MailPrism rule that posts email to ClickUp.** The rule builder
 has no ClickUp option: **Forward Email** offers only your
-[verified forwarding addresses](./forwarding.md). There's no reason to connect
-ClickUp to MailPrism.
+[verified forwarding addresses](./forwarding.md). If you've never connected
+ClickUp, you can't connect it now.
 
 ## What you'll see in Settings
 
-Two ClickUp pages are still in the app. Some of their text says that rules can
-forward to ClickUp, but you can't make one that does:
+If no ClickUp workspace is connected, Settings doesn't show ClickUp. If one is, you'll
+see two pages. Some of their text says that rules can forward to ClickUp, but you can't
+make one that does:
 
-- **Settings → Integrations → ClickUp** connects a ClickUp workspace. Connecting
-  one doesn't add a ClickUp option to your rules.
+- **Settings → Integrations → ClickUp** lists the workspaces you've connected, and
+  lets you disconnect them.
 - **Settings → ClickUp Routing** matches senders and domains to ClickUp channels.
   With no rule that posts to ClickUp, these mappings do nothing.
 
@@ -34,7 +35,8 @@ If you've already connected a workspace, you can remove it:
 3. Click **Disconnect** again to confirm.
 
 MailPrism can't post to that workspace after that. If you connected more than
-one, repeat this for each.
+one, repeat this for each. Once your last workspace is disconnected, you can't
+connect it again by yourself.
 
 ## Related
 

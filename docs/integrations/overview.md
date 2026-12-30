@@ -42,7 +42,8 @@ your event details — and the data is used on demand, not stored.
 
 If you'd rather run AI features through your own provider account, you can connect an
 **OpenAI** or **Anthropic** key. This is part of MailPrism's **Bring Your Own Key**
-(BYOK) feature, so it's documented alongside the rest of AI setup.
+(BYOK) feature, on the **Team** and **Enterprise** plans, so it's documented alongside
+the rest of AI setup.
 
 → **[Connect a provider key (BYOK)](../ai/byok.md)** · **[About AI provider keys](./ai-providers.md)**
 
@@ -52,8 +53,9 @@ If you'd rather run AI features through your own provider account, you can conne
 
 Slack, Discord, Microsoft Teams, Google Chat and webhooks aren't available yet, on
 any plan. They'll all work the same way: you add a **destination** (a channel's
-incoming-webhook URL, or your own endpoint), then point a rule at it. Until then, each
-page says **Not switched on for your account yet**.
+incoming-webhook URL, or your own endpoint), then point a rule at it. Until then, the
+Integrations list says **Not available on your account yet**, and each page says **Not
+switched on for your account yet**.
 
 Zapier, Make and n8n will connect through a webhook too. Until then, the **Zapier** page
 in the app shows how a rule can start a Zap by forwarding email to it.
@@ -70,25 +72,24 @@ the **Integrations** page in the app.
 
 ## ClickUp
 
-You can't make a rule that posts email to ClickUp, so there's no reason to connect it.
-The app still has two ClickUp pages in Settings. If you've connected a workspace, you
-can disconnect it there.
+You can't make a rule that posts email to ClickUp. If you've never connected ClickUp, you
+can't connect it now. If you connected a workspace earlier, you can still disconnect it.
 
-→ **[What the ClickUp pages do, and how to disconnect](./clickup-routing.md)**
+→ **[How to disconnect ClickUp](./clickup-routing.md)**
 
 ## Where to find integrations
 
 - **Google Calendar** lives under **Settings → Calendar**.
-- **ClickUp** connections live under **Settings → Integrations → ClickUp**; routing
-  lives under **Settings → ClickUp Routing**.
+- **ClickUp** is in Settings only while a workspace is connected: under **Settings →
+  Integrations → ClickUp** and **Settings → ClickUp Routing**.
 - **OpenAI** and **Anthropic** keys live under **Settings → Integrations**.
 - **Slack**, **Discord**, **Microsoft Teams**, **Google Chat**, **Webhooks** and
   **Zapier** each have a page under **Settings → Integrations**.
 
 <Screenshot
   src="/img/screens/integrations/overview.webp"
-  alt="Settings → Integrations listing OpenAI, Anthropic, ClickUp, Slack, Discord, Microsoft Teams, Google Chat, Webhooks, Zapier and Notion with their status"
-  caption="The app still says that rules can forward to ClickUp, but you can't make one that does."
+  alt="Settings → Integrations listing OpenAI, Anthropic, Slack, Discord, Microsoft Teams, Google Chat, Webhooks, Zapier and Notion with their status"
+  caption="Each row says whether the integration is connected, or whether you can use it yet."
 />
 
 :::note Your keys stay private

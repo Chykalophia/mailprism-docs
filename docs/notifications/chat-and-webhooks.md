@@ -30,19 +30,19 @@ Every chat message carries the same facts, formatted for that app:
 | **Rule** | The rule that sent it |
 | **Attachments** | How many, and their file names (not the files) |
 | **Snippet** | The first line or two of the email |
-| **Body** | Only if you turned on **Include email body** for that destination |
+| **Body** | Only if you turned on **Include the full email body** for that destination |
 | **Button** | **View in MailPrism** |
 
 ### Including the full body
 
-By default only the snippet is sent. To send the body too, turn on **Include
-email body** for the destination. MailPrism shows you exactly what will leave
+By default only the snippet is sent. To send the body too, turn on **Include the
+full email body** for the destination. MailPrism shows you exactly what will leave
 your account and asks you to agree first. Long bodies are cut to fit each app's
 message limit.
 
 ### Test messages
 
-**Send test** posts a sample that starts *"Test delivery from MailPrism. This
+**Test** posts a sample that starts *"Test delivery from MailPrism. This
 is a sample message, not your email."* Use it to check the channel before a rule
 relies on it.
 
