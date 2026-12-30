@@ -61,9 +61,14 @@ nothing leaves until you send it. Test the rule first (see **[Testing rules](./t
 | **Send Auto-Reply** | Send a reply automatically |
 | **Unsubscribe from Sender** | Attempt to unsubscribe from the sender |
 
-**Create Draft Reply** and **Send Auto-Reply** use a **template** —
-either a canned response or an AI-generated template. Build your templates in settings
-before using these actions.
+**Create Draft Reply** and **Send Auto-Reply** use a quick reply or an AI template from
+**Settings → Email Templates**. With **AI Generated (no template)**, the AI writes each
+reply itself.
+
+**Send Auto-Reply** needs a plan with AI, yours or your team's, and AI processing allowed
+in **Settings → Privacy → AI Data Processing**, even with a quick reply: the AI first checks that the
+email should get an automatic reply. **Create Draft Reply** with a quick reply works on
+every plan.
 
 ## Response tracking
 
@@ -93,7 +98,7 @@ These start a follow-up flow on the email. See
 
 | Action | What it does |
 |--------|---------------|
-| **Start Nudge Flow** | Begin a nudge flow (a gentle follow-up sequence) |
+| **Start Nudge Flow** | Begin a nudge flow (a gentle follow-up sequence) on an email you sent |
 | **Start Reminder Flow** | Begin a reminder flow |
 
 ## Notify
@@ -117,7 +122,14 @@ Only actions MailPrism can schedule show the clock icon:
 |----------------|------------------|
 | Apply Label · Remove Label · Mark as Read / Unread · Mark as Important / Not Important · Archive · Move to Trash · Add Star / Remove Star | Forward Email · Create Draft Reply · Send Auto-Reply · Send Me a Notification Email · Unsubscribe from Sender · all **Response tracking** actions · Assign Tracking Label · Start Nudge Flow · Start Reminder Flow · Move to Spam |
 
-Actions without a delay control always run **right away**, when the rule matches.
+Actions without a delay control run **right away**, when the rule matches.
+
+Some actions run on new mail only: **Forward Email**, **Create Draft Reply**, **Send
+Auto-Reply**, **Unsubscribe from Sender** and **Start Nudge Flow** skip an email that was
+already more than a day old when it reached MailPrism. The rule's other actions still run.
+There are two exceptions: when you run your rules on an email yourself, for example with
+**Reprocess**, and when a rule starts because you added or removed a label yourself: see
+**[Label changes](./conditions.md#label-changes)**.
 
 ### Delay
 
@@ -210,7 +222,8 @@ off **Include attachments**, below the cleaning presets.
 
 The **Forward Email** action has no delay option. To forward an email some time after it
 arrives, add an **Email Age** condition with **greater than** to the rule: see
-**[Time-based fields](./conditions.md#time-based-fields)**. To choose yourself when an
+**[Time-based fields](./conditions.md#time-based-fields)**. This works for mail that
+reached MailPrism within a day of arriving in Gmail. To choose yourself when an
 email goes out, use a rule that forwards each email you put a label on: see
 **[A label that forwards](../integrations/forward-multiple-emails-gmail.md#way-2-a-label-that-forwards-in-mailprism)**.
 

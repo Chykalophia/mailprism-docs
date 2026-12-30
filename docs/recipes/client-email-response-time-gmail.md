@@ -317,7 +317,8 @@ puts your hours in it. Under **Workflow**, start with **Create draft for
 review** so you see each reply before it goes, then click **Save Changes**.
 Once the drafts read right, switch **Workflow** to **Send immediately** and
 click **Save Changes** again. It skips no-reply addresses, mailing lists and
-other automated mail, and answers each sender at most once a day. See
+other automated mail, and answers each sender at most once in 24
+hours. See
 **[Auto-responders](../tracking/auto-responders.md)**.
 
 </Step>

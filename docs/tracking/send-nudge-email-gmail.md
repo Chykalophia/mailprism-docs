@@ -211,7 +211,7 @@ shows, and the nudges stop when they reply. To see every running nudge, open
   account. Anyone else on **To** or **Cc** isn't copied.
 - **It's short and unsigned.** Unless you've written your own, each follow-up is
   one of the built-in messages for its tone. After the third, it repeats the
-  first. No signature is added, to your own messages either.
+  first. No signature is added, unless your own message has `{{mySignature}}` in it.
 - **It stops on any reply.** Any new email from someone else in the thread ends
   the nudges, an out-of-office auto-reply included. Your own emails in the
   thread don't count. You can also pause or cancel it from the **Nudge** button.

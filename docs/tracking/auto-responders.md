@@ -33,6 +33,7 @@ dates, then goes quiet again.
 | Setting | What it controls |
 |---------|------------------|
 | **Start date / End date** | The window when the responder is active |
+| **Timezone** | The time zone your start and end dates follow |
 | **Subject line** | The reply subject (use `{original_subject}` to echo theirs) |
 | **Response message** | The body of the reply (use `{sender_name}` for the sender's name) |
 | **Workflow** | **Send immediately**, or **Create draft for review** |
@@ -52,8 +53,7 @@ recommended setting unless you have a reason to change it.
 
 ## After-hours responder
 
-This one replies to mail that lands **outside** your working hours, then waits for the
-next business day.
+This one replies to mail that lands **outside** your working hours, on any day.
 
 | Setting | What it controls |
 |---------|------------------|
@@ -73,13 +73,14 @@ working time.
 
 Both responders share the **Workflow** choice:
 
-- **Send immediately** — the reply goes out on its own.
+- **Send immediately** — the reply goes out on its own, on every plan, until you've used up
+  your plan's emails for the month (500 on Free).
 - **Create draft for review** — MailPrism writes the reply and leaves it as a draft, so
   you can check it before anything is sent.
 
 :::tip Try draft mode first
-If you're nervous about automatic replies, set the workflow to **draft** for a day. You'll
-see exactly what *would* have gone out, with zero risk of an unwanted send.
+If you're nervous about automatic replies, set the workflow to **draft** for a day. Nothing
+is sent, and you can read each reply in Gmail first.
 :::
 
 ## Which emails get a reply
@@ -89,12 +90,22 @@ not old mail, and not emails you re-run rules on. Specifically:
 
 - The email arrived in the last **24 hours** (turning a responder on doesn't reply to
   your backlog).
-- It arrived in your workspace's **primary** Gmail account.
-- Rule processing is running — **quiet hours** and paused automation also pause
-  responders.
+- It arrived in the workspace owner's main Gmail account. If that account isn't in this
+  workspace, it's the one the responder was saved with.
+- Automation is on. During **Quiet Hours**, new mail waits until they end, and so do
+  replies to it.
 
-Right before replying, MailPrism re-checks that the responder is still on, so turning
-it off during the response delay cancels the reply.
+To be **sent** on its own, a reply also needs one of your addresses in the email's **To**
+line. An email that only copied you gets none.
+
+Right before replying, MailPrism re-checks that the responder is still on, so turning it off
+during the response delay cancels the reply. A reply also isn't sent once your dates or
+after-hours times are over, or while your message still has a blank from the sample
+text, such as `[END_DATE]`, to fill in. MailPrism doesn't spot brackets you add yourself,
+so fill those in first.
+
+While you're on **Settings → Auto-Responder**, **Recent replies** shows what became of your
+replies in the last 7 days, and why one wasn't sent.
 
 ## Built-in safety
 
@@ -103,18 +114,22 @@ auto-reply loop. These protections are always on:
 
 - **No-reply addresses are skipped** — MailPrism won't reply to `no-reply@…` senders.
 - **Mailing lists are skipped** — anything carrying an unsubscribe header is left alone.
-- **Automated and system mail is skipped** — newsletters, promotions, notifications,
-  transactional receipts, spam, and cold outreach don't get a reply, so you avoid loops.
+- **Automated and system mail is skipped** — newsletters, promotions, notifications and
+  spam don't get a reply, so you avoid loops.
+- **Calendar invites are skipped** — and so are notices that someone shared a file.
+- **The AI looks too, on a plan with AI, yours or your team's** — with AI Data Processing
+  on, the AI reads the email before a reply is sent. If it says the email shouldn't get one, for example a
+  receipt or a promotion, none goes out.
 - **Auto-replies are skipped** — mail that is itself an auto-reply (or a bounce) never
   gets one back, so two responders can't loop.
-- **Rate limits** — at most **one** auto-reply per sender per day (days run on UTC),
-  plus a daily cap across all senders.
+- **Rate limits** — at most **one** auto-reply per sender in 24 hours, and at most 50 a day
+  in all.
 
 :::warning These exclusions can't be turned off
 The safety filters and rate limits protect your reputation as a sender. They apply to
 every auto-reply, whatever your **Who receives responses** setting — including
-addresses on your whitelist. If anything goes wrong while checking them, MailPrism
-doesn't send.
+addresses on your whitelist. If one of these checks can't be made, MailPrism
+doesn't send. The AI's look is an extra: if it can't be made, the other checks decide.
 :::
 
 ## Related

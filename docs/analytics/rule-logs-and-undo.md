@@ -58,9 +58,10 @@ Each entry is one email that rules ran against. The row shows:
 Open an entry with the arrow on its right. For **each rule** that ran against the email you'll see:
 
 - A **Matched / Not Matched** badge and the rule's name.
-- **Matched conditions** — the conditions that passed.
-- **Failed conditions** — the conditions that didn't.
-- **Actions executed** — exactly which actions ran.
+- **Why it matched** — the conditions that passed.
+- **What did not match** — the conditions that didn't.
+- **What it did** — which actions ran, and which didn't. An action that was held back says
+  **not done**, with the reason.
 
 ### AI reasoning & feedback
 
