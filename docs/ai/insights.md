@@ -49,8 +49,8 @@ doesn't change anything about the email or the rule that created it.
 ## Turning the widget on or off
 
 The AI Insights widget is controlled by the **AI Insights** toggle in **Settings →
-Dashboard**. It's **on by default**; when it's on, the widget appears between your stats
-and recent activity. Like the other dashboard preferences, the setting is saved in your
+Dashboard**. It's **on by default**; when it's on, the widget appears above your
+recent activity. Like the other dashboard preferences, the setting is saved in your
 browser.
 
 → Next: **[Email summaries](./summaries.md)** · **[Pattern learning](./pattern-learning.md)**

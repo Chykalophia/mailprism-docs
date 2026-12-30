@@ -66,11 +66,13 @@ then labels, archives, stars, forwards or marks it read. See
 [Rules overview](../rules/overview.md).
 
 **Three built-in filters sort mail for you.** When you connect Gmail, five
-built-in filters start switched on. On Free, three of them sort mail:
+built-in filters are switched on. On Free, three of them sort mail:
 **promotions**, **social notifications** and **newsletters** (the mail Gmail
 files under Forums). They work from Gmail's own inbox tabs, so they need no AI.
-They label and archive that mail, so it skips your inbox and stays in Gmail
-under its label. Built-in filters don't count toward your 3 rules. See
+Once MailPrism sorts, they label and archive that mail, so it skips your inbox
+and stays in Gmail under its label. If you're new, that starts when you press
+**Start sorting**, unless you chose to sort right away. Built-in filters don't
+count toward your 3 rules. See
 [What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect).
 
 **Reply tracking works.** A rule with the action **Track Response Needed** puts

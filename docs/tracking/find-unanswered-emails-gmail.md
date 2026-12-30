@@ -187,8 +187,8 @@ the list when you reply, like the rest. This works on every plan.
 
 <DoneWhen>
 
-As new mail comes in, **Needs Action** shows the conversations waiting on you, and
-each one you answer leaves the list without you doing anything more.
+You know where **Needs Action** is, why an email is on it, and how to add one with
+**Track**. When you answer, the conversation usually leaves the list by itself.
 
 </DoneWhen>
 
@@ -206,11 +206,12 @@ each one you answer leaves the list without you doing anything more.
 - **Noise stays out.** By default, the AI leaves newsletters, promotions,
   notifications, cold pitches and spam off the list. To keep a sender off the list for good, see
   **[Exemptions](./exemptions.md)**.
-- **New mail first.** The list fills from mail that arrives after you connect your
-  Gmail account, including a new message in an older conversation. The button in setup for
+- **New mail first.** MailPrism looks for answers you owe in mail that arrives after you
+  connect your Gmail account, including a new message in an older conversation. The button in setup for
   your last 7 days labels and files recent mail, or lists what it would do. It doesn't look for
   answers you owe, unless one of your rules has **Track Response Needed**. If an
-  email from before you connected still needs an answer, add it with **Track**.
+  email from before you connected still needs an answer, add it with **Track** and star it in
+  Gmail as well, as in **Way 1**.
 - **It can come back.** If your reply promises something by a date, the
   conversation can come back to **Needs Action** once that date passes. And when
   they write back, it usually lands in **Needs Action** again. See

@@ -241,7 +241,8 @@ act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too.
 Archived mail stays in Gmail under its label.
 
 All of this starts with mail that arrives after they press **Start sorting**, or after they
-connect if they chose to sort right away. Mail that's already in the client's inbox stays there.
+connect if they chose to sort right away. Mail that's already in the client's inbox stays there,
+unless a new email in the same conversation is archived and takes the rest along.
 With **Watch first**, setup has the button **Check my last 7 days**: it lists what would have
 happened to recent mail, and moves nothing. If the client chose **Start sorting right away**, the
 button is **Sort my last 7 days**. It really sorts that mail, with the built-in filters and Spam
@@ -306,7 +307,7 @@ they work:
 |-------|---------------|
 | Gmail's left sidebar | The new labels. Clicking **Leads** or **Customers** lists that mail |
 | Gmail's inbox | Customer mail and leads starred. Notifications labelled. New newsletters and promotions no longer in the inbox, but in Gmail under their labels |
-| MailPrism, **Replies** | The conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan, a rule with **Track Response Needed** adds conversations, and they can add one themselves with **Track**. On a plan with AI, or as a Free member of a paid team, and while AI processing is allowed, AI also adds new mail that needs them |
+| MailPrism, **Replies** | The conversations waiting on them (**Needs Action**) and the ones waiting on someone else (**Awaiting Reply**). On every plan, a rule with **Track Response Needed** adds conversations, and they can add one themselves with **Track**. On a plan with AI, or as a Free member of a paid team, and while AI processing is allowed, AI also adds new mail that needs them, from people they've written to before |
 | MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo**, where an entry offers it, takes back that rule's label, archive, read, star and importance changes, for 48 hours by default. It can't recall mail a rule sent or forwarded |
 
 The *Needs Action*, *Awaiting Reply* and *Resolved* labels in Gmail are for MailPrism's reply

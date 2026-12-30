@@ -52,8 +52,8 @@ The four views sit in the sidebar and as pills above the list.
 />
 
 **Replies** is the same list, narrowed to [tracked conversations](../tracking/overview.md).
-The full Replies page, with its analytics and holds, is still there: open it from the
-dashboard's reply cards, or press **G** then **R**.
+The full Replies page, with its analytics and holds, is still there: open it with
+**Check Replies** on the dashboard, or press **G** then **R**.
 
 **Later** lists each set-aside email with its reason and the time it comes back.
 

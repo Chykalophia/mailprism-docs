@@ -22,12 +22,13 @@ to this email?"* line by line — and let you **undo** a rule's changes.
 
 ## Right now
 
-Four cards at the top show where things stand today. Click one to open what's behind it:
+Four cards at the top show where things stand today. Click one of the first two to go to the
+**Replies page**, or one of the others to go to your rules:
 
 - **Needs Action** — conversations waiting on your reply.
 - **Awaiting Reply** — conversations where you're waiting on someone else.
-- **Rules Triggered** — how many times a rule matched today (UTC).
-- **Active Rules** — how many of your rules are switched on.
+- **Rules Triggered** — how many times a rule or built-in filter matched today (UTC).
+- **Active Rules** — how many rules are switched on, the built-in filters included.
 
 The first three show the last 7 days as a small line.
 

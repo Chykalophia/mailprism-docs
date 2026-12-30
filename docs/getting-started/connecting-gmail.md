@@ -94,15 +94,16 @@ on a paid plan uses that team's AI.
 **Mail you already have stays where it is.** MailPrism sorts only mail that arrives
 once sorting is on. MailPrism copies your recent mail so it can show your inbox, but
 doesn't sort it. An older email can still move when a new one arrives in the same
-conversation: if the new one is archived, the whole conversation goes with it.
+conversation: if a rule or built-in filter archives the new one, the whole conversation
+goes with it.
 
 If you chose to sort right away and want recent mail sorted too, click
 **Sort my last 7 days** during setup. It runs
 your rules, the built-in filters and spam protection on the last 7 days of mail in your
 inbox, newest first. If that's a lot of mail, or you're on Free, it may not get to
 all of it. It sends no replies and forwards nothing, and you can stop it at any time.
-If an older email still needs your answer, put it on your **Needs Action** list with
-**[Track](../tracking/find-unanswered-emails-gmail.md)**.
+If an older email still needs your answer, star it in Gmail, and add it to **Needs Action**
+with **[Track](../tracking/find-unanswered-emails-gmail.md)**.
 
 Beyond that, MailPrism does not delete or send anything unless you set it up. If you give
 other people in your workspace **Read & Write** or **Full Control** access to the account,

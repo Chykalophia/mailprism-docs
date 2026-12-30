@@ -39,7 +39,7 @@ waiting on. It's the inbox narrowed to tracked conversations, with the same rows
 chips and actions. See **[Inbox overview](../inbox/overview.md#views)**.
 
 For the full tracking workspace, with state filters, sources, holds and analytics,
-open the **Replies page**: click a reply card on the dashboard, or press **G** then
+open the **Replies page**: click **Check Replies** on the dashboard, or press **G** then
 **R**. It's a split view, with tracked threads on the left and the selected
 conversation on the right.
 
@@ -59,10 +59,10 @@ plus an **Untracked** queue, which isn't a state (see below):
 <span class="mp-pill mp-pill--green">Resolved</span>
 <span class="mp-pill mp-pill--violet">Untracked</span>
 
-**Untracked** lists emails that need something from you, but that MailPrism didn't track
-because you've never written to the sender. It isn't a list of everything that was left out:
-a first email that only asks for a reply, for example, isn't in it. For each one you can **Track & trust sender** (track it, and
-add the sender to your trusted contacts) or **Dismiss** it.
+**Untracked** isn't a list of everything that MailPrism left out. A first email from someone
+new, for example, usually isn't in it: use **Track** on that email yourself. For any email
+that it does list, you can **Track & trust sender** (track it, and add the sender to your
+trusted contacts) or **Dismiss** it.
 
 The **Needs Action** count is the one that follows you around — it's the badge you'll
 see elsewhere in the app, because it's the work that's genuinely waiting on you.
