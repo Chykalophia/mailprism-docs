@@ -134,9 +134,11 @@ trashing or forwarding, can pause sooner. The page shows when.
 - **Confirm critical actions** and **Require approval for bulk actions** — these two
   switches don't do anything yet. Your rules run without asking you first, whichever way
   they're set. To watch your rules before they act, use **Dry run mode**. It holds all
-  your rules and the built-in filters, not just the new one. Turning it off doesn't run
-  them again on everything that arrived while it was on, but that mail isn't safe from
-  them either: they can still act on some of it later. For example, a rule that waits
+  your rules and the built-in filters, not just the new one. It doesn't hold everything:
+  for example, spam protection keeps acting on the mail it catches. To stop that, turn it
+  off in the **Spam Protection** card on the same settings page. Turning **Dry run mode**
+  off doesn't run your rules and filters again on everything that arrived while it was on,
+  but that mail isn't safe from them either: they can still act on some of it later. For example, a rule that waits
   until an email is old enough acts once that time comes, and mail held by
   [quiet hours](#quiet-hours) can be processed after they end. And when a new reply
   matches a rule, an action like **Move to Trash** takes the whole conversation, older
