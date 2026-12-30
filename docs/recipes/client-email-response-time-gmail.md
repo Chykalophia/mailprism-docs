@@ -213,8 +213,9 @@ processing on, AI reads each new email as well, but the rule still puts each
 client email on **Needs Action**. The exception is an email you're only CC'd
 on, where the client expects a reply from someone else: it can go to
 **Awaiting Reply**. What AI adds is new mail that needs you from
-people your rules don't know yet, like a new lead, which goes on the list by
-itself. The full setup, with a label per
+people you've written to before, even if no rule names them. A first email from someone
+new, like a lead, stays in your inbox: add it with **Track**, or make a rule for such
+mail. The full setup, with a label per
 client, is in
 **[How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md)**.
 
@@ -316,7 +317,8 @@ time zone and **Work Days**. Write the **Response Message**: `{business_hours}`
 puts your hours in it. Under **Workflow**, start with **Create draft for
 review** so you see each reply before it goes, then click **Save Changes**.
 Once the drafts read right, switch **Workflow** to **Send immediately** and
-click **Save Changes** again. It skips no-reply addresses, mailing lists and
+click **Save Changes** again. While **MailPrism is only watching**, it sends and drafts
+nothing, so press **Start sorting** on the dashboard first. It skips no-reply addresses, mailing lists and
 other automated mail, and answers each sender at most once in 24
 hours. See
 **[Auto-responders](../tracking/auto-responders.md)**.
@@ -360,7 +362,7 @@ on. After a week,
 | **Needs Action** and **Awaiting Reply** lists | Yes | Yes | Yes | Yes |
 | **Response Analytics** | Yes | Yes | Yes | Yes |
 | After-hours responder | Yes | Yes | Yes | Yes |
-| AI that adds new mail to **Needs Action** and skips replies that ask nothing | No | With AI on | With AI on | With AI on |
+| AI that adds new mail from people you've written to before to **Needs Action**, and skips replies that ask nothing | No | With AI on | With AI on | With AI on |
 | AI-written replies | No | Yes | Yes | Yes |
 
 *With AI on* means AI processing is allowed in **Settings → Privacy → AI Data

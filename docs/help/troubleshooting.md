@@ -65,21 +65,23 @@ temporarily unavailable"**) means an AI provider is having a hiccup.
 Run the **Test** tool first — it shows exactly what matched and what didn't, without
 taking any action. See **[Testing rules](../rules/testing.md)**. Then check, in order:
 
-1. **Is the rule enabled?** Look at its toggle.
-2. **Do the conditions actually match?** Test with a real example email's sender and
+1. **Is MailPrism only watching?** If the dashboard says so, press **Start sorting**. Until
+   then, rules only list what they would do.
+2. **Is the rule enabled?** Look at its toggle.
+3. **Do the conditions actually match?** Test with a real example email's sender and
    subject. Use the test result to see **which condition didn't match**.
-3. **AND when it should be OR?** Over-strict logic is the usual culprit. See
+4. **AND when it should be OR?** Over-strict logic is the usual culprit. See
    **[Combining conditions](../rules/conditions.md#combining-conditions)**.
-4. **Using AI conditions?** They need a plan that includes AI, or membership of a
+5. **Using AI conditions?** They need a plan that includes AI, or membership of a
    team workspace whose owner is on a paid plan, with **AI features on** in
    **Settings → Privacy**. Without AI, they only see mail that Gmail itself
    sorted into its **Social**, **Forums** or **Promotions** tab. See
    **[AI overview](../ai/overview.md)**.
-5. **Quiet hours.** Quiet hours pause rule processing during the window. Mail that
+6. **Quiet hours.** Quiet hours pause rule processing during the window. Mail that
    arrives then is held and processed shortly after the window ends; mail held for more
    than 7 days is dropped. Check the window in **Settings → Rule Defaults & Safety → Quiet Hours**.
    See **[Quiet hours](../rules/overview.md#quiet-hours)**.
-6. **Scheduled runs.** If a push notification was missed, the email waits for
+7. **Scheduled runs.** If a push notification was missed, the email waits for
    MailPrism's next scheduled catch-up run. **Catch-up frequency**, cooldown, and
    rate limits can delay that run. See
    **[How often rules run](../rules/overview.md#how-often-rules-run)**.

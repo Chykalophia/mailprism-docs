@@ -99,13 +99,14 @@ and one shared rule for the rest, each with a label and tracking.
   app="/rules"
   shot="/img/screens/rules/hub-builtin.webp"
   shotAlt="The Rules page on its Built-in tab, with a switch for each built-in filter"
-  hint="All five start switched on when you connect Gmail.">
+  hint="All five are switched on when you connect Gmail.">
 
 ## Check the built-in filters
 
-Open **Rules** and click the **Built-in** tab. Five filters started when you
-connected Gmail: newsletters, promotions, social, receipts and updates, and cold
-email. Each one labels and archives the mail it catches.
+Open **Rules** and click the **Built-in** tab. Five filters are already switched on:
+newsletters, promotions, social, receipts and updates, and cold
+email. Each one labels and archives the mail it catches, once you've pressed **Start
+sorting** on the dashboard. Until then, MailPrism lists what they would do.
 
 On Free, the newsletters, promotions and social filters sort mail from Gmail's own
 inbox tabs (Gmail's Forums tab counts as newsletters), with no AI. The receipts
@@ -179,7 +180,8 @@ and the rule would never match.
 Go to the **Preview Rule** card and choose **Preview on Last 50 Emails**. It
 shows which recent emails the rule would have caught, and changes nothing. When it
 picks only that client's mail, click **Create Rule**. A new rule starts switched
-on and acts on mail that arrives from then on. See
+on and acts on mail that arrives from then on. If the dashboard says **MailPrism is only
+watching**, press **Start sorting** first. See
 **[Testing rules](../rules/testing.md)**.
 
 </Step>
@@ -252,8 +254,9 @@ else, can go to **Awaiting Reply**. Resolve the ones you don't need with one cli
 added by hand with **Track**, on every plan.
 
 On Personal and up, while AI processing is allowed, AI also reads each new email
-and adds conversations that need you from people your rules don't know yet, like
-a new lead. See
+and adds conversations that need you from people you've written to before, even if no
+rule names them. A first email from someone new, like a lead, stays in your inbox. Add
+it with **Track**, or make a rule for such mail. See
 **[Response tracking](../tracking/overview.md)**.
 
 When a client has gone quiet, open the conversation on **Awaiting Reply** and use
@@ -298,7 +301,7 @@ Undo it from the rule log. Undo takes back what that rule did to the email, such
 
 ### How do I know which client emails still need my reply?
 
-Add Track Response Needed to each client rule. Each email from that client then goes on Needs Action in MailPrism's Replies, a quick "thanks!" too, and the conversation moves to Awaiting Reply once you answer. This works on every plan, Free included; on Free, add a conversation from anyone else by hand with Track. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people your rules don't know yet. Where AI puts a conversation somewhere else, its call stands: an email you're only CC'd on, where the client expects a reply from someone else, can go to Awaiting Reply.
+Add Track Response Needed to each client rule. Each email from that client then goes on Needs Action in MailPrism's Replies, a quick "thanks!" too, and the conversation moves to Awaiting Reply once you answer. This works on every plan, Free included; on Free, add a conversation from anyone else by hand with Track. On Personal and up, with AI processing allowed, AI also reads new mail and adds conversations that need you from people you've written to before, even if no rule names them. For a first email from someone new, use Track or a rule. Where AI puts a conversation somewhere else, its call stands: an email you're only CC'd on, where the client expects a reply from someone else, can go to Awaiting Reply.
 
 ### Can MailPrism write replies to my clients?
 

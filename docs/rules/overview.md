@@ -93,6 +93,10 @@ full.
 
 ## How often rules run
 
+New customers start by watching, unless they choose otherwise. While **MailPrism is only
+watching**, your rules match new mail and list what they would do, and none of their actions
+run until you press **Start sorting** at the top of the dashboard.
+
 MailPrism reacts to your mail in two ways, working together:
 
 - **Gmail push notifications** — Gmail tells MailPrism the moment new mail arrives,

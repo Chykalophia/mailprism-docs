@@ -208,6 +208,10 @@ The client signs in to their own MailPrism account and connects their Gmail:
 Connect Account**. Google's own window asks them to approve MailPrism's
 access. MailPrism never sees their Google password.
 
+If the client is new to MailPrism, setup first asks how it should start. **Watch first** is
+already picked, and it's a good choice here: nothing changes in the client's Gmail until one
+of you presses **Start sorting** on the dashboard.
+
 Each Gmail mailbox can be connected to only one MailPrism workspace at a time.
 If you connected the client's Gmail to your own account while testing,
 disconnect it there first.
@@ -216,9 +220,13 @@ disconnect it there first.
 <Step
   shot="/img/screens/rules/hub-builtin.webp"
   shotAlt="The Built-in tab on the Rules page, listing the built-in filters"
-  hint="Built-in filters start the moment Gmail is connected.">
+  hint="Built-in filters are switched on when Gmail is connected.">
 
-## Walk through what runs straight away
+## Walk through what runs without a rule {#walk-through-what-runs-straight-away}
+
+With **Watch first**, open the list of what MailPrism would have done together, and press
+**Start sorting** when the client is happy with it. The rest of this step is what happens
+from then on.
 
 MailPrism makes three labels in the client's Gmail for reply tracking: *Needs Action*,
 *Awaiting Reply* and *Resolved*. Tell the client to expect them. If a label with one of
@@ -226,7 +234,7 @@ those names already holds mail, MailPrism leaves it alone and makes its own besi
 *Needs Action (MailPrism)*. If they connect more than one account, only one gets the labels,
 normally the first.
 
-From the moment Gmail is connected, MailPrism's built-in filters label and
+Once MailPrism sorts, its built-in filters label and
 archive newsletters, promotions and social notifications (*Newsletters*,
 *Promotions*, *Social*). On a plan with AI, with AI processing allowed, two more
 act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too. The
@@ -264,7 +272,7 @@ with an AI condition), now on the client's real mail. If the import said a rule
 **Now applies to all your accounts** and the client has more than one Gmail
 account, set **Apply to Account** to the right mailbox first. When it only
 catches what it should, switch the rule on.
-Rules act on mail that arrives from then on. To label mail the client already
+Rules act on mail that arrives from then on, once **Start sorting** has been pressed. To label mail the client already
 has, use a Gmail filter once, with **Also apply filter to matching
 conversations** ticked, then delete that filter in Gmail's settings so the
 MailPrism rule alone handles new mail.
@@ -274,7 +282,8 @@ MailPrism rule alone handles new mail.
 
 <DoneWhen>
 
-The client's **Rules** page shows your rules switched on, and the next
+The client's dashboard no longer says **MailPrism is only watching**, the **Rules** page
+shows your rules switched on, and the next
 enquiry from their website arrives starred, with the **Leads** label.
 
 </DoneWhen>
@@ -294,7 +303,9 @@ they work:
 | MailPrism, **Analytics → Rule Logs** | Every email a rule touched, and which rule. **Undo**, where an entry offers it, takes back that rule's label, archive, read, star and importance changes, for 48 hours by default. It can't recall mail a rule sent or forwarded |
 
 The *Needs Action*, *Awaiting Reply* and *Resolved* labels in Gmail are for MailPrism's reply
-tracking. More on the reply list in
+tracking. AI adds mail from people they've written to before. A first email from someone new
+stays in the inbox: add it with **Track**, or make a rule with **Track Response Needed** for
+such mail. More on the reply list in
 **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
 
 ## A handover note to leave behind

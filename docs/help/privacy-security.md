@@ -43,7 +43,12 @@ into Calendar features. Full detail:
 **[What access MailPrism asks for](../getting-started/connecting-gmail.md#what-access-mailprism-asks-for)**.
 
 :::note What MailPrism does on its own
-From the moment you connect Gmail, five **built-in filters** label and archive incoming
+If you're new, MailPrism only watches at first. It lists what it would do with each new email,
+and nothing changes in your Gmail until you press **Start sorting**, unless you choose to
+start sorting right away. Watching still means reading: on a paid plan with AI processing
+allowed, AI reads new mail then too.
+
+Once MailPrism sorts, five **built-in filters** label and archive incoming
 newsletters, promotions, social notifications, receipts and updates, and cold outreach,
 so that mail skips your inbox but stays in Gmail under its label. *Cold Email* and
 *Receipts & Updates* need AI analysis, so those two act only on a plan that includes AI,

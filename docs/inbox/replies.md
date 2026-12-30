@@ -134,8 +134,10 @@ shows, for the last 7, 30 or 90 days:
 
 ## The Untracked list
 
-**Untracked** isn't a state. It lists emails MailPrism chose **not** to track,
-so nothing disappears silently. For each one you can **Track & trust sender**
+**Untracked** isn't a state. It lists emails that need something from you, but that
+MailPrism didn't track because you've never written to the sender. It isn't a list of
+everything that was left out: a first email that only asks for a reply, for example, just
+stays in your inbox. Use **Track** on it there. For each one you can **Track & trust sender**
 (track it, and add the sender to your trusted contacts) or **Dismiss** it.
 
 ## Related

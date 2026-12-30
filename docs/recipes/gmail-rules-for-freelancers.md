@@ -42,7 +42,10 @@ fewer newsletters and pitches in the way.
 
 Good to know before you start:
 
-- **Some sorting already runs.** From the moment you connect Gmail, MailPrism's
+- **You decide when it starts.** If you're new, MailPrism only watches at first. Your
+  rules list what they would do, and act once you press **Start sorting** on the
+  dashboard.
+- **Some sorting needs no rule.** Once MailPrism sorts, its
   five built-in filters label and archive newsletters, promotions, social
   notifications, receipts and updates, and cold outreach. On the Free plan, only
   the newsletter, promotion and social filters act, by Gmail's own tabs; the other

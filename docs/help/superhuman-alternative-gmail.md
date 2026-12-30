@@ -54,8 +54,11 @@ them the way we check other tools, with software. See
 ## Trying MailPrism next to the app you use now
 
 If the app you use now is connected to a Gmail account, you can connect MailPrism
-to that account too, and keep your app while you try it. Two things can move mail
-from the moment you connect:
+to that account too, and keep your app while you try it. With **Watch first**, which is
+already picked when you're new, MailPrism lists what it would do and changes nothing in your
+Gmail. So you can compare the two before you press **Start sorting**.
+
+Once MailPrism sorts, two things can move mail before you make a rule:
 
 - **Built-in filters** label and archive newsletters, promotions and social
   notifications on every plan. With AI, they also act on receipts and cold email.
@@ -69,9 +72,8 @@ from the moment you connect:
 See **[What runs from the moment you
 connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
-If you'd rather watch first, turn on **Dry run mode** soon after you connect. Your
-rules and the built-in filters then only log what they *would* do. Spam Protection
-keeps working. See **[Preferences and tuning](../ai/preferences-tuning.md)**.
+To go back to watching later, turn on **Dry run mode**. Your rules, the built-in filters
+and Spam Protection then only log what they *would* do. See **[Preferences and tuning](../ai/preferences-tuning.md)**.
 
 ## Related guides
 

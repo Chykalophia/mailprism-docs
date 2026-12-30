@@ -16,7 +16,9 @@ or undo them and **leave that sender out** of the rule from then on.
   alt="Rule Logs: total executions, matched, actions executed and undone, filters, and execution history entries with Undo buttons"
 />
 
-Open it from the **Rule Logs** button on the Analytics page.
+Open it from the **Rule Logs** button on the Analytics page. While **MailPrism is only
+watching**, the list shows what your rules, the built-in filters and Spam Protection would
+have done with each new email. None of it has happened, so there is nothing to undo.
 
 ## Summary stats
 

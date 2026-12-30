@@ -116,7 +116,7 @@ so click until your replies star shows.
 
 MailPrism follows each conversation and knows whose turn it is. With AI on, it
 reads each new email and puts the ones that ask something of you in **Needs
-Action**. When you reply, from MailPrism, from Gmail or from your phone, the
+Action**, if they're from people you've written to before. When you reply, from MailPrism, from Gmail or from your phone, the
 conversation leaves your list, usually for **Awaiting Reply**.
 
 <Steps id="mailprism">
@@ -174,7 +174,7 @@ action** says why MailPrism put it on the list, when it recorded a reason.
   conversation.
 
 </Step>
-<Step hint="For the Free plan, older emails, or one the AI missed.">
+<Step hint="For the Free plan, older emails, or a first email from someone new.">
 
 ## Add one by hand
 
@@ -198,7 +198,9 @@ leaves the list without you doing anything more.
 
 - **The automatic list needs AI.** MailPrism's AI decides which new emails ask
   something of you, so the list fills itself only on a paid plan (Personal and
-  up), with AI on under **Settings → Privacy → AI Data Processing**. On the Free plan, add
+  up), with AI on under **Settings → Privacy → AI Data Processing**. It adds mail from
+  people you've written to before. A first email from someone new stays in your inbox: add
+  it with **Track**, or make a rule for such mail. On the Free plan, add
   emails with **Track**; once they're on the list, your replies still move them
   on. See **[AI, explained](../ai/overview.md)**.
 - **Noise stays out.** By default, the AI leaves newsletters, promotions,

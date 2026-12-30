@@ -21,12 +21,12 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I stop drowning in client email?",
     answer:
-      "Move the mail that isn't from clients out of your inbox, and keep one list of the conversations that are waiting on you. MailPrism does both in Gmail. From the moment you connect, its built-in filters label and archive newsletters, promotions and social notifications, and on Personal and up, with AI processing allowed, Receipts & Updates and Cold Email too. Your own rules label and star client mail so it stands out, and reply tracking lists each conversation that needs your answer. Archived mail stays in Gmail under its label, so nothing is lost.",
+      "Move the mail that isn't from clients out of your inbox, and keep one list of the conversations that are waiting on you. MailPrism does both in Gmail. It starts by watching, and changes nothing in your Gmail until you press Start sorting. From then on, its built-in filters label and archive newsletters, promotions and social notifications, and on Personal and up, with AI processing allowed, Receipts & Updates and Cold Email too. Your own rules label and star client mail so it stands out, and reply tracking lists each conversation that needs your answer. Archived mail stays in Gmail under its label, so nothing is lost.",
   },
   {
     question: "How do I triage my inbox when I work alone?",
     answer:
-      "Decide each email's fate once: it needs you, it's waiting on someone else, or it can be filed. MailPrism's reply tracking shows whose turn it is in each tracked conversation, Needs Action (waiting on you) or Awaiting Reply (waiting on someone else), and moves it as people write back. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, AI adds new mail that needs you to that list by itself and sorts mail by category and urgency. On Free you add conversations to tracking yourself, with Track or a rule.",
+      "Decide each email's fate once: it needs you, it's waiting on someone else, or it can be filed. MailPrism's reply tracking shows whose turn it is in each tracked conversation, Needs Action (waiting on you) or Awaiting Reply (waiting on someone else), and moves it as people write back. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, AI adds new mail that needs you from people you've written to before to that list by itself, and sorts mail by category and urgency. On Free, and for a first email from someone new, you add the conversation yourself, with Track or a rule.",
   },
   {
     question: "How do I make sure no client email goes unanswered?",

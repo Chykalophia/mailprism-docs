@@ -6,7 +6,8 @@ description: See your reply tracking as labels in Gmail, link labels of your own
 
 # Tracking Labels & Sync
 
-Tracking labels let MailPrism organise your follow-ups. It makes *Needs Action*, *Awaiting
+Tracking labels let MailPrism organise your follow-ups. Once MailPrism sorts your mail, it
+makes *Needs Action*, *Awaiting
 Reply* and *Resolved* labels in Gmail for you, so your tracking is visible there too. In
 Advanced mode you can also link labels of your own, and choose how each one behaves.
 
@@ -26,14 +27,16 @@ and come back when you switch to Advanced.
 
 ## System labels
 
-System labels are the built-in ones for MailPrism's core states. You can't delete them. When
-you connect Gmail, MailPrism makes a Gmail label for Needs Action, Awaiting Reply and
-Resolved:
+System labels are the built-in ones for MailPrism's core states. You can't delete them. While
+**MailPrism is only watching**, it makes no labels in your Gmail, and your tracking shows only
+in MailPrism. After you press **Start sorting**, or once you connect Gmail if you chose to
+sort right away, MailPrism makes a Gmail label for Needs Action, Awaiting Reply and Resolved:
 
 - **You already have an empty label with that name:** MailPrism uses it.
 - **Your label with that name holds mail:** MailPrism leaves it alone, and makes another one,
   such as *Needs Action (MailPrism)*.
-- **You delete one of them in Gmail:** MailPrism makes it again, usually within the hour.
+- **You delete one of them in Gmail:** MailPrism makes it again, usually within the hour, unless
+  it's only watching.
 
 In Advanced mode you can link a state to a Gmail label of your own instead.
 

@@ -14,6 +14,11 @@ covers it in full.
 **Rule** — An automation: *when* an email matches your **conditions**, MailPrism runs
 your **actions**. See **[How rules work](../rules/overview.md)**.
 
+**Watch first** — How MailPrism starts for new customers: it lists what it would do with each
+new email, and nothing changes in Gmail until you press **Start sorting**. Later, **Dry run
+mode** does the same. See
+**[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
+
 **Condition** — A test an email must pass for a rule to apply (e.g. *From contains
 "newsletter"*). See **[Conditions reference](../rules/conditions.md)**.
 

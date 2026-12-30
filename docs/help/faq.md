@@ -66,7 +66,9 @@ adds](../account/plans.md)** for Free, Personal, Pro and Team side by side, with
 To run your rules, it needs to read mail (to check conditions and, if enabled, run AI
 analysis) and organize it (apply labels, archive, star, mark read).
 
-Some of that starts as soon as you connect: five built-in filters label and archive
+If you're new, MailPrism only watches at first: it lists what it would do, and nothing changes
+in your Gmail until you press **Start sorting**. You can also choose to start sorting right
+away. Some of it needs no rule of yours: five built-in filters label and archive
 incoming newsletters, promotions, social notifications, receipts and updates, and cold
 outreach; spam protection archives caught mail under the label *MailPrism/Spam*, or only labels it or
 moves it to Gmail's Spam, if your spam settings say so; and reply tracking shows in MailPrism which
@@ -134,7 +136,8 @@ Rules run in **priority order** — the **lowest priority number runs first**. T
 
 ### Why didn't my rule run?
 
-The usual reasons: the rule is **disabled**, the **conditions don't match**, **AI is
+The usual reasons: **MailPrism is only watching** (the dashboard says so, and **Start sorting**
+ends it), the rule is **disabled**, the **conditions don't match**, **AI is
 off** for an AI condition, you're inside **quiet hours**, your rules paused at an **action
 limit**, or you've hit a **plan limit**.
 The fastest way to debug is the built-in **Test** tool and the **Rule Logs**. See

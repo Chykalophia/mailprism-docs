@@ -54,7 +54,11 @@ You'll then land in a short setup flow that walks you through the next two steps
 
 ### 2. Connect Gmail
 
-Click **Connect Gmail**. Google asks you to choose your account and approve the
+Choose how MailPrism should start. **Watch first** is already picked: MailPrism lists what
+it would do with each new email, and nothing changes in your Gmail until you press **Start
+sorting**. Or pick **Start sorting right away**.
+
+Then click **Connect Gmail**. Google asks you to choose your account and approve the
 access MailPrism needs to read and organize your mail.
 
 This uses Google's standard OAuth — MailPrism never sees your Google password.
@@ -66,8 +70,9 @@ This uses Google's standard OAuth — MailPrism never sees your Google password.
 A rule is a simple **"when this email arrives, do that"** instruction. The quickest
 start is one of the four **ready-made rules** that setup offers: newsletters and
 promotions, receipts and invoices, notifications from tools, and mail from clients.
-Click **Turn on** (for mail from clients, type in their addresses or domains first), and
-the rule sorts new mail from then on. They need no AI and work on every plan. Free has
+Click **Turn on** (for mail from clients, type in their addresses or domains first). The
+rule lists what it would do with new mail, and sorts it once you press **Start sorting**, or
+from then on if you chose to sort right away. They need no AI and work on every plan. Free has
 room for three rules, so there you can turn on three of the four. What each one does:
 **[Create Rules](./onboarding.md#step-2--create-rules)**.
 
@@ -85,11 +90,12 @@ membership of a team workspace whose owner is on one. On Free, or to build it yo
 
 → A guided walkthrough: **[Create your first rule](./first-rule.md)**
 
-That's it — onboarding is complete and your automation is live.
+That's it, setup is complete. If you kept **Watch first**, the dashboard says **MailPrism is
+only watching**. Look at the list, and press **Start sorting** when you like what it shows.
 
 ## What happens next
 
-When a new email matches a rule, the rule's actions run automatically. MailPrism
+Once MailPrism sorts, a rule's actions run automatically when a new email matches it. MailPrism
 listens for Gmail's own notifications about new mail, so rules usually run within
 moments of an email arriving.
 

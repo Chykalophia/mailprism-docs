@@ -31,8 +31,9 @@ choose **Block**. For mail you once signed up for, unsubscribe instead.
 
 **In MailPrism:** go to **Settings → Rule Defaults & Safety** and check the
 **Spam Protection** card: **Catch spam automatically** and **Learn from my spam
-clicks** are on from the moment you connect Gmail. Choose what happens to caught
-mail, and click **Save**.
+clicks** are switched on when you connect Gmail. Choose what happens to caught
+mail, and click **Save**. If the dashboard says **MailPrism is only watching**, press
+**Start sorting** there.
 
 </InShort>
 <BeforeYouStart>
@@ -123,8 +124,9 @@ MailPrism's, are in
 Spam Protection checks each new email before your rules and MailPrism's AI
 run. It catches mail from senders you've reported, and
 the pattern most of the leftover spam shares: a stranger, writing to nobody by
-name, dressed up as a reply or carrying an unsubscribe link. It's on from the
-moment you connect Gmail, on every plan, and needs no AI.
+name, dressed up as a reply or carrying an unsubscribe link. It's switched on when you
+connect Gmail, on every plan, and needs no AI. If you're new, it first only lists what it
+would catch, until you press **Start sorting**.
 
 <Steps id="mailprism">
 <Step
@@ -222,7 +224,7 @@ domain), set **Status** to **Trusted (Allowlist)**, and click **Add Contact**. S
 
 <DoneWhen>
 
-The next fake follow-up or email from a reported sender is caught and labelled
+MailPrism sorts your mail, and the next fake follow-up or email from a reported sender is caught and labelled
 *MailPrism/Spam*: archived, in Spam, or still in your inbox, whichever you chose. On
 the **Spam Protection** card, **Caught in the last 30 days** lists it, with the
 reason.
@@ -244,7 +246,8 @@ reason.
 - **Caught mail skips your rules.** Spam Protection runs first, so your rules,
   the built-in filters and MailPrism's AI don't act on a caught email. It's not
   in **Analytics → Rule Logs** either: find it by its label, or in the card's
-  **Caught in the last 30 days** list.
+  **Caught in the last 30 days** list. Only while MailPrism is watching do the Rule Logs
+  say what Spam Protection would have caught.
 - **An archived catch comes back in Gmail.** Open it under its label and click **Move to
   Inbox**. That alone doesn't tell MailPrism the sender is fine, so also mark them
   **Trusted (Allowlist)** in **Contacts**, or their next email can be caught again.

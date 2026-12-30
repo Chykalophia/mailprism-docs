@@ -36,19 +36,20 @@ slider runs from **50%** to **100%** in steps of 5. Click **Save Defaults** when
 ## Let the AI act — or just watch
 
 Two switches in **Rule Defaults & Safety → Safety Settings** decide how much your rules
-do on their own. Dry run mode starts off. Note that the built-in filters and spam
-protection act from the moment you connect Gmail. Two of the filters, cold outreach
-and receipts, act only on a plan that includes AI, with AI processing allowed. See
+do on their own. **Watch first**, the choice that's already picked when a new customer connects
+Gmail, is **Dry run mode** switched on. **Start sorting**, on the dashboard, switches it off.
+See
 **[What runs from the moment you connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
-Dry run mode holds the built-in filters along with your own rules. It does not hold
-spam protection, which keeps acting on the mail it catches. To stop that, turn it off
-in the **Spam Protection** card on the same settings page.
+Dry run mode holds your own rules, the built-in filters and spam protection, and the replies
+of an **[auto-responder](../tracking/auto-responders.md)**. Reply labels that are already in
+your Gmail keep following your conversations. When you switch it off, mail that arrived while
+it was on stays where it is.
 
 | Setting | What it does |
 |---------|--------------|
 | **Manual AI label approval** | When **on**, rules that use AI conditions show in the rule history, but none of their actions run: no labels, no archiving, no replies. Rules without AI conditions still run. It starts **off**. |
-| **Dry run mode** | Rules evaluate and log what they *would* do, but take no action. Perfect for testing a setup before it touches real mail. |
+| **Dry run mode** | MailPrism only watches: rules, built-in filters and spam protection show in the **Rule Logs** what they *would* do, and none of it happens. Good for trying a setup before it touches real mail. |
 
 :::tip Try dry-run first
 Turning on **Dry run mode** is the safest way to trial new automations. Watch the
