@@ -73,9 +73,9 @@ The categories are:
 |----------|--------|
 | **Rule problems and AI replies** | A rule that couldn't finish, rules paused at your action limit, older mail left unsorted after an upgrade, and replies or drafts the AI sent or wrote for you later. |
 | **AI decisions to double-check** | When a rule's AI marks an email important or moves one to Trash. |
-| **Tracking** | A tracked email that was resolved for you because it was deleted or archived. |
+| **Tracking** | A tracked email that was resolved for you because it was deleted or moved to Spam. Sent only if you chose **Notify then resolve** in **Settings → Tracking Labels**. |
 | **Suspicious senders** | An email skipped because its sender's domain failed the legitimacy check. |
-| **Label conflicts** | Rules turned off because their labels conflict with each other. |
+| **Label conflicts** | Rules turned off because you disconnected the Gmail account whose labels they use. |
 | **Connection problems** | A Gmail account that needs reconnecting. |
 | **Billing** | Changes to who pays for a workspace. |
 

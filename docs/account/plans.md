@@ -90,8 +90,11 @@ email allowance runs out, MailPrism stops processing new mail until the next
 month starts or you upgrade. Your mail still arrives in Gmail as usual. Each email you
 receive or send counts once, however many rules act on it. Drafts don't count.
 
-If you upgrade in the same month, your rules also start sorting the skipped mail that is
-still in your inbox, newest first, up to 500 emails for each Gmail account, in at most five accounts.
+If you move your own plan up in the same month (UTC), MailPrism also starts sorting the
+skipped mail that is still in your inbox at its next scheduled run: newest first, up to
+500 emails for each Gmail account, in at most five accounts, as far as your action limits
+allow, so some may stay unsorted. It doesn't reply to that mail or forward it. Joining a
+team or adding seats doesn't start this.
 
 :::note On a team? You may already have AI
 If you're a member of a team workspace whose owner is on a paid plan, you use

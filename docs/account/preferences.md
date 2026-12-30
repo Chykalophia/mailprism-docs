@@ -121,12 +121,11 @@ Actions are counted, not emails: labeling and archiving one email is two. The pa
 the usual limit for your plan. It applies until a workspace owner or admin sets another
 number.
 
-There's no "unlimited" setting — `0` isn't accepted.
+On every plan the lowest limit is `1`; `0` isn't accepted.
 
-When an action limit is reached, your rules pause and you get a notification, unless you've
-turned those off. Email that
-arrives during the pause stays in your inbox, and your rules don't sort it later. After the
-daily limit, rules start again at midnight UTC. After the hourly limit, they start again as
+When an action limit is reached, your rules pause and you get a notification (at most one
+a day for each limit), unless you've turned those off. Email that arrives during the pause
+stays in your inbox, and your rules don't sort it later. After the daily limit, rules start again at midnight UTC. After the hourly limit, they start again as
 the earlier actions get more than an hour old. Actions that can't be undone, such as
 trashing or forwarding, can pause sooner. The page shows when.
 
@@ -134,7 +133,10 @@ trashing or forwarding, can pause sooner. The page shows when.
 
 - **Confirm critical actions** and **Require approval for bulk actions** — these two
   switches don't do anything yet. Your rules run without asking you first, whichever way
-  they're set. To watch a rule before it acts, use **Dry run mode**.
+  they're set. To watch your rules before they act, use **Dry run mode**. It holds all
+  your rules and the built-in filters, not just the new one, and they don't go back to
+  mail that arrived while it was on. To check a single rule, use its
+  **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
 - **Prevent duplicate actions** — block the same action on the same email within 24
   hours. **Apply Label** and **Remove Label** are never blocked, so rules can chain
   off each other's labels.

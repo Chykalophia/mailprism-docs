@@ -55,7 +55,7 @@ newest first. Filter by category with the chips at the top, or tick
 | **Rules** | *Your rules paused at the daily action limit* | Your rules took as many actions as the limit allows |
 | **Rules** | *Paused rules that kept changing one email's labels* | Two rules kept undoing each other on one conversation |
 | **AI Insights** | *"Block cold outreach" moved an email to Trash* | An AI-driven rule trashed, starred, or marked an email important |
-| **Tracking** | *Tracked email auto-resolved* | A tracked email was deleted or archived, and your settings resolve it |
+| **Tracking** | *Tracked email auto-resolved* | A tracked email was deleted or moved to Spam, and you chose **Notify then resolve** |
 | **Security** | *Skipped a suspicious email from example-domain.biz* | A sender's domain failed the legitimacy check. Use **Allow this domain** if it's real |
 | **System** | *Gmail reconnection required* | Google revoked MailPrism's access to one of your accounts |
 | **System** | *A forwarding destination was turned off* | A Slack, Teams or webhook destination kept failing ([coming soon](./chat-and-webhooks.md)) |
