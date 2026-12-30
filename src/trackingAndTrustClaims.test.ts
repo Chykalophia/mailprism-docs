@@ -229,6 +229,8 @@ test('no page says that Always track, or trusting a sender, tracks everything th
     assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);
     for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
       assert.match(row, /if AI finds that (it needs|they need) something from you/, path);
+      // Always track doesn't lift the check on senders never written to (resolveFallbackTrust, context-builder.ts).
+      assert.match(row, /never written to (them|the sender|this sender), an email that only asks for a reply can still be left out/, path);
     }
   }
   for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
