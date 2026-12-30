@@ -14,7 +14,7 @@ When you first sign in, MailPrism walks you through a short guided setup. It has
 | Step | What you do |
 |------|-------------|
 | **1. Connect Gmail** | Link the Gmail account you want to automate. |
-| **2. Create Rules** | Build your first automation, or start from a template. |
+| **2. Create Rules** | Turn on a ready-made rule, start from a template, or build your own. |
 | **3. Go Live** | Finish setup and head to your dashboard. |
 
 <Screenshot
@@ -50,15 +50,31 @@ won't run until an account is connected.
 
 ### Step 2 — Create Rules
 
-A **rule** tells MailPrism how to handle matching email automatically. You have two
-ways to start:
+A **rule** tells MailPrism how to handle matching email automatically. This step has
+four **ready-made rules**. Click **Turn on** and a rule starts sorting new mail right
+away. They work on every plan, without AI:
 
-- **Browse Templates** — pick a ready-made rule (for example, *Archive
-  Newsletters*, *Priority Inbox*, or *Auto-Label*) and adjust it.
+| Rule | What it does |
+|------|--------------|
+| **Newsletters and promotions** | Labels mail that Gmail files under Promotions, or whose sender's address contains "newsletter", as *Newsletters* and archives it. |
+| **Receipts and invoices** | Labels mail as *Receipts & Invoices* when the subject has words like "receipt", "invoice" or "order confirmation". |
+| **Notifications from tools** | Labels mail from no-reply and notification addresses as *Notifications*. |
+| **Mail from clients** | Stars mail from your clients and labels it *Clients*. Type in their addresses or domains first. |
+
+Only the first one moves mail out of your inbox. Each rule you turn on counts toward
+the number of rules your plan allows.
+
+Once Gmail is connected, **Sort my last 7 days** is at the top of this step. It runs your
+rules and the built-in filters on recent mail that's still in your inbox. It sorts each
+email once, so turn on the rules you want before you click it.
+
+To make your own rule instead:
+
+- **Browse Templates** — pick a template from the Rule Library and adjust it.
 - **Create Custom Rule** — build one from scratch.
 
 → A guided walkthrough: **[Create your first rule](./first-rule.md)** ·
-Ready-made rules: **[Rule Library](../rules/library.md)**
+More templates: **[Rule Library](../rules/library.md)**
 
 You can also choose **I'll create rules later** and move straight to the final step.
 
