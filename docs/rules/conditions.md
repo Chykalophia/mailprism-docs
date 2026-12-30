@@ -317,8 +317,8 @@ ball is in your court. **Pending** matches FYI / monitor threads.
 | **I'm in TO Recipients** | You are in the **To** field — a strong signal that action is needed | is true · is false |
 | **I'm in CC Recipients** | You are in the **Cc** field — usually just FYI | is true · is false |
 
-Only the Gmail address you connected counts here, not an alias like info@. For an alias, use
-**To (Email)** · *contains* · that address.
+Only the Gmail address you connected counts here, not an alias like info@. For an alias in
+**To**, use **To (Email)** · *contains* · that address.
 
 ### Label changes
 

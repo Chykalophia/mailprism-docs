@@ -26,7 +26,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "How do I triage my inbox when I work alone?",
     answer:
-      "Decide each email's fate once: it needs you, it's waiting on someone else, or it can be filed. MailPrism's reply tracking shows whose turn it is in each tracked conversation, Needs Action (waiting on you) or Awaiting Reply (waiting on someone else), and moves it as people write back. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, AI adds new mail that needs you from people you've written to before to that list by itself, and sorts mail by category and urgency. A first email from someone new that needs a reply is listed under Untracked, where one press adds it. On Free, you add conversations yourself, with Track or a rule.",
+      "Decide each email's fate once: it needs you, it's waiting on someone else, or it can be filed. MailPrism's reply tracking shows whose turn it is in each tracked conversation, Needs Action (waiting on you) or Awaiting Reply (waiting on someone else), and moves it as people write back. On Personal and up, and for a Free member of a paid team, while AI processing is allowed, AI adds new mail that needs you from people you've written to before to that list by itself, and sorts mail by category and urgency. A first email from someone new that only asks for a reply is listed under Untracked, where one press adds it. On Free, you add conversations yourself, with Track or a rule.",
   },
   {
     question: "How do I make sure no client email goes unanswered?",

@@ -293,7 +293,7 @@ How much MailPrism decides for you depends on your plan:
   stand: an email you're only CC'd on, where the sender expects a reply from
   someone else, can go to **Awaiting Reply**. AI also adds mail that needs you
   from people you've written to before, even if no rule names them. A first email
-  from someone new that needs a reply is listed in **Replies**, under **Untracked**: one press
+  from someone new that only asks for a reply is listed in **Replies**, under **Untracked**: one press
   on **Track & trust sender** moves it to **Needs Action**. See
   **[Tracking modes](../tracking/modes.md)**.
 

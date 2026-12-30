@@ -312,7 +312,7 @@ they work:
 
 The *Needs Action*, *Awaiting Reply* and *Resolved* labels in Gmail are for MailPrism's reply
 tracking. AI adds mail from people they've written to before. A first email from someone new
-that needs a reply is listed in **Replies**, under **Untracked**: one press on
+that only asks for a reply is listed in **Replies**, under **Untracked**: one press on
 **Track & trust sender** moves it to **Needs Action**. Without AI, add it with **Track**, or make
 a rule with **Track Response Needed**. More on the reply list in
 **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.

@@ -143,7 +143,7 @@ describe("which new mail AI adds to Needs Action", () => {
     ]) {
       assert.match(
         page(path),
-        /A first email from (someone new|a new lead) that needs a reply is listed (in \*\*Replies\*\*, )?under \*\*Untracked\*\*[^.]*\*\*Track & trust sender\*\*/i,
+        /A first email from (someone new|a new lead) that only asks for a reply is listed (in \*\*Replies\*\*, )?under \*\*Untracked\*\*[^.]*\*\*Track & trust sender\*\*/i,
         path,
       );
       assert.doesNotMatch(page(path), /usually isn't added by itself/i, path);

@@ -118,8 +118,8 @@ A running nudge ends as soon as **any** of these happens:
 Messages you send yourself and drafts you save don't count as a new message.
 An automatic reply, such as an out-of-office message, does count, so it ends the
 nudge too. Archiving the email doesn't end a nudge. Taking its *Needs Action* or *Awaiting
-Reply* label off in Gmail does, because that resolves the conversation. Removing other labels
-doesn't. To stop a nudge early, resolve the conversation, cancel the nudge or take its
+Reply* label off in Gmail does, because that resolves the conversation. Removing other labels,
+apart from `@Nudge`, doesn't. To stop a nudge early, resolve the conversation, cancel the nudge or take its
 `@Nudge` label off.
 
 When you undo a **Resolve**, the conversation comes back, but its follow-ups stay stopped.
