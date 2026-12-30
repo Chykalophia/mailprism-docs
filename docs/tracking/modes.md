@@ -120,7 +120,7 @@ or its whole conversation is moved to Spam:
 |--------|---------------|
 | **Auto-resolve** *(default)* | The thread leaves active tracking immediately. |
 | **Notify then resolve** | You get a notification first, then it resolves. |
-| **Keep tracking** | None of these changes the tracking state. |
+| **Keep tracking** | Moving the conversation to Spam changes nothing. After you trash or delete an email, its thread can still be resolved, for example when you open **Replies**. |
 
 ### Reopen on reply, After you reply, and AI label assignment
 

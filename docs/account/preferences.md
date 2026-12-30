@@ -135,7 +135,9 @@ trashing or forwarding, can pause sooner. The page shows when.
   switches don't do anything yet. Your rules run without asking you first, whichever way
   they're set. To watch your rules before they act, use **Dry run mode**. It holds all
   your rules and the built-in filters, not just the new one, and they don't go back to
-  mail that arrived while it was on. To check a single rule, use its
+  mail that arrived while it was on. One exception: a rule with an **Email Age** *greater than*
+  condition looks at each email again when it's old enough. If **Dry run mode** is off by then,
+  the rule acts, even on an email that arrived while it was on. To check a single rule, use its
   **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
 - **Prevent duplicate actions** — block the same action on the same email within 24
   hours. **Apply Label** and **Remove Label** are never blocked, so rules can chain
