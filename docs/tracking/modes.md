@@ -79,7 +79,11 @@ automated notice that needs action from you, isn't treated as routine: once it's
 **Needs Action** it stays there. See
 **[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
 noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
-that sender's mail past these filters.
+that sender's mail past these filters, if AI finds that it needs something from you. If
+you've never written to the sender, some emails that need something from you can still be
+left out, such as one that only asks for a reply. To let those through, mark the sender
+**Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**
+too. An email that AI takes for a cold pitch still isn't tracked.
 
 → See **[Response tracking overview](./overview.md)** for what each state means.
 

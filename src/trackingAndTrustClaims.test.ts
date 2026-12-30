@@ -225,17 +225,43 @@ test('no page says that Always track, or trusting a sender, tracks everything th
   // Both only lift filters (pre-filter.ts, initial-state-eligibility.ts). AI must still find that the
   // email needs something (action-item.evaluator.ts, inbound-response.evaluator.ts), and Free has no AI.
   const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  // Always track doesn't lift the app's checks on senders never written to, and there are several.
+  // So all four places give the rule, one example and the way out, in the same words, and no list.
+  const neverWritten =
+    "If you've never written to the sender, some emails that need something from you can still be left out, " +
+    'such as one that only asks for a reply. To let those through, mark the sender **Trusted** in ' +
+    '**[Contacts](../contacts/categories-and-relationships.md#contact-status)** too.';
   for (const {path, text} of docs) {
     assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);
     for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
       assert.match(row, /if AI finds that (it needs|they need) something from you/, path);
-      // Always track doesn't lift the check on senders never written to (resolveFallbackTrust, context-builder.ts).
-      assert.match(row, /never written to (them|the sender|this sender), an email that only asks for a reply can still be left out/, path);
+      assert.ok(row.includes(neverWritten), path);
     }
   }
+  assert.ok(page('tracking/modes.md').includes(neverWritten), 'tracking/modes.md');
   for (const name of ['getting-started/onboarding.md', 'tracking/exemptions.md', 'tracking/profiles.md']) {
     assert.match(page(name), /Always track(\*\*|<\/span>) \|/, name);
   }
+});
+
+test('no page says that Always track tracks an email that AI takes for cold outreach', () => {
+  // AI never says that a cold email needs something from you, so Always track has nothing to act on.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /even (when|if) (it|they) looks? (automated or )?like (a )?cold/i, path);
+    for (const row of text.match(/\bAlways track(?:\*\*|<\/span>) \|[^|]*\|/g) ?? []) {
+      const rest = row.replace("If AI takes the email itself for cold outreach, it still isn't tracked.", '');
+      assert.doesNotMatch(rest, /\bcold\b/i, path);
+    }
+  }
+  assert.match(
+    page('tracking/exemptions.md'),
+    /Always track\*\* \|[^|]*If AI takes the email itself for cold outreach, it still isn't tracked\./,
+  );
+  assert.match(
+    page('tracking/modes.md'),
+    /\*\*Always track\*\* sender rule lets that sender's mail past these filters, if AI finds that it needs something from you\. .*An email that AI takes for a cold pitch still isn't tracked\./,
+  );
 });
 
 test('the quick start says that the client rule needs addresses before Turn on', () => {
