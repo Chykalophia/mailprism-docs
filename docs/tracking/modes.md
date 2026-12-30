@@ -12,7 +12,7 @@ Response tracking runs in one of two modes. **Basic** needs no setup;
 
 <Screenshot
   src="/img/screens/tracking/settings.webp"
-  alt="Settings → Tracking Labels: Basic Mode and Advanced Mode cards, AI-powered filtering and label exclusivity switches"
+  alt="Settings → Tracking Labels: Basic Mode and Advanced Mode cards, a note on when AI tracks new mail, and the label exclusivity switch"
 />
 
 The two modes are **mutually exclusive** — turning one on turns the other off.
@@ -20,7 +20,8 @@ The two modes are **mutually exclusive** — turning one on turns the other off.
 ## Basic mode
 
 No setup. MailPrism uses its built-in **system labels** for the core states, so you
-don't create or manage any labels yourself.
+don't create or manage any labels yourself. It makes the *Needs Action*, *Awaiting Reply*
+and *Resolved* labels in Gmail for you.
 
 ### How new mail gets into Needs Action
 
@@ -33,8 +34,9 @@ list in one of these ways:
   **Track & trust sender** in the **Untracked** list.
 - **A rule of yours** runs a tracking action, such as *Track response needed*. See the
   **[Actions reference](../rules/actions.md#response-tracking)**.
-- **You label it in Gmail** with the Gmail label linked to Needs Action, where there is
-  one (see **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
+- **You label it in Gmail** with the *Needs Action* label MailPrism made, or the one you
+  linked instead (see
+  **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
 Without AI, an incoming email does **not** go on the list by itself. MailPrism doesn't
 track a new conversation just because someone wrote to you.
@@ -44,6 +46,9 @@ track a new conversation just because someone wrote to you.
 | **Free** | Not added by itself: the Free plan has no AI. Track it yourself, or with a rule. |
 | **Free member of a paid team** | Added by AI, using the team's AI allowance, while AI is on in **Settings → Privacy → AI Data Processing**. |
 | **Personal, Pro, Team or Enterprise** | Added by AI, while AI is on in **Settings → Privacy → AI Data Processing**. |
+
+AI reads new mail only while at least one of your active rules uses AI. The built-in
+filters do, so keep at least one of them on, or have an AI rule of your own.
 
 AI also stops adding new mail while **AI Data Processing** is off, and once the month's
 **AI Analyses** run out (your plan's, or your team's on a paid team: see
@@ -75,12 +80,6 @@ automated notice that needs action from you, isn't treated as routine: once it's
 **[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
 noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
 that sender's mail past these filters.
-
-:::note The AI-powered filtering switch
-Basic mode shows an **AI-powered filtering** switch. In the current app, this filtering
-is part of how AI reads new mail, so it happens while AI is on, whichever way the switch
-is set. With AI off there is nothing to filter, because new mail isn't added by itself.
-:::
 
 → See **[Response tracking overview](./overview.md)** for what each state means.
 

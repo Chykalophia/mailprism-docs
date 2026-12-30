@@ -133,7 +133,29 @@ test('the pages agree with the Privacy Policy on what MailPrism keeps', () => {
   for (const {path, text} of docs) assert.doesNotMatch(text, /keeps the emails it analy[sz]ed/i, path);
   says('account/privacy-and-data.md', team);
   says('rules/testing.md', /the email's subject and sender, whether it matched, and the AI's analysis if the rule uses AI\. The records stay until you delete your account/);
-  says('tracking/labels-and-sync.md', /Without a link, the label shows only in MailPrism/);
+});
+
+test('the pages say that MailPrism makes its tracking labels in Gmail', () => {
+  // In the app: lib/services/label-sync/tracking-gmail-labels.ts runs when an account
+  // connects and again every hour, and makes a label for these three states, not Pending.
+  const page = (name: string) => docs.find((d) => d.path.endsWith(name))?.text ?? '';
+  for (const {path, text} of docs) {
+    assert.doesNotMatch(text, /only if you link or create them/i, path);
+    assert.doesNotMatch(text, /AI-powered filtering/i, path);
+  }
+  assert.match(page('tracking/labels-and-sync.md'), /MailPrism makes a Gmail label for Needs Action, Awaiting Reply and Resolved/);
+  for (const name of ['getting-started/connecting-gmail.md', 'help/faq.md', 'help/privacy-security.md']) {
+    assert.match(page(name), /three labels in (your )?Gmail, \*Needs Action\*, \*Awaiting Reply\* and \*Resolved\*/, name);
+  }
+});
+
+test("the pages say which access lets a teammate's rules act on an account", () => {
+  // In the app: lib/services/gmail-account-access/rule-author-access.ts asks for write or control.
+  for (const name of ['getting-started/connecting-gmail.md', 'help/faq.md', 'help/privacy-security.md']) {
+    const text = docs.find((d) => d.path.endsWith(name))?.text ?? '';
+    assert.match(text, /If you give other people in your workspace \*\*Read & Write\*\* or \*\*Full Control\*\* access to the account, their rules can (send from|act on) it too/, name);
+    assert.doesNotMatch(text, /If other people are in your workspace, their rules can/, name);
+  }
 });
 
 test('pages that offer Undo in general terms name what it cannot take back', () => {

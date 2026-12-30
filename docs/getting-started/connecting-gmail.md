@@ -35,13 +35,13 @@ exactly what each one is for:
 |--------|--------------------|
 | **Read and modify mail** | Read senders, subjects, and content to match your rule conditions and power AI analysis; apply and remove labels, archive, star, and mark read/unread when a rule matches. |
 | **Manage labels** | Create and manage the labels your rules apply and the labels MailPrism uses for tracking. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If other people are in your workspace, their rules can send from the account too, until you make it **Private**: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify which Google account you connected and show your display name in account settings. |
 
 Beyond what runs by default, described next, MailPrism acts on your mail only
-through things you do in the app, rules you create, and features you turn on. If other
-people are in your workspace, their rules can act on the account too, until you make it
-**Private**.
+through things you do in the app, rules you create, and features you turn on. If you give
+other people in your workspace **Read & Write** or **Full Control** access to the account,
+their rules can act on it too.
 
 ## What runs from the moment you connect
 
@@ -56,8 +56,10 @@ you create any rule:
 - **Spam protection, on.** It moves mail it catches, such as a fake follow-up from a
   stranger you never wrote to, to Gmail's **Spam**, where Gmail deletes it after
   30 days.
-- **Reply tracking, on.** It shows in MailPrism which threads need a reply, and adds labels in
-  Gmail only if you link or create them. Without AI analysis, you choose which threads to track.
+- **Reply tracking, on.** It shows in MailPrism which threads need a reply. It also makes
+  three labels in your Gmail, *Needs Action*, *Awaiting Reply* and *Resolved*, and puts the
+  matching one on the threads it tracks. If you've linked a label of your own, it uses that
+  one. Without AI analysis, you choose which threads to track.
 
 Which filters can act depends on your plan. Promotions, social notifications and
 newsletters can be recognized from Gmail's own inbox tabs, so they can act on every
@@ -68,9 +70,9 @@ on a paid plan uses that team's AI.
 The first check of a newly connected account looks back about two days, so recent
 mail already in your inbox can be sorted too.
 
-Beyond that, MailPrism does not delete or send anything unless you set it up. If other
-people are in your workspace, their rules can do so too, until you make the account
-**Private**.
+Beyond that, MailPrism does not delete or send anything unless you set it up. If you give
+other people in your workspace **Read & Write** or **Full Control** access to the account,
+their rules can do so too.
 
 ### Switching it off
 
@@ -78,7 +80,7 @@ people are in your workspace, their rules can do so too, until you make the acco
 |------|--------------------|
 | **Built-in filters** | **Rules → Built-in** tab. Turn each filter off on its own. |
 | **Spam protection** | **Settings → Rule Defaults & Safety**, the **Spam Protection** card. Turn it off, or have it archive or only label instead of moving mail to Spam. |
-| **Reply tracking** | **Settings → Tracking Labels**. |
+| **Reply tracking** | It has no off switch of its own. To stop AI adding new mail, turn off **Settings → Privacy → AI Data Processing**, which turns off MailPrism's other AI too. To leave out certain senders, use **[Exemptions](../tracking/exemptions.md)**. The three labels stay, and MailPrism makes them again if you delete them. |
 
 :::tip Getting mail back
 You can undo most rule runs, built-in filters included, from the **Rule Logs** for
@@ -124,18 +126,19 @@ account is already connected elsewhere, disconnect it there first.
 
 ## Who can see an account you connect
 
-A Gmail account you connect goes into your own workspace (the oldest one you own, not
-one you joined as a member), and it starts out set to **Workspace**: everyone in that
-workspace gets **Read only** access to it unless you change that. They can see its address,
-the rules that use it and its rule history, including each email's sender, recipients,
-subject and AI summary. Rules they make can also act on its mail. It doesn't
-appear in their own **Settings → Gmail Accounts** list, which shows only the accounts
-each person connected. On Free and Personal you're the only person in your workspace, so
-this only matters once you invite a teammate or an assistant on Pro or Team. To keep an
-account to yourself, open **Settings → Gmail Accounts**, click the account, and choose
-**Private** under **Visibility & Access**. Then only you and the people you add under
-**Individual Access** can see it. Only the person who connected an account can change
-this. More on sharing: **[Sharing an
+A Gmail account you connect goes into a workspace you own (the one you have open, or
+else your oldest), never one you joined as a member. It starts out set to **Workspace**:
+everyone in that workspace gets **Read only** access to it unless you change that. They
+can see its address, the rules that use it and its rule history, including each email's
+sender, recipients, subject and AI summary. Rules they make act on its mail only if you
+give them **Read & Write** or **Full Control**. The account doesn't appear in their own
+**Settings → Gmail Accounts** list, which shows only the accounts each person connected.
+On Free and Personal you're the only person in your workspace, so this only matters once
+you invite a teammate or an assistant on Pro or Team. To keep an account to yourself,
+open **Settings → Gmail Accounts**, click the account, and choose **Private** under
+**Visibility & Access**. Then only you and the people you add under **Individual
+Access** can see it. Only the person who connected an account can change this. More on
+sharing: **[Sharing an
 account](../account/gmail-connection.md#sharing-an-account-workspaces)**.
 
 ## Per-account sync

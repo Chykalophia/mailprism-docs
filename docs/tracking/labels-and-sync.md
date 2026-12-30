@@ -1,14 +1,14 @@
 ---
 sidebar_position: 4
 title: Tracking Labels & Sync
-description: Turn Gmail labels into tracking labels, choose active or passive behaviour, set what happens on reply, and sync both ways with Gmail.
+description: See your reply tracking as labels in Gmail, link labels of your own, choose active or passive behaviour, set what happens on reply, and sync both ways with Gmail.
 ---
 
 # Tracking Labels & Sync
 
-Tracking labels let MailPrism organise your follow-ups. Link one to a **Gmail label**, and
-your tracking is visible in Gmail too. You choose which labels MailPrism treats as tracking
-labels, how each one behaves, and whether changes sync both ways.
+Tracking labels let MailPrism organise your follow-ups. It makes *Needs Action*, *Awaiting
+Reply* and *Resolved* labels in Gmail for you, so your tracking is visible there too. In
+Advanced mode you can also link labels of your own, and choose how each one behaves.
 
 You'll find these settings under **Settings → Tracking Labels**.
 
@@ -26,14 +26,22 @@ and come back when you switch to Advanced.
 
 ## System labels
 
-System labels are the built-in ones for MailPrism's core states. You can't delete them,
-but you **can** link each one to a Gmail label so the state shows up in Gmail.
+System labels are the built-in ones for MailPrism's core states. You can't delete them. When
+you connect Gmail, MailPrism makes a Gmail label for Needs Action, Awaiting Reply and
+Resolved:
+
+- **You already have an empty label with that name:** MailPrism uses it.
+- **Your label with that name holds mail:** MailPrism leaves it alone, and makes another one,
+  such as *Needs Action (MailPrism)*.
+- **You delete one of them in Gmail:** MailPrism makes it again, usually within the hour.
+
+In Advanced mode you can link a state to a Gmail label of your own instead.
 
 | System state | Meaning |
 |--------------|---------|
 | <span class="mp-pill mp-pill--red">Needs Action</span> | Inbound emails requiring your attention. |
 | <span class="mp-pill mp-pill--amber">Awaiting Reply</span> | Outbound emails waiting for a recipient's response. |
-| <span class="mp-pill mp-pill--blue">Pending</span> | Low-priority items to track without urgency. |
+| <span class="mp-pill mp-pill--blue">Pending</span> | Low-priority items to track without urgency. MailPrism doesn't make a Gmail label for this one. |
 | <span class="mp-pill mp-pill--green">Resolved</span> | Completed or closed threads. |
 
 ## Custom tracking labels (Advanced mode)
@@ -44,7 +52,7 @@ In Advanced mode you can designate your own labels as tracking labels. Each one 
 |---------|--------------|
 | **Label name** | What it's called. |
 | **Tracking state** | Which MailPrism state the label represents — Needs Action, Awaiting Reply, Pending, or Resolved. |
-| **Gmail label** | An existing Gmail label to link to, for two-way sync (optional). |
+| **Gmail label** | An existing Gmail label to link to, for two-way sync (optional). If you leave it empty and no other label stands for that state, MailPrism makes a Gmail label with this name. |
 | **Colour** | A colour for the label, chosen from the palette. |
 | **Default for state** | Mark a label as the one MailPrism uses by default for its state. |
 | **Mode** | **Active** or **Passive** — see below. |
@@ -80,14 +88,17 @@ Custom on-reply actions can't be set up on this page. If a label already has the
 
 ## Bidirectional Gmail sync
 
-Once a tracking label is linked to a **Gmail label**, changes flow both ways. Without a link,
-the label shows only in MailPrism.
+Each tracking label works with a **Gmail label**, and changes flow both ways. MailPrism makes
+the labels for Needs Action, Awaiting Reply and Resolved in **one Gmail account per
+workspace**, normally the first one you connected. Threads in your other accounts show their
+state only in MailPrism.
 
 - **MailPrism → Gmail** — when MailPrism updates a thread's state, it applies or removes
   the linked Gmail label.
 - **Gmail → MailPrism** — label a thread yourself in Gmail (or another client) and
   MailPrism picks it up. Run **Sync from Gmail** under **Maintenance** to import threads
-  that already carry a linked label.
+  that already carry a linked label. Take a tracking label off a thread in Gmail, and
+  MailPrism marks the thread resolved.
 
 ### Label exclusivity
 
@@ -100,8 +111,8 @@ tracking label in Gmail at the same time. You can turn this off in **Tracking Mo
 The **Maintenance** section gives you two housekeeping tools:
 
 - **Sync from Gmail** — import emails that already have a tracking label in Gmail.
-- **Cleanup stale entries** — remove tracking records whose Gmail label has since been
-  deleted, so MailPrism's lists match Gmail.
+- **Cleanup stale entries** — resolve open threads whose tracking label you took off in
+  Gmail, so MailPrism's lists match Gmail.
 
 You can also choose **what happens when a tracked email is trashed or deleted**:
 auto-resolve it, notify you and then resolve, or keep tracking it.

@@ -35,6 +35,8 @@ working on new mail, before you create a rule. They label and archive newsletter
 promotions, social notifications, receipts and updates, and cold outreach, and move
 caught spam to Gmail's Spam. Cold outreach and receipts need AI analysis, so those two
 act only on a plan that includes AI, with AI processing allowed. You can switch each off.
+MailPrism also makes three labels in your Gmail for reply tracking: *Needs Action*,
+*Awaiting Reply* and *Resolved*.
 
 → What runs by default and where to switch it off:
 **[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)** ·
