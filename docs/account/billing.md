@@ -77,8 +77,8 @@ upgrade to.)
 
 ### Free trial
 
-Unless you use a [launch offer](#launch-offers-private-beta-and-founder-price), your
-first paid plan starts with 7 free days, once per person:
+If you haven't had a paid plan or a trial before, your first one starts with 7 free
+days, unless you use a [launch offer](#launch-offers-private-beta-and-founder-price):
 
 - **Personal** needs no card. While the trial runs, your Billing page shows when it
   ends, with an **Add a card** button. If you add one, it's charged when the trial
