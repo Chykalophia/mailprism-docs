@@ -63,8 +63,15 @@ This uses Google's standard OAuth — MailPrism never sees your Google password.
 
 ### 3. Create your first rule
 
-A rule is a simple **"when this email arrives, do that"** instruction. You can
-build one from scratch or start from the **Rule Library** of ready-made templates.
+A rule is a simple **"when this email arrives, do that"** instruction. The quickest
+start is one of the four **ready-made rules** that setup offers: newsletters and
+promotions, receipts and invoices, notifications from tools, and mail from clients.
+Click **Turn on**, and the rule sorts new mail from then on. They need no AI and work
+on every plan. Free has room for three rules, so there you can turn on three of the
+four. What each one does: **[Create Rules](./onboarding.md#step-2--create-rules)**.
+
+You can also build a rule from scratch, or start from a template in the
+**[Rule Library](../rules/library.md)**.
 
 **Create Rule** opens on the AI drafter: describe what you want (*"label newsletters and
 archive them"*), review the draft, then create it. The drafter needs a paid plan, or

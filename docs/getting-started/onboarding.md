@@ -62,7 +62,8 @@ away. They work on every plan, without AI:
 | **Mail from clients** | Stars mail from your clients and labels it *Clients*. Type in their addresses or domains first. |
 
 Only the first one moves mail out of your inbox. Each rule you turn on counts toward
-the number of rules your plan allows.
+the number of rules your plan allows. Free has room for three, so there you can turn on
+three of the four. See **[Plans](../account/plans.md)**.
 
 Once Gmail is connected, **Sort my last 7 days** is at the top of this step. It runs your
 rules and the built-in filters on recent mail that's still in your inbox. It sorts each
@@ -72,6 +73,9 @@ To make your own rule instead:
 
 - **Browse Templates** — pick a template from the Rule Library and adjust it.
 - **Create Custom Rule** — build one from scratch.
+
+Both finish setup for you. You see one more optional screen,
+**[noise defaults](#quiet-the-noise-optional)**, and then the page you chose.
 
 → A guided walkthrough: **[Create your first rule](./first-rule.md)** ·
 More templates: **[Rule Library](../rules/library.md)**
@@ -96,11 +100,10 @@ model.
 
 ## Quiet the noise (optional)
 
-The first time you open the dashboard after setup, MailPrism takes you to a second,
-optional one-screen setup: **noise defaults**. It's a curated list of senders that most
-people don't need to act on — automated sign-in receipts, security-scan digests,
-marketing emails, bot and CI notifications, calendar reminders, and one-time
-account emails.
+When you finish or leave setup, MailPrism takes you to a second, optional one-screen
+setup: **noise defaults**. It's a curated list of senders that most people don't need to
+act on — automated sign-in receipts, security-scan digests, marketing emails, bot and CI
+notifications, calendar reminders, and one-time account emails.
 
 ### How it works
 
@@ -108,8 +111,10 @@ account emails.
   checked, and uncheck any you'd rather keep seeing.
 - Use **Select all** or **Select none** to start from either extreme.
 - Click **Apply N rules** (N is how many you left checked) to add your selection, or
-  **Skip for now** to dismiss the screen. Either way you land on your dashboard and
-  won't be sent here again.
+  **Skip for now** to dismiss the screen. You won't be sent here again.
+- Next, you land on your dashboard, or on the page you left setup for: the Rule Library
+  if you clicked **Browse Templates**, a new rule if you clicked **Create Custom Rule**,
+  or the rule log if you opened it after sorting your last 7 days.
 
 Each suggestion has a **mode** that controls how strictly it's quieted:
 
