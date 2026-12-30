@@ -153,14 +153,21 @@ you mark as spam in Gmail.
   reported as spam, and *fake follow-ups*: a stranger you never wrote to, sent to
   "undisclosed recipients", posing as a reply or carrying an unsubscribe link. Anyone
   you've written to or trusted is never caught.
-- **What to do with caught email** — **Move to Spam (Gmail deletes it after 30 days)**
-  (the default; it also tells Gmail, which helps its own filter), **Archive (keep it,
-  out of the inbox)**, or **Label only (keep it in the inbox)**.
+- **What to do with caught email** — **Archive (keep it, out of the inbox)**, which is
+  where you start if you're new to MailPrism; **Move to Spam (Gmail deletes it after 30
+  days)**, which also tells Gmail and helps its own filter; or **Label only (keep it in the
+  inbox)**. If you connected Gmail to MailPrism before 30 December 2026 and haven't changed
+  this, it's **Move to Spam**.
+- **Treat repeat cold outreach as spam** — catches a sender whose emails AI has flagged as
+  cold outreach twice (needs AI). It starts **off** if you're new to MailPrism, and then
+  those emails go through your rules and filters like any other. If you connected Gmail to
+  MailPrism before 30 December 2026 and haven't changed it, it's **on**.
 - **Label for caught email** — added to every caught email so you can find them,
   including in Spam. Default: `MailPrism/Spam`.
 - **Learn from my spam clicks** — **On by default.** When you mark an email as spam in
   Gmail, future mail from that sender is caught too. Moving one of MailPrism's catches
-  out of Spam tells it that sender is fine.
+  out of Spam tells it that sender is fine. Moving an archived catch back to the inbox
+  doesn't, so mark that sender **Trusted** in **Contacts** instead.
 
 **Learned senders** lists the senders it has learned, each with a **Forget** button.
 **Caught in the last 30 days** lists recent catches with the reason for each.
