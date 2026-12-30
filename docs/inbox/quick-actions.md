@@ -65,8 +65,8 @@ Click **Add Action** and fill in:
 | **Delete** | — |
 | **Start Nudge** / **Cancel Nudge** | — (starts or cancels a follow-up sequence) |
 
-Only the built-in **Forward** works without an address. For a **Forward Email** action you
-add yourself, pick one of your
+The address is optional only for the built-in **Forward**. A **Forward Email** action you
+add yourself needs one: pick one of your
 [verified addresses](../integrations/forwarding.md).
 
 :::tip Keep custom shortcuts simple
