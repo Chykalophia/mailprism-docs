@@ -138,8 +138,9 @@ reply it hadn't caught yet still stops the send.
 
 :::caution A Remind Me keeps going after you reply
 Because your own messages don't count, a **Remind Me** keeps reminding you even after
-you've answered the email. Once you've dealt with it, resolve the conversation, cancel the
-reminder or take the `@Nudge` label off. It also ends on its own if anyone else writes again on the thread.
+you've answered the email. To end it, cancel the reminder or take the `@Nudge` label off. If
+the conversation is finished, **Resolve** ends the reminder too. It also ends on its own if
+anyone else writes again on the thread.
 :::
 
 :::info A paused nudge still ends on a reply
@@ -156,14 +157,15 @@ Sometimes MailPrism holds a follow-up back and leaves the choice to you. **Setti
 Flows** says why, and so does **View Schedule** in the menu beside the email's **Nudge**
 button. You don't get a notification, so look there now and then.
 
-- **They write to you in a new email.** MailPrism pauses the **Nudge Them** follow-ups, in
-  case that was the answer. You see who wrote, to which of your accounts, and when. Press
-  **Resume** if you still need an answer, or **Cancel** if you have it.
+- **They write to you from the same address in a new email.** MailPrism pauses the **Nudge
+  Them** follow-ups, in case that was the answer. You see who wrote, to which of your
+  accounts, and when. Press **Resume** if you still need an answer, or **Cancel** if you have it.
 - **You move the conversation to Trash in Gmail.** The nudge pauses when its next message is
   due, so nothing goes out. To carry on, move the conversation out of Trash, then press
-  **Resume**. If you're done with it, cancel the nudge. **Delete** on a row in MailPrism's inbox
-  also resolves a conversation in *Needs Action* or *Awaiting Reply*, so its nudges end.
-  Deleting several at once, or from the open email's toolbar, only pauses them.
+  **Resume**. If you're done with it, cancel the nudge. **Delete** on a row in MailPrism's inbox,
+  or beside **Done** above the open email, also resolves a conversation in *Needs Action* or
+  *Awaiting Reply*, so its nudges end. Deleting several at once, or from the open email's
+  toolbar, only pauses them.
 - **One of your other Gmail accounts can't be checked.** MailPrism holds the **Nudge Them**
   follow-up and tries again by itself, about every hour. Press **Check Gmail accounts** to
   see if one needs reconnecting.

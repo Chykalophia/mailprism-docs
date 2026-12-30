@@ -228,8 +228,9 @@ test('no page says that Always track, or trusting a sender, tracks everything th
   // Always track doesn't lift the app's check on senders never written to: their mail waits in Untracked.
   // So all four places say where it goes and the way out, in the same words.
   const neverWritten =
-    "If you've never written to the sender, an email that only asks for a reply is listed under " +
-    '**[Untracked](../inbox/replies.md#the-untracked-list)** instead. To have those tracked too, mark the sender ' +
+    "If you've never written to the sender, an email is listed under " +
+    '**[Untracked](../inbox/replies.md#the-untracked-list)** instead, when AI finds that it only needs a reply. ' +
+    'To have those tracked too, mark the sender ' +
     '**Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**.';
   for (const {path, text} of docs) {
     assert.doesNotMatch(text, /force[sd]? tracking|always track (that|this|future)|keep tracking it normally/i, path);

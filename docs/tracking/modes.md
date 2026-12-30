@@ -41,7 +41,7 @@ list in one of these ways:
   **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
 With AI, one kind of email waits for your word: an email from somebody you've never written
-to or marked **Trusted**, that only asks for a reply. It's listed under
+to or marked **Trusted**, when AI finds that it only needs a reply. It's listed under
 **[Untracked](../inbox/replies.md#the-untracked-list)** instead, also when you've written to
 somebody else at the same company. To put new enquiries on the list without a press, use a
 rule that catches them, for example by your website form's address or a word in the subject.
@@ -97,9 +97,9 @@ automated notice that needs action from you, isn't treated as routine: once it's
 **[Teammates and alerts](./overview.md#teammates-and-alerts)**. To tune what counts as
 noise, use **[Tracking profiles](./profiles.md)**: an **Always track** sender rule lets
 that sender's mail past these filters, if AI finds that it needs something from you. If
-you've never written to the sender, an email that only asks for a reply is listed under
-**[Untracked](../inbox/replies.md#the-untracked-list)** instead. To have those tracked
-too, mark the sender **Trusted** in
+you've never written to the sender, an email is listed under
+**[Untracked](../inbox/replies.md#the-untracked-list)** instead, when AI finds that it only
+needs a reply. To have those tracked too, mark the sender **Trusted** in
 **[Contacts](../contacts/categories-and-relationships.md#contact-status)**. An email that
 AI takes for a cold pitch still isn't tracked.
 

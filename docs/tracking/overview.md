@@ -84,7 +84,7 @@ A conversation can start being tracked in several ways:
 | **A rule** | A rule you built runs a tracking action (for example, *Track response needed*). |
 | **Manually** | You mark a thread yourself from the inbox or Replies view. |
 | **Label import** | You sync a Gmail label you already use into MailPrism's tracking. |
-| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. It adds mail that needs you. One kind waits for your word: an email from somebody you've never written to or marked **Trusted**, that only asks for a reply. It's listed under **Untracked**. |
+| **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. It adds mail that needs you. One kind waits for your word: an email from somebody you've never written to or marked **Trusted**, when AI finds that it only needs a reply. It's listed under **Untracked**. |
 
 If you don't want to wait for your own press, make a rule with *Track response needed* for
 mail from new people, like messages from your website's form.

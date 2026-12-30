@@ -123,7 +123,7 @@ describe("what a new customer's rules do while MailPrism only watches", () => {
 
 // AI adds a new conversation to Needs Action when the person has written to the
 // sender before or marked them Trusted (lib/services/state-evaluation/). A first
-// email from anyone else that only asks for a reply waits in the Untracked list.
+// email from anyone else waits in the Untracked list, when AI finds that it only needs a reply.
 describe("which new mail AI adds to Needs Action", () => {
   it("promises no first email from a stranger", () => {
     for (const { path, text } of [...PAGES, ...COMPONENTS]) {

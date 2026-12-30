@@ -48,7 +48,7 @@ A rule's **mode** decides what happens when a matching email arrives.
 | **Mute** | Skip state evaluation entirely — the email never gets a tracking state. Best for high-noise senders you trust. |
 | **Mute first only** | Skip the first message of a new thread; replies track normally. |
 | **Skip automated** | Never track automated emails from this sender, whatever the subject says. Emails that a person wrote are tracked as usual. |
-| **Always track** | Track this sender's emails even when they look automated, if AI finds that they need something from you. For senders that MailPrism's filters leave out by mistake. If you've never written to the sender, an email that only asks for a reply is listed under **[Untracked](../inbox/replies.md#the-untracked-list)** instead. To have those tracked too, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**. If AI takes the email itself for cold outreach, it still isn't tracked. |
+| **Always track** | Track this sender's emails even when they look automated, if AI finds that they need something from you. For senders that MailPrism's filters leave out by mistake. If you've never written to the sender, an email is listed under **[Untracked](../inbox/replies.md#the-untracked-list)** instead, when AI finds that it only needs a reply. To have those tracked too, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**. If AI takes the email itself for cold outreach, it still isn't tracked. |
 
 Apart from your own rules and tracking labels, MailPrism starts tracking an incoming email
 only when AI finds that it needs something from you, whichever mode you pick. The Free plan
