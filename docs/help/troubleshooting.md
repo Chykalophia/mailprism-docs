@@ -87,6 +87,9 @@ taking any action. See **[Testing rules](../rules/testing.md)**. Then check, in 
    may be handling the email first. See
    **[The order rules run in](../rules/overview.md#the-order-rules-run-in)**.
 8. **Plan limits.** Check your usage in **[Billing](../account/billing.md#usage)**.
+9. **Action limits.** When your rules reach the daily or hourly action limit, they pause and
+   you get a notification, at most one a day for each limit. See
+   **[Execution limits](../account/preferences.md#execution-limits)**.
 
 :::tip Narrow it down fast
 Temporarily simplify the rule to a single condition. If it fires, add conditions back

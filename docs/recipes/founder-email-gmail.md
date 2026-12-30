@@ -370,9 +370,12 @@ reply written on your own AI key spends no credit
 - **A rule you've switched off still counts.** Switched-off rules count toward
   your plan's rule limit, so on Free, delete one when you need the slot.
 - **Free covers 500 emails a month.** When the month's allowance runs out,
-  MailPrism stops processing new mail until the next month starts. Your mail
-  still arrives in Gmail as usual. A founder's inbox usually fits better on
-  Personal or Pro.
+  MailPrism stops processing new mail until the next month starts or you upgrade.
+  Your mail still arrives in Gmail as usual. If you move your own plan up in the same
+  month, MailPrism also starts sorting the skipped mail that is still in your inbox.
+  Some may stay unsorted. See
+  **[Plans](../account/plans.md)**. A founder's inbox usually fits
+  better on Personal or Pro.
 
 ## Related guides
 

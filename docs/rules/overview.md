@@ -109,9 +109,8 @@ option you pick. Choosing hourly or daily does **not** hold new mail back until 
 next hour or day.
 :::
 
-The same **Execution Settings** card also lets you tune **batch size** (how many emails a
-single scheduled run handles), a **cooldown** between runs, and a **per-hour rate
-limit**.
+The same **Execution Settings** card also lets you set a **cooldown** between catch-up
+runs and the most catch-up runs in an hour.
 
 ### Quiet hours
 
@@ -127,7 +126,9 @@ dropped without being processed.
 
 :::note Plan limits
 How much MailPrism can process each month depends on your plan. See your current
-limits and usage in **Billing** rather than relying on a number here.
+limits and usage in **Billing** rather than relying on a number here. Rules also pause at a
+daily and an hourly **action limit**. See
+**[Execution limits](../account/preferences.md#execution-limits)**.
 :::
 
 ## Where rules run: applies to

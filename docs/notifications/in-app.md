@@ -52,13 +52,14 @@ newest first. Filter by category with the chips at the top, or tick
 | Category | Example you might see | Why it was sent |
 |----------|----------------------|-----------------|
 | **Rules** | *Rule "Receipts → Finance" failed* | A rule hit an error on an email |
+| **Rules** | *Your rules paused at the daily action limit* | Your rules took as many actions as the limit allows |
 | **Rules** | *Paused rules that kept changing one email's labels* | Two rules kept undoing each other on one conversation |
 | **AI Insights** | *"Block cold outreach" moved an email to Trash* | An AI-driven rule trashed, starred, or marked an email important |
-| **Response Tracking** | *Tracked email auto-resolved* | A tracked email was deleted or archived, and your settings resolve it |
+| **Tracking** | *Tracked email auto-resolved* | A tracked email was deleted or moved to Spam, and you chose **Notify then resolve** |
 | **Security** | *Skipped a suspicious email from example-domain.biz* | A sender's domain failed the legitimacy check. Use **Allow this domain** if it's real |
 | **System** | *Gmail reconnection required* | Google revoked MailPrism's access to one of your accounts |
 | **System** | *A forwarding destination was turned off* | A Slack, Teams or webhook destination kept failing ([coming soon](./chat-and-webhooks.md)) |
-| **Label Conflicts** | *2 rules disabled due to label conflicts* | You disconnected an account whose labels those rules used |
+| **Label Conflicts** | *2 rules disabled due to label conflicts* | You turned off sync for an account whose labels those rules used, or disconnected it |
 | **Billing** | *Your subscription is no longer paying for a workspace* | A workspace you paid for was transferred |
 | **New Features / Product Updates** | Announcements | Sent by the MailPrism team |
 
