@@ -91,7 +91,7 @@ month starts or you upgrade. Your mail still arrives in Gmail as usual. Each ema
 receive or send counts once, however many rules act on it. Drafts don't count.
 
 If you upgrade in the same month, your rules also start sorting the skipped mail that is
-still in your inbox, newest first, up to 500 emails for each Gmail account.
+still in your inbox, newest first, up to 500 emails for each Gmail account, in at most five accounts.
 
 :::note On a team? You may already have AI
 If you're a member of a team workspace whose owner is on a paid plan, you use
