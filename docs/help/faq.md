@@ -64,7 +64,8 @@ adds](../account/plans.md)** for Free, Personal, Pro and Team side by side, with
 Yes. Once you have an account, you can use Personal and its AI for 7 days without a
 card, if you haven't had a paid plan or a trial before. It ends by itself: nothing is
 charged, and you move to Free, unless you add a card to keep it. Pro and Team also start
-with 7 free days, but need a card. See **[Try Personal free for 7
+with 7 free days, but need a card. If your invite came with an offer, take that first:
+starting any other plan or free trial uses it up. See **[Try Personal free for 7
 days](../account/plans.md#try-personal-free-for-7-days-with-no-card)**.
 
 ## Gmail & permissions
