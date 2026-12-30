@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Exemptions
-description: Mute the noise — per-sender and per-domain rules that skip tracking, surface only true alerts, or force tracking, with retroactive cleanup.
+description: Mute the noise — per-sender and per-domain rules that skip tracking, skip only automated emails, or force tracking, with retroactive cleanup.
 ---
 
 # Exemptions
@@ -47,21 +47,26 @@ A rule's **mode** decides what happens when a matching email arrives.
 |------|--------------|
 | **Mute** | Skip state evaluation entirely — the email never gets a tracking state. Best for high-noise senders you trust. |
 | **Mute first only** | Skip the first message of a new thread; replies track normally. |
-| **Alerts only** | Pass through, but surface **only true incidents** (failed payment, account locked, breach) and filter the rest. |
+| **Skip automated** | Never track automated emails from this sender, whatever the subject says. Emails that a person wrote are tracked as usual. |
 | **Always track** | Force tracking past the cold-outreach and automated filters — for senders MailPrism's filters incorrectly hide. |
 
-:::info Mute vs. pass-through
-**Mute** and **Mute first only** *skip* tracking. **Alerts only** and **Always track**
-let the email through but *change how it's evaluated*. That distinction matters for the
-retroactive tool below.
+:::info Which urgent emails still get past a rule
+**Mute** and **Mute first only** step aside when the subject has urgent words, such as
+*breach*, *suspended*, or *payment failed*. Those emails are handled as usual.
+
+**Skip automated** has no such exception: an automated security or payment alert from that
+sender isn't tracked. If you need to act on a sender's alerts, don't use this mode for it.
+
+None of the modes moves or deletes an email. They only decide whether MailPrism tracks it
+by itself: a rule of your own with **Track Response Needed** still tracks it.
 :::
 
 ## The audit view ("Why this fired")
 
 Every exemption keeps a history of its recent decisions, reachable from the rule's
-**History** link. Each entry shows the timestamp, what the rule did
-(skipped, passed as alerts-only, forced tracking, or retroactively untracked), and the
-email it acted on.
+**History** link (only the workspace owner can open it). Each entry shows the timestamp,
+what the rule did (**Not tracked**, **Not tracked if automated**, **Always tracked**, or
+**Past email untracked**), and the email it acted on.
 
 Each rule also shows a **match counter** — how many times it has fired and when it last
 did — so you can spot rules that are doing nothing, or doing too much. Older audit
@@ -87,10 +92,11 @@ you to type the rule's name to confirm.
 Retroactive apply is available for **Mute** and **Mute first only** rules — the ones that
 *skip* tracking, so there's a clear "untrack these past emails" action.
 
-It is **not** available for **Alerts only** or **Always track**, because those change how
-*new* emails are evaluated rather than skipping them — there's nothing past to undo. To
-clean up history for one of those senders, temporarily switch the rule to **Mute**, run
-Retroactive, then switch it back.
+It is **not** available for **Skip automated** or **Always track**, because those rules
+only change how *new* emails are handled. To clean up history for one of those senders,
+temporarily switch the rule to **Mute**, run Retroactive, then switch it back. Check the
+preview first: this untracks every open conversation that matches, including emails that
+a person wrote and ones with urgent words in the subject.
 
 ## Related
 
