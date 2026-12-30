@@ -100,6 +100,11 @@ It runs in your browser, with no sign-up.
 The same recipe as a rule. It logs every email it labelled, and it can do more
 than label, like putting each client email on a list until you answer it.
 
+**New to MailPrism?** Right after you connect Gmail, setup offers this rule
+ready-made, on every plan: under **Mail from clients**, type in your clients'
+addresses or domains and click **Turn on**. The steps below build the same rule by
+hand.
+
 <Steps id="mailprism">
 <Step
   app="/settings/gmail"

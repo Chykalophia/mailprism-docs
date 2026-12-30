@@ -14,7 +14,7 @@ When you first sign in, MailPrism walks you through a short guided setup. It has
 | Step | What you do |
 |------|-------------|
 | **1. Connect Gmail** | Link the Gmail account you want to automate. |
-| **2. Create Rules** | Build your first automation, or start from a template. |
+| **2. Create Rules** | Turn on a ready-made rule, start from a template, or build your own. |
 | **3. Go Live** | Finish setup and head to your dashboard. |
 
 <Screenshot
@@ -50,15 +50,35 @@ won't run until an account is connected.
 
 ### Step 2 — Create Rules
 
-A **rule** tells MailPrism how to handle matching email automatically. You have two
-ways to start:
+A **rule** tells MailPrism how to handle matching email automatically. This step has
+four **ready-made rules**. Click **Turn on** and a rule starts sorting new mail right
+away. They work on every plan, without AI:
 
-- **Browse Templates** — pick a ready-made rule (for example, *Archive
-  Newsletters*, *Priority Inbox*, or *Auto-Label*) and adjust it.
+| Rule | What it does |
+|------|--------------|
+| **Newsletters and promotions** | Labels mail that Gmail files under Promotions, or whose sender's address contains "newsletter", as *Newsletters* and archives it. |
+| **Receipts and invoices** | Labels mail as *Receipts & Invoices* when the subject has words like "receipt", "invoice" or "order confirmation". |
+| **Notifications from tools** | Labels mail from no-reply and notification addresses as *Notifications*. |
+| **Mail from clients** | Stars mail from your clients and labels it *Clients*. Type in their addresses or domains first. |
+
+Only the first one moves mail out of your inbox. Each rule you turn on counts toward
+the number of rules your plan allows. Free has room for three, so there you can turn on
+three of the four. See **[Plans](../account/plans.md)**.
+
+Once Gmail is connected, **Sort my last 7 days** is at the top of this step. It runs your
+rules and the built-in filters on recent mail that's still in your inbox. It sorts each
+email once, so turn on the rules you want before you click it.
+
+To make your own rule instead:
+
+- **Browse Templates** — pick a template from the Rule Library and adjust it.
 - **Create Custom Rule** — build one from scratch.
 
+Both finish setup for you. You see one more optional screen,
+**[noise defaults](#quiet-the-noise-optional)**, and then the page you chose.
+
 → A guided walkthrough: **[Create your first rule](./first-rule.md)** ·
-Ready-made rules: **[Rule Library](../rules/library.md)**
+More templates: **[Rule Library](../rules/library.md)**
 
 You can also choose **I'll create rules later** and move straight to the final step.
 
@@ -80,11 +100,10 @@ model.
 
 ## Quiet the noise (optional)
 
-The first time you open the dashboard after setup, MailPrism takes you to a second,
-optional one-screen setup: **noise defaults**. It's a curated list of senders that most
-people don't need to act on — automated sign-in receipts, security-scan digests,
-marketing emails, bot and CI notifications, calendar reminders, and one-time
-account emails.
+When you finish or leave setup, MailPrism takes you to a second, optional one-screen
+setup: **noise defaults**. It's a curated list of senders that most people don't need to
+act on — automated sign-in receipts, security-scan digests, marketing emails, bot and CI
+notifications, calendar reminders, and one-time account emails.
 
 ### How it works
 
@@ -92,8 +111,10 @@ account emails.
   checked, and uncheck any you'd rather keep seeing.
 - Use **Select all** or **Select none** to start from either extreme.
 - Click **Apply N rules** (N is how many you left checked) to add your selection, or
-  **Skip for now** to dismiss the screen. Either way you land on your dashboard and
-  won't be sent here again.
+  **Skip for now** to dismiss the screen. You won't be sent here again.
+- Next, you land on your dashboard, or on the page you left setup for: the Rule Library
+  if you clicked **Browse Templates**, a new rule if you clicked **Create Custom Rule**,
+  or the rule log if you opened it after sorting your last 7 days.
 
 Each suggestion has a **mode** that controls how strictly it's quieted:
 
