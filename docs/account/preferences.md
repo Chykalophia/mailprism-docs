@@ -151,8 +151,9 @@ you mark as spam in Gmail.
 
 - **Catch spam automatically** — **On by default.** Catches mail from senders you
   reported as spam, and *fake follow-ups*: a stranger you never wrote to, sent to
-  "undisclosed recipients", posing as a reply or carrying an unsubscribe link. Anyone
-  you've written to or trusted is never caught.
+  "undisclosed recipients", posing as a reply or carrying an unsubscribe link. Someone
+  you've written to is caught only if you reported them as spam. A sender you marked
+  **Trusted** in **Contacts** is never caught.
 - **What to do with caught email** — **Archive (keep it, out of the inbox)**, which is
   where you start if you're new to MailPrism; **Move to Spam (Gmail deletes it after 30
   days)**, which also tells Gmail and helps its own filter; or **Label only (keep it in the

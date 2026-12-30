@@ -168,7 +168,7 @@ Every caught email also gets the label under **Label for caught email**,
 *MailPrism/Spam* unless you change it, so you can find them all in Gmail, even in
 Spam. Click **Save** at the top of the card.
 
-Not sure yet? Keep **Archive**, or pick **Label only**, for a week, and look under the label
+Not sure yet? Choose **Archive** or **Label only** for a week, click **Save**, and look under the label
 in Gmail. Once it only ever holds junk, you can switch to **Move to Spam**.
 
 </Step>

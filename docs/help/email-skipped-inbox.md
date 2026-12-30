@@ -106,7 +106,8 @@ catch shows the subject, the sender, the date and the reason, such as:
 - repeat cold outreach;
 - one of your rules.
 
-Each catch gets the label *MailPrism/Spam*, unless you chose another. If you're new to
+If the reason is one of your rules, the email is in Gmail's **Spam**, whatever the card
+says. Every other catch gets the label *MailPrism/Spam*, unless you chose another. If you're new to
 MailPrism, it's then archived: out of the inbox, and kept in Gmail. If you connected Gmail to
 MailPrism before 30 December 2026 and haven't changed this, caught mail goes to Gmail's
 **Spam**. The card shows which it is, under **What to do with caught email**.

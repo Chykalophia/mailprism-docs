@@ -92,14 +92,14 @@ week or two. Once it only ever holds pitches, switch to **Spam** if you like.
   app="/settings/rule-defaults-safety"
   shot="/img/screens/rules/defaults-safety.webp"
   shotAlt="Settings, Rule Defaults and Safety, with the Spam Protection card"
-  hint="Senders you've written to are never caught.">
+  hint="Senders you've written to are never caught this way.">
 
 ## Catch the ones who keep following up
 
 Open **Settings → Rule Defaults & Safety** and find the **Spam Protection** card.
 Turn on **Treat repeat cold outreach as spam**, and click **Save**. Once MailPrism has
 flagged two emails from a sender as cold outreach, their later ones get Spam Protection's
-action, for 90 days after the last flag. Senders you've written to, or marked as not spam, are never caught. The
+action, for 90 days after the last flag. Senders you've written to, or marked as not spam, are never caught this way. The
 card also says what happens to caught mail: archive it, only label it, or move it to Spam.
 
 </Step>
