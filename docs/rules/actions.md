@@ -206,7 +206,7 @@ emails are switched off right now. Rules that use them still forward, without th
 The **Forward Email** action has no delay option. To forward an email some time after it
 arrives, add an **Email Age** condition with **greater than** to the rule: see
 **[Time-based fields](./conditions.md#time-based-fields)**. This works for mail that
-reached MailPrism within a day of being sent. To choose yourself when an
+reached MailPrism within a day of arriving in Gmail. To choose yourself when an
 email goes out, use a rule that forwards each email you put a label on: see
 **[A label that forwards](../integrations/forward-multiple-emails-gmail.md#way-2-a-label-that-forwards-in-mailprism)**.
 
