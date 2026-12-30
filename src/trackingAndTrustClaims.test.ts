@@ -254,7 +254,7 @@ test('no page says that Always track tracks an email that AI takes for cold outr
   );
   assert.match(
     page('tracking/modes.md'),
-    /\*\*Always track\*\* sender rule lets that sender's mail past these filters, except an email that AI takes for a cold pitch\./,
+    /\*\*Always track\*\* sender rule lets that sender's mail past these filters, if AI finds that it needs something from you\. An email that AI takes for a cold pitch still isn't tracked\./,
   );
 });
 
