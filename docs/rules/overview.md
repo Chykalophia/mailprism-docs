@@ -45,6 +45,10 @@ When a rule matches, it can label, archive, star, mark read, forward, draft or
 send a reply, unsubscribe, update response tracking, start a nudge, notify you,
 and more. Actions within a rule run **in order**, top to bottom.
 
+Rules reply, forward, unsubscribe and start nudges on new mail only. If an email was
+already more than a day old when it reached MailPrism, your rules still sort it, but
+they don't do those.
+
 → The full list: **[Actions reference](./actions.md)**
 
 ## The order rules run in

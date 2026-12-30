@@ -4,7 +4,7 @@ sidebar_label: Auto-reply to specific senders
 description: "Send an automatic reply only to certain senders or emails in Gmail, not to everyone: Gmail's template filter, step by step, or a MailPrism rule that drafts or sends it."
 glance:
   time: 15 minutes
-  plan: "Gmail filter: any account. MailPrism rule: within your plan's rule limits"
+  plan: "Gmail filter: any account. MailPrism rule: any plan for drafts, a plan with AI to send"
   where: [Rules, Create rule, Rule builder]
   app: /rules/new
   appLabel: Open Create rule
@@ -29,8 +29,8 @@ tick **Send template**.
 
 **In MailPrism:** save your reply under **Settings → Email Templates → Quick
 Replies**, then go to **Rules → Create rule → Rule builder**, add conditions that
-pick the emails, and add **Create Draft Reply** (you check and send) or **Send
-Auto-Reply** (it goes out on its own).
+pick the emails, and add **Create Draft Reply** (you check and send, on any plan) or
+**Send Auto-Reply** (it goes out on its own, on a plan with AI).
 
 </InShort>
 <BeforeYouStart>
@@ -104,9 +104,9 @@ Auto-Reply** (it goes out on its own).
 A rule can pick emails by more than words: by whether the sender has written to you
 before, whether they're in your contacts, or what MailPrism's AI reads in the
 email. It can **draft** the reply instead of sending it, and every reply it
-makes is listed in the **Rule Logs**. Conditions on what the AI reads need a plan
-that includes AI, or membership of a team workspace whose owner is on a paid
-plan, and AI processing allowed in **Settings → Privacy → AI Data Processing**.
+makes is listed in the **Rule Logs**. Conditions on what the AI reads, and
+**Send Auto-Reply**, need a plan that includes AI, or membership of a team
+workspace whose owner is on a paid plan, and AI processing allowed in **Settings → Privacy → AI Data Processing**.
 
 <Steps id="mailprism">
 <Step
@@ -165,7 +165,9 @@ Under **Actions**, add one of these and pick your quick reply in its list:
 
 - **Create Draft Reply** saves the reply as a draft in the email's thread in
   Gmail. Nothing leaves until you open it and click send.
-- **Send Auto-Reply** sends it from your Gmail account, in the same thread.
+- **Send Auto-Reply** sends it from your Gmail account, in the same thread. It needs a
+  plan with AI, even for a quick reply: the AI first checks that the email should get an
+  automatic reply.
 
 Make sure you pick your quick reply. The list starts on **AI Generated (no
 template)**, which lets the AI write each reply itself. With **Send Auto-Reply**,
@@ -214,9 +216,8 @@ with the rule that answered it.
   the email it answers, in your own addresses or in your reply settings, or
   repeats a run of your own instructions word for word, it's saved as a draft in
   the thread for you to read instead.
-- **Forged senders get nothing.** When Gmail can't confirm an email really came
-  from the address it shows, **Send Auto-Reply** doesn't answer it, so a faked
-  sender can't make your account write to a stranger.
+- **Forged senders get nothing.** When Gmail's checks on the sender's address fail,
+  **Send Auto-Reply** doesn't answer the email.
 - **A sent reply can't be pulled back.** A run that sent a reply has no **Undo**
   in the Rule Logs, which is why a draft is the safer start. Undoing a run that
   made a draft leaves the draft in place: delete it in Gmail if you don't want
