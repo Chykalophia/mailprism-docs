@@ -61,9 +61,13 @@ Click **Add Action** and fill in:
 | **Star** / **Remove Star** | — |
 | **Mark as Read** / **Mark as Unread** | — |
 | **Add Label** / **Remove Label** | A Gmail label |
-| **Forward Email** | A "forward to" address (optional — without one, the shortcut opens compose in Forward mode) |
+| **Forward Email** | A "forward to" address (optional — without one, the shortcut opens compose in Forward mode). With an address, the email is sent without its attachments |
 | **Delete** | — |
 | **Start Nudge** / **Cancel Nudge** | — (starts or cancels a follow-up sequence) |
+
+Only the built-in **Forward** works without an address. For a **Forward Email** action you
+add yourself, pick one of your
+[verified addresses](../integrations/forwarding.md).
 
 :::tip Keep custom shortcuts simple
 Single keys like `e`, or combos like `shift+l` and `g+a`, are easiest to remember.

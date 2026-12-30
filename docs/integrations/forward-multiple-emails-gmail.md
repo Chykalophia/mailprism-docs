@@ -177,9 +177,11 @@ shows how much of your limit is used.
 
 **Good to know about MailPrism's way:**
 
-- **No attachments.** The **Forward Email** action sends the text of each email,
-  but not its attached files. If the other person needs the PDFs, such as
-  receipts for your accountant, use Gmail's **Forward as attachment** for those.
+- **Attachments go along.** Each email brings its own files, such as the PDFs of
+  your receipts, up to Gmail's 25 MB limit for each email. A file that doesn't fit
+  is left out, and the forward names it. To send only the text, turn off **Include
+  attachments** in the **Forward Email** action. See
+  **[Attachments](../rules/actions.md#attachments)**.
 - **A conversation is several emails.** In Gmail a label goes on the whole
   conversation, so every email in it gets the label, and each one is forwarded.
   A thread of four emails arrives as four forwards. **Just the new message**
@@ -246,12 +248,12 @@ shows how much of your limit is used.
 | | Gmail's Forward as attachment | MailPrism label rule |
 |---|---|---|
 | What arrives | One email with each email as an .eml file | Each email as its own normal email |
-| Attachments | Kept, inside each file | Not included |
+| Attachments | Kept, inside each file | Sent with each email, up to 25 MB per email |
 | Next time | Select and send again | Add the label, from your computer or phone |
 | Limits you set | None | Forwards per hour and per day |
 | Record | Your Sent folder | Your Sent folder, plus **Forwarding Activity** |
 
-For a one-off batch where the files matter, like receipts with PDFs, use
+For a one-off batch that should arrive together, like a month of receipts, use
 **Forward as attachment**. For something you hand on every week, like client
 emails for an assistant, the label is quicker: select, label, done.
 

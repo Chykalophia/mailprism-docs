@@ -179,18 +179,34 @@ There's no Slack destination today — Slack is
 ### Cleaning up what's forwarded
 
 Once you pick a destination, the Forward action shows cleaning presets and a live
-preview of exactly what will be sent:
+preview of the text that will be sent:
 
 | Preset | What's forwarded |
 |--------|------------------|
 | **Just the new message** (recommended) | The latest reply only — signatures and quoted history removed. |
 | **Trim signatures only** | The quoted thread stays for context; the signature goes. |
-| **Full email (no cleaning)** | The message exactly as received. |
+| **Full email (no cleaning)** | The whole message, with nothing removed. If the email also has a plain-text version, that's the one that is sent, so it can look plainer than the original. |
 | **Custom…** | Opens **Advanced cleaning**: remove signatures, remove quoted text (or keep 1–3 prior replies), and clean the subject line. |
 
 None of these presets uses AI. AI cleaning, summaries and action items for forwarded
 emails are switched off right now. Rules that use them still forward, without the AI. See
 **[Billing → AI email cleanup](../account/billing.md#ai-email-cleanup)**.
+
+### Attachments
+
+When a rule forwards to an email address, the email's attachments go along. That's the
+default, also for rules you made before this switch was added. To send only the text, turn
+off **Include attachments**, below the cleaning presets.
+
+- **Up to 25 MB.** That's the most Gmail sends, and it counts the text, files and pictures
+  together. A file that doesn't fit is left out. The rest is still sent.
+- **You can see what's missing.** The forward lists each file that was left out, above the
+  email's text. The rule's entry in **[Rule Logs](../analytics/rule-logs-and-undo.md)** says
+  so too.
+- **Cleaning removes pictures in the text.** If you remove signatures or quoted text,
+  attached files still go along, but pictures shown inside the text don't.
+
+### Sending it later
 
 The **Forward Email** action has no delay option. To forward an email some time after it
 arrives, add an **Email Age** condition with **greater than** to the rule: see
