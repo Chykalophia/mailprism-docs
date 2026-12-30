@@ -12,25 +12,26 @@ on your mail) and **Privacy** (what AI is allowed to learn and process).
 
 <Screenshot
   src="/img/screens/rules/defaults-safety.webp"
-  alt="Settings → Rule Defaults & Safety: manual AI label approval, dry run mode, notify on rule execution, and the AI confidence threshold slider"
+  alt="Settings → Rule Defaults & Safety: manual AI label approval, dry run mode, rule problem alerts, and the AI confidence cutoff"
 />
 
 :::info Needs AI on
 None of the AI settings below apply while AI is turned off (**Settings → Privacy →
 AI Data Processing**) or on the Free plan, which doesn't include AI analysis. **Dry run
-mode** and **Notify on rule execution** are general rule settings and still work. See
+mode** and **Rule problem alerts** are general rule settings and still work. See
 **[AI privacy & consent](./privacy-and-consent.md)** for how consent works.
 :::
 
 ## How sure the AI has to be
 
-In **Settings → Rule Defaults & Safety → AI Configuration**, the **AI confidence
-threshold** sets the minimum confidence an AI signal needs before a rule acts on it. The
-slider runs from **50%** to **100%** in steps of 5.
+In **Settings → Rule Defaults & Safety → AI Configuration**, **AI confidence cutoff**
+starts **off**: an AI condition matches whatever the confidence. Turn it on, and AI
+conditions match only when the AI is at least as sure as **Minimum confidence** says. The
+slider runs from **50%** to **100%** in steps of 5. Click **Save Defaults** when you're done.
 
-- **Higher** (e.g. 90%+) — fewer false positives, but the AI may skip borderline mail.
+- **Higher** (e.g. 90%+) — fewer wrong matches, but AI conditions may miss borderline mail.
 - **Lower** (e.g. 60–70%) — catches more, at the cost of the odd wrong call.
-- **85%** is the recommended starting point for most people.
+- **85%** is where the slider starts, and a good first choice for most people.
 
 ## Let the AI act — or just watch
 
@@ -46,7 +47,7 @@ in the **Spam Protection** card on the same settings page.
 
 | Setting | What it does |
 |---------|--------------|
-| **Manual AI label approval** | When **on**, AI-suggested labels are logged but **not** applied automatically — you stay in the loop. Turn it **off** to let AI apply labels without confirmation. |
+| **Manual AI label approval** | When **on**, rules that use AI conditions show in the rule history, but none of their actions run: no labels, no archiving, no replies. Rules without AI conditions still run. It starts **off**. |
 | **Dry run mode** | Rules evaluate and log what they *would* do, but take no action. Perfect for testing a setup before it touches real mail. |
 
 :::tip Try dry-run first
@@ -59,9 +60,9 @@ trust the results.
 
 Also in **Rule Defaults & Safety → Safety Settings**:
 
-- **Notify on rule execution** — get a notification whenever a rule fires. Handy while
-  you're building trust in your automations; easy to switch off once they're humming
-  along.
+- **Rule problem alerts** — get a notification in the app when a rule can't finish its
+  actions. It's the same switch as **Rule problems and AI replies** under
+  **Settings → Notifications**.
 
 ## What the AI is allowed to learn
 
@@ -80,7 +81,7 @@ For the full picture — including the activity log, data export, and deletion �
 
 A few habits keep AI behaving predictably as your mail changes:
 
-- **Raise the confidence threshold** if a smart rule is acting on mail it shouldn't.
+- **Turn on the AI confidence cutoff, or raise it,** if a smart rule is acting on mail it shouldn't.
 - **Pair AI signals with plain conditions** — see
   **[Best practices](../rules/best-practices.md#combine-ai-with-plain-conditions)**.
 - **Check the Rule Logs** after a change; they capture the AI's reasoning so you can see

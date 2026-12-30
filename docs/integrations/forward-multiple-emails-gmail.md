@@ -271,8 +271,8 @@ emails for an assistant, the label is quicker: select, label, done.
 ## Try MailPrism
 
 MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
-billing. A card is needed to start, and nothing is charged if you cancel before
-the 2 months end. After that, Pro yearly carries on, with any first-year discount
+billing. A card is needed to start, and nothing is charged if you cancel within
+the first 60 days. After that, Pro yearly carries on, with any first-year discount
 your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
 
 **[Request an invite](https://mailprism.ai/?utm_source=docs-forward-multiple-emails-gmail&utm_medium=guide#signup)**

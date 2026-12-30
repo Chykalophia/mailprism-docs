@@ -44,7 +44,7 @@ page in MailPrism, in a new tab.
 | Page | What it controls | Docs |
 |------|------------------|------|
 | **Rules** <OpenInApp to="/rules">Open</OpenInApp> | Your rules, built-in filters, muted senders, history | [How Rules Work](../rules/overview.md) |
-| **Rule Defaults & Safety** <OpenInApp to="/settings/rule-defaults-safety">Open</OpenInApp> | Manual approval of AI labels, dry run, AI confidence threshold, limits, quiet hours | [Preferences & Tuning](../ai/preferences-tuning.md) |
+| **Rule Defaults & Safety** <OpenInApp to="/settings/rule-defaults-safety">Open</OpenInApp> | Manual approval of AI labels, dry run, AI confidence cutoff, limits, quiet hours | [Preferences & Tuning](../ai/preferences-tuning.md) |
 | **AI Categories** <span class="mp-pill mp-pill--violet">Beta</span> <OpenInApp to="/settings/ai-categories">Open</OpenInApp> | Your own email categories and how well they're working | [Custom Categories](../ai/custom-categories.md) |
 | **Auto-Responder** <OpenInApp to="/settings/auto-responder">Open</OpenInApp> | Vacation and after-hours replies | [Auto-Responders](../tracking/auto-responders.md) |
 | **Forwarding Rules** <OpenInApp to="/settings/forwarding">Open</OpenInApp> | Verified forwarding addresses and forwarding limits | [Forward to another address](../integrations/forwarding.md) |
