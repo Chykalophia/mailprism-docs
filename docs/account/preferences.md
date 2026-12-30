@@ -134,13 +134,15 @@ trashing or forwarding, can pause sooner. The page shows when.
 - **Confirm critical actions** and **Require approval for bulk actions** — these two
   switches don't do anything yet. Your rules run without asking you first, whichever way
   they're set. To watch your rules before they act, use **Dry run mode**. It holds all
-  your rules and the built-in filters, not just the new one, and they don't go back to
-  mail that arrived while it was on. The exception is mail that is still waiting. A rule with a
-  *greater than* condition on **Email Age**, **Time Since Last Message** or **Time Awaiting
-  Reply** looks at an email again once that time has passed, and mail held by
-  [quiet hours](#quiet-hours) is processed after they end. If **Dry run mode** is off by then,
-  your rules act on it, even though it arrived while it was on. To check a single rule, use its
-  **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
+  your rules and the built-in filters, not just the new one. Turning it off doesn't run
+  them again on everything that arrived while it was on, but that mail isn't safe from
+  them either: they can still act on some of it later. For example, a rule that waits
+  until an email is old enough acts once that time comes, and mail held by
+  [quiet hours](#quiet-hours) can be processed after they end. And when a new reply
+  matches a rule, an action like **Move to Trash** takes the whole conversation, older
+  emails included. So before you turn **Dry run mode** off, look through the **Rule Logs**
+  and switch off every rule and filter that you don't want to act. To check a single rule,
+  use its **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
 - **Prevent duplicate actions** — block the same action on the same email within 24
   hours. **Apply Label** and **Remove Label** are never blocked, so rules can chain
   off each other's labels.
