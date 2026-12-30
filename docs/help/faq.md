@@ -59,6 +59,15 @@ the Personal plan; a Free member of a team workspace whose owner is on a paid pl
 uses that team's AI. See **[Plans: what Free does and what each paid plan
 adds](../account/plans.md)** for Free, Personal, Pro and Team side by side, with prices.
 
+### Can I try the AI before I pay?
+
+Yes. Once you have an account, you can use Personal and its AI for 7 days without a
+card, if you haven't had a paid plan or a trial before. It ends by itself: nothing is
+charged, and you move to Free, unless you add a card to keep it. Pro and Team also start
+with 7 free days, but need a card. If your invite came with an offer, take that first:
+starting any other plan or free trial uses it up. See **[Try Personal free for 7
+days](../account/plans.md#try-personal-free-for-7-days-with-no-card)**.
+
 ## Gmail & permissions
 
 ### Why does MailPrism need access to my email?

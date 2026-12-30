@@ -18,7 +18,7 @@ plan adds, so you can pick one without signing up first.
 no AI. It's a fair way to try rules on real mail.
 
 **Personal** ($12 a month) adds AI: sorting by what an email is about, and AI
-help writing replies.
+help writing replies. Your first 7 days are free, with no card.
 
 **Pro** ($24 a month) gives you much more of everything, and up to 3 Gmail
 accounts.
@@ -136,6 +136,27 @@ An AI template's smart fields spend no credit of their own: they go to the AI as
 part of the template's prompt, in the same reply. Sorting, summaries and AI rule
 conditions spend no credits. A reply written on your own AI key (on Team) spends no credit.
 
+### Try Personal free for 7 days, with no card
+
+Once you have an account, pick Personal on the app's
+[pricing page](https://app.mailprism.ai/pricing?utm_source=docs-plans&utm_medium=guide).
+You get everything in the plan, AI included, and you don't enter a card.
+
+- **If you do nothing,** it ends by itself after 7 days. Nothing is charged, and you
+  move to **Free**. Your rules, labels and mail stay, but the AI stops, so rules
+  that use AI stop working. If you've already had more than 500 emails that month,
+  sorting waits until the 1st of the next month.
+- **To keep Personal,** add a card in **Settings → Billing** before the 7 days end.
+  You're charged when they end: $12, or $108 if you picked yearly. After that the
+  plan renews until you cancel.
+- **Who can have it.** Anyone who hasn't had a paid plan or a trial before, once per
+  email inbox.
+- **Want Pro or Team?** Start there instead. Their first 7 days are free too, but
+  need a card. You get one free week, and you can't move to another plan yourself
+  while it runs.
+- **Got an invite with a [launch offer](./billing.md#launch-offers-private-beta-and-founder-price)?**
+  Take that offer first. Starting any other plan or free trial uses it up.
+
 ## What Pro adds
 
 Pro is for a founder or freelancer whose inbox is busy, or who runs more than
@@ -148,6 +169,9 @@ one Gmail account.
   [Multiple Gmail accounts](./multiple-gmail-accounts.md).
 - **Custom AI categories.** Create your own AI categories and edit the built-in
   ones. Team includes this too; Free and Personal don't. See [Custom categories](../ai/custom-categories.md).
+
+If Pro is your first paid plan, the first 7 days are free. They need a card: cancel
+before they end and nothing is charged. Otherwise Pro renews until you cancel.
 
 ## What Team adds
 
@@ -166,10 +190,14 @@ for **2 to 25 seats**.
   doesn't unlock it. See [BYOK & AI keys](../ai/byok.md).
 - **Priority support.**
 
+If Team is your first paid plan, the first 7 days are free on the same terms as
+Pro's, card included.
+
 ## Which plan should I pick?
 
 - **Trying rules on real mail, no AI?** Start on **Free**.
-- **One Gmail account, and you want AI to sort it?** **Personal**.
+- **One Gmail account, and you want AI to sort it?** **Personal**. Try it for 7 days
+  with [no card](#try-personal-free-for-7-days-with-no-card).
 - **A busy inbox, or two or three Gmail accounts?** **Pro**.
 - **Two or more people sharing one workspace?** **Team**.
 
@@ -186,6 +214,7 @@ To change a paid plan, see [Change your plan](./billing.md#change-your-plan).
 
 ## Try MailPrism
 
-MailPrism is invite-only right now, with a Free plan and no card needed for it.
+MailPrism is invite-only right now. Once you're in, you need no card for the Free
+plan, or to try Personal for 7 days.
 
 **[Request an invite](https://mailprism.ai/?utm_source=docs-plans&utm_medium=guide#signup)**
