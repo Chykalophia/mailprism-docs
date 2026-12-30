@@ -133,14 +133,26 @@ trashing or forwarding, can pause sooner. The page shows when.
 - **Confirm critical actions** and **Require approval for bulk actions** — these two
   switches don't do anything yet. Your rules run without asking you first, whichever way
   they're set. To watch your rules before they act, use **Dry run mode**. It holds all
-  your rules, the built-in filters and spam protection, not just the new rule. Reply labels
-  that are already in your Gmail keep following your conversations. When you turn **Dry run
-  mode** off, or press **Start sorting** on the dashboard, mail that arrived while it was on
-  stays where it is, unless you run a rule on it yourself. One thing can still move it: when
-  a new reply matches a rule, an action like **Archive** or **Move to Trash** takes the whole
-  conversation, older emails included. So before you turn **Dry run mode** off, look through the **Rule Logs**
-  and switch off every rule and filter that you don't want to act. To check a single rule,
-  use its **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
+  your rules, the built-in filters, spam protection, and your vacation and after-hours
+  replies, not just the new rule. Actions with a delay that were already waiting when you
+  turned it on, such as **Archive** set to wait 3 days, still happen, and follow-ups that had
+  already started are still sent. A rule that waits until an email is old enough, such as
+  "older than 3 days", doesn't act if that time comes while it's on, and doesn't catch up
+  later. Reply labels that are already in your Gmail keep following your conversations.
+
+  When you turn **Dry run mode** off, or press **Start sorting** on the dashboard, mail that
+  arrived while it was on stays where it is, unless you run a rule on it yourself. A few
+  things can still move it:
+
+  - A new reply matches a rule. An action like **Archive** or **Move to Trash** then takes the
+    whole conversation, older emails included.
+  - You change a label on it in Gmail, and a rule starts on that label.
+  - You turned **Dry run mode** off before 31 December 2026. A rule that waits until an email
+    is old enough can still act on email from that time.
+
+  So before you turn **Dry run mode** off, look through the **Rule Logs** and switch off
+  every rule and filter that you don't want to act. To check a single rule, use its
+  **Preview Rule** card: see **[Testing rules](../rules/testing.md)**.
 - **Prevent duplicate actions** — block the same action on the same email within 24
   hours. **Apply Label** and **Remove Label** are never blocked, so rules can chain
   off each other's labels.

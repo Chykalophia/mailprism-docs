@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Account Emails
-description: "Welcome, subscription, invitations, verification codes, payment problems, beta invites, sign-in emails and security notices: what each looks like and when it is sent."
+description: "Welcome, subscription, free trial, invitations, verification codes, payment problems, beta invites, sign-in emails and security notices: what each looks like and when it is sent."
 ---
 
 # Account Emails
@@ -15,6 +15,7 @@ noted.
 |-------|-----------|---------|
 | [Welcome](#welcome) | You finish signing up and reach onboarding | — |
 | [Subscription confirmed](#subscription-confirmed) | A paid plan starts after checkout | — |
+| [Free trial](#free-trial) | A free trial starts, is about to end, or has ended without a card | — |
 | [Workspace invitation](#workspace-invitation) | A workspace owner or admin invites you | 7 days |
 | [Forwarding address verification](#forwarding-address-verification) | You add a forwarding address | 60 minutes |
 | [Payment failed](#payment-failed) | Your subscription payment is declined | — |
@@ -53,9 +54,25 @@ don't get it.
   width={720}
 />
 
-Sent when a checkout for a paid plan goes through. It names the plan and whether
-you pay monthly or yearly. Your card, invoices and cancelling are in **Settings ›
+Sent when a checkout for a paid plan goes through. It names the plan and whether you pay
+monthly or yearly. If the plan starts with a free trial, you get the
+[free trial](#free-trial) email instead. Your card, invoices and cancelling are in **Settings ›
 Billing**; to change plan, contact support. See [Billing & Plans](../account/billing.md).
+
+---
+
+## Free trial
+
+| When | Subject | What it tells you |
+|------|---------|-------------------|
+| The trial starts | *Your MailPrism Personal free trial has started* (with your plan's name) | When it ends, and what a card is charged then |
+| A few days before it ends | *Your MailPrism Personal free trial ends soon* | What happens at the end, and how to cancel, or how to keep the plan if you added no card. Not sent if you've already cancelled |
+| It ended and you added no card | *Your MailPrism Personal free trial has ended* | That nothing was charged, and what stays on the Free plan. Not sent if you cancelled before |
+
+If **MailPrism is only watching** when one of these goes out, the email says so. MailPrism
+then won't sort new email until you press **Start sorting** at the top of your dashboard.
+
+See [Free trial](../account/billing.md#free-trial).
 
 ---
 

@@ -293,8 +293,8 @@ How much MailPrism decides for you depends on your plan:
   stand: an email you're only CC'd on, where the sender expects a reply from
   someone else, can go to **Awaiting Reply**. AI also adds mail that needs you
   from people you've written to before, even if no rule names them. A first email
-  from someone new, like a lead, usually isn't added by itself: add it with **Track**, or make a
-  rule for such mail. See
+  from someone new, when AI finds that it only needs a reply, is listed in **Replies**, under **Untracked**: one press
+  on **Track & trust sender** moves it to **Needs Action**. See
   **[Tracking modes](../tracking/modes.md)**.
 
 ## Fundraising follow-ups
@@ -316,7 +316,8 @@ Pro next to the other three. On Free it takes the place of one of them.
 When a fund has gone quiet, open the conversation and use **Nudge**: **Nudge
 Them** sends a polite follow-up on a schedule you set, and **Remind Me** sends
 you a reminder instead, if you'd rather write the follow-up yourself. A nudge
-stops once they write on the thread. Your own reply doesn't stop a **Remind
+stops once they write on the thread, or when you resolve the conversation. If they write to
+you from the same address in a new email, a **Nudge Them** pauses. Your own reply doesn't stop a **Remind
 Me**, so after you've sent your follow-up, choose **Cancel Nudge** in the
 **Nudge** menu. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
 

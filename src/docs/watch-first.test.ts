@@ -59,7 +59,7 @@ describe("how MailPrism starts for a new customer", () => {
     for (const { path, text } of PAGES) {
       assert.doesNotMatch(text, /doesn't hold everything|does not hold spam protection|Spam Protection keeps working/i, path);
     }
-    assert.match(page("account/preferences.md"), /holds all your rules, the built-in filters and spam protection/);
+    assert.match(page("account/preferences.md"), /holds all your rules, the built-in filters, spam protection, and your vacation and after-hours replies/);
   });
 });
 
@@ -122,7 +122,8 @@ describe("what a new customer's rules do while MailPrism only watches", () => {
 });
 
 // AI adds a new conversation to Needs Action when the person has written to the
-// sender before or marked them Trusted (lib/services/state-evaluation/).
+// sender before or marked them Trusted (lib/services/state-evaluation/). A first
+// email from anyone else waits in the Untracked list, when AI finds that it only needs a reply.
 describe("which new mail AI adds to Needs Action", () => {
   it("promises no first email from a stranger", () => {
     for (const { path, text } of [...PAGES, ...COMPONENTS]) {
@@ -140,7 +141,12 @@ describe("which new mail AI adds to Needs Action", () => {
       "recipes/freelancer-client-email-gmail.md",
       "tracking/find-unanswered-emails-gmail.md",
     ]) {
-      assert.match(page(path), /A first email from someone new[^.]* usually isn't added by itself[:.] add it with \*\*Track\*\*/i, path);
+      assert.match(
+        page(path),
+        /A first email from (someone new|a new lead), when AI finds that it only needs a reply, is listed (in \*\*Replies\*\*, )?under \*\*Untracked\*\*[^.]*\*\*Track & trust sender\*\*/i,
+        path,
+      );
+      assert.doesNotMatch(page(path), /usually isn't added by itself/i, path);
     }
   });
 });

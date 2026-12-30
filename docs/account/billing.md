@@ -119,7 +119,8 @@ page shows your offer with its price.
 
 :::caution Take your offer before anything else
 Starting any other plan or free trial uses it up, the 7 days of Personal without a
-card included.
+card included. If you pick another plan on the app's pricing page, a box asks first whether
+you want to use your invite offer: press **Go to my offer** to see it.
 :::
 
 ### Private beta: 2 months of Pro free

@@ -181,6 +181,12 @@ reaches that age, so the rule still runs on mail that was too new when it
 arrived. It can still answer or forward that email, if it reached MailPrism within a day
 of arriving in Gmail. The maximum is 365 days (8,760 hours). The same cap applies to
 **greater than** on **Time Awaiting Reply** and **Time Since Last Message**.
+
+If **Dry run mode** was on when the email arrived, when it was first checked or when this
+later check came due, the check only logs what the rule would have done. The rule doesn't
+catch up when you switch Dry run mode off. This doesn't cover times when you switched it off
+before 31 December 2026. If the rule matches a newer email in the same conversation, an action like **Move to Trash** still takes the older
+ones with it.
 :::
 
 ---
@@ -310,6 +316,9 @@ ball is in your court. **Pending** matches FYI / monitor threads.
 |-------|------------|-----------|
 | **I'm in TO Recipients** | You are in the **To** field — a strong signal that action is needed | is true · is false |
 | **I'm in CC Recipients** | You are in the **Cc** field — usually just FYI | is true · is false |
+
+Only the Gmail address you connected counts here, not an alias like info@. For an alias in
+**To**, use **To (Email)** · *contains* · that address.
 
 ### Label changes
 

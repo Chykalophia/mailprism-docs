@@ -196,7 +196,7 @@ Nudge**.
 <DoneWhen>
 
 The email gets an `@Nudge` label in Gmail, and its **Nudge** button reads
-**Nudged**. The first follow-up goes out in the thread on the day the schedule
+**Following up**. The first follow-up goes out in the thread on the day the schedule
 shows, and the nudges stop when they reply. To see every running nudge, open
 **Settings → Nudge Flows**.
 

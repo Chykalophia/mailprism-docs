@@ -45,7 +45,7 @@ mail from a given sender or subject pattern. Each rule has a **mode**:
 | **Mute** | Don't track matching mail, unless its subject has urgent words like *breach* or *payment failed* |
 | **Mute first only** | Don't track the first message of each new thread, with the same exception; replies are tracked as normal |
 | **Skip automated** | Never track automated emails, alerts included; emails that a person wrote are tracked as usual |
-| **Always track** | Track matching mail even when it looks automated, if AI finds that it needs something from you. If you've never written to the sender, some emails that need something from you can still be left out, such as one that only asks for a reply. To let those through, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)** too. |
+| **Always track** | Track matching mail even when it looks automated, if AI finds that it needs something from you. If you've never written to the sender, an email is listed under **[Untracked](../inbox/replies.md#the-untracked-list)** instead, when AI finds that it only needs a reply. To have those tracked too, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**. |
 
 You add and edit these on dedicated **New** and **Edit** pages (no pop-ups), and you can
 match on a **sender pattern**, a **subject pattern**, and scope a rule to specific Gmail

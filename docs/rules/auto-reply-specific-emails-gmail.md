@@ -218,6 +218,13 @@ with the rule that answered it.
   the email it answers, in your own addresses or in your reply settings, or
   repeats a run of your own instructions word for word, it's saved as a draft in
   the thread for you to read instead.
+- **Contact forms: a draft, to the person who wrote.** Many website forms send from their own
+  address and name the visitor's address for replies. **Create Draft Reply** addresses the
+  draft to the visitor. **Send Auto-Reply** doesn't send there by itself, because anyone can
+  write any address in a form. It saves the reply as a draft and tells you, so you can check
+  the address and send it.
+- **AI can say no.** If AI advises against a **Send Auto-Reply**, nothing is sent and no draft
+  is saved. You get a notification with the reason, so you can answer yourself.
 - **Mail that fails Gmail's sender checks gets no automatic reply.**
 - **A sent reply can't be pulled back.** A run that sent a reply has no **Undo**
   in the Rule Logs, which is why a draft is the safer start. Undoing a run that

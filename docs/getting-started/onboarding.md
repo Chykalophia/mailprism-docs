@@ -130,10 +130,12 @@ notifications, calendar reminders, and one-time account emails.
 
 ### How it works
 
-- Every suggested sender starts **checked**. Leave the ones you want quieted
-  checked, and uncheck any you'd rather keep seeing.
+- Most suggested senders start **checked**. Uncheck any you'd rather keep seeing.
+- Six start **unchecked**, because they can warn you about a problem, like a hacked
+  website: Google Workspace admin, Snyk, Flywheel, Wordfence, Supabase and GitHub
+  Dependabot. Check the ones you want quieted.
 - Use **Select all** or **Select none** to start from either extreme.
-- Click **Apply N rules** (N is how many you left checked) to add your selection, or
+- Click **Apply N rules** (N is how many are checked) to add your selection, or
   **Skip for now** to dismiss the screen. You won't be sent here again.
 - Next, you land on your dashboard, or on the page you left setup for: the Rule Library
   if you clicked **Browse Templates**, a new rule if you clicked **Create Custom Rule**,
@@ -146,7 +148,7 @@ Each suggestion has a **mode** that controls how strictly it's quieted:
 | <span class="mp-pill mp-pill--gray">Mute</span> | Don't surface this sender as something to act on. |
 | <span class="mp-pill mp-pill--gray">Mute first only</span> | Skip only the first message in a thread; follow-ups are tracked normally. |
 | <span class="mp-pill mp-pill--amber">Skip automated</span> | Never track automated emails from this sender. Emails that a person wrote are tracked as usual. |
-| <span class="mp-pill mp-pill--green">Always track</span> | This sender's emails are tracked even when they look automated, if AI finds that they need something from you. If you've never written to the sender, some emails that need something from you can still be left out, such as one that only asks for a reply. To let those through, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)** too. |
+| <span class="mp-pill mp-pill--green">Always track</span> | This sender's emails are tracked even when they look automated, if AI finds that they need something from you. If you've never written to the sender, an email is listed under **[Untracked](../inbox/replies.md#the-untracked-list)** instead, when AI finds that it only needs a reply. To have those tracked too, mark the sender **Trusted** in **[Contacts](../contacts/categories-and-relationships.md#contact-status)**. |
 
 :::info What happens to an urgent alert
 Quieting a sender doesn't move or delete its emails. They just aren't tracked, so they
@@ -156,7 +158,12 @@ don't show up as needing action.
   when its subject has words like *breach*, *suspended*, or *payment failed*.
 - From a sender on **Skip automated**, automated emails are never tracked, whatever the
   subject says. If you act on a sender's alerts, such as security alerts for a website you
-  look after, uncheck that sender.
+  look after, make sure that sender is unchecked.
+- Three suggestions leave people you know alone: **Order / shipping confirmations**,
+  **Password reset / verify email** and **Out-of-office auto-replies**. They go by the
+  subject, but don't apply to new email from people you've written to, or from others at
+  their company. Automatic replies stay muted, and so do no-reply addresses,
+  unless you've written to that very address.
 :::
 
 These defaults set up your **tracking profile**, which decides which conversations
