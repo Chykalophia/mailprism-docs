@@ -128,7 +128,8 @@ A Gmail account you connect goes into your own workspace (the oldest one you own
 one you joined as a member), and it starts out set to **Workspace**: everyone in that
 workspace gets **Read only** access to it unless you change that. They can see its address,
 the rules that use it and its rule history, including each email's sender, recipients,
-subject and AI summary. Rules they make can also act on its mail. It doesn't
+subject and AI summary. Rules they make don't act on its mail unless you give
+them **Read & Write** or **Full Control**. It doesn't
 appear in their own **Settings → Gmail Accounts** list, which shows only the accounts
 each person connected. On Free and Personal you're the only person in your workspace, so
 this only matters once you invite a teammate or an assistant on Pro or Team. To keep an

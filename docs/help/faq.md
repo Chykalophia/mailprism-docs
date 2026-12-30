@@ -236,7 +236,7 @@ Yes — workspaces support members, roles, and invitations. See
 By default, yes. A newly connected account is set to **Workspace**, so everyone in your
 workspace gets **Read only** access to it: they can see its address, the rules that use it
 and its rule history, including senders, recipients, subjects and AI summaries. Rules they
-make can also act on its mail. To
+make don't act on its mail unless you give them **Read & Write** or **Full Control**. To
 keep it to yourself, open **Settings → Gmail Accounts**, click the account, and choose
 **Private** under **Visibility & Access**. Then only you and anyone you add under
 **Individual Access** can see it. See **[Who can see an account you

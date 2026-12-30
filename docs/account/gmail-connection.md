@@ -136,8 +136,8 @@ and what rules did. With **Read & Write** or **Full Control**, rules they make a
 the account's mail, and they can change its tracking labels. At every level, only you can
 open the emails, or send by hand from the account in MailPrism.
 
-If you lower someone's access, actions that their rules had waiting are canceled when they
-come due.
+If someone loses the access that lets their rules act on the account, actions that those
+rules had waiting are canceled when they come due.
 
 → More on teams: **[Workspaces & Teams](./workspaces-and-teams.md)**.
 
