@@ -132,8 +132,10 @@ spam in Gmail. If they show under **Learned senders**, you can click **Forget**
 to clear that too.
 
 Moving one of MailPrism's catches out of Spam in Gmail, with **Not spam**, also
-tells MailPrism that sender is fine. Moving an archived catch back to the inbox doesn't.
-Trusted is the way to say it before anything gets caught.
+tells MailPrism that sender is fine. Moving an archived catch back to the inbox doesn't:
+open it in Gmail under its label (*MailPrism/Spam*, unless you chose another), click **Move to
+Inbox**, and set its sender to Trusted as above. Trusted is also the way to say it before anything
+gets caught.
 
 </Step>
 </Steps>

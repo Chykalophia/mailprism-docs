@@ -159,7 +159,7 @@ you mark as spam in Gmail.
   inbox)**. If you connected Gmail to MailPrism before 30 December 2026 and haven't changed
   this, it's **Move to Spam**.
 - **Treat repeat cold outreach as spam** — catches a sender whose emails AI has flagged as
-  cold outreach twice (needs AI). It starts **off** if you're new to MailPrism, and then
+  cold outreach twice, for 90 days after the last flag (needs AI). It starts **off** if you're new to MailPrism, and then
   those emails go through your rules and filters like any other. If you connected Gmail to
   MailPrism before 30 December 2026 and haven't changed it, it's **on**.
 - **Label for caught email** — added to every caught email so you can find them,

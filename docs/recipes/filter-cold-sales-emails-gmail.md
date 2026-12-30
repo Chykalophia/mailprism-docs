@@ -227,7 +227,7 @@ For the same sender again and again, Gmail's **Block** works. See
   filter or rule archived it, open **Analytics → Rule Logs**, find the email, and click **Undo** (48 hours by default). If Spam
   Protection caught it, it's listed under **Caught in the last 30 days** on its
   card, and you move it back in Gmail: if it was archived, open it under *MailPrism/Spam*
-  and click **Move to Inbox**. If it went to Spam,
+  (or the label you chose on the card) and click **Move to Inbox**. If it went to Spam,
   open it in Gmail's Spam and click **Not spam** (Undo can't take back Spam).
   If **Filter cold emails** sent it there, Rule Logs offers no **Undo + leave
   sender out** for it: to stop it happening again,
