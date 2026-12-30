@@ -171,8 +171,8 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 - **It stops on a reply.** A reminder or nudge ends as soon as someone other than
   you writes on the thread, when you resolve the conversation, when its last one has gone
   out, or when you cancel it.
-- **A new email from them pauses a nudge.** If the person writes to you in a new email
-  instead, **Nudge Them** follow-ups pause until you press **Resume** or **Cancel**. A
+- **A new email from them pauses a nudge.** If the person writes to you from the same
+  address in a new email instead, **Nudge Them** follow-ups pause until you press **Resume** or **Cancel**. A
   **Remind Me** goes on.
 - **Your own emails don't count.** If you answer the thread yourself, a **Remind Me**
   keeps going. Resolve the conversation, cancel the reminder from the **Nudge** button, or

@@ -46,7 +46,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Do I need a paid plan for this?",
     answer:
-      "No. Free runs 3 rules with 2 actions each, enough for a client rule that tracks replies and sends alerts, and processes 500 emails a month. Personal, at $12 a month ($9 a month billed yearly), holds 3 actions in a rule, 5 rules and 2,500 emails a month, and with AI processing on, its AI adds mail that needs an answer from people you've written to before, even if no rule names them. A first email from a new lead that only asks for a reply is listed under Untracked, where one press adds it. On Free, add it with Track or a rule. MailPrism works with Gmail and Google Workspace only.",
+      "No. Free runs 3 rules with 2 actions each, enough for a client rule that tracks replies and sends alerts, and processes 500 emails a month. Personal, at $12 a month ($9 a month billed yearly), holds 3 actions in a rule, 5 rules and 2,500 emails a month, and with AI processing on, its AI adds mail that needs an answer from people you've written to before, even if no rule names them. A first email from a new lead, when AI finds that it only needs a reply, is listed under Untracked, where one press adds it. On Free, add it with Track or a rule. MailPrism works with Gmail and Google Workspace only.",
   },
 ];
 

@@ -238,7 +238,7 @@ Two follow-up helpers:
 - **Remind Me** — reminds *you* about an email that needs attention.
 
 Both stop when someone else writes on the thread, or when you resolve the conversation. If the
-person writes to you in a new email instead, **Nudge Them** pauses before its next follow-up,
+person writes to you from the same address in a new email instead, **Nudge Them** pauses before its next follow-up,
 until you press **Resume** or **Cancel**.
 
 Both are configurable and use a `@Nudge` Gmail label. See

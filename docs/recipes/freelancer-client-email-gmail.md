@@ -256,8 +256,8 @@ How much MailPrism decides for you depends on your plan:
   itself puts the conversation somewhere else does its call stand: an email
   you're only CC'd on, where the client expects a reply from someone else, can
   go to **Awaiting Reply**. AI also adds mail that needs you from people you've
-  written to before, even if no rule names them. A first email from a new lead
-  that only asks for a reply is listed in **Replies**, under **Untracked**: one press on
+  written to before, even if no rule names them. A first email from a new lead,
+  when AI finds that it only needs a reply, is listed in **Replies**, under **Untracked**: one press on
   **Track & trust sender** moves it to **Needs Action**. See
   **[Tracking modes](../tracking/modes.md)**.
 
@@ -307,8 +307,8 @@ client has gone quiet on a proof or an unpaid invoice, open the conversation
 and use **Nudge**: **Nudge Them** sends the client a polite follow-up on a
 schedule you set, and **Remind Me** sends you a reminder instead, if you'd
 rather write the chase yourself. A nudge stops once the client writes on the
-thread, or when you resolve the conversation. If the client writes to you in a new email, a
-**Nudge Them** pauses. Your own reply doesn't stop a **Remind Me**, so after you've sent your
+thread, or when you resolve the conversation. If the client writes to you from the same
+address in a new email, a **Nudge Them** pauses. Your own reply doesn't stop a **Remind Me**, so after you've sent your
 chase, choose **Cancel Nudge** in the **Nudge** menu. See **[Nudges & reminders](../tracking/nudges-and-reminders.md)**.
 
 ## Good to know
