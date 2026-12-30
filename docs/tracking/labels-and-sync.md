@@ -28,8 +28,8 @@ and come back when you switch to Advanced.
 ## System labels
 
 System labels are the built-in ones for MailPrism's core states. You can't delete them. While
-**MailPrism is only watching**, it makes no labels in your Gmail, and your tracking shows only
-in MailPrism. After you press **Start sorting**, or once you connect Gmail if you chose to
+**MailPrism is only watching**, it makes no new labels in your Gmail. If you're new, your
+tracking then shows only in MailPrism. After you press **Start sorting**, or once you connect Gmail if you chose to
 sort right away, MailPrism makes a Gmail label for Needs Action, Awaiting Reply and Resolved:
 
 - **You already have an empty label with that name:** MailPrism uses it.

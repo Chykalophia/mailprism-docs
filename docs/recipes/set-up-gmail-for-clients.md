@@ -241,11 +241,11 @@ act: *Receipts & Updates* and *Cold Email*. Spam Protection is on too.
 Archived mail stays in Gmail under its label.
 
 All of this starts with mail that arrives after they press **Start sorting**, or after they
-connect if they chose to sort right away. MailPrism doesn't sort
-what's already in the client's inbox. If they chose to sort right away and want recent
-mail sorted too, they can click **Sort my last 7 days** during setup, which runs the built-in filters and Spam
-Protection on the last 7 days of mail in the inbox. The rules you import in the next
-step act on new mail.
+connect if they chose to sort right away. Mail that's already in the client's inbox stays there.
+With **Watch first**, setup has the button **Check my last 7 days**: it lists what would have
+happened to recent mail, and moves nothing. If the client chose **Start sorting right away**, the
+button is **Sort my last 7 days**. It really sorts that mail, with the built-in filters and Spam
+Protection. The rules you import in the next step act on new mail.
 
 Show the client the **Built-in** tab on the **Rules** page, and turn off any filter
 they'd rather not have. See
@@ -279,8 +279,8 @@ with an AI condition), now on the client's real mail. If the import said a rule
 **Now applies to all your accounts** and the client has more than one Gmail
 account, set **Apply to Account** to the right mailbox first. When it only
 catches what it should, switch the rule on.
-Rules act on mail that arrives from then on, once **Start sorting** has been pressed. To label mail the client already
-has, use a Gmail filter once, with **Also apply filter to matching
+Rules act on mail that arrives from then on, once MailPrism sorts. To label mail the client
+already has, use a Gmail filter once, with **Also apply filter to matching
 conversations** ticked, then delete that filter in Gmail's settings so the
 MailPrism rule alone handles new mail.
 
@@ -311,7 +311,7 @@ they work:
 
 The *Needs Action*, *Awaiting Reply* and *Resolved* labels in Gmail are for MailPrism's reply
 tracking. AI adds mail from people they've written to before. A first email from someone new
-stays in the inbox: add it with **Track**, or make a rule with **Track Response Needed** for
+usually isn't added by itself: add it with **Track**, or make a rule with **Track Response Needed** for
 such mail. More on the reply list in
 **[How to find emails you haven't replied to in Gmail](../tracking/find-unanswered-emails-gmail.md)**.
 

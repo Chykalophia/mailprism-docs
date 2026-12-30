@@ -136,8 +136,8 @@ shows, for the last 7, 30 or 90 days:
 
 **Untracked** isn't a state. It lists emails that need something from you, but that
 MailPrism didn't track because you've never written to the sender. It isn't a list of
-everything that was left out: a first email that only asks for a reply, for example, just
-stays in your inbox. Use **Track** on it there. For each one you can **Track & trust sender**
+everything that was left out: a first email that only asks for a reply, for example, isn't
+in it. Use **Track** on that email yourself. For each one you can **Track & trust sender**
 (track it, and add the sender to your trusted contacts) or **Dismiss** it.
 
 ## Related

@@ -81,7 +81,7 @@ describe("which new mail AI adds to Needs Action", () => {
       "recipes/freelancer-client-email-gmail.md",
       "tracking/find-unanswered-emails-gmail.md",
     ]) {
-      assert.match(page(path), /A first email from someone new[^.]* stays in your inbox[:.] add it with \*\*Track\*\*/i, path);
+      assert.match(page(path), /A first email from someone new[^.]* usually isn't added by itself[:.] add it with \*\*Track\*\*/i, path);
     }
   });
 });

@@ -291,7 +291,7 @@ How much MailPrism decides for you depends on your plan:
   stand: an email you're only CC'd on, where the sender expects a reply from
   someone else, can go to **Awaiting Reply**. AI also adds mail that needs you
   from people you've written to before, even if no rule names them. A first email
-  from someone new, like a lead, stays in your inbox: add it with **Track**, or make a
+  from someone new, like a lead, usually isn't added by itself: add it with **Track**, or make a
   rule for such mail. See
   **[Tracking modes](../tracking/modes.md)**.
 

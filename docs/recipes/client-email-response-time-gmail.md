@@ -214,7 +214,7 @@ client email on **Needs Action**. The exception is an email you're only CC'd
 on, where the client expects a reply from someone else: it can go to
 **Awaiting Reply**. What AI adds is new mail that needs you from
 people you've written to before, even if no rule names them. A first email from someone
-new, like a lead, stays in your inbox: add it with **Track**, or make a rule for such
+new, like a lead, usually isn't added by itself: add it with **Track**, or make a rule for such
 mail. The full setup, with a label per
 client, is in
 **[How to manage client email in Gmail as a freelancer](./freelancer-client-email-gmail.md)**.
@@ -316,9 +316,9 @@ responder**. Under **Business Hours**, set your **Start Time**, **End Time**,
 time zone and **Work Days**. Write the **Response Message**: `{business_hours}`
 puts your hours in it. Under **Workflow**, start with **Create draft for
 review** so you see each reply before it goes, then click **Save Changes**.
-Once the drafts read right, switch **Workflow** to **Send immediately** and
-click **Save Changes** again. While **MailPrism is only watching**, it sends and drafts
-nothing, so press **Start sorting** on the dashboard first. It skips no-reply addresses, mailing lists and
+While **MailPrism is only watching**, it sends and drafts nothing, so press **Start
+sorting** on the dashboard first. Once the drafts read right, switch **Workflow** to
+**Send immediately** and click **Save Changes** again. It skips no-reply addresses, mailing lists and
 other automated mail, and answers each sender at most once in 24
 hours. See
 **[Auto-responders](../tracking/auto-responders.md)**.

@@ -199,7 +199,7 @@ each one you answer leaves the list without you doing anything more.
 - **The automatic list needs AI.** MailPrism's AI decides which new emails ask
   something of you, so the list fills itself only on a paid plan (Personal and
   up), with AI on under **Settings → Privacy → AI Data Processing**. It adds mail from
-  people you've written to before. A first email from someone new stays in your inbox: add
+  people you've written to before. A first email from someone new usually isn't added by itself: add
   it with **Track**, or make a rule for such mail. On the Free plan, add
   emails with **Track**; once they're on the list, your replies still move them
   on. See **[AI, explained](../ai/overview.md)**.

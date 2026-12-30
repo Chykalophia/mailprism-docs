@@ -22,7 +22,8 @@ The two modes are **mutually exclusive** — turning one on turns the other off.
 No setup. MailPrism uses its built-in **system labels** for the core states, so you
 don't create or manage any labels yourself. It makes the *Needs Action*, *Awaiting Reply*
 and *Resolved* labels in Gmail for you, in one Gmail account per workspace. While
-**MailPrism is only watching**, it makes no labels, and your tracking shows only in MailPrism.
+**MailPrism is only watching**, it makes no new labels. If you're new, your
+tracking then shows only in MailPrism.
 
 ### How new mail gets into Needs Action
 
@@ -40,8 +41,8 @@ list in one of these ways:
   linked instead (see
   **[Tracking labels & sync](./labels-and-sync.md#bidirectional-gmail-sync)**).
 
-A first email from someone new usually doesn't go on the list by itself, with AI or without:
-it stays in your inbox. For new enquiries, press **Track**, or use a rule that catches them,
+A first email from someone new usually doesn't go on the list by itself, with AI or without.
+For new enquiries, press **Track**, or use a rule that catches them,
 for example by your website form's address or a word in the subject.
 
 Without AI, an incoming email does **not** go on the list by itself. MailPrism doesn't

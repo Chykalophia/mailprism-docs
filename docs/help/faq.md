@@ -68,11 +68,11 @@ analysis) and organize it (apply labels, archive, star, mark read).
 
 If you're new, MailPrism only watches at first: it lists what it would do, and nothing changes
 in your Gmail until you press **Start sorting**. You can also choose to start sorting right
-away. Some of it needs no rule of yours: five built-in filters label and archive
+away. Once it sorts, some of that needs no rule of yours: five built-in filters label and archive
 incoming newsletters, promotions, social notifications, receipts and updates, and cold
 outreach; spam protection archives caught mail under the label *MailPrism/Spam*, or only labels it or
 moves it to Gmail's Spam, if your spam settings say so; and reply tracking shows in MailPrism which
-threads need a reply. It also makes three labels in Gmail, *Needs Action*,
+threads need a reply. Once it sorts, it also makes three labels in Gmail, *Needs Action*,
 *Awaiting Reply* and *Resolved*, and puts them on the threads it tracks. If you connect more
 than one account, only one gets these labels, normally the first. The *Cold Email* and
 *Receipts & Updates* filters need AI analysis, so those two act

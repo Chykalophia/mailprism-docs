@@ -71,8 +71,8 @@ A rule is a simple **"when this email arrives, do that"** instruction. The quick
 start is one of the four **ready-made rules** that setup offers: newsletters and
 promotions, receipts and invoices, notifications from tools, and mail from clients.
 Click **Turn on** (for mail from clients, type in their addresses or domains first). The
-rule lists what it would do with new mail, and sorts it once you press **Start sorting**, or
-from then on if you chose to sort right away. They need no AI and work on every plan. Free has
+rule lists what it would do with new mail, and starts sorting once you press **Start
+sorting**, or from the start if you chose to sort right away. The four need no AI and work on every plan. Free has
 room for three rules, so there you can turn on three of the four. What each one does:
 **[Create Rules](./onboarding.md#step-2--create-rules)**.
 

@@ -32,7 +32,6 @@ These are saved **locally in your browser**.
 
 Show or hide each widget:
 
-- **Stats Cards** — overview statistics at the top.
 - **Recent Activity** — a feed of recent email processing and rule executions.
 - **Quick Actions** — shortcuts to common tasks.
 - **AI Insights** — cards for your most recent AI activity, like emails archived, urgent

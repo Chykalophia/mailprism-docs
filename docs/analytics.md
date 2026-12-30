@@ -20,9 +20,20 @@ weight. It also doubles as your audit trail, alongside the **Rule Logs**.
 to this email?"* line by line — and let you **undo** a rule's changes.
 :::
 
+## Right now
+
+Four cards at the top show where things stand today. Click one to open what's behind it:
+
+- **Needs Action** — conversations waiting on your reply.
+- **Awaiting Reply** — conversations where you're waiting on someone else.
+- **Rules Triggered** — how many times a rule matched today (UTC).
+- **Active Rules** — how many of your rules are switched on.
+
+The first three show the last 7 days as a small line.
+
 ## Time range
 
-Pick a time range at the top of the page:
+Pick a time range for the rest of the page:
 
 - **7 Days**
 - **30 Days** (the default)
@@ -33,7 +44,7 @@ before it (for example, executions this period vs. the previous period).
 
 ## Overview
 
-Four headline numbers across the top:
+Four headline numbers for that time:
 
 | Metric | What it tells you |
 |--------|--------------------|

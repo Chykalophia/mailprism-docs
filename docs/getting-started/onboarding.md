@@ -43,7 +43,7 @@ sorts, they label and archive newsletters,
 promotions, social notifications, receipts and updates, and cold outreach, and archive
 caught spam under the label *MailPrism/Spam*. Cold outreach and receipts need AI analysis, so those two
 act only on a plan that includes AI, with AI processing allowed. You can switch each off.
-From then on, MailPrism also makes three labels in your Gmail for reply tracking: *Needs
+Once it sorts, MailPrism also makes three labels in your Gmail for reply tracking: *Needs
 Action*, *Awaiting Reply* and *Resolved*.
 
 MailPrism doesn't sort the mail already in your inbox. A button on this step and the
@@ -112,7 +112,7 @@ watching**. Click **See the list** there now and then to see what MailPrism woul
 When you like it, press **Start sorting** in the same bar.
 Two of the built-in filters, cold outreach and receipts, act only on a plan that includes AI,
 with AI processing allowed.
-From then on, the filters, spam protection and your own rules work on new mail as it
+Once MailPrism sorts, the filters, spam protection and your own rules work on new mail as it
 arrives. Timing controls such as quiet hours
 live in **Settings → Rule Defaults & Safety** (the **Quiet Hours** and **Execution
 Settings** cards). You can test any rule manually from its **Edit**

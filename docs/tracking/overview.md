@@ -61,7 +61,7 @@ plus an **Untracked** queue, which isn't a state (see below):
 
 **Untracked** lists emails that need something from you, but that MailPrism didn't track
 because you've never written to the sender. It isn't a list of everything that was left out:
-a first email that only asks for a reply, for example, just stays in your inbox. For each one you can **Track & trust sender** (track it, and
+a first email that only asks for a reply, for example, isn't in it. For each one you can **Track & trust sender** (track it, and
 add the sender to your trusted contacts) or **Dismiss** it.
 
 The **Needs Action** count is the one that follows you around — it's the badge you'll
@@ -84,7 +84,7 @@ A conversation can start being tracked in several ways:
 | **Label import** | You sync a Gmail label you already use into MailPrism's tracking. |
 | **AI** | When AI is on and your plan includes it, MailPrism reads a new thread and decides whether it needs you. It adds mail from people you've written to before or marked **Trusted**. Otherwise, you, a rule, or a linked Gmail label adds it to tracking. |
 
-A first email from someone new stays in your inbox, and AI usually doesn't track it. If it
+A first email from someone new usually isn't tracked by itself, with AI or without. If it
 needs an answer, press **Track**, or make a rule with *Track response needed* for such mail,
 like messages from your website's form.
 

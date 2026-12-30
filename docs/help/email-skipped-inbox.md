@@ -80,9 +80,9 @@ Expand the entry. For each rule that ran you'll see:
   alt="Rule Logs: summary stats, filters, and execution history entries with Undo buttons"
 />
 
-If the dashboard says **MailPrism is only watching**, MailPrism didn't move this email: it
-changes nothing in your Gmail until you press **Start sorting**. The Rule Logs then list
-what it would have done.
+While the dashboard says **MailPrism is only watching**, MailPrism moves no new mail, and the
+Rule Logs list what it would have done. If it has only watched since you connected Gmail, it
+didn't move this email.
 
 Once it sorts, MailPrism's built-in filters label and archive bulk mail. On a
 plan that includes AI, with AI processing allowed, they sort newsletters,
