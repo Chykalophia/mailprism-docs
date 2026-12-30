@@ -120,8 +120,9 @@ nudge too. Archiving the email doesn't end a nudge, and neither does removing an
 To stop one early, cancel it or take its `@Nudge` label off.
 
 :::tip Stop on reply keeps you polite
-Stopping on a new message is always on. The moment they write back, the chasing
-stops — no awkward "did you get my last email?" after they've already answered.
+Stopping on a new message is always on. The moment they write back on the thread,
+the chasing stops, so there's no awkward "did you get my last email?" after they've
+answered there.
 MailPrism also checks the thread again right before each follow-up goes out, so a
 reply it hadn't caught yet still stops the send.
 :::
