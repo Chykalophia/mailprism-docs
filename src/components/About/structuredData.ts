@@ -119,7 +119,7 @@ export const aboutStructuredData = {
         'Reply tracking: which conversations need your reply and which are waiting on someone else (every plan; AI adds new mail on paid plans, and for Free members of a paid team, while AI processing is allowed)',
         'AI sorting by category, urgency and sentiment (paid plans, and Free members of a paid team, while AI processing is allowed)',
         'AI-written replies: drafts that you edit before sending, or replies that a rule you set up sends for you (paid plans, and Free members of a paid team, while AI processing is allowed)',
-        'Several Gmail accounts in one inbox',
+        'Several Gmail accounts in one app',
       ],
       offers: PRICES.map(offer),
       // The site-wide Organization (src/seo/brand.ts), by reference: one per page.

@@ -1,6 +1,6 @@
 ---
-title: "Manage Multiple Gmail Accounts in One Inbox"
-sidebar_label: Several Gmail accounts in one inbox
+title: "Manage Multiple Gmail Accounts in One App"
+sidebar_label: Several Gmail accounts in one app
 description: "Check work and personal Gmail in one place: connect several accounts, switch between them in one app, reply from the right address, and run rules on one or all."
 glance:
   time: 5 minutes, plus Google's sign-in for each account
@@ -10,7 +10,7 @@ glance:
   appLabel: Open Gmail Accounts
 ---
 
-# Manage Multiple Gmail Accounts in One Inbox
+# Manage Multiple Gmail Accounts in One App
 
 If you juggle a work address, a personal one and maybe a side project, you
 probably switch between Gmail tabs all day. MailPrism lets you connect several

@@ -106,7 +106,7 @@ uses. MailPrism requests these Google permissions at connection time:
 |--------|---------------|
 | **Read and modify mail** | Read senders, subjects, and content to match rules and power AI analysis; apply/remove labels, archive, star, and mark read/unread when a rule matches. |
 | **Manage labels** | Create and manage the labels your rules apply and the labels MailPrism uses for tracking. |
-| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control** access to the account, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
+| **Send mail** | Used when you send or reply from MailPrism, and when a feature you turned on sends on your behalf — forwarding, auto-replies, auto-responders, nudges, and unsubscribe requests sent by email. MailPrism sends only what you write or set up, with one exception. If you give other people in your workspace **Read & Write** or **Full Control**, or **Write** or **Control** under **Individual Access**, their rules can send from it too: replies, follow-ups on emails you sent, and forwards to an address you've verified. |
 | **Email & profile** | Identify which Google account you connected and show your name in settings. |
 
 Calendar access is **separate and optional** — you grant it only if you opt into
@@ -131,10 +131,16 @@ access for every member, until you change it. See
   them **Read**, **Write** or **Control** access. You can change their level or remove them
   at any time. A person's own level counts instead of the default.
 
-With **Read only**, members see each email's sender, recipients, subject and AI summary,
-and what rules did. With **Read & Write** or **Full Control**, rules they make also act on
-the account's mail, and they can change its tracking labels. At every level, only you can
-open the emails, or send by hand from the account in MailPrism.
+With **Read only**, members can see the account's rule history. For each email that rules
+checked, that includes the sender, recipients, subject and date, which conditions matched,
+and what the rules did. Where AI ran, it also includes the AI's summary and its other
+findings, such as category, urgency, tone and whether a reply is needed. History from before
+you shared the account is included. Members can also see the account's name and addresses,
+its rules and its activity counts.
+
+With **Read & Write** or **Full Control** (**Write** or **Control** under **Individual
+Access**), rules they make also act on the account's mail. At every level, only you can open
+the emails, or send by hand from the account in MailPrism.
 
 If someone loses the access that lets their rules act on the account, actions that those
 rules had waiting are canceled when they come due.

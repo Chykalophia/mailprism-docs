@@ -41,7 +41,7 @@ What it does today:
 | While it's on… | Result |
 |----------------|--------|
 | A member who **has** 2FA set up | Can't turn their 2FA off (unless their membership has been exempted). |
-| A member who **hasn't** set up 2FA | Has 7 days to set it up. After that, MailPrism opens only **Settings → Security** until they do (unless their membership has been exempted). |
+| A member who **hasn't** set up 2FA | Can keep using MailPrism until 7 days after the requirement was turned on. After that, MailPrism opens only **Settings → Security** until they set it up (unless their membership has been exempted). Someone who joins later than that has to set it up straight away. This counts for you as the owner too. |
 
 :::tip Tell your team first
 Tell your team before you turn this on, so they can set up 2FA under **Settings →
@@ -81,15 +81,16 @@ badge. Roles control what a member can do:
 |------|------------------|
 | <span class="mp-pill mp-pill--violet">Owner</span> | Full control, including billing and ownership. There is one owner. |
 | <span class="mp-pill mp-pill--green">Admin</span> | Manage the team and rules, and view history — **but not billing**. |
-| <span class="mp-pill mp-pill--amber">Editor</span> | Create and edit rules, and view history. Cannot manage the team, accounts, or delete rules. |
+| <span class="mp-pill mp-pill--amber">Editor</span> | Create and edit rules, and view history. Cannot manage the team or accounts, or delete rules that someone else made. |
 | <span class="mp-pill mp-pill--gray">Viewer</span> | Read-only access to rules and history. |
 
 :::note Who sees each Gmail account
 A member's role doesn't decide which Gmail accounts they see: each account's own
 **Visibility & Access** setting does. A newly connected account is shared with every
 member, Viewers included, with **Read only** access, until the person who connected
-it changes that. With **Read only**, members can't open the emails, and rules they make
-don't act on them. See
+it changes that. Whatever the level, only the person who connected
+an account can open its emails. With **Read only**, rules that members make don't act on
+them either. See
 **[Who can see an account you connect](../getting-started/connecting-gmail.md#who-can-see-an-account-you-connect)**.
 :::
 
@@ -171,8 +172,8 @@ Invitations that pass their expiry date are marked **Expired**.
 :::note If the Team plan is canceled
 The team can't add seats once its plan is canceled. Until the plan ends, you can still
 invite someone to a seat you've paid for, as long as no member or open invitation is using
-it. To add more people, the owner can first keep the plan in **Settings → Billing → Manage
-Subscription**.
+it. Removing someone doesn't free their seat for someone else. To add more people, the owner can
+first keep the plan in **Settings → Billing → Manage Subscription**.
 :::
 
 ### Accepting an invitation
@@ -202,8 +203,10 @@ As you get close to a limit, the bar turns amber, then red.
 Unlimited items show as **Unlimited**.
 
 :::info Limits depend on your plan
-The numbers come from the workspace's plan. How many rules and Gmail accounts you can add
-yourself goes by your own plan. To see or change them, see
+Most of these numbers come from the workspace's plan. **AI Analyses** shows your own use, or
+your team's when a team plan covers you. How many rules you can add goes by your own plan. A
+Gmail account has to fit the workspace's plan, and there's also a limit for each person
+across all their workspaces. To see or change them, see
 **[Billing & Plans](./billing.md)** or the in-app Billing page — this page never
 hardcodes plan limits.
 :::
@@ -231,8 +234,7 @@ Click **Add Label Sync** to step through a short wizard:
    - **Use one label for all** — every account uses the same Gmail label,
      created automatically if it's missing.
    - **Customize per account** — pick a different label for each account, or skip
-     accounts that don't need it. On a teammate's account you can pick a different label
-     only with **Read & Write** or **Full Control** access.
+     accounts that don't need it. The wizard lists only your own accounts.
 3. **Accounts** (customize only) — for each account, choose **Same as rule
    label**, an **existing Gmail label**, a label you type in, or **Do not sync**.
 

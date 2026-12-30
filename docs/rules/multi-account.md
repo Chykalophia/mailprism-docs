@@ -25,7 +25,7 @@ When you create or edit a rule, the **Basic Information** section includes an
 
 | Option | What it means |
 |--------|---------------|
-| **All connected accounts** | The rule runs on email from every Gmail account you've connected. In a shared workspace it also runs on teammates' accounts where you have **Read & Write** or **Full Control** access. |
+| **All connected accounts** | The rule runs on email from every Gmail account you've connected. In a shared workspace it also runs on teammates' accounts where you have **Read & Write** or **Full Control**, or **Write** or **Control** under **Individual Access**. |
 | *A specific account* (by address) | The rule runs only on email arriving in that one account. |
 
 That's the whole control — pick "all" or pick one account, then save the rule.
