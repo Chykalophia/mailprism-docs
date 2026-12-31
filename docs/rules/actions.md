@@ -28,8 +28,8 @@ for the controls that make it safer — a **delay** and **cancel if replied**.
 | **Apply Label** | Add a Gmail label |
 | **Remove Label** | Remove a Gmail label |
 | **Assign Tracking Label** | Apply a MailPrism response-tracking label |
-| **Archive** | Remove the whole conversation from the inbox (kept in All Mail). With a delay, only the email that matched |
-| **Move to Trash** | Move the whole conversation to Trash, newer replies included. With a delay, only the email that matched |
+| **Archive** | Remove the whole conversation from the inbox (kept in All Mail). With a delay, only the email that matched leaves it |
+| **Move to Trash** | Move the whole conversation to Trash, newer replies included. With a delay, only the email that matched goes |
 | **Move to Spam** | Move the email to Gmail Spam, which also feeds Gmail's spam filter. MailPrism can't undo this; rescue an email with **Not spam** in Gmail |
 
 ## Email state
@@ -46,8 +46,8 @@ importance actions act on the whole Gmail conversation the email is in, newer
 replies included. **Add Star**, **Remove Star**, **Forward Email** and **Move to
 Spam** act on the one email.
 
-With a **delay**, every action acts only on the email that matched, not on the rest of
-its conversation.
+An action with a **delay** acts only on the email that matched, not on the rest of its
+conversation. The rule's other actions still act as above.
 :::
 
 ## Replies & sending
