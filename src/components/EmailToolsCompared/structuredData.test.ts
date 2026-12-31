@@ -143,11 +143,26 @@ test('every claim about another tool links to that tool\u2019s own site, and the
   const own = ['support.google.com', 'blog.google', 'www.sanebox.com', 'www.fyxer.com', 'support.fyxer.com'];
   assert.deepEqual([...hosts].sort(), [...own].sort());
   assert.match(flat, /read on \*\*18 December 2026\*\*/);
-  assert.match(flat, /Other tools' prices are from their own pages on 18 December 2026/);
+  assert.match(flat, /SaneBox's prices are from its own pricing page on 24 December 2026/);
   // Each rival section names where it is better than MailPrism.
   for (const tool of ['Gmail is better', 'SaneBox is better', 'Fyxer is better']) {
     assert.ok(flat.includes(`Where ${tool}.`), tool);
   }
+});
+
+test('it gives no price, free plan or trial of Fyxer, whose site turns our software away, and links to its pricing page', () => {
+  const start = body.indexOf('\n## Fyxer\n');
+  const section = body.slice(start, body.indexOf('\n## ', start + 1));
+  assert.ok(start !== -1 && section.includes('](https://www.fyxer.com/pricing)'));
+  // Sentences and table rows, as src/docs/fair-sources.test.ts splits them.
+  const text = `${page}\n\n${FAQ.map(({answer}) => answer).join('\n\n')}`;
+  const pieces = text
+    .replace(/\]\([^)]*\)/g, ']')
+    .split(/\n\s*\n|\n(?=[|#-])|(?<=[.!?])\s+/)
+    .filter((piece) => /fyxer/i.test(piece));
+  assert.ok(pieces.length >= 15);
+  for (const piece of pieces) assert.doesNotMatch(piece, /\$\d|free plan|free trial/i, piece);
+  assert.doesNotMatch(text, /costs? less|cheapest of|starts lowest|\$(37|49|64|99)\b/i);
 });
 
 test('it claims no rating, review, user count, certification, time saved or launch date', () => {
