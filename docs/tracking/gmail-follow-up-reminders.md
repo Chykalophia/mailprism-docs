@@ -174,9 +174,10 @@ running reminder and nudge, open **Settings → Nudge Flows**.
 - **A new email can pause a nudge.** If the person writes to you from the same
   address in a new email instead, **Nudge Them** follow-ups pause until you press **Resume** or **Cancel**. A
   **Remind Me** goes on.
-- **Your own emails don't count.** If you answer the thread yourself, a **Remind Me**
-  keeps going. Cancel the reminder from the **Nudge** button, or take the `@Nudge` label
-  off in Gmail. If the conversation is finished, **Resolve** ends the reminder too.
+- **Your own emails don't end a reminder.** If you answer the thread yourself, a
+  **Remind Me** keeps going, and **Nudge Them** follow-ups pause. Cancel the
+  reminder from the **Nudge** button, or take the `@Nudge` label off in Gmail. If the
+  conversation is finished, **Resolve** ends the reminder too.
 - **Nudge Them writes as you.** It sends to the first address in the email's **To**
   line, from your Gmail account, using your default **Nudge Them** template, or
   MailPrism's built-in follow-up messages if you haven't set one. **Configure Nudge...**

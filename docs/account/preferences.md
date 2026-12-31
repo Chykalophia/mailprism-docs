@@ -144,8 +144,8 @@ trashing or forwarding, can pause sooner. The page shows when.
   arrived while it was on stays where it is, unless you run a rule on it yourself. A few
   things can still move it:
 
-  - A new reply matches a rule. An action like **Archive** or **Move to Trash** then takes the
-    whole conversation, older emails included, unless it has a delay.
+  - A new reply matches a rule. An action like **Archive** then takes the whole conversation,
+    older emails included, unless it has a delay. **Move to Trash** takes only the new reply.
   - You change a label on it in Gmail, and a rule starts on that label.
   - You turned **Dry run mode** off before 31 December 2026. A rule that waits until an email
     is old enough can still act on email from that time.

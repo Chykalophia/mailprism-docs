@@ -208,7 +208,7 @@ Under **Actions**, add one of these:
 | Action | Where the email goes | Can you take it back? |
 |--------|----------------------|-----------------------|
 | **Move to Spam** | Gmail's Spam, like Gmail's Block. Only that email moves | In Gmail: open Spam and click **Not spam**. MailPrism can't undo it |
-| **Move to Trash** | Gmail's Trash, with the whole conversation | From Gmail's Trash, for 30 days. No **Undo** in the Rule Logs |
+| **Move to Trash** | Gmail's Trash. Only that email moves | From Gmail's Trash, for 30 days. No **Undo** in the Rule Logs |
 | **Archive** | Out of the inbox, kept in **All Mail** | **Undo** in the Rule Logs, for 48 hours by default |
 
 Pick **Move to Spam** for real junk.

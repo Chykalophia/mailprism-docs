@@ -185,8 +185,9 @@ of arriving in Gmail. The maximum is 365 days (8,760 hours). The same cap applie
 If **Dry run mode** was on when the email arrived, when it was first checked or when this
 later check came due, the check only logs what the rule would have done. The rule doesn't
 catch up when you switch Dry run mode off. This doesn't cover times when you switched it off
-before 31 December 2026. If the rule matches a newer email in the same conversation, an action like **Move to Trash** still takes the older
-ones with it, unless it has a delay.
+before 31 December 2026. If the rule matches a newer email in the same
+conversation, an action like **Archive** still takes the older ones with it, unless it has
+a delay. **Move to Trash** takes only the email that matched.
 :::
 
 ---
@@ -400,7 +401,11 @@ groups for precise logic.
 
 - **AND** ("all") — every condition must match.
 - **OR** ("any") — any one condition is enough.
-- **NOT** — the rule matches only when none of the conditions are true.
+- **NOT** — the rule matches only when MailPrism could check the conditions and none
+  of them are true. When it can't tell, NOT doesn't match. With an AI condition, for
+  example, it can't tell when the AI was less sure than your **AI confidence cutoff**,
+  if you turned that on. Without AI, it can't check an AI condition for most mail:
+  [AI analysis](#ai-signals) says which mail it still knows.
 - **Groups** — nest conditions to express exactly what you mean, for example:
 
   > *(Sender History is `cold` **AND** AI Category is `Cold Email`)*

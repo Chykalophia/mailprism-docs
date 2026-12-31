@@ -29,7 +29,7 @@ for the controls that make it safer — a **delay** and **cancel if replied**.
 | **Remove Label** | Remove a Gmail label |
 | **Assign Tracking Label** | Apply a MailPrism response-tracking label |
 | **Archive** | Remove the whole conversation from the inbox (kept in All Mail). With a delay, only the email that matched leaves it |
-| **Move to Trash** | Move the whole conversation to Trash, newer replies included. With a delay, only the email that matched goes |
+| **Move to Trash** | Move the email that matched to Trash. The rest of the conversation stays |
 | **Move to Spam** | Move the email to Gmail Spam, which also feeds Gmail's spam filter. MailPrism can't undo this; rescue an email with **Not spam** in Gmail |
 
 ## Email state
@@ -41,13 +41,16 @@ for the controls that make it safer — a **delay** and **cancel if replied**.
 | **Add Star** / **Remove Star** | Toggle the star |
 
 :::note Whole conversation or one email
-**Apply Label**, **Remove Label**, **Archive**, **Move to Trash**, and the read and
-importance actions act on the whole Gmail conversation the email is in, newer
-replies included. **Add Star**, **Remove Star**, **Forward Email** and **Move to
-Spam** act on the one email.
+**Apply Label**, **Remove Label**, **Archive**, and the read and importance actions
+act on the whole Gmail conversation the email is in, newer replies included.
+**Move to Trash**, **Move to Spam**, **Add Star**, **Remove Star** and **Forward
+Email** act on the one email.
 
 An action with a **delay** acts only on the email that matched, not on the rest of its
 conversation. The rule's other actions still act as above.
+
+**Move to Trash** never takes a draft, or an email you sent, unless you sent it to
+yourself and it's in your inbox. The Rule Logs say when it left one alone.
 :::
 
 ## Replies & sending
