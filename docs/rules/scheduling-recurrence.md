@@ -75,7 +75,8 @@ run as soon as the rule matches. The full list is in **[Actions → Which action
 A delayed action waits a set amount of time before it runs:
 
 - **Wait** a number of **minutes, hours, days, weeks, or months**.
-- Then run the action (apply a label, archive, mark as read, and so on).
+- Then run the action (apply a label, archive, mark as read, and so on). It acts only on
+  the email that matched, not on the rest of its conversation.
 
 ### Cancel if replied
 

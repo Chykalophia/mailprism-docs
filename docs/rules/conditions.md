@@ -186,7 +186,7 @@ If **Dry run mode** was on when the email arrived, when it was first checked or 
 later check came due, the check only logs what the rule would have done. The rule doesn't
 catch up when you switch Dry run mode off. This doesn't cover times when you switched it off
 before 31 December 2026. If the rule matches a newer email in the same conversation, an action like **Move to Trash** still takes the older
-ones with it.
+ones with it, unless it has a delay.
 :::
 
 ---
