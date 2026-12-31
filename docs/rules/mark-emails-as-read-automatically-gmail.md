@@ -225,10 +225,9 @@ actions each one holds. See
 
 Rather see the email arrive, and have it marked read later? Click the **clock
 icon** at the end of the **Mark as Read** row and set a delay, like 4 hours.
-If someone replies before then, the action still marks the whole conversation
-read, reply included. To keep a reply unread, also set **Cancel if anyone
-replies** there. That skips the whole action, so the first email stays unread
-too.
+It then marks only that email read. If someone replies before then, the reply
+stays unread, unless the rule picks it too. To keep the first email unread as
+well when that happens, also set **Cancel if anyone replies** there.
 Every action is in the **[Actions reference](./actions.md)**.
 
 </Step>
@@ -269,9 +268,8 @@ it.
 - **It marks the whole conversation.** **Mark as Read** acts on every email in
   the Gmail conversation at that moment, earlier unread replies included. If a
   thread you're copied on gets a new reply sent straight to you, that reply
-  doesn't match an **I'm in CC Recipients** rule, so it arrives unread. (A
-  delayed **Mark as Read** still marks it read when it runs, unless you set
-  **Cancel if anyone replies**.)
+  doesn't match an **I'm in CC Recipients** rule, so it arrives unread. (With
+  a delay, **Mark as Read** marks only the email that matched.)
 - **You can put it back.** If a rule marked something read that you needed, open
   **Analytics → Rule Logs**, find the email, and click **Undo**. It's unread
   again. Undo works for **48 hours** after the rule ran, by default; a workspace

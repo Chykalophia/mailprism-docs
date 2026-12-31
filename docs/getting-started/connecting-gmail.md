@@ -94,8 +94,8 @@ on a paid plan uses that team's AI.
 **Mail you already have stays where it is.** MailPrism sorts only mail that arrives
 once sorting is on. MailPrism copies your recent mail so it can show your inbox, but
 doesn't sort it. An older email can still move when a new one arrives in the same
-conversation: if a rule or built-in filter archives the new one, the whole conversation
-goes with it.
+conversation: if a rule or built-in filter archives the new one as it arrives, the whole
+conversation goes with it.
 
 If you chose to sort right away and want recent mail sorted too, click
 **Sort my last 7 days** during setup. It runs
