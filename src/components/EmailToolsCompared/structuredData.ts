@@ -26,7 +26,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Is MailPrism a good Fyxer alternative?",
     answer:
-      "It is if you're on Gmail, want to decide how your mail is sorted, and don't need meeting notes. Fyxer sorts into fixed categories and drafts replies and follow-ups for you to send, on Gmail and Outlook, from $37 a seat a month billed annually. MailPrism lets you write rules and, on Pro and Team, your own AI categories, logs every action, with Undo for runs that can be reversed, and can send follow-ups for you, from $12 a month.",
+      "It is if you're on Gmail, want to decide how your mail is sorted, and don't need meeting notes. Fyxer sorts into fixed categories and drafts replies and follow-ups for you to send, on Gmail and Outlook. MailPrism lets you write rules and, on Pro and Team, your own AI categories, logs every action, with Undo for runs that can be reversed, and can send follow-ups for you, from $12 a month.",
   },
   {
     question: "Are Gmail's own filters enough?",
@@ -41,7 +41,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Which is cheapest for one person?",
     answer:
-      "Gmail's own filters are free. Among the paid tools compared here, SaneBox's Snack plan starts lowest, from $5.42 a month billed annually, with 2 features. MailPrism's Free plan costs nothing and has no AI unless you're a member of a paid team, and Personal is $12 a month ($9 a month billed yearly) with AI. Fyxer's paid plans started at $37 a seat a month billed annually on 18 December 2026.",
+      "Gmail's own filters are free. SaneBox's Snack plan starts at $5.42 a month billed annually, with 2 features. MailPrism's Free plan costs nothing and has no AI unless you're a member of a paid team, and Personal is $12 a month ($9 a month billed yearly) with AI. We can't check Fyxer's prices, so compare these with its own pricing page.",
   },
   {
     question: "Can I try MailPrism next to the tool I use now?",
