@@ -31,7 +31,7 @@ and then, because Gmail won't do it for you.
 **In MailPrism:** go to **Rules → Create rule → Rule builder**, switch **Enabled**
 off, pick the emails you never keep, and add **Move to Trash**. Test it, add **Email
 Age (Days)** · *greater than* · `30`, then switch it on. Once a new email the rule
-picks is that old, its conversation goes to Trash.
+picks is that old, it goes to Trash.
 
 </InShort>
 <BeforeYouStart>
@@ -111,10 +111,11 @@ at the email again, as it is in Gmail by then, and moves it to Trash if the rule
 still matches. If you've switched the rule off in the meantime, or the email no
 longer fits a condition, like **Is Unread** after you've read it, nothing happens.
 
-**Move to Trash acts on the whole conversation.** When the rule trashes an email,
-the Gmail conversation it's in goes to Trash with it, newer replies included. That's
-why this works best for one-way mail, like newsletters, promos and alerts, that
-nobody replies to.
+**Move to Trash takes one email at a time.** When the rule trashes an email, the rest
+of its Gmail conversation stays. Another email in it goes only if the rule picks that
+one too, once it's old enough. Your drafts are never moved, and neither are the
+replies you sent, unless you copied yourself and the reply is in your inbox.
+This still works best for one-way mail, like newsletters, promos and alerts.
 
 <Steps id="mailprism">
 <Step
@@ -180,11 +181,11 @@ Use any number of days up to 365, or **Email Age (Hours)** · *greater than* for
 shorter wait, such as `12` hours.
 
 Not ready to trash things yet? Before you switch the rule on, replace **Move to
-Trash** with **Archive** for a few weeks. It also acts on the whole conversation,
-takes it out of your inbox and keeps it in **All Mail**, where you can always find
-it. The Rule Logs can undo an archive only for a short while after it runs (48
-hours unless your workspace changed it). Switch to **Move to Trash** once what it
-catches looks boring. See the **[Actions reference](./actions.md)**.
+Trash** with **Archive** for a few weeks. It takes the whole conversation out of your
+inbox and keeps it in **All Mail**, where you can always find it. The Rule Logs can
+undo an archive only for a short while after it runs (48 hours unless your workspace
+changed it). Switch to **Move to Trash** once what it catches looks boring. See the
+**[Actions reference](./actions.md)**.
 
 Check that the age condition is there, then switch **Enabled** on and save. From
 now on, each email that arrives and fits the rule gets its check for the day it's
@@ -196,7 +197,7 @@ old enough.
 <DoneWhen>
 
 From the day you switch it on, once a new email the rule picks passes the age you
-set, its conversation goes to Gmail's Trash. Gmail keeps it there for 30 days before
+set, it goes to Gmail's Trash. Gmail keeps it there for 30 days before
 deleting it for good. In MailPrism, **Analytics → Rule Logs** lists each one, with
 the rule that moved it.
 
@@ -211,10 +212,10 @@ the rule that moved it.
 - **New mail only.** The rule plans its checks as emails arrive, so mail that was
   already in Gmail before you switched it on isn't touched. Clear that once with
   Gmail's search (Way 1), and the rule keeps it clear after that.
-- **The whole conversation goes.** Like Gmail's **Delete**, a rule's **Move to
-  Trash** takes the conversation, not one email. Keep the rule to mail nobody
-  replies to.
-- **Trash can't be undone from the log.** A run that moved a conversation to Trash
+- **Only the email goes, not its conversation.** Gmail's **Delete** takes the whole
+  conversation when conversation view is on. A rule's **Move to Trash** takes the
+  email it picked and leaves the rest.
+- **Trash can't be undone from the log.** A run that moved an email to Trash
   has no **Undo** in the Rule Logs. It sits in Gmail's Trash for 30 days, and you
   can move it back from there. See
   **[Rule logs and undo](../analytics/rule-logs-and-undo.md)**.
@@ -232,7 +233,7 @@ the rule that moved it.
 | Clears the mail you have today | Yes | No, new mail only |
 | Keeps clearing it from now on | No, you repeat it | Yes |
 | Picks emails by | Sender, label, category, words, age | Sender, label, words, read or unread, age, and more |
-| Removes | Whole conversations | Whole conversations |
+| Removes | Whole conversations | Only the emails it picks |
 | Looks at the email again before it acts | No | Yes, on the day it's old enough |
 | Shows what it cleared | No | Rule Logs, with the rule that did it |
 

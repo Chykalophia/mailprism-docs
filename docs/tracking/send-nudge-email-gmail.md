@@ -213,8 +213,9 @@ shows, and the nudges stop when they reply. To see every running nudge, open
   one of the built-in messages for its tone. After the third, it repeats the
   first. No signature is added, unless your own message has `{{mySignature}}` in it.
 - **It stops on any reply.** Any new email from someone else in the thread ends
-  the nudges, an out-of-office auto-reply included. Your own emails in the
-  thread don't count. You can also pause or cancel it from the **Nudge** button.
+  the nudges, an out-of-office auto-reply included. If you write in the
+  thread again yourself, the follow-ups pause until you press **Resume** or **Cancel**.
+  You can also pause or cancel it from the **Nudge** button.
 - **Some emails never get one.** MailPrism won't nudge a no-reply or automated
   address, and sends at most 3 automatic replies and follow-ups to any one
   address in 24 hours.

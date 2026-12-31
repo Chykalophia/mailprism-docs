@@ -115,7 +115,7 @@ AI-written replies have your default signature added at the end. Manage signatur
 |--------|--------------|
 | **Send** | Sends the message. You need at least one recipient. |
 | **Minimize** (–) | Closes the panel and keeps what you wrote for now, so you can go on later. |
-| **Discard** (trash) | Closes the panel without sending and drops what you wrote. On a reply or forward, it also deletes every Gmail draft in that conversation. |
+| **Discard** (trash) | Closes the panel without sending and drops what you wrote. Your drafts in Gmail stay. |
 
 - Press **Ctrl/Cmd + Enter** anywhere in the body to send.
 - **To go on with a message you minimized,** click the same button again: **Compose** for
@@ -125,7 +125,7 @@ AI-written replies have your default signature added at the end. Manage signatur
 - **It isn't saved as a draft.** MailPrism doesn't put what you wrote in Gmail's
   **Drafts**. If you reload the page, close the tab, switch workspaces or sign out, it's
   gone. Copy anything you want to keep first.
-- **Discard** on a reply or forward goes further and deletes every Gmail draft in that
-  conversation, so a draft a **Create Draft Reply** rule wrote there goes too.
+- **Discard** doesn't touch the drafts in Gmail, neither yours nor the ones that a
+  **Create Draft Reply** rule wrote. To remove one, delete it in Gmail.
 
 → Next: **[Labels & organization](./labels.md)**

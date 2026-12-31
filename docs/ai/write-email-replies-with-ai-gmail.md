@@ -194,9 +194,8 @@ profile it used, and your default signature at the end.
 
 Read the draft and change anything you like: it's ordinary text in the reply
 box. Click **Send** when it's right. Not ready yet? **Minimize** (–) closes the
-reply box and keeps the text for now. Changed your mind? **Discard** drops it,
-and also deletes every Gmail draft in that conversation, including one a
-**Create Draft Reply** rule wrote.
+reply box and keeps the text for now. Changed your mind? **Discard** drops it.
+Your drafts in Gmail stay.
 
 </Step>
 </Steps>
