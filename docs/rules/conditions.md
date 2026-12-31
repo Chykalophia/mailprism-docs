@@ -404,7 +404,7 @@ groups for precise logic.
 - **NOT** — the rule matches only when MailPrism could check the conditions and none
   of them are true. When it can't tell, NOT doesn't match. With an AI condition, for
   example, it can't tell when the AI was less sure than your **AI confidence cutoff**,
-  if you turned that on. Without AI, it can't tell for most mail:
+  if you turned that on. Without AI, it can't check an AI condition for most mail:
   [AI analysis](#ai-signals) says which mail it still knows.
 - **Groups** — nest conditions to express exactly what you mean, for example:
 

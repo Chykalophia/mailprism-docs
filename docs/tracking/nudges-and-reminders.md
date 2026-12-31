@@ -73,10 +73,10 @@ earlier follow-ups have ended or were cancelled, whoever they went to and whethe
 rule started them. To send more there, press **Nudge** on the email. There is one exception:
 if only a bounced email or a message marked as automatic ended them, such as most
 out-of-office replies, a rule can start new ones once you write in that conversation again.
-**Start Nudge Flow** also skips an email
-that was already more than a day old when it reached MailPrism, unless you run the rule
-yourself or it starts when you add or remove a label yourself. Neither action starts on
-MailPrism's own follow-ups, reminders or automatic replies.
+**Start Nudge Flow** also skips an email that was already more than a day old when it reached
+MailPrism, unless you run the rule yourself or it starts when you add or remove a label
+yourself. Neither action starts on MailPrism's own follow-ups, reminders or automatic
+replies.
 
 When nothing was started, **[Rule Logs](../analytics/rule-logs-and-undo.md)** says why.
 
@@ -197,10 +197,11 @@ gmail.com doesn't count as a company.
 
 - **What doesn't count:** automatic mail, such as newsletters, delivery reports and most
   out-of-office replies.
-- **What MailPrism can't match:** a new email from another address of the same person, an
-  email from a colleague of theirs or somebody in **Cc** in another conversation that is older
-  than your email, or one from your own colleague in **Cc**. If that was your answer, cancel
-  the nudge yourself. Do the same when they've paid, or said yes on the phone.
+- **What MailPrism can't match:** a new email from another address of the same person
+  that isn't at their company, such as a private one, an email from a colleague of theirs or
+  somebody in **Cc** in another conversation that is older than your email, or one from your
+  own colleague in **Cc**. If that was your answer, cancel the nudge yourself. Do the same
+  when they've paid, or said yes on the phone.
 - **Accounts with sync turned off** aren't checked, and don't hold a follow-up back.
 
 ## Active-nudge states
@@ -210,7 +211,7 @@ A running nudge moves through these states:
 | State | Meaning |
 |-------|---------|
 | <span class="mp-pill mp-pill--green">Active</span> | Running and waiting for the next scheduled send |
-| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you, or by MailPrism: see [When a nudge pauses by itself](#when-a-nudge-pauses-by-itself). It also pauses when its sends keep failing, and **Settings → Nudge Flows** then shows **Stopped**, as it does for a conversation in Trash. If MailPrism loses access to your Gmail account, the nudge goes on by itself after you reconnect. After a week without access it pauses: reconnect Gmail, then press **Resume**. You can resume a paused nudge any time. A new message on the thread still ends it |
+| <span class="mp-pill mp-pill--amber">Paused</span> | Temporarily stopped by you, or by MailPrism: see [When a nudge pauses by itself](#when-a-nudge-pauses-by-itself). It also pauses when its sends keep failing, and **Settings → Nudge Flows** then shows **Stopped**, as it does for a conversation in Trash. If MailPrism loses access to your Gmail account, the nudge goes on by itself after you reconnect. After a week without access it pauses: reconnect Gmail, then press **Resume**. You can resume a paused nudge any time. A new message from someone else on the thread still ends it |
 | <span class="mp-pill mp-pill--gray">Completed</span> | Finished (a new message came in, you resolved the conversation, the last follow-up went out, the `@Nudge` label was taken off, or the teammate whose rule started it can no longer send from the account) |
 | <span class="mp-pill mp-pill--gray">Cancelled</span> | Stopped early by you |
 
