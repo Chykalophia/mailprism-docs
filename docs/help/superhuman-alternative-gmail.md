@@ -62,9 +62,9 @@ Gmail. So you can compare the two before you press **Start sorting**.
 Once MailPrism sorts, two things can move mail before you make a rule:
 
 - **Built-in filters** label and archive promotions, social notifications and
-  newsletters on every plan. Without AI they go by Gmail's own tabs, so they catch only
-  the newsletters that Gmail files under Forums. With AI, they also act on receipts and
-  cold email.
+  newsletters on every plan. Without AI they go by Gmail's own **Promotions**, **Social**
+  and **Forums** tabs, so the only newsletters they catch are those in Forums. With AI, they
+  also act on receipts and cold email.
   If your other app also files mail, the two may move the same emails.
   You can switch each filter off under **Rules → Built-in**, and the rule log shows
   what the filters moved.
