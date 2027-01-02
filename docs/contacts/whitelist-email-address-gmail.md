@@ -165,7 +165,8 @@ shows the <span class="mp-pill mp-pill--green">Trusted</span> badge in
   own spam filter can still send their mail to Spam, so pair it with the Gmail
   filter from Way 1.
 - **Your rules still run.** A rule you made, or a built-in filter like **Filter
-  cold emails**, can still act on a trusted sender's email. To keep one rule off
+  receipts & updates**, can still act on a trusted sender's email. **Filter cold
+  emails** leaves it alone, unless you've marked that sender as cold. To keep one rule off
   someone, open the email in **Analytics → Rule Logs** and click **Undo + leave
   sender out**, while the entry still offers **Undo**. See
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
