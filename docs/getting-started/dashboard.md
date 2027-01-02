@@ -24,6 +24,10 @@ MailPrism lists what it would do with each new email, and does none of it until 
 email. See
 **[What runs from the moment you connect](./connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
+Before you press **Start sorting**, look in the list for clients under **Filter Cold
+Emails** and **Filter Receipts & Updates**. Both need AI. If you press **Start sorting** on
+Free and start a trial or a plan later, they begin to sort then, without a list first.
+
 ## Needs you
 
 The dashboard opens with **Needs you**: conversations on your *Needs Action* list, and ones where

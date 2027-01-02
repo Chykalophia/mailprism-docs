@@ -60,12 +60,14 @@ by **priority**, then works down the list.
 :::warning Lower number = higher priority
 Priority is a number, and **the lowest number runs first**. A rule with priority
 **0** runs before a rule with priority **10**. `0` is the highest priority you can
-set on a normal rule.
+set on a rule of your own. MailPrism's built-in filters
+[run before all of your rules](#built-in-filters-run-first).
 :::
 
 So the running order is:
 
-1. Sort every enabled rule by priority — **lowest number first**.
+1. Sort every enabled rule by priority — **lowest number first**, with the built-in
+   filters ahead of your own rules.
 2. Evaluate each rule's conditions against the email, in that order.
 3. When a rule matches, run its actions.
 4. If a matching rule has **Stop processing** turned on, stop there for this
@@ -79,9 +81,26 @@ then stops evaluating any later (lower-priority) rules for that email.
 
 :::tip Priority + Stop processing = control
 Give a high-priority "VIP sender" rule a low priority number (e.g. `0`) and turn
-on **Stop processing**. Important senders are then handled first, before any
-broad catch-all rule can archive or relabel them.
+on **Stop processing**. Important senders are then handled before any broad
+catch-all rule of yours can archive or relabel them.
 :::
+
+### Built-in filters run first
+
+The five filters under **Rules → Built-in** run before every rule you write, whatever
+its priority. So a rule of your own can't hold them back, not even with priority `0` and
+**Stop processing** on: a filter may already have labeled and archived the email. Your
+rule still runs on that email afterwards.
+
+If a built-in filter files mail that you want in your inbox:
+
+- **For one sender**, leave them out of that filter with
+  **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**
+  in the Rule Logs.
+- **For that whole kind of mail**, turn the filter off under **Rules → Built-in**.
+
+What each filter catches is in **[What runs from the moment you
+connect](../getting-started/connecting-gmail.md#what-runs-from-the-moment-you-connect)**.
 
 ### What "matched" means
 

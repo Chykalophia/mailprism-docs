@@ -46,6 +46,10 @@ When several rules could touch the same email:
 A reliable pattern: a high-priority **VIP rule** (Stop processing **on**) at the top,
 then your general rules below it.
 
+MailPrism's built-in filters run before all of your own rules, the VIP rule included. If
+one of them files mail from someone who matters, leave that sender out of it, or turn the
+filter off. See **[Built-in filters run first](./overview.md#built-in-filters-run-first)**.
+
 ## Combine AI with plain conditions
 
 AI is powerful but not perfect — sarcasm, edge cases, and very technical mail can be

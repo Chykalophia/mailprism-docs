@@ -22,7 +22,7 @@ tool you're weighing.
 | **Where do I read my mail?** | In Gmail, or in MailPrism's own inbox in your browser, on a computer or a phone. There are no Mac, Windows, iPhone or Android apps to install. |
 | **Who decides how my mail is sorted?** | You do, with [rules](../rules/overview.md) you write and built-in filters you can switch off. On a paid plan, or as a member of a paid team, AI can also sort by what an email is about, while AI processing is allowed (it's on unless you turn it off). |
 | **Can I see why an email moved, and put it back?** | Yes. The [rule log](../analytics/rule-logs-and-undo.md) shows each email a rule acted on, which rule, and why it matched. **Undo** reverses the labels, archiving and other Gmail changes that rule made, for 48 hours by default. A run that sent or forwarded an email, unsubscribed you, started a workflow, sent the email to a destination, or moved mail to Trash or Spam has no Undo. |
-| **What happens when nobody answers me?** | You can set a [nudge](../tracking/nudges-and-reminders.md): short follow-ups sent from your own Gmail on a schedule you set, which stop when the other person replies. |
+| **What happens when nobody answers me?** | You can set a [nudge](../tracking/nudges-and-reminders.md): short follow-ups sent from your own Gmail on a schedule you set, which stop when the other person replies or the last one has gone out (three by default). |
 | **Can I see when someone opened my email?** | No. MailPrism has no read receipts or tracking pixels. |
 | **Can I write an email now and send it later?** | No. MailPrism's compose window doesn't schedule a send. |
 | **What does it cost for one person?** | Personal is $12 a month, or $9 a month billed yearly. Pro is $24 a month, or $19 a month billed yearly. The Free plan has no AI, unless you're a member of a paid team's workspace. |
@@ -46,7 +46,8 @@ them the way we check other tools, with software. See
 - want to **keep Gmail** and have the sorting happen there;
 - want **rules you can check**, with a record of what each one did;
 - send proposals and quotes, and want **follow-ups that go out on a
-  schedule** once you press **Nudge**, until the other side replies;
+  schedule** once you press **Nudge** on an email you sent, until someone replies or
+  the last one has gone out (three by default);
 - want to see which conversations are **waiting on you** and which are waiting on
   someone else. Without AI, you choose which ones to track. See **[Response
   tracking](../tracking/overview.md)**.
@@ -60,8 +61,10 @@ Gmail. So you can compare the two before you press **Start sorting**.
 
 Once MailPrism sorts, two things can move mail before you make a rule:
 
-- **Built-in filters** label and archive newsletters, promotions and social
-  notifications on every plan. With AI, they also act on receipts and cold email.
+- **Built-in filters** label and archive promotions, social notifications and
+  newsletters on every plan. Without AI they go by Gmail's own tabs, so they catch only
+  the newsletters that Gmail files under Forums. With AI, they also act on receipts and
+  cold email.
   If your other app also files mail, the two may move the same emails.
   You can switch each filter off under **Rules → Built-in**, and the rule log shows
   what the filters moved.

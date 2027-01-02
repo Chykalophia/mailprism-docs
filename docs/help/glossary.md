@@ -25,7 +25,8 @@ mode** does the same. See
 **Action** — Something a rule does when it matches (label, archive, reply, …). See
 **[Actions reference](../rules/actions.md)**.
 
-**Priority** — The order rules run in. **Lower number runs first** (`0` is highest).
+**Priority** — The order rules run in. **Lower number runs first** (`0` is the highest for
+your own rules; the built-in filters run before them).
 See **[How rules work](../rules/overview.md#the-order-rules-run-in)**.
 
 **Stop processing** — A rule option that prevents lower-priority rules from running on
