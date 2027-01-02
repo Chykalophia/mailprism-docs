@@ -85,7 +85,7 @@ Addresses**, and the **Attachments** label holds your emails with files.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

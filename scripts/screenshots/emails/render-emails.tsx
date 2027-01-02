@@ -4,7 +4,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { generateVerificationEmail } from "@/lib/templates/verification-email";
-import { generateBetaInviteEmail } from "@/lib/templates/beta-invite-email";
 import { generatePaymentFailedEmail } from "@/lib/templates/payment-failed-email";
 import { generateWorkspaceInvitationEmail } from "@/lib/templates/workspace-invitation-email";
 import { renderEmailLayout } from "@/lib/templates/layout/email-layout";
@@ -100,19 +99,6 @@ async function main() {
       updatePaymentUrl: `${APP}/settings/billing`,
       supportEmail: "hello@mailprism.ai",
     }),
-  );
-  save(
-    "beta-invite",
-    "Your MailPrism Beta Invite Code",
-    generateBetaInviteEmail({
-      recipientEmail: "riley@cobaltandpine.co",
-      inviteCode: "PRISM-7KQ2-XW9D",
-      codeTypeDescription: "Early access",
-      expiresInHours: 168,
-      signupUrl: `${APP}/beta/invite/PRISM-7KQ2-XW9D`,
-      maxUses: 1,
-    }),
-    "riley@cobaltandpine.co",
   );
 
   // Hybrid template sent in production

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Account Emails
-description: "Welcome, subscription, free trial, invitations, verification codes, payment problems, beta invites, sign-in emails and security notices: what each looks like and when it is sent."
+description: "Welcome, subscription, free trial, invitations, verification codes, payment problems, sign-in emails and security notices: what each looks like and when it is sent."
 ---
 
 # Account Emails
@@ -19,7 +19,6 @@ noted.
 | [Workspace invitation](#workspace-invitation) | A workspace owner or admin invites you | 7 days |
 | [Forwarding address verification](#forwarding-address-verification) | You add a forwarding address | 60 minutes |
 | [Payment failed](#payment-failed) | Your subscription payment is declined | — |
-| [Beta invite](#beta-invite) | You're let in from the beta waitlist | Depends on the code |
 | [Sign-in emails](#sign-in-emails) | You sign up, reset your password, change your email, or change how you sign in | A short time |
 
 Every one of them has the same look: a white card with the MailPrism name at the
@@ -133,22 +132,6 @@ method** opens the secure billing portal, where you can change your card. Your
 plan features may be limited until the payment goes through.
 
 See [Billing & Plans](../account/billing.md#payment-method).
-
----
-
-## Beta invite
-
-**Subject:** *Your MailPrism Beta Invite Code*
-
-<Screenshot
-  src="/img/screens/emails/beta-invite.webp"
-  alt="Beta invite email with the invite code in a highlighted box, the access level and when it expires, a Sign up now button and three getting-started steps"
-  width={720}
-/>
-
-Sent when you're let in from the beta waitlist. **Sign up now** opens the
-invite page with your code already filled in. If the code is single-use, the
-email says so; don't share it.
 
 ---
 

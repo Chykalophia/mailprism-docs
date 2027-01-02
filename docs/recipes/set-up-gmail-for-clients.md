@@ -296,7 +296,7 @@ enquiry from their website arrives starred, with the **Leads** label.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## What your client sees
 
@@ -362,11 +362,10 @@ Limits and prices for each are on
 
 ## Try MailPrism
 
-MailPrism is in a private beta, by invite: 2 months of Pro free on yearly
-billing. A card is needed to start, and nothing is charged if you cancel within
-the first 60 days. After that, Pro yearly carries on, with any first-year discount
-your invite includes; see [Launch offers](../account/billing.md#launch-offers-private-beta-and-founder-price).
+MailPrism works with Gmail, and anyone can sign up. Your account starts on the
+Free plan, with no card. AI comes with the paid plans. If Personal is your first
+paid plan, its first 7 days are free, also with no card.
 To compare Free with the paid plans first, see [Plans](../account/plans.md).
-Your client requests their own invite, with the Gmail address they'll connect.
+Your client signs up too, with the Gmail address they'll connect.
 
-**[Request an invite](https://mailprism.ai/?utm_source=docs-set-up-gmail-for-clients&utm_medium=guide#signup)**
+**[Start free](https://app.mailprism.ai/signup?utm_source=docs-set-up-gmail-for-clients&utm_medium=guide)**

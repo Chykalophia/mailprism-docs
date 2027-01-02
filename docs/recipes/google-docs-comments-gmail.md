@@ -86,7 +86,7 @@ Addresses**, and your comment emails carry the **Doc comments** label.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

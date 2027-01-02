@@ -89,6 +89,7 @@ keep following your conversations. See **[Preferences and tuning](../ai/preferen
 
 ## Try MailPrism
 
-The pricing page shows what each plan includes, and how to get an account today.
+The pricing page shows what each plan includes. Anyone can sign up, and the Free plan
+needs no card.
 
 **[See the plans and how to start](https://mailprism.ai/pricing?utm_source=docs-superhuman-alternative-gmail&utm_medium=guide)**

@@ -54,7 +54,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'Can I sign up today?',
     answer:
-      "Not on your own yet: MailPrism is in an invite-only private beta. Joining the waitlist is free, with no card, and we'll email you when your invite is ready. If a teammate invites you into their workspace, you don't need an invite code.",
+      "Yes. Anyone can sign up, with Google or an email address, and your account starts on the Free plan, with no card. If Personal is your first paid plan, the first 7 days are free, with no card, and its AI is included. Pro and Team start with 7 free days too, but need a card.",
   },
   {
     question: 'Is my data safe with MailPrism?',

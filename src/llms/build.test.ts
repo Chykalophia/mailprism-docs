@@ -90,13 +90,13 @@ test('llms-full.txt holds the key pages as plain Markdown, with full links', () 
   const full = llmsFullTxt(allDocs, (doc) => read(doc.sourcePath));
   for (const id of FULL_TEXT_IDS) assert.ok(full.includes(`Source: ${SITE}${fakeDoc(id).permalink}`), id);
   // No layout components, imports or structured data left in it.
-  assert.doesNotMatch(full, /<(Intro|InShort|BeforeYouStart|Steps|Step|DoneWhen|JoinWaitlist|head)\b/);
+  assert.doesNotMatch(full, /<(Intro|InShort|BeforeYouStart|Steps|Step|DoneWhen|StartFree|head)\b/);
   assert.doesNotMatch(full, /^import /m);
   assert.doesNotMatch(full, /application\/ld\+json/);
   assert.doesNotMatch(full, /\]\(\.\.?\//);
   assert.ok(full.includes(`](${SITE}/account/plans)`));
-  // The waitlist box becomes its link.
-  assert.ok(full.includes('[Join the free waitlist](https://mailprism.ai/?utm_source=docs-llms&utm_medium=guide#signup)'));
+  // The sign-up box becomes its link.
+  assert.ok(full.includes('[Start free](https://app.mailprism.ai/signup?utm_source=docs-llms&utm_medium=guide)'));
   // The facts page's answers come through as text.
   assert.ok(full.includes('MailPrism works with Gmail and Google Workspace accounts only.'));
 });

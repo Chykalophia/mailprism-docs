@@ -116,7 +116,7 @@ set on the Spam Protection card.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Way 2: Flag first-time senders (any plan)
 
@@ -275,7 +275,8 @@ scattered problem into one five-minute pass a day.
 
 ## Try MailPrism
 
-MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
-we'll email you an invite.
+MailPrism works with Gmail, and anyone can sign up. Your account starts on the
+Free plan, with no card. AI comes with the paid plans. If Personal is your first
+paid plan, its first 7 days are free, also with no card.
 
-**[Request an invite](https://mailprism.ai/?utm_source=docs-filter-cold-sales-emails-gmail&utm_medium=guide#signup)**
+**[Start free](https://app.mailprism.ai/signup?utm_source=docs-filter-cold-sales-emails-gmail&utm_medium=guide)**

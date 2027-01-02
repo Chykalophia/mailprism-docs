@@ -96,7 +96,7 @@ Addresses**, and the next invitation lands in your inbox with a star and the
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

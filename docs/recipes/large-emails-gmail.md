@@ -90,7 +90,7 @@ Addresses**, and the **Large emails** label lists your emails over 10 MB.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

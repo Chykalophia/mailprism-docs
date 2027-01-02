@@ -23,10 +23,6 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
 
-  // Keeps the utm tags of the address a visitor landed on, for the waitlist
-  // form's attribution (src/components/Waitlist/join.ts).
-  clientModules: [require.resolve('./src/components/Waitlist/landing.ts')],
-
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'warn',

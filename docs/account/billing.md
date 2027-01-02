@@ -64,7 +64,7 @@ MailPrism offers a free tier plus paid plans:
 
 For what Free, Personal, Pro and Team include, side by side, see [Plans](./plans.md).
 
-Have an invite to the private beta or a founder code? See
+Took a private beta or founder offer before sign-up opened? See
 [Launch offers](#launch-offers-private-beta-and-founder-price).
 
 Paid plans are subscriptions. MailPrism doesn't sell one-time or lifetime access. If
@@ -104,68 +104,41 @@ days](./plans.md#try-personal-free-for-7-days-with-no-card).
 
 ---
 
-## Launch offers: private beta and founder price
+## Launch offers from before sign-up opened {#launch-offers-private-beta-and-founder-price}
 
-MailPrism is in a private beta. An invite from the MailPrism team comes with one
-of two offers, never both: the **private beta** or the **founder price**. The
-page your invite link opens names your offer. Both offers are for **yearly
-billing only**. You hold one offer at a time, but a private beta member can still
-move to the founder price during the free months: see
-[Switch from the private beta to the founder price](#switch-from-the-private-beta-to-the-founder-price).
+Before anyone could sign up, some people joined with a launch offer: the **private
+beta** or the **founder price**. Both are closed to new accounts, and a code that
+wasn't used in time no longer works. If you used yours before sign-up opened, you
+keep your offer, on these terms. Both are for **yearly billing only**.
 
-This page doesn't list what you'll pay. The **[pricing page](https://mailprism.ai/pricing?utm_source=docs-billing&utm_medium=guide)**
-has the regular prices, and once you've used your invite, the app's beta pricing
-page shows your offer with its price.
+| | Private beta | Founder price |
+|---|---|---|
+| **Plan** | Pro | Pro or Team |
+| **What you get** | The first 60 days free, then any first-year discount your offer includes | 40% off, for as long as your subscription stays active |
+| **Card** | Needed to start. Nothing is charged if you cancel within the 60 days | Needed. You pay the first year at checkout |
+| **After that** | The regular price from your second year | The same price each year. It doesn't come back if you cancel |
+| **Who can use it** | Accounts that haven't had a MailPrism subscription before | The first 100 founders, one per account or team |
 
-:::caution Take your offer before anything else
+:::caution Haven't started your offer yet? Use it before anything else
 Starting any other plan or free trial uses it up, the 7 days of Personal without a
-card included. If you pick another plan on the app's pricing page, a box asks first whether
-you want to use your invite offer: press **Go to my offer** to see it.
+card included. If you pick another plan on the app's pricing page, a box asks first
+whether you want to use your offer: press **Go to my offer** to see it, with its price.
 :::
-
-### Private beta: 2 months of Pro free
-
-- **Pro yearly only.** A private beta invite covers Pro on yearly billing. If you
-  pick Pro monthly instead, there are no free months and no beta discount: it's
-  a regular purchase.
-- **A card is needed to start.** Nothing is charged for the first 60 days
-  (about 2 months).
-- **For a first subscription.** If your account has had a MailPrism subscription
-  before, checkout can't start the free months.
-- **Cancel before the 60 days end and you pay nothing.** If you keep it, Pro
-  yearly carries on, with any first-year beta discount your invite includes,
-  then at the regular price from your second year.
-
-### Founder price
-
-- **40% off Pro or Team on yearly billing**, for as long as your subscription
-  stays active.
-- **No free trial.** You pay your first year at checkout, at the founder price.
-- **Cancelling ends it for good.** The founder price doesn't come back if you
-  cancel.
-- **Limited to 100 founders**, and one founder slot per account or team.
 
 ### Switch from the private beta to the founder price
 
-On the private beta's free months and want the founder price now? Open
-**Settings → Billing**. While founder places are left, a **Become a founder**
-card shows there for members on the private beta trial of Pro.
+On the private beta's free days and want the founder price? Open **Settings →
+Billing**. While founder places are left, a **Become a founder** card shows there.
 
 1. Click **Switch to the founder price**. The card lists what happens and the
    amount, before anything is charged.
 2. To switch, click **Pay … and become a founder**: the button shows the
-   amount. Or click **Keep my trial** to stay on the beta.
+   amount. Or click **Keep my trial** to stay as you are.
 
 When you switch, your trial ends that day, and your card on file is charged the
 first year of Pro at the founder price, then the same each year after. It's the
-same subscription, not a second one. The founder discount replaces the private
-beta's first-year discount, and the founder terms above apply from then on.
-
-### Using your invite
-
-Open the link in your invite email, or enter your code on the
-[beta page](https://app.mailprism.ai/beta). Create your account or sign in, and
-MailPrism takes you to beta pricing, where you add your card and start.
+same subscription, not a second one. The founder discount replaces any first-year
+discount, and the founder terms above apply from then on.
 
 ---
 

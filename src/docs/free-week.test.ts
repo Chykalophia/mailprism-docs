@@ -26,8 +26,8 @@ test('every page says that it ends by itself without a card, and that Pro and Te
   }
 });
 
-test('people with an invite offer are told to take it first', () => {
-  for (const text of [plans, billing, faq]) assert.match(text, /starting any other plan or free trial uses it up/i);
+test('people who still hold a launch offer are told to use it first', () => {
+  for (const text of [plans, billing]) assert.match(text, /starting any other plan or free trial uses it up/i);
 });
 
 test('the pages that only mention the week say whom it is for', () => {

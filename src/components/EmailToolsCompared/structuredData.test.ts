@@ -5,7 +5,6 @@ import {FAQ, PAGE_URL, faqStructuredDataJson, scriptSafeJson} from './structured
 
 const page = readFileSync(new URL('../../../docs/help/gmail-email-tools-compared.mdx', import.meta.url), 'utf8');
 const plans = readFileSync(new URL('../../../docs/account/plans.md', import.meta.url), 'utf8');
-const billing = readFileSync(new URL('../../../docs/account/billing.md', import.meta.url), 'utf8');
 const sidebars = readFileSync(new URL('../../../sidebars.ts', import.meta.url), 'utf8');
 const founders = readFileSync(new URL('../../../docs/founders-and-freelancers.mdx', import.meta.url), 'utf8');
 const about = readFileSync(new URL('../../../docs/about.mdx', import.meta.url), 'utf8');
@@ -81,10 +80,7 @@ test('MailPrism\u2019s prices are its list prices, each monthly price with its y
   assert.match(flat, /Each reply MailPrism's own AI writes uses one AI credit: Personal has 50 a month, Pro 1,000\./);
 });
 
-test('the founder offer reads as the billing page has it: 40% off Pro or Team, yearly, 100 founders, no refund promise', () => {
-  assert.match(billing, /\*\*40% off Pro or Team on yearly billing\*\*, for as long as your subscription\s+stays active/);
-  assert.match(billing, /Limited to 100 founders/);
-  assert.match(flat, /40% off Pro or Team for as long as your subscription stays active, limited to 100 founders/);
+test('it promises no refund and no lifetime price', () => {
   assert.doesNotMatch(flat, /refund|money[- ]back|for life|lifetime/i);
 });
 
@@ -138,7 +134,7 @@ test('every claim about another tool links to that tool\u2019s own site, and the
     [...body.matchAll(/\]\((https:\/\/[^)]+)\)/g)]
       .map((m) => new URL(m[1]).hostname)
       // Shortwave and Superhuman are linked by name only, with no claim (src/docs/fair-sources.test.ts).
-      .filter((host) => !['mailprism.ai', 'www.shortwave.com', 'superhuman.com'].includes(host)),
+      .filter((host) => !['mailprism.ai', 'app.mailprism.ai', 'www.shortwave.com', 'superhuman.com'].includes(host)),
   );
   const own = ['support.google.com', 'blog.google', 'www.sanebox.com', 'www.fyxer.com', 'support.fyxer.com'];
   assert.deepEqual([...hosts].sort(), [...own].sort());
@@ -177,7 +173,7 @@ test('it claims no rating, review, user count, certification, time saved or laun
 });
 
 test('the guide links carry this page\u2019s utm_source', () => {
-  const links = [...body.matchAll(/https:\/\/mailprism\.ai[^)\s]*/g)].map((m) => m[0]);
+  const links = [...body.matchAll(/https:\/\/(?:app\.)?mailprism\.ai[^)\s]*/g)].map((m) => m[0]);
   assert.ok(links.length >= 2);
   for (const link of links) assert.match(link, /utm_source=docs-gmail-email-tools-compared(&|$)/, link);
 });

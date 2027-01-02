@@ -143,7 +143,7 @@ notifications OR notification` in **From**, and **Apply the label** ticked. Want
 too? See
 **[How to mark emails as read automatically in Gmail](../rules/mark-emails-as-read-automatically-gmail.md)**.
 
-<JoinWaitlist />
+<StartFree />
 
 ## More for the same inbox
 
@@ -162,7 +162,8 @@ These longer guides cover the jobs around the recipes:
 
 ## Try MailPrism
 
-MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
-we'll email you an invite.
+MailPrism works with Gmail, and anyone can sign up. Your account starts on the
+Free plan, with no card. AI comes with the paid plans. If Personal is your first
+paid plan, its first 7 days are free, also with no card.
 
-**[Request an invite](https://mailprism.ai/?utm_source=docs-gmail-rules-for-freelancers&utm_medium=guide#signup)**
+**[Start free](https://app.mailprism.ai/signup?utm_source=docs-gmail-rules-for-freelancers&utm_medium=guide)**

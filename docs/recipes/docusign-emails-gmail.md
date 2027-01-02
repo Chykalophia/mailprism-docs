@@ -97,7 +97,7 @@ Addresses**, and your DocuSign and Dropbox Sign emails show a star and the
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

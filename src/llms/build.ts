@@ -10,10 +10,12 @@
  * build.
  */
 
+import {START_FREE, signupUrl} from '../components/StartFree/copy.ts';
+
 export const SITE = 'https://docs.mailprism.ai';
 
-/** The marketing site's waitlist form, tagged so signups from these files count under them. */
-export const WAITLIST_URL = 'https://mailprism.ai/?utm_source=docs-llms&utm_medium=guide#signup';
+/** The app's sign-up page, tagged so signups from these files count under them. */
+export const SIGNUP_URL = signupUrl('llms');
 export const PRICING_URL = 'https://mailprism.ai/pricing?utm_source=docs-llms&utm_medium=guide';
 
 /** The words of <WatchingNote /> (src/components/Guide/WatchingNote.tsx), as Markdown. */
@@ -40,10 +42,10 @@ export interface Section {
  * (docs/about.mdx), and the prices on the plans page (llms.test.ts checks them).
  */
 export const SUMMARY =
-  "MailPrism is an email assistant for Gmail and Google Workspace: rules that run on new mail, AI sorting, reply tracking and AI-written replies, for founders, freelancers and small teams. It has a Free plan without AI (a Free member of a paid team's workspace uses that team's AI); paid plans are $12 a month (Personal), $24 a month (Pro) and $22 a seat a month (Team), less when billed yearly. MailPrism is in an invite-only private beta for now, and joining the waitlist is free.";
+  "MailPrism is an email assistant for Gmail and Google Workspace: rules that run on new mail, AI sorting, reply tracking and AI-written replies, for founders, freelancers and small teams. It has a Free plan without AI (a Free member of a paid team's workspace uses that team's AI); paid plans are $12 a month (Personal), $24 a month (Pro) and $22 a seat a month (Team), less when billed yearly. Anyone can sign up, and the Free plan needs no card.";
 
 export const DETAILS = [
-  `This is MailPrism\u2019s help site. The product\u2019s website is https://mailprism.ai, with [the pricing page](${PRICING_URL}) and [the free waitlist](${WAITLIST_URL}). The app is at https://app.mailprism.ai.`,
+  `This is MailPrism\u2019s help site. The product\u2019s website is https://mailprism.ai, with [the pricing page](${PRICING_URL}). The app is at https://app.mailprism.ai, and anyone can [sign up free](${SIGNUP_URL}).`,
   `For the facts in one page, read [MailPrism at a glance](${SITE}/about). The full text of the key pages is in [llms-full.txt](${SITE}/llms-full.txt).`,
 ];
 
@@ -200,9 +202,9 @@ export function plainMarkdown(source: string, sourcePath: string, bySource: Map<
     if (/^import\s.+from\s/.test(trimmed) || /^export\s/.test(trimmed)) continue;
     // An MDX comment on a line of its own.
     if (/^\{\/\*.*\*\/\}$/.test(trimmed)) continue;
-    // The waitlist box: its link, as text.
-    if (/^<JoinWaitlist\b/.test(trimmed)) {
-      out.push(`[Join the free waitlist](${WAITLIST_URL})`);
+    // The sign-up box: its link, as text.
+    if (/^<StartFree\b/.test(trimmed)) {
+      out.push(`[${START_FREE}](${SIGNUP_URL})`);
       continue;
     }
     if (/^<WatchingNote\b/.test(trimmed)) {

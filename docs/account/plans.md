@@ -154,8 +154,8 @@ You get everything in the plan, AI included, and you don't enter a card.
 - **Want Pro or Team?** Start there instead. Their first 7 days are free too, but
   need a card. You get one free week, and you can't move to another plan yourself
   while it runs.
-- **Got an invite with a [launch offer](./billing.md#launch-offers-private-beta-and-founder-price)?**
-  Take that offer first. Starting any other plan or free trial uses it up.
+- **Took a [launch offer](./billing.md#launch-offers-private-beta-and-founder-price)
+  before sign-up opened?** Use it first. Starting any other plan or free trial uses it up.
 
 ## What Pro adds
 
@@ -214,7 +214,7 @@ To change a paid plan, see [Change your plan](./billing.md#change-your-plan).
 
 ## Try MailPrism
 
-MailPrism is invite-only right now. Once you're in, you need no card for the Free
-plan, or to try Personal for 7 days.
+Anyone can sign up. Your account starts on the Free plan, with no card. If Personal
+is your first paid plan, its first 7 days are free, also with no card.
 
-**[Request an invite](https://mailprism.ai/?utm_source=docs-plans&utm_medium=guide#signup)**
+**[Start free](https://app.mailprism.ai/signup?utm_source=docs-plans&utm_medium=guide)**
