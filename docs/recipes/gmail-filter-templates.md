@@ -11,6 +11,8 @@ glance:
   appLabel: Open Create rule
 ---
 
+import StarterPackLink from '@site/src/components/FilterBuilder/StarterPackLink';
+
 # Gmail Filter Templates: 10 Ready-Made Filters to Import
 
 Most inboxes fill up with the same ten kinds of mail: newsletters, receipts,
@@ -24,7 +26,7 @@ when it exports filters. You import it into Gmail, tick the filters you want, an
 they start sorting new mail straight away. Nothing is deleted or forwarded: each
 filter adds a label, and some also move mail out of the inbox or mark it read.
 
-<a href="/downloads/gmail-filter-starter-pack.xml" download="gmail-filter-starter-pack.xml">**Download the Gmail filter starter pack**</a> (an XML file of 10 filters, about 7 KB)
+<StarterPackLink>**Download the Gmail filter starter pack**</StarterPackLink> (an XML file of 10 filters, about 7 KB)
 
 <Intro>
 <InShort>
@@ -104,7 +106,7 @@ Things to know before you tick them all:
 
 ## Download the file
 
-Click <a href="/downloads/gmail-filter-starter-pack.xml" download="gmail-filter-starter-pack.xml">**Download the Gmail filter starter pack**</a>
+Click <StarterPackLink>**Download the Gmail filter starter pack**</StarterPackLink>
 and save `gmail-filter-starter-pack.xml` somewhere you can find it, like your
 Downloads folder. If your browser opens it as text instead, save the page with
 **File → Save Page As**.

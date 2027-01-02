@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {DOWNLOAD_EVENT, downloadEventParams, trackFilterDownload} from './track.ts';
+import {existsSync, readFileSync} from 'node:fs';
+import {DOWNLOAD_EVENT, STARTER_PACK, downloadEventParams, trackFilterDownload} from './track.ts';
 
 function fakeWindow(loaded: boolean, consent = loaded) {
   const calls: unknown[][] = [];
@@ -69,4 +70,27 @@ test('a recipe name changes nothing about consent: no event after a withdrawal',
   const {calls, w} = fakeWindow(true, false);
   assert.equal(trackFilterDownload(1, w, 'large-emails-gmail'), false);
   assert.equal(calls.length, 0);
+});
+
+const site = (path: string) => new URL(`../../../${path}`, import.meta.url);
+
+test('the starter pack is where its link points, with as many filters as the count says', () => {
+  const file = site(`static${STARTER_PACK.href}`);
+  assert.ok(existsSync(file));
+  assert.equal(STARTER_PACK.href.split('/').pop(), STARTER_PACK.fileName);
+  assert.equal(readFileSync(file, 'utf8').match(/<entry>/g)?.length, STARTER_PACK.filterCount);
+});
+
+test('every link to the starter pack on its page is the counted one', () => {
+  const page = readFileSync(site('docs/recipes/gmail-filter-templates.md'), 'utf8');
+  assert.equal(page.match(/<StarterPackLink>/g)?.length, 2);
+  assert.ok(!page.includes(STARTER_PACK.href));
+});
+
+test('the link stays a plain download, and a click only adds the count', () => {
+  const link = readFileSync(site('src/components/FilterBuilder/StarterPackLink.tsx'), 'utf8');
+  assert.match(link, /href=\{STARTER_PACK\.href\}/);
+  assert.match(link, /download=\{STARTER_PACK\.fileName\}/);
+  assert.match(link, /onClick=\{\(\) => trackFilterDownload\(STARTER_PACK\.filterCount\)\}/);
+  assert.doesNotMatch(link, /preventDefault/);
 });

@@ -1,5 +1,8 @@
 /**
- * Counts filter-file downloads in the help site's Google Analytics (GA4).
+ * Counts filter-file downloads in the help site's Google Analytics (GA4): the
+ * builder's own files and the ready-made starter pack. GA4 doesn't count the
+ * starter pack by itself: .xml isn't among the file types it looks for. The
+ * event's page address tells the two apart.
  *
  * The event carries one number, how many filters went into the file, and,
  * when the visitor came from one of our recipe pages, that recipe's name from
@@ -13,6 +16,13 @@ import {type AnalyticsWindow, pageWindow, sendAnalyticsEvent} from '../../analyt
 import {isRecipeSlug} from './recipes.ts';
 
 export const DOWNLOAD_EVENT = 'filter_file_download';
+
+/** The ready-made file on recipes/gmail-filter-templates, and how many filters it holds. */
+export const STARTER_PACK = {
+  href: '/downloads/gmail-filter-starter-pack.xml',
+  fileName: 'gmail-filter-starter-pack.xml',
+  filterCount: 10,
+};
 
 /**
  * What the download event sends: the filter count, as a whole number, and the
