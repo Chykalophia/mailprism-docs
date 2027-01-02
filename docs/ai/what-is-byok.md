@@ -177,7 +177,8 @@ The full setup, and the exact list of what runs on your key, is in
 ## Try MailPrism's AI without a key
 
 You don't need your own key to see whether AI email help is worth it. Anyone can
-sign up, and your first paid plan starts with **7 free days**:
+sign up, and if you haven't had a paid plan or a trial before, your first paid plan
+starts with **7 free days**:
 
 - **Personal** needs no card. The free days end by themselves: nothing is charged,
   and you move to Free, unless you add a card to keep it.
@@ -186,7 +187,7 @@ sign up, and your first paid plan starts with **7 free days**:
 - Each of them includes a monthly allowance of AI credits, so the AI works without
   a key.
 
-You get the free days once, so start on the plan you want. Bringing your own key
+You get the free days once per email inbox, so start on the plan you want. Bringing your own key
 isn't part of Personal or Pro. If you find you need it, it's on Team.
 
 **[Start free](https://app.mailprism.ai/signup?utm_source=docs-what-is-byok&utm_medium=guide)**

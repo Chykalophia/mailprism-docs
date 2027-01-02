@@ -234,7 +234,8 @@ Trash or Spam, or unsubscribed you can't be undone, and its other changes stay t
 ## Try MailPrism
 
 MailPrism works with Gmail, and anyone can sign up. Your account starts on the
-Free plan, with no card. AI comes with the paid plans. If Personal is your first
-paid plan, its first 7 days are free, also with no card.
+Free plan, with no card. AI comes with the paid plans, or with a paid team's
+workspace. If you haven't had a paid plan or a trial before, Personal's first 7 days
+are free, also with no card.
 
 **[Start free](https://app.mailprism.ai/signup?utm_source=docs-gmail-filter-templates&utm_medium=guide)**

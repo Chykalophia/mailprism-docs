@@ -3,6 +3,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {basename} from 'node:path';
 import test from 'node:test';
 import {DETAILS, SUMMARY} from '../llms/build.ts';
+import {pageSlug, signupUrl} from '../components/StartFree/copy.ts';
 import {faqStructuredDataJson} from '../components/FoundersFreelancers/structuredData.ts';
 import {structuredDataJson} from '../components/About/structuredData.ts';
 
@@ -21,7 +22,7 @@ test('no page says that sign-up is by invite', () => {
   for (const [page, text] of texts) {
     assert.doesNotMatch(
       text,
-      /invite[- ]only|by invite|waitlist|request an invite|(closed|private) beta, |in (a )?(closed|private) beta|beta (invite|code)|invite (code|link)|your invite (is|arrives|includes)|JoinWaitlist/i,
+      /invit(e|ation)[- ]only|by invit(e|ation)|waitlist|request an invite|(closed|private) beta, |in (a )?(closed|private) beta|beta (invite|code)|invite (code|link)|your invite (is|arrives|includes)|JoinWaitlist/i,
       page,
     );
     assert.doesNotMatch(text, /mailprism\.ai\/(\?[^)\s]*)?#signup|app\.mailprism\.ai\/beta/, page);
@@ -46,4 +47,27 @@ test('every sign-up link on a page carries that page\u2019s own source', () => {
     }
   }
   assert.ok(links >= 38, String(links));
+});
+
+test('a page with the sign-up box tags its link like the page\u2019s own links', () => {
+  const boxes = pages.filter((page) => /<StartFree\b/.test(texts.get(page) ?? ''));
+  assert.ok(boxes.length >= 45, String(boxes.length));
+  for (const page of boxes) {
+    // The box builds its tag from the doc id: the path without its ending, as no page sets its own id.
+    assert.doesNotMatch(texts.get(page) ?? '', /^--- (?:(?! --- ).)*\bid: /, page);
+    const slug = basename(page).replace(/\.mdx?$/, '');
+    assert.equal(
+      signupUrl(pageSlug(page.replace(/\.mdx?$/, ''))),
+      `https://app.mailprism.ai/signup?utm_source=docs-${slug}&utm_medium=guide`,
+      page,
+    );
+  }
+});
+
+test('Billing keeps the terms of both launch offers for the people who hold one', () => {
+  const billing = texts.get('account/billing.md') ?? '';
+  assert.match(billing, /The first 60 days free/);
+  assert.match(billing, /40% off, for as long as your subscription stays active/);
+  assert.match(billing, /The first 100 founders/);
+  assert.match(billing, /Both are for \*\*yearly billing only\*\*/);
 });

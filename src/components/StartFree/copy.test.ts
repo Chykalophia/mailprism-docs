@@ -22,6 +22,6 @@ test('both boxes say that anyone can sign up with no card, and name no date, pri
   for (const audience of ['prospect', 'user'] as const) {
     const text = Object.values(startFreeCopy(audience)).join(' ');
     assert.match(text, /Anyone can sign up, and your account starts on the Free plan, with no card\./);
-    assert.doesNotMatch(text, /\$|\d|January|invite|waitlist|beta|founder/i);
+    assert.doesNotMatch(text, /\$|\d|%|January|February|invit|waitlist|beta|founder|offer|discount|trial/i);
   }
 });

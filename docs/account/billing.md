@@ -108,8 +108,9 @@ days](./plans.md#try-personal-free-for-7-days-with-no-card).
 
 Before anyone could sign up, some people joined with a launch offer: the **private
 beta** or the **founder price**. Both are closed to new accounts, and a code that
-wasn't used in time no longer works. If you used yours before sign-up opened, you
-keep your offer, on these terms. Both are for **yearly billing only**.
+nobody had used when sign-up opened no longer works. If you joined with yours before
+then, you keep your offer on these terms, even if you haven't started it yet. Both are
+for **yearly billing only**.
 
 | | Private beta | Founder price |
 |---|---|---|
@@ -119,7 +120,7 @@ keep your offer, on these terms. Both are for **yearly billing only**.
 | **After that** | The regular price from your second year | The same price each year. It doesn't come back if you cancel |
 | **Who can use it** | Accounts that haven't had a MailPrism subscription before | The first 100 founders, one per account or team |
 
-:::caution Haven't started your offer yet? Use it before anything else
+:::caution Joined with an offer, but haven't started it? Use it before anything else
 Starting any other plan or free trial uses it up, the 7 days of Personal without a
 card included. If you pick another plan on the app's pricing page, a box asks first
 whether you want to use your offer: press **Go to my offer** to see it, with its price.
