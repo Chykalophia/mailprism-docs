@@ -90,13 +90,15 @@ catch-all rule of yours can archive or relabel them.
 The five filters under **Rules → Built-in** run before every rule you write, whatever
 its priority. So a rule of your own can't hold them back, not even with priority `0` and
 **Stop processing** on: a filter may already have labeled and archived the email. Your
-rule still runs on that email afterwards.
+rule still runs on that email afterwards. Without AI, only three of the five can act:
+promotions, social notifications and newsletters.
 
 If a built-in filter files mail that you want in your inbox:
 
 - **For one sender**, leave them out of that filter with
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**
-  in the Rule Logs.
+  in the Rule Logs. If the entry has no such button, for example because the email went to
+  Spam, [leave the sender out by hand](../analytics/rule-logs-and-undo.md#leave-a-sender-out-by-hand).
 - **For that whole kind of mail**, turn the filter off under **Rules → Built-in**.
 
 What each filter catches is in **[What runs from the moment you
