@@ -218,7 +218,8 @@ See **[Conditions](../rules/conditions.md)** for more on conditions.
 - **One rule.** Only the rule on that entry changes. Other rules, Spam Protection
   and Gmail's own filters don't. To keep Spam Protection away from someone, mark
   them **Trusted (Allowlist)** in **[Contacts](../contacts/categories-and-relationships.md)**.
-  Trusted doesn't stop **Filter cold emails**: this button does.
+  Trusted also keeps **Filter cold emails** away from them, unless you've marked that
+  sender as cold.
 - **Choose before you click.** An entry can be undone only once. If you already
   clicked **Undo**, the entry no longer offers **Undo + leave sender out**:
   [leave the sender out by hand](#leave-a-sender-out-by-hand).
