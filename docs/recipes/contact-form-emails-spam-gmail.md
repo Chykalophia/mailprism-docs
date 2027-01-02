@@ -91,7 +91,7 @@ Addresses**, and the next form email lands in your inbox with a star and the
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

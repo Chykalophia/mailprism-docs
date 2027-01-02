@@ -61,7 +61,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: "Can I try it today?",
     answer:
-      "MailPrism is in an invite-only private beta. Joining the waitlist is free, with no card, and we'll email you when your invite is ready. Once you're in, you need no card for the Free plan, or for 7 days of Personal and its AI if it's your first paid plan. If your invite came with an offer, take that first.",
+      "Yes. Anyone can sign up, and your account starts on the Free plan, with no card. If Personal is your first paid plan, the first 7 days are free, with no card, and its AI is included. They end by themselves: nothing is charged, and you move to the Free plan, unless you add a card to keep Personal.",
   },
 ];
 

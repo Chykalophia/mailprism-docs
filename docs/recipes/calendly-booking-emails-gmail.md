@@ -89,7 +89,7 @@ Addresses**, and your Calendly emails show a star and the **Bookings** label.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

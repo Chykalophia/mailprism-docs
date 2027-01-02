@@ -144,8 +144,8 @@ test('it claims no rating, review, user count, certification, time saved or sign
   }
 });
 
-test('the invite link carries the page\u2019s own utm_source', () => {
-  assert.ok(body.includes('https://mailprism.ai/?utm_source=docs-stop-missing-client-emails-gmail&utm_medium=guide#signup'));
+test('the sign-up link carries the page\u2019s own utm_source', () => {
+  assert.ok(body.includes('https://app.mailprism.ai/signup?utm_source=docs-stop-missing-client-emails-gmail&utm_medium=guide'));
 });
 
 test('the page sits in the sidebar after the freelancers\u2019 guide, and two related pages link it', () => {

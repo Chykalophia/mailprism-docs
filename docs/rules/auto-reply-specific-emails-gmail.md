@@ -202,7 +202,7 @@ with the rule that answered it.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 **Good to know about MailPrism's way:**
 
@@ -263,7 +263,9 @@ with the rule that answered it.
 
 ## Try MailPrism
 
-MailPrism is in a closed beta, by invite only. Join the waitlist on our site and
-we'll email you an invite.
+MailPrism works with Gmail, and anyone can sign up. Your account starts on the
+Free plan, with no card. AI comes with the paid plans, or with a paid team's
+workspace. If you haven't had a paid plan or a trial before, Personal's first 7 days
+are free, also with no card.
 
-**[Request an invite](https://mailprism.ai/?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide#signup)**
+**[Start free](https://app.mailprism.ai/signup?utm_source=docs-auto-reply-specific-emails-gmail&utm_medium=guide)**

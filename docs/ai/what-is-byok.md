@@ -142,7 +142,7 @@ try does with your key.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## How BYOK works in MailPrism
 
@@ -176,21 +176,23 @@ The full setup, and the exact list of what runs on your key, is in
 
 ## Try MailPrism's AI without a key
 
-You don't need your own key to see whether AI email help is worth it.
-MailPrism is in a **private beta**. Join the waitlist, and when your invite
-arrives, the beta gives you **2 months of Pro free**:
+You don't need your own key to see whether AI email help is worth it. Anyone can
+sign up, and if you haven't had a paid plan or a trial before, your first paid plan
+starts with **7 free days**:
 
-- the beta is on Pro yearly; there's no monthly option;
-- a card is needed to start, and nothing is charged for the first 60 days;
-- Pro includes a monthly allowance of AI credits, so the AI works without a key;
-- cancel within the first 60 days and you pay nothing; otherwise Pro yearly
-  continues, at the private beta price for your first year.
+- **Personal** needs no card. The free days end by themselves: nothing is charged,
+  and you move to Free, unless you add a card to keep it.
+- **Pro and Team** need a card. Cancel before the 7 days end and you pay nothing;
+  otherwise the plan renews until you cancel.
+- Each of them includes a monthly allowance of AI credits, so the AI works without
+  a key.
 
-Bringing your own key isn't part of Pro. If you find you need it, it's on Team.
+You get the free days once per email inbox, so start on the plan you want. Bringing your own key
+isn't part of Personal or Pro. If you find you need it, it's on Team.
 
-**[Join the MailPrism beta waitlist](https://app.mailprism.ai/beta?utm_source=docs-what-is-byok&utm_medium=guide)**
+**[Start free](https://app.mailprism.ai/signup?utm_source=docs-what-is-byok&utm_medium=guide)**
 
-Already have an invite? Start with the **[Quick Start](../getting-started/quick-start.md)**.
+Signed up already? Go on with the **[Quick Start](../getting-started/quick-start.md)**.
 
 ## Related
 

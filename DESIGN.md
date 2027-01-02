@@ -134,18 +134,12 @@ Other components:
   page that only explains rules, put it beside the part it is about. Where the
   reader has to do something the rule acts on, like adding a label, say it before
   that step instead. Not on pages where only a Gmail filter does the work.
-- `<JoinWaitlist />`: the free waitlist box. On the filter builder, recipes and
-  Gmail guides, right after `<DoneWhen>` when the page has one, else before its
-  closing links. On a page whose steps need MailPrism, so the reader may already
-  have an account, use `<JoinWaitlist audience="user" />`: it asks "Not using
-  MailPrism yet?" instead of offering an invite. Until `INLINE_FORM` in
-  `src/components/Waitlist/copy.ts` is on, the box links to the marketing site's
-  form (`mailprism.ai/#signup`, tagged `utm_source=docs-<file name>`,
-  `utm_medium=guide`), which also adds the address to the newsletter. With it
-  on, the box is its own form and posts to the app's waitlist: a visitor who
-  arrived with `utm_` tags keeps them; otherwise the signup counts under its
-  page with the same tags. Turn it on only once the app accepts posts from
-  `https://docs.mailprism.ai` in production.
+- `<StartFree />`: a short box with one link to the app's sign-up page, tagged
+  `utm_source=docs-<file name>`, `utm_medium=guide`. On the filter builder,
+  recipes and Gmail guides, right after `<DoneWhen>` when the page has one, else
+  before its closing links. On a page whose steps need MailPrism, so the reader
+  may already have an account, use `<StartFree audience="user" />`: it asks "Not
+  using MailPrism yet?". Its words are in `src/components/StartFree/copy.ts`.
 - `<span class="mp-pill mp-pill--green">Positive</span>`: status pills
   (`violet`, `blue`, `green`, `amber`, `red`, `gray`).
 

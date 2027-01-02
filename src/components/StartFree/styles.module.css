@@ -1,0 +1,46 @@
+/* The help site's sign-up box. Tokens only (src/css/tokens.css), so light,
+   dark and high contrast all hold their 4.5:1 text and 3:1 control contrast. */
+
+.box {
+  border: 1px solid color-mix(in srgb, var(--mp-accent) 25%, var(--mp-border));
+  border-radius: var(--mp-radius-lg);
+  background: var(--mp-accent-soft);
+  padding: 1rem 1.15rem;
+  margin: 1.75rem 0 2rem;
+}
+
+/* An h3, styled here rather than as the page's own headings (.markdown h3). */
+.box .title {
+  margin: 0 0 0.35rem !important;
+  font-size: calc(1.15rem * var(--mp-read-scale, 1));
+  font-weight: 650;
+  color: var(--mp-text);
+}
+
+.lead {
+  margin: 0 0 0.9rem !important;
+  color: var(--mp-text-2);
+  font-size: calc(0.95rem * var(--mp-read-scale, 1));
+}
+
+.cta { margin: 0 !important; }
+
+.cta a.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border-radius: var(--mp-radius);
+  background: var(--mp-accent);
+  color: var(--mp-accent-on);
+  font-weight: 600;
+}
+/* Repeated class: (0,5,1) outranks the site's `.markdown a:not(...)` underline,
+   (0,4,1). The reading option that underlines every link still wins (!important). */
+.cta a.button.button.button.button,
+.cta a.button.button.button.button:hover { color: var(--mp-accent-on); text-decoration: none; }
+.cta a.button:hover { background: var(--mp-accent-hover); }
+.cta a.button:focus-visible { outline: 2px solid var(--mp-accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .cta a.button { width: 100%; justify-content: center; }
+}

@@ -98,7 +98,7 @@ without showing in your inbox.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

@@ -99,7 +99,7 @@ Addresses**, and your tax form emails show a star and the **Taxes** label.
 
 </DoneWhen>
 
-<JoinWaitlist />
+<StartFree />
 
 ## Where MailPrism fits
 

@@ -1,7 +1,6 @@
 /**
  * Sends one GA4 event from a page of the help site, only when the visitor's
- * choice allows it. Shared by the filter builder's download count and the
- * waitlist form's lead count.
+ * choice allows it. Used by the filter builder's download count.
  *
  * It sends only while GA4 is loaded and the visitor's current choice allows
  * analytics (both set by consent.ts), so nothing waits in the queue for a

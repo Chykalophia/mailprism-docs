@@ -28,7 +28,6 @@ These come from **MailPrism &lt;noreply@mail.mailprism.ai&gt;**.
 | [Workspace invitation](./account-emails.md#workspace-invitation) | Someone invites you to their workspace | Not optional |
 | [Forwarding address verification](./account-emails.md#forwarding-address-verification) | You add a forwarding address | Not optional |
 | [Payment failed](./account-emails.md#payment-failed) | Your card is declined | Not optional |
-| [Beta invite](./account-emails.md#beta-invite) | You're let in from the beta waitlist | Not optional |
 
 ## Emails about your sign-in
 

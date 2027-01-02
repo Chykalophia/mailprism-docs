@@ -9,23 +9,9 @@ description: From sign-up to your first working automation in about five minutes
 Welcome to MailPrism. This guide takes you from zero to your first working
 automation in about five minutes.
 
-:::info MailPrism is in closed beta
-MailPrism is **invite-only** right now.
-
-- **Have an invite?** Open your invite link — it takes you to sign-up with your invite
-  code filled in.
-- **Invited to a teammate's workspace?** You don't need a code — open the workspace
-  invitation and click **Create Account to Join**. Sign up with the address the
-  invitation was sent to.
-- **No invite yet?** Join the waitlist at
-  **[app.mailprism.ai/beta](https://app.mailprism.ai/beta)**.
-
-Each invite code works **once**. When you use it, it's tied to the email you sign up
-with — if you sign up with Google, enter the address of the Google account you'll pick.
-:::
-
 :::tip You'll need
-An invite, a Gmail account (personal or Google Workspace), and a few minutes.
+A Gmail account (personal or Google Workspace) and a few minutes. You don't need a
+card: your account starts on the Free plan.
 :::
 
 ## The three steps
@@ -39,16 +25,19 @@ MailPrism's onboarding is just three steps. Do them in order and you're done.
 
 ### 1. Create your account
 
-Open your invite link (or go to **[app.mailprism.ai](https://app.mailprism.ai)** and
-choose sign-up). The form asks for:
+Go to **[app.mailprism.ai/signup](https://app.mailprism.ai/signup?utm_source=docs-quick-start&utm_medium=guide)**.
+Anyone can sign up. The form asks for:
 
-- Your **email** — for Google sign-up, the address of the Google account you'll choose.
-- Your **beta invite code**, if the invite link didn't fill it in. Workspace invitees
-  don't see this field.
+- **How you'll sign in.** Click **Continue with Google**, pick your account, then click
+  **Create my account**. Or type your email address and a password, and click the link
+  in the email we send you.
 - Your **consent to AI processing**. MailPrism uses AI providers (Google Gemini as the
   primary provider, with OpenAI as the fallback) to analyze your email. You
   can turn AI off later in **Settings → Privacy → AI Data Processing** — see
   **[AI privacy & consent](../ai/privacy-and-consent.md)**.
+
+**Invited to a teammate's workspace?** Open the invitation instead, click **Create
+Account to Join**, and sign up with the address the invitation was sent to.
 
 You'll then land in a short setup flow that walks you through the next two steps.
 
@@ -122,7 +111,7 @@ pause or change any rule at any time.
 | Get comfortable with the dashboard | [Your dashboard](./dashboard.md) |
 
 :::note Need a hand, or found a bug?
-Email **[hello@mailprism.ai](mailto:hello@mailprism.ai)** — beta feedback is very
-welcome. You can also browse the **[FAQ](../help/faq.md)** and
+Email **[hello@mailprism.ai](mailto:hello@mailprism.ai)** and say what you did, what
+you expected, and what happened instead. You can also browse the **[FAQ](../help/faq.md)** and
 **[Troubleshooting](../help/troubleshooting.md)** guides.
 :::
