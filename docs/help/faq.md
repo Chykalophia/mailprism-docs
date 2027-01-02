@@ -140,7 +140,9 @@ dropped). See
 ### What if several rules match the same email?
 
 Rules run in **priority order** — the **lowest priority number runs first**. Turn on
-**Stop processing** for a rule to prevent later rules from also running on that email. See
+**Stop processing** for a rule to prevent later rules from also running on that email.
+MailPrism's built-in filters run before all of your own rules, so **Stop processing** on
+your rule doesn't hold them back. See
 **[The order rules run in](../rules/overview.md#the-order-rules-run-in)**.
 
 ### Why didn't my rule run?

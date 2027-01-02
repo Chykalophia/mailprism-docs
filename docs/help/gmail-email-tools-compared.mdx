@@ -20,8 +20,8 @@ actually going wrong.
 
 This page compares them fairly, including where each one is better than
 MailPrism. What it says about the other tools comes from their own websites and
-help pages, read on **18 December 2026** (SaneBox's on **24 December 2026**),
-and each fact links to the page it came from. Prices and features change, so check those pages before you decide.
+help pages, read on **18 December 2026** (SaneBox's on **24 December 2026**,
+and Google's page on AI Inbox on **2 January 2027**), and each fact links to the page it came from. Prices and features change, so check those pages before you decide.
 Fyxer's site now turns our software away, so we give no price for it and link to
 its own [pricing page](https://www.fyxer.com/pricing) instead.
 What it says about MailPrism matches the app as it is today.
@@ -29,9 +29,9 @@ What it says about MailPrism matches the app as it is today.
 <Intro>
 <InShort>
 
-- **Gmail's filters and tabs** are free and good at sorting mail by sender and
-  words. They can't tell what an email is about, or which conversations are
-  waiting on your reply.
+- **Gmail's filters** are free and good at sorting mail by sender and words, and
+  its tabs sort mail into five fixed kinds. Filters can't tell what an email is
+  about, and Gmail keeps no list of every conversation waiting on your reply.
 - **SaneBox** learns where your mail belongs from where you move it, and works
   with almost any email provider and app.
 - **Fyxer** is an AI assistant that labels your inbox, drafts replies and
@@ -77,7 +77,10 @@ Forums by itself, but "You can't create your own categories"
 ([Inbox categories](https://support.google.com/mail/answer/3094499?hl=en)).
 Gmail's own nudges suggest emails to reply to or follow up on at the top of
 your inbox
-([Nudges](https://support.google.com/mail/answer/6585?hl=en)), and since January
+([Nudges](https://support.google.com/mail/answer/6585?hl=en)). On paid Google
+plans that include it, in the US and in English, AI Inbox (in beta) also suggests to-dos from
+your mail
+([AI Inbox](https://support.google.com/mail/answer/16845247?hl=en)). Since January
 2026 Gmail's AI summaries and Help Me Write are free for everyone, starting in
 the US and in English
 ([Gmail is entering the Gemini era](https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/)).
@@ -87,12 +90,13 @@ and its AI help with writing and summaries costs nothing extra. If you can descr
 a filter is the right tool, and you may need nothing else.
 
 **Where MailPrism is different.** A filter only sees the words and addresses on
-each email. It can't tell a bill from a newsletter if neither says so, can't
-rank a sender by your history with them. Gmail's nudges suggest a few emails to
-answer, but it keeps no list of every conversation still waiting on you or on
+each email. It can't tell a bill from a newsletter if neither says so, and can't
+rank a sender by your history with them. Gmail's nudges, and AI Inbox where you have
+it, suggest some emails to act on, but Gmail keeps no list of every conversation still waiting on you or on
 the other side. Gmail also doesn't show which filter acted on an
 email, and has no undo for a filter's work. MailPrism's rules add who a sender
-is to you, and, where AI is on (a paid plan, or a paid team's workspace), what the email is about; every action shows
+is to you, and, where AI is on (a paid plan or a paid team's workspace, with **AI Data Processing** on
+in **Settings → Privacy**), what the email is about; what each rule did shows
 in a rule log, with **Undo** for 48 hours by default on runs that can be reversed (not ones that sent, forwarded or trashed mail); and reply tracking keeps a
 **Needs Action** list of conversations waiting on you. See
 **[Gmail filters not enough?](../rules/gmail-filters-not-enough.md)** for the
@@ -156,7 +160,7 @@ or
 MailPrism runs rules you can read, and its rule log shows each email a rule acted on, which
 rule, and why it matched, with **Undo** for runs that can be reversed. MailPrism tracks whose turn it is in
 each conversation, and its **nudges** send the follow-up for you from your own
-Gmail, then stop when the other side replies. AI-written replies start on
+Gmail, then stop when the other side replies or the last one has gone out. AI-written replies start on
 MailPrism's Personal plan, at $12 a month, and on SaneBox's Lunch AI Pro, at
 $21.49 a month.
 
@@ -192,7 +196,8 @@ you're there, check that the plan you'd pick sorts your inbox and drafts replies
   write.
 
 **Where MailPrism is different.** Fyxer's categories are fixed; MailPrism's
-rules are yours, and on Pro and Team you can create your own AI categories.
+rules are yours, and on Pro and Team you can create your own AI categories, which
+work while **AI Data Processing** is on in **Settings → Privacy**.
 MailPrism's rule log shows which rule acted on each email and why, with
 **Undo** for runs that can be reversed. Its nudges can send follow-ups for you, where Fyxer drafts them for you
 to send. MailPrism has no meeting notes. Its Personal plan is $12 a month ($9 a month
@@ -226,20 +231,21 @@ paid team's workspace, who uses that team's AI.
   with the sender, or, with AI features, what the email is about; then label,
   archive, star, forward, draft or send a reply, unsubscribe, or start reply
   tracking. See [How rules work](../rules/overview.md).
-- **A record of every action.** **Analytics → Rule Logs** shows each email a
+- **A record of what each rule did.** **Analytics → Rule Logs** shows each email a
   rule acted on, which rule, and why it matched. **Undo** reverses a rule's
   labels, archiving, stars and other Gmail changes for 48 hours by default; a
-  draft it wrote, a notification it sent and reply tracking stay. A run that sent a reply, forwarded,
-  unsubscribed, or moved mail to Trash or Spam has no Undo, since sent mail
-  can't be recalled. See [Rule logs and undo](../analytics/rule-logs-and-undo.md).
-- **Built-in filters** label and archive newsletters, promotions and social
-  notifications on every plan; the **Receipts & Updates** and **Cold Email**
-  filters also act with AI features.
+  draft it wrote, a notification it sent and reply tracking stay. A run that sent or forwarded mail,
+  unsubscribed, started a workflow (nudge and reminder flows don't count), sent the
+  email to a destination, or moved mail to Trash or Spam has no Undo. See [Rule logs and undo](../analytics/rule-logs-and-undo.md).
+- **Built-in filters** label and archive promotions, social notifications and
+  newsletters on every plan. Without AI they go by Gmail's own **Promotions**,
+  **Social** and **Forums** tabs, so the only newsletters they catch are those in
+  Forums. The **Receipts & Updates** and **Cold Email** filters also act with AI features.
 - **Reply tracking** shows whose turn it is in each tracked conversation. On
   Free, you add conversations with **Track** or a rule; with AI features, AI
   also adds new mail that needs you from people you've written to before.
 - **Nudges** send follow-ups from your own Gmail on a schedule you set, and stop
-  when someone replies. See [Nudges and reminders](../tracking/nudges-and-reminders.md).
+  when someone replies or the last one has gone out (three by default). See [Nudges and reminders](../tracking/nudges-and-reminders.md).
 - **AI-written replies** in your style, with AI features, as drafts or sent by
   a rule you set up. Each reply MailPrism's own AI writes uses one AI credit:
   Personal has 50 a month, Pro 1,000. A reply written on your own AI key (on
@@ -267,11 +273,11 @@ every limit.
 
 ### Is MailPrism a good SaneBox alternative?
 
-It is if your mail is on Gmail and you want rules you can read instead of a filter that learns. SaneBox moves mail into folders by learning from where you drag it, and works with almost any provider. MailPrism runs rules you write on your Gmail, shows each action in a rule log, with Undo for runs that can be reversed, tracks which conversations wait on your reply, and sends follow-ups. If you're not on Gmail, SaneBox is the better pick.
+It is if your mail is on Gmail and you want rules you can read instead of a filter that learns. SaneBox moves mail into folders by learning from where you drag it, and works with almost any provider. MailPrism runs rules you write on your Gmail, shows what each rule did in a rule log, with Undo for runs that can be reversed, tracks which conversations wait on your reply, and sends follow-ups. If you're not on Gmail, SaneBox is the better pick.
 
 ### Is MailPrism a good Fyxer alternative?
 
-It is if you're on Gmail, want to decide how your mail is sorted, and don't need meeting notes. Fyxer sorts into fixed categories and drafts replies and follow-ups for you to send, on Gmail and Outlook. MailPrism lets you write rules and, on Pro and Team, your own AI categories, logs every action, with Undo for runs that can be reversed, and can send follow-ups for you, from $12 a month.
+It is if you're on Gmail, want to decide how your mail is sorted, and don't need meeting notes. Fyxer sorts into fixed categories and drafts replies and follow-ups for you to send, on Gmail and Outlook. MailPrism lets you write rules and, on Pro and Team, your own AI categories, logs what each rule did, with Undo for runs that can be reversed, and can send follow-ups for you, from $12 a month.
 
 ### Are Gmail's own filters enough?
 
