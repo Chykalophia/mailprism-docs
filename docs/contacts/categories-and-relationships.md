@@ -142,12 +142,12 @@ These three properties work together:
 1. **Cold-outreach detection.** A `cold` relationship — a sender with almost no history
    with you — is a strong hint the message is unsolicited. Combined with AI's
    [cold-outreach signal](../ai/classification.md), it helps MailPrism separate genuine
-   first-contact from sales spam. A trusted (`allowlist`) status doesn't change what
-   the AI reads: it can still call a trusted sender's email cold. The built-in
-   **Filter cold emails** leaves that email alone, unless you've marked that sender
-   as cold. Your own rules can still act on it. To keep a rule off someone, open the
-   email in **Analytics → Rule Logs** and click **Undo + leave sender out**. See
-   [Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out).
+   first-contact from sales spam. The AI can still call a trusted (`allowlist`)
+   sender's email cold. The built-in **Filter cold emails** leaves that email alone,
+   unless you've marked that sender as cold, by correcting the category of one of their
+   emails to **Cold outreach**. Your own rules can still act on it. To keep a rule off
+   someone, open the email in **Analytics → Rule Logs** and click **Undo + leave
+   sender out**. See [Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out).
 
 2. **The auto-contact filter.** When an inbound email is excluded (cold outreach, spam,
    automated, and so on), MailPrism only removes the auto-created contact if it's still
