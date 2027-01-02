@@ -143,8 +143,9 @@ These three properties work together:
    with you — is a strong hint the message is unsolicited. Combined with AI's
    [cold-outreach signal](../ai/classification.md), it helps MailPrism separate genuine
    first-contact from sales spam. A trusted (`allowlist`) status doesn't change what
-   the AI reads: it can still call a trusted sender's email cold, and the built-in
-   **Filter cold emails** can still act on it. To keep a rule off someone, open the
+   the AI reads: it can still call a trusted sender's email cold. The built-in
+   **Filter cold emails** leaves that email alone, unless you've marked that sender
+   as cold. Your own rules can still act on it. To keep a rule off someone, open the
    email in **Analytics → Rule Logs** and click **Undo + leave sender out**. See
    [Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out).
 

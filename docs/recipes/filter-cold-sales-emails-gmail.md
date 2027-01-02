@@ -240,9 +240,10 @@ For the same sender again and again, Gmail's **Block** works. See
   that rule still exists): it reverses that rule's changes, so if that rule
   archived the email it returns to your inbox (other rules' changes stay), and
   adds "sender is not" their exact address to the rule that caught it. Marking them
-  **Trusted (Allowlist)** in **Contacts** keeps Spam Protection away from them,
-  but not the cold email filter: the AI can still read their email as cold. If
-  the Gmail filter caught them, edit that filter in Gmail. See
+  **Trusted (Allowlist)** in **Contacts** keeps Spam Protection away from them, and
+  the built-in cold email filter too, unless you've marked that sender as cold. A
+  rule you made can still act on their email. If the Gmail filter caught them, edit
+  that filter in Gmail. See
   **[Undo + leave sender out](../analytics/rule-logs-and-undo.md#undo--leave-sender-out)**.
 - **Missing a lead?** See
   **[Why did an email skip my Gmail inbox?](../help/email-skipped-inbox.md)**
